@@ -52,6 +52,7 @@ CORPO = (
     '<li><b>Registo.</b> No fim, vês o que fizeste por ti, à primeira, o que fizeste com pista (à segunda ou à terceira) e o que precisou de explicação.</li></ul>'
     '<h2>O que é de quem</h2>' + LEGENDA +
     '<div class="caixa nossa espaco"><p><b>Sobre 2027.</b> Os itens e os critérios são os de 2026: enunciados e critérios definitivos das duas fases, em eduqa.pt. Onde uma regra pode mudar, a página diz «a confirmar na Informação-Prova de 2027», que ainda não temos.</p></div>'
+    '<p class="pag">Na <a href="../resposta-restrita/">oficina de resposta restrita</a>, encontras sete propostas da escola para praticar a seleção de provas textuais e a revisão de um parágrafo.</p>'
     '<p class="pag">Os 27 aquecimentos das sessões continuam na <a href="../">entrada da preparação de exame</a>, cada um na sua sessão.</p>'
     '</main>\n'
 )

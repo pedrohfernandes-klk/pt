@@ -291,6 +291,15 @@ body.pt-module-layout main.cz-index[data-cz-indice] .leitura-complementar {
   margin: .75rem 0 0;
   font: 400 1rem/1.5 Georgia, serif;
 }
+body.pt-module-layout main.cz-index[data-cz-indice] .leitura-complementar p {
+  margin: 0;
+  font: 700 .88rem/1.4 Arial, sans-serif;
+}
+body.pt-module-layout main.cz-index[data-cz-indice] .leitura-complementar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 body.pt-module-layout main.cz-index[data-cz-indice] .leitura-complementar a {
   display: inline-flex;
   align-items: center;

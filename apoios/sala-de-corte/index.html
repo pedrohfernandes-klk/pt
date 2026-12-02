@@ -1,0 +1,1125 @@
+<!doctype html>
+<html lang="pt-PT" data-appearance-site="pt" data-appearance-family="cards"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sala de Corte · Português</title>
+<style>
+:root{color-scheme:dark;--base:#191815;--plate:#23221f;--ink:#f8f2e7;--fog:#d1cabd;--rule:#635e52;--gold:#ffda8b;--coral:#ffb196}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--base);color:var(--ink);font:1rem/1.53 "Instrument Sans",system-ui,sans-serif}.studio{max-width:67rem;margin:auto;padding:clamp(.85rem,3vw,2.1rem)}header{border-top:5px solid var(--gold);padding:1rem 0;border-bottom:1px solid var(--rule)}h1{font-size:clamp(2.8rem,8vw,5.6rem);line-height:.96;letter-spacing:-.06em;margin:.32rem 0 .65rem}h2,h3{line-height:1.16;text-wrap:balance}.kicker{color:var(--gold);font:700 .76rem/1.5 "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em;margin:.3rem 0}.intro,.muted,.source{color:var(--fog)}.source{font-size:.89rem}.intro{margin:.4rem 0;max-width:64ch}.studio section{margin-top:1.4rem}.bar,.tools{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}.bar{justify-content:space-between}.bar h2{margin:.5rem 0}.bar .kicker{margin:0}.tools{margin:.8rem 0}
+button,select,textarea{font:inherit}button,select{min-height:44px;border:1px solid var(--rule);border-radius:.26rem;padding:.5rem .85rem;color:var(--ink);background:#26251f}button{cursor:pointer;text-align:left}button:hover,select:hover{border-color:var(--gold)}button.primary{color:#211b0d;background:var(--gold);border-color:var(--gold);font-weight:780}button[aria-pressed=true]{color:var(--gold);background:#363025;border:2px solid var(--gold);padding:calc(.5rem - 1px) calc(.85rem - 1px)}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:disabled{opacity:.55;cursor:default}summary{cursor:pointer}select{max-width:100%}textarea{display:block;width:100%;margin:.5rem 0;min-height:6rem;color:var(--ink);background:var(--base);border:1px solid var(--rule);border-radius:.25rem;padding:.7rem;line-height:1.45}
+.mission{border-left:4px solid var(--coral);padding:.6rem .9rem;margin:1rem 0;background:#302720;font-weight:650}.mission>span{display:block;font:700 .72rem/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin-bottom:.2rem}.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:.35rem;overflow:hidden}.frame{min-width:0;background:var(--plate);padding:clamp(.85rem,2vw,1.4rem)}.frame .kicker{margin:0;color:var(--fog)}.variant .kicker{color:var(--gold)}.extract{font:clamp(1.09rem,2.5vw,1.32rem)/1.52 Georgia,Cambria,serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:.55rem 0 0}.cut,.splice{color:inherit;background:transparent}.cut{background:#53352d;text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:.18em}.splice{background:#4b4128;text-decoration:underline;text-decoration-style:double;text-decoration-color:var(--gold);text-underline-offset:.18em}.variant.join .extract{animation:splicing .25s ease-out}@keyframes splicing{from{transform:translateX(.32rem);opacity:.5}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}.control{margin:1rem 0;border:1px solid var(--rule);border-radius:.35rem;padding:.8rem 1rem}.control h3,.control h2{margin:.2rem 0 .5rem}.choices{display:grid;gap:.45rem}.choices button{width:100%}.response{margin:.6rem 0;padding:.65rem .8rem;border-left:3px solid var(--coral);background:#322a24}.response.ok{border-color:var(--gold)}.response:empty{display:none}.summary{padding:.8rem 1rem;border:1px solid var(--rule);margin:1rem 0}.summary summary{font-weight:700;min-height:2.1rem;padding:.3rem 0}.hint{margin:.5rem 0}.steps{display:flex;gap:.3rem;list-style:none;padding:0;margin:.45rem 0}.steps li{height:.38rem;width:2rem;background:#635e52}.steps li.current{background:var(--coral)}.steps li.done{background:var(--gold)}.inline .studio{padding:clamp(.6rem,2.2vw,1.2rem)}.inline header{padding:.6rem 0}.inline h1{font-size:clamp(2.25rem,8vw,3.8rem)}.inline .intro{font-size:.96rem}.take-title{margin:.55rem 0}.small{font-size:.91rem}#draftStatus{color:var(--fog);font-size:.87rem}.modelText{border-left:2px solid var(--gold);padding-left:.8rem}.endCards{display:grid;gap:.5rem}.endCards .summary{margin:0}.micro{color:var(--fog);font-size:.83rem}#hints p{margin:.55rem 0}.take-name{font-weight:700}.wordfield{width:min(100%,45rem)}
+@media(max-width:640px){.frames{grid-template-columns:1fr}.frame{padding:.8rem}.studio section{margin-top:1rem}.control{padding:.7rem}.bar{gap:.15rem}.tools>*{max-width:100%}}
+</style><link rel="stylesheet" href="../../assets/appearance.css?v=20261025-universal-1">
+<link rel="stylesheet" href="../../assets/apoios-leitura.css">
+<script src="../../assets/appearance.js?v=20261025-universal-1"></script>
+<script>
+if (window.self !== window.top && new URLSearchParams(location.search).get('embutido') === '1') {
+  document.documentElement.classList.add('pt-embutido');
+}
+</script></head>
+<body class="pt-apoio pt-apoio-corte"><main class="studio"><nav class="pt-percurso" aria-label="Percurso"><a href="../../">Português</a><a href="../../1/">10.º ano</a><span data-appearance-control></span></nav><header><p class="kicker" id="channel">Português · Oficina de leitura</p><h1>Sala de Corte</h1><p class="intro">Experimenta uma alteração ao texto. Compara as duas versões e decide o que muda para quem lê ou assiste à cena.</p></header>
+<section id="menu"><h2 id="menuTitle" tabindex="-1">Escolhe a tua montagem</h2><p id="menuInfo" class="muted"></p><div id="menuControls" class="tools"><label for="bank">Banco</label><select id="bank"></select><button class="primary" id="start">Abrir a mesa de montagem</button><button id="resume" hidden>Retomar montagem</button></div><p id="storeInfo" class="micro"></p></section>
+<section id="stage" hidden><div class="bar"><p id="count" class="kicker"></p><button id="back" class="small">Voltar à entrada</button></div><ol id="progress" class="steps" aria-label="Progresso da montagem"></ol><h2 class="take-title" id="takeTitle" tabindex="-1"></h2><p id="context"></p><p id="source" class="source"></p><p class="mission"><span>Missão</span><strong id="mission"></strong></p>
+<h3 id="cutLabel">Experimenta uma alteração</h3><div id="edits" class="tools" role="group" aria-labelledby="cutLabel"></div>
+<div class="frames"><article class="frame"><p class="kicker">Original</p><p id="original" class="extract"></p></article><article id="rightFrame" class="frame variant"><p class="kicker">Versão em teste</p><p id="version" class="extract"></p></article></div>
+<p class="micro" id="cutNote"></p><div id="confirmGroup" class="tools"><button id="confirm" class="primary">Fixar esta montagem</button></div><p class="response" id="editFeedback" role="status"></p>
+<div id="reading" class="control" hidden><h3 id="readingTitle" tabindex="-1">Que leitura explica o efeito da montagem?</h3><div class="choices" id="readOptions"></div><p id="readFeedback" class="response" role="status"></p></div>
+<div id="writing" class="control" hidden><h3 id="writeTitle" tabindex="-1">Justifica a tua decisão</h3><p>Usa um pormenor que se possa localizar na mesa de montagem. Podes rever a tua resposta depois de leres uma proposta.</p><div id="hints"></div><button id="hint" type="button">Pista 1 · Escolher um indício</button><div class="wordfield"><label for="draft"><strong>A tua justificação</strong></label><textarea id="draft" placeholder="Escreve aqui a tua leitura das duas versões."></textarea></div><p id="draftStatus"></p><button id="showModel" type="button">Comparar com uma resposta possível</button><p class="response" role="status" id="writeFeedback"></p></div>
+<div id="model" class="summary" hidden><h3 id="modelTitle" tabindex="-1">Uma leitura possível</h3><p id="modelText" class="modelText"></p><p id="reviseTip" hidden>Relê o teu texto. Onde identificaste a alteração? Onde explicaste o efeito? Podes voltar ao rascunho e aperfeiçoar essa ligação.</p><div id="revision" class="tools" hidden><button id="fix">Fixar a minha versão revista</button></div></div>
+<div class="tools" id="finish" hidden><button id="advance" class="primary"></button></div></section>
+<section id="transfer" hidden><p class="kicker">Montagem final · Transferência</p><h2 id="transferTitle" tabindex="-1">Experimenta noutro texto</h2><p class="source">Microtexto original para esta oficina.</p><div class="frames"><article class="frame"><p class="kicker">Original</p><p id="transferFrom" class="extract"></p></article><article class="frame variant"><p class="kicker">Nova versão</p><p id="transferTo" class="extract"></p></article></div><h3 id="transferQ"></h3><div class="choices" id="transferOptions"></div><p class="response" id="transferFeedback" role="status"></p><div class="tools"><button id="finishTransfer" hidden class="primary">Ver a montagem completa</button></div></section>
+<section id="end" hidden><p class="kicker">Montagem completa</p><h2 id="endTitle" tabindex="-1">O que mudou com os teus cortes?</h2><p id="endText"></p><div id="endCards" class="endCards"></div><div class="tools"><button id="repeat" class="primary">Nova montagem</button><button id="redo" hidden>Repetir um corte que revi</button><button id="toMenu">Voltar à entrada</button></div></section>
+<noscript><p>Ativa o JavaScript para experimentar os cortes nas duas versões.</p></noscript><nav class="pt-continuar" aria-label="Continuar o estudo"><a href="../apagao/">APAGÃO</a><a href="../../exame/resposta-restrita/">Treinar a resposta restrita</a></nav></main>
+<script type=application/json id=casos>[
+ {
+  "id": "danca-pessoa",
+  "ficha": "danca",
+  "area": "pt",
+  "titulo": "A roda das amigas",
+  "fonte": "Airas Nunes, «Bailemos nós já todas três, ai amigas», verso inicial.",
+  "contexto": "Uma jovem chama duas amigas para um baile junto das aveleiras.",
+  "original": "Bailemos nós já todas três, ai amigas,",
+  "missao": "Conserva o convite imediato às amigas e retira a indicação de que a jovem também vai dançar.",
+  "edicoes": [
+   {
+    "rotulo": "Mudar o momento",
+    "versao": "Bailemos nós amanhã todas três, ai amigas.",
+    "retorno": "«Amanhã» adia o baile. «Nós» continua a incluir a jovem."
+   },
+   {
+    "rotulo": "Mudar a pessoa do verbo",
+    "versao": "Bailai vós já, ai amigas.",
+    "retorno": "«Bailai vós» atribui a ação às destinatárias. «Já» conserva a urgência do convite."
+   },
+   {
+    "rotulo": "Mudar o lugar",
+    "versao": "Bailemos nós já todas três junto à fonte, ai amigas.",
+    "retorno": "A fonte dá um novo lugar ao baile. As três jovens continuam incluídas em «bailemos»."
+   }
+  ],
+  "alvo": 1,
+  "leituras": [
+   {
+    "texto": "A jovem proíbe as amigas de dançarem com ela.",
+    "retorno": "O verso contém um apelo para dançar. Falta uma expressão de proibição."
+   },
+   {
+    "texto": "As duas amigas começam imediatamente a dançar.",
+    "retorno": "«Já» dá urgência ao convite. O verso deixa por saber se as amigas o aceitam."
+   },
+   {
+    "texto": "A dança é pedida às amigas. A participação da jovem fica em aberto.",
+    "retorno": "A segunda pessoa identifica quem recebe o convite e deixa de incluir expressamente quem fala."
+   }
+  ],
+  "certa": 2,
+  "modelo": "Em «bailemos nós», a jovem inclui-se na dança. Em «bailai vós», pede às amigas que dancem e deixa em aberto se as vai acompanhar."
+ },
+ {
+  "id": "danca-prazo",
+  "ficha": "danca",
+  "area": "pt",
+  "titulo": "A viagem de Toledo",
+  "fonte": "João Airas de Santiago, «A meu amigo mandad’enviei». Reconstituição em português atual, a partir do pedido à amiga e do refrão.",
+  "contexto": "O mensageiro há de trazer notícias do amado, que está em Toledo. A jovem quer saber quanto demorará a viagem.",
+  "original": "Amiga, pergunta quanto tempo leva a viagem de Toledo até aqui.",
+  "missao": "Conserva o pedido de informação à amiga. Faz a pergunta incidir no caminho seguido pelo mensageiro.",
+  "edicoes": [
+   {
+    "rotulo": "Trocar a pessoa em viagem",
+    "versao": "Amiga, pergunta quanto tempo leva a viagem do meu amado de Toledo até aqui.",
+    "retorno": "A pessoa em viagem muda para o amado. A pergunta continua a pedir um prazo."
+   },
+   {
+    "rotulo": "Trocar a ordem dos lugares",
+    "versao": "Amiga, pergunta quanto tempo leva a viagem daqui até Toledo.",
+    "retorno": "A viagem passou a fazer-se no sentido inverso. A sua duração continua por apurar."
+   },
+   {
+    "rotulo": "Trocar o interrogativo",
+    "versao": "Amiga, pergunta por onde passa o mensageiro na viagem de Toledo até aqui.",
+    "retorno": "«Por onde» pede o percurso. A amiga continua encarregada de obter a informação."
+   }
+  ],
+  "alvo": 2,
+  "leituras": [
+   {
+    "texto": "A dúvida mantém-se, mas agora diz respeito ao trajeto.",
+    "retorno": "A passagem de «quanto tempo» para «por onde» muda precisamente aquilo que a jovem quer saber."
+   },
+   {
+    "texto": "A jovem pede à amiga que acompanhe o mensageiro.",
+    "retorno": "O verbo «pergunta» atribui à amiga a tarefa de se informar. A viagem continua a pertencer ao mensageiro."
+   },
+   {
+    "texto": "A jovem já conhece o dia da chegada do mensageiro.",
+    "retorno": "A nova pergunta ocupa-se do caminho. Nada diz sobre o que a jovem sabe acerca da data."
+   }
+  ],
+  "certa": 0,
+  "modelo": "No original de oficina, «quanto tempo» pede a duração da viagem. Ao trocar a expressão por «por onde», a jovem passa a perguntar pelo percurso do mensageiro."
+ },
+ {
+  "id": "danca-dois-fechos",
+  "ficha": "danca",
+  "area": "exame",
+  "titulo": "Dois fins de estrofe",
+  "fonte": "João Airas de Santiago, «A meu amigo mandad’enviei». Reconstituição abreviada em português atual dos fechos de duas estrofes.",
+  "contexto": "A jovem pede notícias a uma amiga. O excerto de oficina junta dois fins de estrofe. As barras verticais marcam a passagem de um fecho para o outro.",
+  "original": "Pergunta por mim: quantos dias leva a viagem? | Amiga, procura saber: quantos dias leva a viagem?",
+  "missao": "Conserva a primeira pergunta. Transforma o segundo fecho numa resposta que indique um prazo.",
+  "edicoes": [
+   {
+    "rotulo": "Substituir o segundo fecho",
+    "versao": "Pergunta por mim: quantos dias leva a viagem? | Amiga, já me disseram: a viagem leva três dias.",
+    "retorno": "«Três dias» responde à pergunta inicial. O intervalo esperado ganha uma duração definida."
+   },
+   {
+    "rotulo": "Trocar o primeiro pedido",
+    "versao": "Responde-me depressa: quantos dias leva a viagem? | Amiga, procura saber: quantos dias leva a viagem?",
+    "retorno": "O primeiro pedido ganha urgência. Os dois fechos continuam a repetir a mesma pergunta."
+   },
+   {
+    "rotulo": "Encurtar o segundo fecho",
+    "versao": "Pergunta por mim: quantos dias leva a viagem? | Amiga, quantos dias?",
+    "retorno": "A segunda pergunta ficou mais curta, mas a jovem continua sem obter um prazo."
+   }
+  ],
+  "alvo": 0,
+  "leituras": [
+   {
+    "texto": "A indicação de três dias garante que o amado já chegou.",
+    "retorno": "O prazo refere-se à viagem. A chegada do amado seria um acontecimento diferente."
+   },
+   {
+    "texto": "O regresso da pergunta prolongava a incerteza. O segundo fecho altera esse efeito ao indicar três dias.",
+    "retorno": "A leitura explica o efeito da repetição e usa uma expressão concreta para justificar o que se perdeu com a alteração."
+   },
+   {
+    "texto": "A modificação torna a segunda estrofe mais musical porque contém um número.",
+    "retorno": "A presença de um numeral não demonstra musicalidade. Observa a informação que «três dias» fornece à jovem."
+   }
+  ],
+  "certa": 1,
+  "modelo": "A pergunta «quantos dias» regressava sem resposta, prolongando a espera da jovem. Na versão alterada, «três dias» fixa um prazo e desfaz essa incerteza."
+ },
+ {
+  "id": "troca-alvo",
+  "ficha": "troca",
+  "area": "pt",
+  "titulo": "O nome na primeira linha",
+  "fonte": "Pero Garcia Burgalês, «Roi Queimado morreu com amor». Reconstituição em português atual a partir da primeira estrofe.",
+  "contexto": "O poema faz troça de um trovador que declara morrer de amor nos seus cantares.",
+  "original": "Roi Queimado morreu de amor nos seus cantares e ressuscitou ao terceiro dia.",
+  "missao": "Conserva a morte nos cantares e o regresso ao terceiro dia. Retira a identificação pessoal do alvo.",
+  "edicoes": [
+   {
+    "rotulo": "Trocar a causa",
+    "versao": "Roi Queimado morreu de susto nos seus cantares e ressuscitou ao terceiro dia.",
+    "retorno": "A nova causa altera a convenção amorosa que está em jogo. O nome mantém-se."
+   },
+   {
+    "rotulo": "Trocar o intervalo",
+    "versao": "Roi Queimado morreu de amor nos seus cantares e ressuscitou ao quarto dia.",
+    "retorno": "O número muda o intervalo e enfraquece a alusão ao terceiro dia. O alvo continua nomeado."
+   },
+   {
+    "rotulo": "Trocar o sujeito",
+    "versao": "Um trovador morreu de amor nos seus cantares e ressuscitou ao terceiro dia.",
+    "retorno": "«Um trovador» conserva a atividade do visado, mas retira-lhe o nome. A sequência cómica permanece."
+   }
+  ],
+  "alvo": 2,
+  "leituras": [
+   {
+    "texto": "A cantiga passa a contar a morte histórica de um trovador desconhecido.",
+    "retorno": "«Nos seus cantares» continua a situar essa morte no que o trovador escreve."
+   },
+   {
+    "texto": "O leitor perde a identificação direta da pessoa, mas pode continuar a rir-se do exagero dos cantares.",
+    "retorno": "A substituição atinge o nome do visado. O regresso à vida continua a desmontar a morte de amor."
+   },
+   {
+    "texto": "A ausência do nome basta para provar que as palavras passaram a ter duplo sentido.",
+    "retorno": "O apagamento do nome não cria, por si só, um segundo sentido nas palavras."
+   }
+  ],
+  "certa": 1,
+  "modelo": "«Um trovador» deixa de identificar Roi Queimado. A ressurreição ao terceiro dia conserva a troça da pose de quem declara morrer de amor."
+ },
+ {
+  "id": "troca-ondas",
+  "ficha": "troca",
+  "area": "pt",
+  "titulo": "O que regressa nas ondas?",
+  "fonte": "Martim Codax, «Ondas do mar de Vigo». Reconstituição em português atual de dois versos paralelos e do refrão. Cada barra vertical separa as duas estrofes.",
+  "contexto": "A jovem dirige perguntas às ondas. Em cada estrofe, segue-se uma pergunta sobre a vinda do amado.",
+  "original": "Vistes o meu amigo? Virá ele cedo? | Vistes o meu amado? Virá ele cedo?",
+  "missao": "Conserva o refrão e faz as duas estrofes repetirem também a primeira pergunta sem mudar uma palavra.",
+  "edicoes": [
+   {
+    "rotulo": "Trocar a designação do amado",
+    "versao": "Vistes o meu amigo? Virá ele cedo? | Vistes o meu amigo? Virá ele cedo?",
+    "retorno": "As duas primeiras perguntas coincidem palavra por palavra. O fecho «Virá ele cedo?» permanece nas duas estrofes."
+   },
+   {
+    "rotulo": "Trocar o segundo fecho",
+    "versao": "Vistes o meu amigo? Virá ele cedo? | Vistes o meu amado? Virá ele hoje?",
+    "retorno": "O segundo fecho já difere do primeiro. «Amigo» e «amado» continuam a alternar."
+   },
+   {
+    "rotulo": "Trocar o verbo da pergunta",
+    "versao": "Vistes o meu amigo? Virá ele cedo? | Ouvistes o meu amado? Virá ele cedo?",
+    "retorno": "O fecho conserva-se. Na primeira pergunta aumentaram as diferenças, pois também o verbo passou a variar."
+   }
+  ],
+  "alvo": 0,
+  "leituras": [
+   {
+    "texto": "A escolha de «amigo» mostra que a jovem agora pergunta por duas pessoas diferentes.",
+    "retorno": "Na cantiga, «amigo» e «amado» designam a mesma pessoa."
+   },
+   {
+    "texto": "O refrão começa a indicar a data em que o amado chegará.",
+    "retorno": "«Virá ele cedo?» mantém a forma de pergunta e deixa a data por saber."
+   },
+   {
+    "texto": "A alternância entre dois nomes do amado dá lugar à repetição integral da pergunta.",
+    "retorno": "O original variava uma palavra dentro de uma estrutura comum. A edição uniformiza os dois primeiros versos."
+   }
+  ],
+  "certa": 2,
+  "modelo": "A alternância «amigo» e «amado» permitia ouvir a mesma pergunta com uma pequena variação. Ao usar «amigo» nas duas estrofes, a edição converte a variação em repetição integral."
+ },
+ {
+  "id": "troca-estacao",
+  "ficha": "troca",
+  "area": "exame",
+  "titulo": "O tempo da flor",
+  "fonte": "D. Dinis, «Proençaes soem mui bem trobar». Reconstituição em português atual do contraste entre os trovadores e a voz poética.",
+  "contexto": "A voz poética compara a sua coita, o sofrimento amoroso, com a dos trovadores que cantam na primavera.",
+  "original": "Os outros cantam só no tempo da flor. A minha coita dura o ano inteiro.",
+  "missao": "Conserva a referência à primavera. Faz o sofrimento de quem fala ficar limitado à mesma estação que o canto dos outros.",
+  "edicoes": [
+   {
+    "rotulo": "Trocar a ordem das frases",
+    "versao": "A minha coita dura o ano inteiro. Os outros cantam só no tempo da flor.",
+    "retorno": "Mudar a ordem dá outro destaque à coita, mas conserva a diferença de duração."
+   },
+   {
+    "rotulo": "Trocar a duração da coita",
+    "versao": "Os outros cantam só no tempo da flor. Também a minha coita dura só nessa estação.",
+    "retorno": "«Só nessa estação» dá ao sofrimento o mesmo limite temporal que o canto dos outros já tinha."
+   },
+   {
+    "rotulo": "Trocar a intensidade da coita",
+    "versao": "Os outros cantam só no tempo da flor. A minha coita é leve o ano inteiro.",
+    "retorno": "A dor torna-se menos intensa, mas continua a durar todo o ano."
+   }
+  ],
+  "alvo": 1,
+  "leituras": [
+   {
+    "texto": "Desaparece o contraste de duração que ajudava a voz poética a apresentar a sua coita como singular.",
+    "retorno": "A nova duração elimina precisamente um dos indícios usados para distinguir o sujeito dos outros trovadores."
+   },
+   {
+    "texto": "Os outros trovadores ficam impedidos de compor cantigas de amor.",
+    "retorno": "A edição alterou a duração da coita de quem fala. O canto dos outros continua descrito na primeira frase."
+   },
+   {
+    "texto": "A primavera passa a ser apresentada como causa certa de todo o sofrimento amoroso.",
+    "retorno": "A coincidência no tempo indica quando se sofre. Não prova que a primavera cause a coita."
+   }
+  ],
+  "certa": 0,
+  "modelo": "«O ano inteiro» distinguia a duração da coita do sujeito do canto dos outros «só no tempo da flor». Ao trocar essa expressão por «só nessa estação», a edição retira um argumento à pretensão de que o seu sofrimento é singular."
+ },
+ {
+  "id": "sino-arranque",
+  "ficha": "sino",
+  "area": "pt",
+  "titulo": "Entre o toque e o primeiro passo",
+  "fonte": "Fernão Lopes, Crónica de D. João I, 1.ª parte, cap. 115. Excerto em grafia da edição crítica de Teresa Amado.",
+  "contexto": "Cada troço da muralha tem um sino. Ao reconhecerem o sinal, os defensores correm para a sua quadrilha, isto é, para o troço que guardam. É esse o sentido de «pera ela».",
+  "original": "logo todos rijamente corriam pera ela",
+  "missao": "Retira a indicação de quanto tempo passa entre o sinal e o arranque. Conserva a totalidade do grupo e o ímpeto da corrida.",
+  "edicoes": [
+   {
+    "rotulo": "Corte A",
+    "versao": "logo todos corriam pera ela",
+    "retorno": "«Logo» conserva a prontidão. O que desaparece com «rijamente» é a indicação de como os defensores correm."
+   },
+   {
+    "rotulo": "Corte B",
+    "versao": "todos rijamente corriam pera ela",
+    "retorno": "O grupo inteiro continua a correr com vigor. A versão deixa em aberto o intervalo entre ouvir o sino e arrancar."
+   },
+   {
+    "rotulo": "Corte C",
+    "versao": "logo rijamente corriam pera ela",
+    "retorno": "O plural de «corriam» mantém vários defensores em cena, mas desaparece a indicação de que todos participam. «Logo» continua a marcar o arranque imediato."
+   }
+  ],
+  "alvo": 1,
+  "leituras": [
+   {
+    "texto": "A corrida parece mais lenta porque desaparece a palavra que indicava o vigor dos defensores.",
+    "retorno": "«Rijamente» conserva o vigor. Uma corrida pode começar mais tarde e continuar a ser vigorosa."
+   },
+   {
+    "texto": "Os defensores passam a esperar deliberadamente pelo segundo toque do sino.",
+    "retorno": "O corte não acrescenta um segundo toque nem uma intenção de esperar. Apenas retira uma indicação temporal."
+   },
+   {
+    "texto": "O leitor ainda imagina uma corrida vigorosa de todo o grupo, mas a frase já não garante que os defensores arranquem de imediato.",
+    "retorno": "«Todos» e «rijamente» mantêm o grupo e o modo. Era «logo» que tornava explícita a prontidão da resposta."
+   }
+  ],
+  "certa": 2,
+  "modelo": "A supressão de «logo» deixa indeterminado o intervalo entre o sinal e a corrida. «Todos» e «rijamente» conservam a participação do grupo inteiro e o ímpeto do movimento."
+ },
+ {
+  "id": "sino-o-que-se-ouve",
+  "ficha": "sino",
+  "area": "pt",
+  "titulo": "Uma muralha de olhos fechados",
+  "fonte": "Reconstituição para o jogo, em português atual, a partir de Fernão Lopes, Crónica de D. João I, 1.ª parte, cap. 115.",
+  "contexto": "O cronista fala dos habitantes reunidos nas muralhas. Imagina que tens de preparar duas versões da cena, uma para ouvir e outra para ver.",
+  "original": "As muralhas estavam cheias de gente. Ouviam-se trombetas, gritos e apupos. Os defensores erguiam espadas e lanças.",
+  "missao": "Monta uma versão sem sons expressos. Conserva a multidão, o gesto dos defensores e as armas que tornam a cena visível.",
+  "edicoes": [
+   {
+    "rotulo": "Corte A",
+    "versao": "As muralhas estavam cheias de gente. Os defensores erguiam espadas e lanças.",
+    "retorno": "Ficam a multidão, as armas e o gesto. Sai a enumeração dos sons que permitia ouvir a muralha."
+   },
+   {
+    "rotulo": "Corte B",
+    "versao": "Ouviam-se trombetas, gritos e apupos. Os defensores erguiam espadas e lanças.",
+    "retorno": "Conservaste os sons e o gesto. Cortaste a vista de conjunto que mostrava quanta gente ocupava a muralha."
+   },
+   {
+    "rotulo": "Corte C",
+    "versao": "As muralhas estavam cheias de gente. Ouviam-se trombetas, gritos e apupos.",
+    "retorno": "A banda sonora fica intacta. O leitor perde o movimento de erguer as armas."
+   }
+  ],
+  "alvo": 0,
+  "leituras": [
+   {
+    "texto": "O leitor continua a ver a concentração de pessoas e o movimento das armas. Perde a impressão de ouvir o alarido da defesa.",
+    "retorno": "A enumeração de trombetas, gritos e apupos juntava uma dimensão auditiva aos elementos visuais que ficaram."
+   },
+   {
+    "texto": "Sem a enumeração dos sons, a frase deixa de indicar que as muralhas estão ocupadas por muita gente.",
+    "retorno": "A primeira frase da versão escolhida ainda descreve as muralhas cheias."
+   },
+   {
+    "texto": "O corte torna as trombetas mais fáceis de ouvir porque elimina os gritos da multidão.",
+    "retorno": "A palavra «trombetas» saiu juntamente com os gritos e os apupos."
+   }
+  ],
+  "certa": 0,
+  "modelo": "A enumeração de trombetas, gritos e apupos fazia o leitor ouvir a agitação dos defensores. Sem esses sons, a visão das muralhas cheias e das armas erguidas ainda permite imaginar o grupo em ação."
+ },
+ {
+  "id": "sino-preco-da-vigilia",
+  "ficha": "sino",
+  "area": "exame",
+  "titulo": "Quanto custa uma ronda?",
+  "fonte": "Reconstituição para o jogo, em português atual, a partir de Fernão Lopes, Crónica de D. João I, 1.ª parte, cap. 115.",
+  "contexto": "Enquanto os habitantes cumprem os turnos de guarda, o narrador acompanha o Mestre de Avis nas inspeções noturnas.",
+  "original": "O Mestre dormia muito pouco. Muitas vezes, à noite, percorria as muralhas à luz de tochas.",
+  "missao": "Mantém a repetição das rondas e a luz que permite visualizá-las. Retira a prova mais direta de que a vigilância custa descanso ao Mestre.",
+  "edicoes": [
+   {
+    "rotulo": "Corte A",
+    "versao": "O Mestre dormia muito pouco. Muitas vezes, à noite, percorria as muralhas.",
+    "retorno": "A perda de descanso continua explícita. Desaparece a luz que tornava visível a ronda."
+   },
+   {
+    "rotulo": "Corte B",
+    "versao": "O Mestre dormia muito pouco. À noite, percorria as muralhas à luz de tochas.",
+    "retorno": "Manténs o pouco sono e as tochas, mas a frequência das rondas perde a marca explícita «muitas vezes»."
+   },
+   {
+    "rotulo": "Corte C",
+    "versao": "Muitas vezes, à noite, o Mestre percorria as muralhas à luz de tochas.",
+    "retorno": "Manténs frequência, momento e iluminação. O leitor pode inferir dedicação a partir das rondas, mas já não lê que o Mestre dormia pouco."
+   }
+  ],
+  "alvo": 2,
+  "leituras": [
+   {
+    "texto": "A menção das tochas é uma medida exata do tempo que o Mestre passava acordado em cada ronda.",
+    "retorno": "As tochas iluminam o percurso. O texto não dá a duração de cada ronda."
+   },
+   {
+    "texto": "A frequência das rondas continua a sugerir dedicação. No original, a referência ao pouco sono acrescentava o custo pessoal dessa dedicação.",
+    "retorno": "A justificação distingue dois indícios e atribui a cada um um efeito preciso."
+   },
+   {
+    "texto": "Sem a informação sobre o sono, a versão deixa de mostrar uma intervenção pessoal do Mestre na defesa.",
+    "retorno": "O Mestre continua a percorrer as muralhas. Perde-se um indício sobre o esforço, mas mantém-se a ação de vigilância."
+   }
+  ],
+  "certa": 1,
+  "modelo": "As rondas repetidas mostram que o Mestre acompanha pessoalmente a defesa da cidade. O original acrescenta que dorme muito pouco, o que torna visível o sacrifício de descanso exigido pela vigilância."
+ },
+ {
+  "id": "rumor-reconhecimento",
+  "ficha": "rumor",
+  "area": "pt",
+  "titulo": "A janela não resolve tudo",
+  "fonte": "Reconstituição para o jogo, em português atual, a partir de Fernão Lopes, Crónica de D. João I, 1.ª parte, cap. 11.",
+  "contexto": "A multidão junta-se diante dos paços. Do interior já anunciaram que o Mestre está vivo, mas a notícia é recebida com desconfiança.",
+  "original": "O Mestre apareceu à janela. Alguns disseram que não era ele. Quando reconheceram o Mestre, as pessoas alegraram-se.",
+  "missao": "Conserva a aparição à janela e a alegria ligada ao reconhecimento. Retira o momento em que algumas pessoas ainda duvidam.",
+  "edicoes": [
+   {
+    "rotulo": "Corte A",
+    "versao": "Alguns disseram que não era ele. Quando reconheceram o Mestre, as pessoas alegraram-se.",
+    "retorno": "A dúvida permanece. Perdeste o acontecimento que torna o Mestre visível à multidão."
+   },
+   {
+    "rotulo": "Corte B",
+    "versao": "O Mestre apareceu à janela. Alguns disseram que não era ele.",
+    "retorno": "Conservaste a aparição e a dúvida. A versão termina antes do reconhecimento e da mudança de ânimo."
+   },
+   {
+    "rotulo": "Corte C",
+    "versao": "O Mestre apareceu à janela. Quando reconheceram o Mestre, as pessoas alegraram-se.",
+    "retorno": "A aparição e a alegria mantêm-se. Entre as duas, o leitor já não encontra a resistência de quem duvidava da identidade do Mestre."
+   }
+  ],
+  "alvo": 2,
+  "leituras": [
+   {
+    "texto": "A alegria deixa de ter relação com o reconhecimento porque desaparece a fala de quem duvida.",
+    "retorno": "A expressão «quando reconheceram o Mestre» continua a ligar o reconhecimento à alegria."
+   },
+   {
+    "texto": "A passagem da aparição à alegria parece mais direta. Perde-se a diferença entre ver alguém à janela e ter a certeza de quem se vê.",
+    "retorno": "A hesitação de algumas pessoas retardava o desfecho e mostrava a força do rumor anterior."
+   },
+   {
+    "texto": "A versão demonstra que todas as pessoas reconheceram o Mestre no primeiro instante.",
+    "retorno": "O corte suprime a menção da dúvida. Essa omissão não prova que o reconhecimento tenha sido instantâneo para todos."
+   }
+  ],
+  "certa": 1,
+  "modelo": "No original, algumas pessoas duvidam mesmo depois de o Mestre aparecer. Se se cortar essa hesitação, a passagem para a alegria parece mais direta e o leitor sente menos a persistência do medo."
+ },
+ {
+  "id": "rumor-alcance",
+  "ficha": "rumor",
+  "area": "pt",
+  "titulo": "O tamanho de um alívio",
+  "fonte": "Reconstituição para o jogo, em português atual, a partir de Fernão Lopes, Crónica de D. João I, 1.ª parte, cap. 148.",
+  "contexto": "O narrador já relatou a expulsão de algumas pessoas. Durante a fome, circula a notícia de que o Mestre mandara sair todas as pessoas sem pão.",
+  "original": "Os habitantes souberam que a notícia era falsa. Sentiram algum alívio.",
+  "missao": "Conserva o desmentido do rumor. Retira apenas a palavra que indica que o consolo sentido pelos habitantes foi limitado.",
+  "edicoes": [
+   {
+    "rotulo": "Corte A",
+    "versao": "Os habitantes ouviram a notícia. Sentiram algum alívio.",
+    "retorno": "Manténs a indicação de um consolo limitado, mas suprimes o esclarecimento de que a notícia era falsa."
+   },
+   {
+    "rotulo": "Corte B",
+    "versao": "Os habitantes souberam que a notícia era falsa. Sentiram alívio.",
+    "retorno": "O desmentido e a emoção permanecem. A versão deixa de precisar a medida desse consolo."
+   },
+   {
+    "rotulo": "Corte C",
+    "versao": "Os habitantes souberam que a notícia era falsa.",
+    "retorno": "O rumor é desmentido, mas desaparece toda a reação emocional. A missão pedia que se conservasse o alívio."
+   }
+  ],
+  "alvo": 1,
+  "leituras": [
+   {
+    "texto": "No original, «algum» delimita o consolo. Saber que a ordem geral era um rumor reduz um receio, enquanto a escassez continua.",
+    "retorno": "Relacionas o alcance da palavra com a situação concreta da cidade durante o cerco."
+   },
+   {
+    "texto": "Sem «algum», a frase prova que todo o sofrimento terminou para os habitantes.",
+    "retorno": "A versão já não diz quanto alívio houve. Nada acrescenta sobre o desaparecimento da fome."
+   },
+   {
+    "texto": "«Algum» indica que só uma pessoa recebeu a notícia sobre a ordem do Mestre.",
+    "retorno": "«Algum» acompanha «alívio». A palavra delimita a emoção e não o número de habitantes."
+   }
+  ],
+  "certa": 0,
+  "modelo": "O desmentido reduz o receio de uma expulsão geral. A expressão «algum alívio» limita a intensidade do consolo, pois as dificuldades de alimentação persistem."
+ },
+ {
+  "id": "rumor-maos",
+  "ficha": "rumor",
+  "area": "exame",
+  "titulo": "O plano das mãos",
+  "fonte": "Reconstituição para o jogo, em português atual, a partir de Fernão Lopes, Crónica de D. João I, 1.ª parte, cap. 148.",
+  "contexto": "O trigo escasseia em Lisboa. O cronista detém-se no lugar onde antes se costumava vender o cereal.",
+  "original": "No lugar onde se vendia trigo, homens e rapazes remexiam a terra. Se encontravam alguns grãos, levavam-nos à boca.",
+  "missao": "Substitui o gesto concreto por uma afirmação geral da privação. Mantém identificados o lugar e as pessoas.",
+  "edicoes": [
+   {
+    "rotulo": "Corte A",
+    "versao": "No lugar onde se vendia trigo, homens e rapazes passavam fome.",
+    "retorno": "Manténs o lugar e as pessoas. A nova versão nomeia a fome e deixa por mostrar o esforço de encontrar e comer os grãos."
+   },
+   {
+    "rotulo": "Corte B",
+    "versao": "Homens e rapazes remexiam a terra. Se encontravam alguns grãos, levavam-nos à boca.",
+    "retorno": "Continuas a mostrar os gestos concretos. É a referência ao antigo lugar de venda que desaparece."
+   },
+   {
+    "rotulo": "Corte C",
+    "versao": "No lugar onde se vendia trigo, remexia-se a terra. Quem encontrava alguns grãos levava-os à boca.",
+    "retorno": "O lugar e os gestos permanecem, mas os intervenientes são agora indeterminados."
+   }
+  ],
+  "alvo": 0,
+  "leituras": [
+   {
+    "texto": "O resumo intensifica a imagem porque descreve com maior exatidão o movimento das mãos dos rapazes.",
+    "retorno": "O resumo designa a privação. Só o original acompanha a procura na terra e o transporte dos grãos até à boca."
+   },
+   {
+    "texto": "Ao suprimir os gestos, o resumo impede o leitor de perceber onde os homens e os rapazes se encontram.",
+    "retorno": "A expressão «no lugar onde se vendia trigo» permanece. A perda incide sobre a forma de mostrar a privação."
+   },
+   {
+    "texto": "O resumo comunica a escassez. No original, os gestos dão ao leitor uma medida da fome, pois até uns grãos encontrados na terra servem de alimento.",
+    "retorno": "Ligas o pormenor observável à intensidade da privação que esse pormenor permite compreender."
+   }
+  ],
+  "certa": 2,
+  "modelo": "A formulação geral informa que os homens e os rapazes passam fome. No original, a passagem da terra à boca torna sensível a privação e permite ao leitor imaginar o valor de uns poucos grãos para quem os encontra."
+ },
+ {
+  "id": "ines-ja",
+  "ficha": "ines",
+  "area": "pt",
+  "titulo": "A palavra que guarda o primeiro casamento",
+  "fonte": "Gil Vicente, Farsa de Inês Pereira, cena do segundo casamento. Grafia atualizada.",
+  "contexto": "Inês recusara Pêro e escolhera o Escudeiro. Viúva, aceita agora casar com o antigo pretendente.",
+  "original": "Inês — «Não lhe quero mais saber; / já me quero contentar…»",
+  "missao": "Mantém a decisão de Inês de se contentar com Pêro. Apaga a marca temporal que aproxima essa decisão da primeira recusa e ajusta a colocação do pronome.",
+  "edicoes": [
+   {
+    "rotulo": "Corte no verbo",
+    "versao": "Inês — Não lhe quero mais saber; / já me quero declarar…",
+    "retorno": "«Já» continua a situar a decisão no tempo. «Declarar» muda aquilo que Inês se propõe fazer."
+   },
+   {
+    "rotulo": "Corte no início do segundo verso",
+    "versao": "Inês — Não lhe quero mais saber; / quero-me contentar…",
+    "retorno": "Desaparece «já» e o pronome passa a seguir o verbo. Inês continua disposta a contentar-se com Pêro, mas a passagem de antes para agora perde uma marca."
+   },
+   {
+    "rotulo": "Outra abertura",
+    "versao": "Inês — Ainda lhe quero saber mais; / já me quero contentar…",
+    "retorno": "A primeira afirmação transforma a atitude de Inês perante Pêro. A palavra «já» permanece no segundo verso."
+   }
+  ],
+  "alvo": 1,
+  "leituras": [
+   {
+    "texto": "A mudança de prioridade continua a poder inferir-se pela situação, mas torna-se menos audível na própria fala.",
+    "retorno": "A primeira recusa continua a fazer parte da intriga. A fala perde a palavra que a aproximava do momento presente."
+   },
+   {
+    "texto": "Inês passa a aceitar Pêro por amor, porque o comentário fica mais curto.",
+    "retorno": "O número de palavras não sustenta uma conclusão sobre o afeto de Inês. A decisão de se contentar permanece."
+   },
+   {
+    "texto": "O público passa a ignorar a primeira recusa de Inês, porque ela deixa de a mencionar.",
+    "retorno": "O público assistiu à primeira recusa. Retirar uma palavra da nova fala não apaga esse conhecimento."
+   }
+  ],
+  "certa": 0,
+  "modelo": "«Já» liga a aceitação de Pêro à recordação da primeira recusa. Sem o advérbio, a decisão permanece, mas o público tem de reconstruir essa mudança sobretudo a partir da ação anterior."
+ },
+ {
+  "id": "ines-destinatario",
+  "ficha": "ines",
+  "area": "pt",
+  "titulo": "O noivo ouve?",
+  "fonte": "Farsa de Inês Pereira, segundo casamento. Marcação criada para o jogo a partir do aparte de Inês.",
+  "contexto": "Enquanto Lianor conduz a cerimónia, uma atriz representa o comentário de Inês como aparte. As três versões seguintes conservam as palavras.",
+  "original": "[Para a plateia, sem que Pêro a ouça.] Inês — «Já me quero contentar…»",
+  "missao": "Faz com que Pêro tenha acesso à reserva de Inês. Conserva a fala e a possibilidade de o público a ouvir.",
+  "edicoes": [
+   {
+    "rotulo": "Uma pausa",
+    "versao": "[Para a plateia, após uma pausa; Pêro continua alheio.] Inês — Já me quero contentar…",
+    "retorno": "A pausa realça a hesitação para a plateia. Pêro continua sem ouvir as palavras."
+   },
+   {
+    "rotulo": "Um passo atrás",
+    "versao": "[Recua um passo e segreda à plateia; Pêro prossegue a cerimónia sem ouvir.] Inês — Já me quero contentar…",
+    "retorno": "A distância e o tom reforçam a confidência. O destinatário continua a ser a plateia."
+   },
+   {
+    "rotulo": "Outro olhar",
+    "versao": "[Voltada para Pêro, em voz que também chega à plateia.] Inês — Já me quero contentar…",
+    "retorno": "Pêro recebe diretamente o comentário. A plateia mantém acesso às palavras, agora ditas ao noivo."
+   }
+  ],
+  "alvo": 2,
+  "leituras": [
+   {
+    "texto": "Pêro fica necessariamente ofendido e interrompe o casamento.",
+    "retorno": "Pêro passou a poder ouvir. A sua reação permanece uma escolha de encenação."
+   },
+   {
+    "texto": "O público perde o privilégio de saber sozinho aquilo que Inês pensa da escolha.",
+    "retorno": "A plateia já partilha a informação com Pêro. Uma reação do noivo à fala torna-se possível."
+   },
+   {
+    "texto": "A frase torna-se uma didascália porque indica a Pêro que deve escutar.",
+    "retorno": "As palavras de Inês continuam a ser ditas pela atriz. A indicação entre parênteses retos orienta a representação."
+   }
+  ],
+  "certa": 1,
+  "modelo": "Na marcação inicial, o público ouve uma reserva que Pêro ignora. Ao dirigir-se ao noivo, Inês torna a reserva pública entre ambos e permite que a reação de Pêro entre na cena."
+ },
+ {
+  "id": "ines-vontade",
+  "ficha": "ines",
+  "area": "exame",
+  "titulo": "Quem escolhe a hora do regresso?",
+  "fonte": "Gil Vicente, Farsa de Inês Pereira, diálogo de Inês e Pêro após a cerimónia. Grafia atualizada.",
+  "contexto": "Ao pedir liberdade para sair, Inês recebe uma resposta de Pêro. Na fala dele, «vós» é a forma de tratamento usada para falar com Inês.",
+  "original": "Pêro — «Vinde quando quiserdes vir.»",
+  "missao": "Mantém o convite a regressar, mas faz passar para Pêro a decisão sobre o momento do regresso.",
+  "edicoes": [
+   {
+    "rotulo": "Trocar a condição",
+    "versao": "Pêro — Vinde quando eu vos mandar vir.",
+    "retorno": "«Eu» designa Pêro, que passa a dar a ordem de regresso. «Vinde» conserva o convite dirigido a Inês."
+   },
+   {
+    "rotulo": "Trocar o movimento",
+    "versao": "Pêro — Parti quando quiserdes partir.",
+    "retorno": "O movimento passa a ser o da partida. «Quiserdes» mantém a escolha nas mãos de Inês."
+   },
+   {
+    "rotulo": "Trocar o verbo da vontade",
+    "versao": "Pêro — Vinde quando desejardes vir.",
+    "retorno": "«Desejardes» continua a referir-se à vontade de Inês. O modo de nomear o desejo muda, mas a iniciativa mantém-se."
+   }
+  ],
+  "alvo": 0,
+  "leituras": [
+   {
+    "texto": "O simples uso do imperativo em «vinde» prova que Pêro sempre controlou as saídas de Inês.",
+    "retorno": "«Vinde» ocorre nas duas versões. Para saber quem fixa o momento, lê a oração introduzida por «quando»."
+   },
+   {
+    "texto": "A versão manipulada demonstra que Pêro se torna igual ao Escudeiro em todos os aspetos.",
+    "retorno": "Uma frase alterada permite comparar a liberdade de regresso. A comparação de toda a personalidade exigiria outros indícios."
+   },
+   {
+    "texto": "«Quiserdes» deixa o momento ao critério de Inês. A ordem de Pêro, na versão manipulada, revela por contraste a liberdade concedida no original.",
+    "retorno": "Esta leitura identifica a forma verbal, recupera a pessoa a que se refere e explica uma consequência precisa para a relação."
+   }
+  ],
+  "certa": 2,
+  "modelo": "Em «quando quiserdes», é a vontade de Inês que determina a hora do regresso. A hipótese «quando eu vos mandar» evidencia, por contraste, a liberdade que a fala original de Pêro lhe concede."
+ },
+ {
+  "id": "feira-pedido",
+  "ficha": "feira",
+  "area": "pt",
+  "titulo": "A voz de uma cliente",
+  "fonte": "Gil Vicente, Auto da Feira, intervenção de Roma no diálogo com o Serafim.",
+  "contexto": "Roma, figura que representa a Igreja de Roma, quer obter a paz. Chega à feira habituada a exercer poder na terra.",
+  "original": "Roma — «Oh vendei-me a paz dos céus, / pois tenho o poder na terra.»",
+  "missao": "Transforma o pedido de compra numa súplica por uma dádiva. Mantém o bem pedido e a razão que Roma invoca.",
+  "edicoes": [
+   {
+    "rotulo": "Mudar o bem pedido",
+    "versao": "Roma — Oh vendei-me a glória dos céus, / pois tenho o poder na terra.",
+    "retorno": "A glória toma o lugar da paz. O verbo «vendei-me» conserva o pedido de compra."
+   },
+   {
+    "rotulo": "Um verbo no primeiro verso",
+    "versao": "Roma — Oh dai-me a paz dos céus, / pois tenho o poder na terra.",
+    "retorno": "«Dai-me» pede uma dádiva. Roma continua a desejar a paz e a invocar o poder que tem na terra."
+   },
+   {
+    "rotulo": "Mudar a razão invocada",
+    "versao": "Roma — Oh vendei-me a paz dos céus, / pois perdi o poder na terra.",
+    "retorno": "Roma apresenta agora a perda de poder como motivo. Continua a querer comprar a paz."
+   }
+  ],
+  "alvo": 1,
+  "leituras": [
+   {
+    "texto": "O corte retira a referência ao poder de Roma.",
+    "retorno": "O segundo verso mantém a afirmação de poder. Compara os dois verbos que abrem o pedido."
+   },
+   {
+    "texto": "A palavra «dai-me» demonstra que Roma já corrigiu todos os vícios apontados na peça.",
+    "retorno": "A variante altera a forma de pedir. Para demonstrar uma mudança de conduta seriam precisas outras ações."
+   },
+   {
+    "texto": "O corte enfraquece a imagem da cliente que trata a paz como mercadoria.",
+    "retorno": "O pedido conserva a paz, mas perde o verbo ligado à compra. No original, esse verbo sustenta parte da crítica."
+   }
+  ],
+  "certa": 2,
+  "modelo": "Com «vendei-me», Roma aplica à paz dos céus o vocabulário de uma transação. «Dai-me» conservaria o desejo de paz, mas enfraqueceria a crítica à tentativa de adquirir um bem espiritual."
+ },
+ {
+  "id": "feira-canto",
+  "ficha": "feira",
+  "area": "pt",
+  "titulo": "O canto das moças tem preço?",
+  "fonte": "Reconstituição para palco do final do Auto da Feira, a partir da fala de Teodora e da cantiga das moças.",
+  "contexto": "Teodora explica que a Virgem concede gratuitamente as graças. Depois, as moças cantam em sua honra. Aqui, «graças» designa os dons concedidos pela Virgem.",
+  "original": "Teodora recorda que a Virgem dá as graças. As moças cantam em louvor da Virgem.",
+  "missao": "Conserva as moças a cantar em honra da Virgem. Introduz uma condição que transforme o canto em pagamento pelas graças.",
+  "edicoes": [
+   {
+    "rotulo": "Uma condição",
+    "versao": "Teodora anuncia que só recebem as graças as moças que pagarem com o seu canto. As moças cantam em louvor da Virgem.",
+    "retorno": "O canto passa a ser a contrapartida exigida para receber as graças. As moças e o destinatário do louvor mantêm-se."
+   },
+   {
+    "rotulo": "Trocar o lugar",
+    "versao": "Teodora recorda que a Virgem dá as graças. À entrada da feira, as moças cantam em louvor da Virgem.",
+    "retorno": "A entrada da feira altera o espaço da ação. As graças continuam sem preço."
+   },
+   {
+    "rotulo": "Trocar as vozes",
+    "versao": "Teodora recorda que a Virgem dá as graças. As moças cantam à vez em louvor da Virgem.",
+    "retorno": "Alternar as vozes muda o modo de cantar. O canto continua a ser um gesto de devoção."
+   }
+  ],
+  "alvo": 0,
+  "leituras": [
+   {
+    "texto": "Exigir o canto como pagamento retiraria ao desfecho a ideia de dádiva gratuita.",
+    "retorno": "Uma condição de pagamento contradiz a expressão «de graça» que Teodora usa na peça."
+   },
+   {
+    "texto": "A crítica à compra permanece intacta porque as moças pagariam com vozes e não com moedas.",
+    "retorno": "Mesmo sem moedas, há troca se o canto for exigido como preço."
+   },
+   {
+    "texto": "A condição muda o destinatário do louvor das moças.",
+    "retorno": "A Virgem continua a ser a destinatária. O que muda é a finalidade atribuída ao canto."
+   }
+  ],
+  "certa": 0,
+  "modelo": "Na peça, o canto exprime a devoção das moças e as graças são apresentadas como dádivas da Virgem. Exigir o canto como pagamento faria do louvor uma transação."
+ },
+ {
+  "id": "feira-cofre",
+  "ficha": "feira",
+  "area": "exame",
+  "titulo": "O que pode fazer um objeto em palco?",
+  "fonte": "Marcação criada para o jogo a partir da ordem de Mercúrio ao Tempo no Auto da Feira.",
+  "contexto": "Roma procurou a paz dos céus oferecendo perdões e jubileus. Mercúrio manda o Tempo dar-lhe um cofre com um espelho que pertenceu à Virgem.",
+  "original": "[O Tempo abre o cofre diante de Roma e entrega-lhe um espelho.]",
+  "missao": "Mantém o gesto de entrega e torna o objeto uma prova de compra. Elimina a imagem em que Roma poderia ver o próprio rosto.",
+  "edicoes": [
+   {
+    "rotulo": "Um cofre diferente",
+    "versao": "[O Tempo abre um cofre dourado diante de Roma e entrega-lhe um espelho.]",
+    "retorno": "A cor do cofre pode sugerir riqueza. O espelho continua a oferecer a Roma a sua imagem."
+   },
+   {
+    "rotulo": "Uma luz diferente",
+    "versao": "[O Tempo abre o cofre diante de Roma e entrega-lhe um espelho à luz de uma vela.]",
+    "retorno": "A vela pode realçar o reflexo. A função do objeto mantém-se."
+   },
+   {
+    "rotulo": "Um conteúdo diferente",
+    "versao": "[O Tempo abre o cofre diante de Roma e entrega-lhe um recibo de compra.]",
+    "retorno": "O recibo dá à plateia uma prova de transação. Desaparece a superfície em que Roma poderia olhar-se."
+   }
+  ],
+  "alvo": 2,
+  "leituras": [
+   {
+    "texto": "O espelho prova que Roma já emendou a sua conduta antes de chegar à feira.",
+    "retorno": "Receber um instrumento de exame pessoal não prova que a mudança tenha ocorrido."
+   },
+   {
+    "texto": "O recibo confirmaria a lógica da compra. O espelho da peça convida Roma a examinar a conduta da Igreja que representa.",
+    "retorno": "Esta leitura liga a função concreta de cada objeto à ideia que pode materializar em palco."
+   },
+   {
+    "texto": "O espelho vale mais dinheiro do que o recibo e por isso a paz fica mais cara.",
+    "retorno": "A passagem não atribui nenhum preço ao espelho. Observa o que Roma pode fazer diante dele."
+   }
+  ],
+  "certa": 1,
+  "modelo": "Perante o espelho da Virgem, Roma é convidada a olhar para si e a reconhecer a necessidade de corrigir a conduta da Igreja. Um recibo confirmaria precisamente a compra que a cena põe em causa."
+ },
+ {
+  "id": "camoes-choro-riso",
+  "ficha": "camoes",
+  "area": "pt",
+  "titulo": "Chorar e rir",
+  "fonte": "Luís de Camões, «Tanto de meu estado me acho incerto», primeira quadra.",
+  "contexto": "O sujeito poético procura descrever o que sente perante a mulher amada.",
+  "original": "sem causa, juntamente choro e rio;",
+  "missao": "Conserva as duas reações e a ausência de uma causa identificada. Faz com que a voz passe de uma reação à outra.",
+  "edicoes": [
+   {
+    "rotulo": "Montagem A",
+    "versao": "sem causa, choro hoje e rio depois;",
+    "retorno": "«Hoje» e «depois» distribuem o choro e o riso por dois momentos. «Sem causa» mantém a dificuldade de os explicar."
+   },
+   {
+    "rotulo": "Montagem B",
+    "versao": "ao ver-vos, juntamente choro e rio;",
+    "retorno": "«Ao ver-vos» dá um contexto às reações. «Juntamente» conserva a coincidência do choro e do riso."
+   },
+   {
+    "rotulo": "Montagem C",
+    "versao": "sem causa, juntamente tremo e rio;",
+    "retorno": "«Tremo» substitui uma das reações da voz. O advérbio mantém as duas reações no mesmo instante."
+   }
+  ],
+  "alvo": 0,
+  "leituras": [
+   {
+    "texto": "A passagem para «depois» explica por que motivo a voz começa a rir.",
+    "retorno": "«Depois» informa sobre o momento do riso. A expressão «sem causa» deixa o motivo por esclarecer."
+   },
+   {
+    "texto": "Na reescrita, a mudança de humor pode desenrolar-se no tempo. No verso de Camões, a voz vive a contradição num só instante.",
+    "retorno": "O indício decisivo é «juntamente». Chorar e rir ao mesmo tempo torna mais difícil compreender o próprio estado."
+   },
+   {
+    "texto": "Na reescrita, o riso apaga a memória do choro e confirma que a crise terminou.",
+    "retorno": "O riso surge depois do choro. O verso reescrito deixa em aberto quanto tempo dura cada reação."
+   }
+  ],
+  "certa": 1,
+  "modelo": "No verso de Camões, «juntamente» faz coincidir reações contrárias. A reescrita reparte-as entre «hoje» e «depois», tornando o conflito amoroso numa sucessão de estados."
+ },
+ {
+  "id": "camoes-helena-fontes",
+  "ficha": "camoes",
+  "area": "pt",
+  "titulo": "O olhar de Helena",
+  "fonte": "Luís de Camões, «Se Helena apartar», segunda volta.",
+  "contexto": "Os versos integram o elogio de Helena. O sujeito do verbo «faz» recupera o poder atribuído ao seu olhar na volta anterior.",
+  "original": "Faz serras floridas,\nfaz claras as fontes…",
+  "missao": "Conserva as serras floridas e as fontes claras. Reescreve os versos de forma que o olhar de Helena apenas observe a paisagem.",
+  "edicoes": [
+   {
+    "rotulo": "Montagem A",
+    "versao": "Fez serras floridas,\nfez claras as fontes.",
+    "retorno": "A ação passa ao passado. «Fez» continua a atribuir ao olhar os efeitos sobre a paisagem."
+   },
+   {
+    "rotulo": "Montagem B",
+    "versao": "Enche de flores as serras\ne dá claridade às fontes.",
+    "retorno": "A repetição de «faz» desaparece. «Enche» e «dá» conservam o papel transformador do olhar."
+   },
+   {
+    "rotulo": "Montagem C",
+    "versao": "Vê serras floridas,\nvê claras as fontes.",
+    "retorno": "«Vê» atribui ao olhar apenas a perceção de uma paisagem já florida e límpida."
+   }
+  ],
+  "alvo": 2,
+  "leituras": [
+   {
+    "texto": "Ao passar de «faz» para «vê», o olhar de Helena perde o poder de produzir a beleza que contempla.",
+    "retorno": "O cenário conserva os mesmos traços. A alteração está na relação de Helena com esses traços."
+   },
+   {
+    "texto": "A troca de verbo elimina o paralelismo entre as serras e as fontes.",
+    "retorno": "«Vê […] vê» preserva a repetição no início dos dois versos. Repara no sentido de cada verbo."
+   },
+   {
+    "texto": "A repetição de «vê» mostra que Helena continua a fazer brotar flores, agora apenas com mais atenção.",
+    "retorno": "Observar as flores pressupõe que elas estejam ali. Para atribuir a sua origem ao olhar, o poema usa «faz»."
+   }
+  ],
+  "certa": 0,
+  "modelo": "A repetição de «faz» atribui ao olhar de Helena as flores das serras e a limpidez das fontes. Com «vê», Helena passa a contemplar uma beleza que, na versão de Camões, o seu olhar criava."
+ },
+ {
+  "id": "camoes-julgar-passado",
+  "ficha": "camoes",
+  "area": "exame",
+  "titulo": "Uma recordação em causa",
+  "fonte": "Luís de Camões, «Eu cantei já, e agora vou chorando», segunda quadra. Texto segundo a versão do manual.",
+  "contexto": "A voz afirma que cantou, mas hesita quando lhe perguntam em que momento. «Ledo» significa alegre.",
+  "original": "É tão triste este meu presente estado\nque o passado, por ledo, estou julgando.",
+  "missao": "Mantém a tristeza presente e a referência à alegria de outrora. Faz com que a voz apresente a alegria passada como um facto.",
+  "edicoes": [
+   {
+    "rotulo": "Montagem A",
+    "versao": "O passado parece-me alegre\ne por isso o meu presente é tão triste.",
+    "retorno": "«Parece-me» conserva a ideia de avaliação. A reescrita inverte a relação entre a tristeza presente e o juízo sobre o passado."
+   },
+   {
+    "rotulo": "Montagem B",
+    "versao": "É triste o meu presente estado,\ne no passado fui alegre.",
+    "retorno": "«Fui alegre» afirma a alegria de outrora. O primeiro verso mantém a tristeza de agora."
+   },
+   {
+    "rotulo": "Montagem C",
+    "versao": "Tão triste me sinto hoje\nque os dias passados me parecem felizes.",
+    "retorno": "A formulação muda, mas «me parecem» conserva o passado como objeto de uma avaliação presente."
+   }
+  ],
+  "alvo": 1,
+  "leituras": [
+   {
+    "texto": "A diferença decisiva está no tempo de «é». Só a versão de Camões situa a tristeza no presente.",
+    "retorno": "O verbo «é» aparece nas duas versões. Compara os verbos utilizados para falar da alegria passada."
+   },
+   {
+    "texto": "A expressão «estou julgando» prova que a voz sempre soube que era feliz enquanto cantava.",
+    "retorno": "«Estou julgando» situa a avaliação no presente. A voz está a rever o significado do canto anterior."
+   },
+   {
+    "texto": "«Fui alegre» converte uma interpretação em certeza. Em Camões, «estou julgando» mostra que a tristeza de hoje condiciona a leitura de outrora.",
+    "retorno": "A explicação cita um indício de cada versão e diz que diferença cada verbo faz no grau de certeza."
+   }
+  ],
+  "certa": 2,
+  "modelo": "A construção «tão triste […] que» faz depender a avaliação do passado da tristeza presente. Ao trocar «estou julgando» por «fui alegre», a reescrita apresenta como facto aquilo que o sujeito poético apenas infere."
+ }
+]</script>
+<script>
+'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+const query=new URLSearchParams(location.search);
+const requested=query.get('ficha'), topic=query.get('tema'), area=topic==='exame'?'exame':'pt', inline=query.get('embutido')==='1';
+const groups={cantigas:['Cantigas',['danca','troca']],cronica:['Fernão Lopes',['sino','rumor']],teatro:['Gil Vicente',['ines','feira']],poesia:['Camões',['camoes']]};
+if(inline)document.body.classList.add('inline');
+if(area==='exame')$('channel').textContent='Apoio ao exame · Oficina de resposta';
+function valid(item){
+ return item&&typeof item.id==='string'&&typeof item.original==='string'&&typeof item.modelo==='string'&&Array.isArray(item.edicoes)&&item.edicoes.length>1&&item.edicoes[item.alvo]&&item.edicoes.every(e=>typeof e.rotulo==='string'&&typeof e.versao==='string'&&typeof e.retorno==='string')&&Array.isArray(item.leituras)&&item.leituras.length>1&&item.leituras[item.certa]&&item.leituras.every(r=>typeof r.texto==='string'&&typeof r.retorno==='string');
+}
+let items=[];try{const raw=JSON.parse($('casos').textContent);if(Array.isArray(raw))items=raw.filter(valid);}catch{}
+const recognised=!(inline&&!requested)&&!(query.has('ficha')&&!requested)&&(!topic||topic==='pt'||topic==='todos'||topic==='exame'||Object.hasOwn(groups,topic));
+const set=recognised?items.filter(c=>c.area===area&&(!requested||c.ficha===requested)&&(!Object.hasOwn(groups,topic)||groups[topic][1].includes(c.ficha))):[];
+const byId=new Map(set.map(c=>[c.id,c]));
+const storageKey='pt-sala-corte-v1:'+area+':'+(requested||'*')+':'+(topic||'pt')+':'+(inline?'ficha':'mesa');
+const draftKey=id=>'pt-sala-corte-redacao-v1:'+area+':'+id;
+let canStore=true, session=null, selectedBank='todos';
+function read(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch{return null;}}
+function write(k,data){try{localStorage.setItem(k,JSON.stringify(data));return true;}catch{canStore=false;return false;}}
+function save(){if(session)write(storageKey,session);}
+function nav(screen){for(const id of ['menu','stage','transfer','end'])$(id).hidden=id!==screen;}
+function text(id,str){$(id).textContent=str;}
+function btn(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);return b;}
+function shuffle(list){const result=[...list];for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}return result;}
+function chosenBank(){return selectedBank==='todos'?set:set.filter(c=>groups[selectedBank]?.[1].includes(c.ficha));}
+function state(){return session.takes[session.at];}
+function card(){return byId.get(session.ids[session.at]);}
+function running(s){return s&&Array.isArray(s.ids)&&s.ids.length&&s.ids.every(id=>byId.has(id))&&Array.isArray(s.takes)&&s.takes.length===s.ids.length&&Number.isInteger(s.at)&&s.at>=0&&s.at<s.ids.length&&['stage','transfer','end'].includes(s.screen);}
+function openMenu(){nav('menu');const old=running(session)?session:read(storageKey);$('resume').hidden=!(running(old)&&old.screen!=='end');$('menuTitle').focus();}
+function makeSession(chosen){
+ if(!chosen.length)return;
+ const ids=chosen.map(c=>c.id);
+ session={ids,at:0,bank:selectedBank,screen:'stage',transferMiss:false,transferDone:false,takes:chosen.map(c=>{
+ const editOrder=shuffle(c.edicoes.map((_,i)=>i));
+ return {editOrder,readOrder:shuffle(c.leituras.map((_,i)=>i)),edit:editOrder[0],locked:false,read:null,ok:false,editMiss:false,readMiss:false,hints:0,model:false,draft:'',fixed:false};
+ })};
+ if(area==='exame')for(let i=0;i<ids.length;i++){const saved=read(draftKey(ids[i]));if(saved&&typeof saved.text==='string')session.takes[i].draft=saved.text;}
+ save();showTake();
+}
+function begin(){makeSession(shuffle(chosenBank()).slice(0,3));}
+function stamp(){const p=$('progress');p.replaceChildren();session.ids.forEach((id,i)=>{const li=document.createElement('li');li.className=i===session.at?'current':i<session.at?'done':'';li.setAttribute('aria-label','Take '+(i+1)+(i<session.at?' concluído':i===session.at?' atual':' por fazer'));if(i===session.at)li.setAttribute('aria-current','step');p.append(li);});}
+function marked(el,tokens,start,end,klass){
+ el.replaceChildren();el.append(document.createTextNode(tokens.slice(0,start).join('')));
+ if(end>start){const mark=document.createElement('mark');mark.className=klass;mark.textContent=tokens.slice(start,end).join('');el.append(mark);}
+ el.append(document.createTextNode(tokens.slice(end).join('')));
+}
+function pair(left,right,original,variant){
+ const chunks=t=>t.match(/\s+|[\p{L}\p{M}\p{N}]+|[^\s\p{L}\p{M}\p{N}]+/gu)||[];
+ const a=chunks(original),b=chunks(variant);let start=0,suffix=0;
+ while(start<a.length&&start<b.length&&a[start]===b[start])start++;
+ while(suffix<a.length-start&&suffix<b.length-start&&a[a.length-1-suffix]===b[b.length-1-suffix])suffix++;
+ marked(left,a,start,a.length-suffix,'cut');marked(right,b,start,b.length-suffix,'splice');
+}
+function note(id,msg,ok=false){text(id,msg);$(id).classList.toggle('ok',ok);}
+function edits(){
+ const t=state(),c=card();$('edits').replaceChildren();t.editOrder.forEach(i=>{
+ const b=btn(c.edicoes[i].rotulo,()=>{if(i===t.edit)return;t.edit=i;t.locked=false;t.read=null;t.ok=false;t.model=false;t.fixed=false;t.editNote=null;t.readNote=null;save();edits();below();$('edits').children[t.editOrder.indexOf(i)].focus();});
+ b.setAttribute('aria-pressed',String(i===t.edit));$('edits').append(b);
+ });
+ pair($('original'),$('version'),c.original,c.edicoes[t.edit].versao);
+ $('rightFrame').classList.remove('join');void $('rightFrame').offsetWidth;$('rightFrame').classList.add('join');
+ text('cutNote','As marcas nas duas versões localizam a zona alterada. Podes experimentar outra montagem.');
+}
+function checkEdit(){
+ const t=state(),c=card();const ok=t.edit===c.alvo;t.editNote=t.edit;t.locked=ok;if(!ok)t.editMiss=true;save();below();
+ if(ok)$('readingTitle').focus();
+}
+function readChoice(i){
+ const t=state(),c=card();t.read=i;t.ok=i===c.certa;t.readNote=i;
+ if(!t.ok)t.readMiss=true;
+ if(t.ok&&area==='pt')t.model=true;
+ save();below();if(t.ok){$(area==='exame'?'writeTitle':'modelTitle').focus();}else{$('readOptions').children[t.readOrder.indexOf(i)].focus();}
+}
+const guiasEscrita={
+ danca:['Lê o fim das duas falas de cada versão. Escolhe uma expressão que mostre o que a jovem ainda quer saber.','Compara o segundo «quantos dias» com «três dias». Indica em qual das duas versões a amiga passa a dispor de um prazo.','Explica o efeito dessa informação na espera da jovem. Se ajudar, começa por «Enquanto a pergunta regressa, a jovem… Quando surge um prazo, …».'],
+ troca:['Recolhe uma expressão que delimite o canto dos outros e outra que indique quanto dura a coita de quem fala.','Compara «o ano inteiro» com «só nessa estação». Em qual das versões as duas durações coincidem?','Relaciona a duração com a imagem que o sujeito constrói do seu próprio amor. Se ajudar, começa por «Ao afirmar que a sua coita dura …, a voz apresenta-se como …».'],
+ sino:['Localiza a informação sobre o sono do Mestre. Procura depois a expressão que mostra quantas vezes ele visita as muralhas.','Relê as duas versões. Que informação sobre as rondas permanece? Que pormenor da vida pessoal do Mestre deixou de aparecer?','Explica como esse pormenor afeta o retrato do Mestre enquanto defensor da cidade. Se ajudar, começa por «As rondas mostram … O dado sobre o sono acrescenta …».'],
+ rumor:['Segue o percurso dos grãos no original. Recolhe uma expressão ligada à terra e outra que mostre o que os habitantes fazem depois.','Compara esse percurso com «passavam fome». Qual das versões te deixa acompanhar os movimentos dos homens e dos rapazes?','Explica o que o leitor compreende da privação ao imaginar o gesto. Se ajudar, começa por «A afirmação geral informa que … O gesto de … permite perceber …».'],
+ ines:['Localiza o verbo que indica quem escolhe a hora do regresso em «quando quiserdes». A quem se dirige Pêro?','Compara «quiserdes» com «eu vos mandar». Que personagem toma a decisão em cada fala?','Relaciona a escolha do momento com a liberdade de Inês neste casamento. Se ajudar, começa por «No convite de Pêro, a decisão cabe a … A ordem da outra versão faria …».'],
+ feira:['Escolhe o objeto que cada versão põe nas mãos de Roma. Para que serve habitualmente cada um desses objetos?','Descreve aquilo que Roma poderia ver no primeiro objeto e aquilo que o segundo serviria para comprovar.','Relaciona essa diferença com a procura da paz por Roma. Se ajudar, começa por «O gesto de entregar mantém-se, mas o espelho convida Roma a … Um recibo sugeriria …».'],
+ camoes:['Sublinha mentalmente «estou julgando». Que expressão da outra versão ocupa o lugar deste juízo sobre o passado?','Lê «tão triste […] que». Identifica o ponto de partida do pensamento e compara o grau de certeza em «estou julgando» e «fui alegre».','Explica como a tristeza de agora interfere na leitura da alegria de outrora. Se ajudar, começa por «É a partir do presente que a voz … A versão em teste transforma …».']
+};
+function supports(){
+ const t=state();
+ const steps=guiasEscrita[card().ficha]||['Escolhe um indício localizável no original. Procura depois a palavra, o gesto ou a ausência que lhe corresponde na versão em teste.','Formula a diferença numa frase. O que foi retirado, acrescentado, deslocado ou atribuído a outra voz?','Liga a diferença a uma conclusão sobre quem lê ou assiste à cena. Se ajudar, começa por «No original, … Na versão em teste, … Por isso, …».'];
+ const labels=['Pista 1 · Escolher um indício','Pista 2 · Nomear a diferença','Pista 3 · Explicar o efeito'];
+ const box=$('hints');box.replaceChildren();steps.slice(0,t.hints).forEach((s,i)=>{const p=document.createElement('p');p.className='hint';const strong=document.createElement('strong');strong.textContent=labels[i]+'. ';p.append(strong,document.createTextNode(s));box.append(p);});
+ $('hint').hidden=t.hints>=steps.length;if(t.hints<steps.length)text('hint',labels[t.hints]);
+}
+function below(){
+ const t=state(),c=card();$('confirmGroup').hidden=t.locked;
+ note('editFeedback',t.editNote===t.edit?c.edicoes[t.edit].retorno:'',t.locked);
+ $('reading').hidden=!t.locked;const reads=$('readOptions');reads.replaceChildren();
+ if(t.locked)t.readOrder.forEach(i=>{const b=btn(c.leituras[i].texto,()=>readChoice(i));b.setAttribute('aria-pressed',String(t.read===i));if(t.ok)b.disabled=true;reads.append(b);});
+ note('readFeedback',t.readNote!=null?c.leituras[t.readNote].retorno:'',t.ok);
+ $('writing').hidden=area!=='exame'||!t.ok;
+ if(area==='exame'&&t.ok){$('draft').value=t.draft;supports();draftStatus();}
+ $('model').hidden=!t.ok||!t.model;text('modelText',c.modelo);
+ $('revision').hidden=!t.model||area!=='exame';$('reviseTip').hidden=area!=='exame';
+ $('showModel').hidden=t.model;$('finish').hidden=!t.ok||(area==='exame'&&!t.model);
+ text('advance',session.at===session.ids.length-1?'Passar à transferência':'Avançar para o take seguinte');
+ $('writeFeedback').textContent='';
+}
+function draftStatus(){const t=state();text('draftStatus',t.fixed?(canStore?'Versão revista guardada neste navegador.':'Versão revista fixada nesta sessão.'):t.draft?(canStore?'Rascunho guardado neste navegador.':'Rascunho disponível nesta sessão.'):'Podes escrever ao teu ritmo.');}
+function saveDraft(fixed=false){const t=state();t.draft=$('draft').value;t.fixed=fixed;write(draftKey(card().id),{text:t.draft,fixed});save();draftStatus();}
+function showTake(){
+ nav('stage');const t=state(),c=card();session.screen='stage';stamp();text('count','Take '+(session.at+1)+' de '+session.ids.length);text('takeTitle',c.titulo);text('context',c.contexto);text('source',c.fonte);text('mission',c.missao);
+ edits();below();$('takeTitle').focus();
+}
+const pontes={
+ danca:['Vem dançar.\nA maré está a subir.\nVem dançar.','Vem dançar.\nA maré está a subir.','O que perde o convite quando se corta o último verso?','O regresso das mesmas palavras, que fazia o convite insistir no ouvido.','A indicação do que acontece à maré.','A maré continua a subir nas duas versões. O corte atinge a insistência criada pelo regresso de «Vem dançar».'],
+ troca:['O trovador morreu de saudade. No domingo, veio contar-nos o funeral.','O trovador morreu de saudade.','Que efeito produz o corte da segunda frase?','Desaparece o desmentido cómico que punha em causa a morte proclamada.','O narrador passa a identificar quem matou o trovador.','Na primeira versão, o regresso do trovador desmente a alegação de morte. Na segunda, essa alegação fica sem réplica.'],
+ sino:['Ao sinal, os moradores subiram apressadamente à torre.','Ao sinal, os moradores subiram à torre.','Qual é a consequência do corte de «apressadamente»?','O percurso mantém-se, mas perde-se a indicação explícita da maneira de subir.','Os moradores deixam de reagir ao sinal.','A ação e o seu motivo mantêm-se. É a pressa da reação que fica menos visível.'],
+ rumor:['A rua inteira chamou pelo barqueiro.','Uma criança chamou pelo barqueiro.','Como muda a iniciativa de chamar pelo barqueiro?','O gesto de um conjunto de pessoas passa a ser atribuído a uma só voz.','O barqueiro passa a responder ao chamamento da criança.','Ambas as frases contam um chamamento. A substituição muda quem age e, com isso, a dimensão coletiva da ação.'],
+ ines:['Lia, só para o público — Escondi a carta.\nRui — Então procuramos juntos.','Lia, voltada para Rui — Escondi a carta.\nRui — Então procuramos juntos.','Por que razão a réplica final de Rui ganha outro sentido?','Rui pode agora ter ouvido a confissão, o que torna a proposta de procurar ambígua.','O público deixa de saber quem escondeu a carta.','O público ouve Lia nas duas versões. A indicação cénica muda quem, dentro da ação, tem acesso à confissão.'],
+ feira:['O mercador pesa o perdão numa balança e pede mais uma moeda.','O mercador pesa o trigo numa balança e pede mais uma moeda.','O que muda quando «o perdão» dá lugar a «o trigo»?','A troca torna-se literal e perde a crítica implícita à venda de um bem espiritual.','O mercador deixa de pedir dinheiro ao cliente.','A moeda permanece. É a natureza daquilo que se pesa que fazia do primeiro negócio uma crítica moral.'],
+ camoes:['Ontem nem a chuva me pesava. Hoje, ao lembrar-me, pergunto se fui feliz.','Ontem nem a chuva me pesava. Hoje, ao lembrar-me, afirmo que fui feliz.','O que muda na maneira como a voz poética lê o passado?','A substituição converte a dúvida de quem recorda numa afirmação de certeza.','A substituição altera o estado do tempo no dia recordado.','A chuva é a mesma. Os verbos «pergunto» e «afirmo» indicam atitudes diferentes de quem, no presente, interpreta o passado.']
+};
+function transferCase(){return pontes[card().ficha]||pontes.rumor;}
+function showTransfer(){
+ nav('transfer');session.screen='transfer';const p=transferCase();
+ pair($('transferFrom'),$('transferTo'),p[0],p[1]);text('transferQ',p[2]);
+ if(!session.transferOrder)session.transferOrder=shuffle([0,1]);
+ const box=$('transferOptions');box.replaceChildren();session.transferOrder.forEach(i=>{
+ const b=btn(p[3+i],()=>{const ok=i===0;session.transferPick=i;session.transferDone=ok;if(!ok)session.transferMiss=true;showTransfer();if(ok)$('finishTransfer').focus();else box.children[session.transferOrder.indexOf(i)].focus();});
+ b.disabled=session.transferDone;b.setAttribute('aria-pressed',String(session.transferPick===i));box.append(b);
+ });
+ note('transferFeedback',session.transferDone?'Leitura confirmada. '+p[5]:session.transferPick===1?'Compara de novo o elemento que mudou com o que se mantém nas duas versões.':'',session.transferDone);
+ $('finishTransfer').hidden=!session.transferDone;save();$('transferTitle').focus();
+}
+function review(c,t){
+ const box=document.createElement('details');box.className='summary';const label=document.createElement('summary');label.textContent=c.titulo;box.append(label);
+ const lines=[['Missão',c.missao],['Original',c.original],['Montagem',c.edicoes[c.alvo].versao],['Efeito',c.leituras[c.certa].texto],['Uma leitura possível',c.modelo]];
+ if(t.draft)lines.push([t.fixed?'A tua versão revista':'O teu rascunho',t.draft]);
+ for(const [heading,body] of lines){const p=document.createElement('p'),strong=document.createElement('strong');strong.textContent=heading+' · ';p.style.whiteSpace='pre-wrap';p.append(strong,document.createTextNode(body));box.append(p);}
+ return box;
+}
+function end(){
+ nav('end');session.screen='end';save();
+ const again=session.takes.flatMap((t,i)=>t.editMiss||t.readMiss?[session.ids[i]]:[]);
+ text('endText',(session.ids.length===1?'Completaste um take':'Completaste '+session.ids.length+' takes')+' e aplicaste a leitura a um microtexto novo. Abre cada montagem para rever o que a alteração fez.');
+ $('endCards').replaceChildren();session.ids.forEach((id,i)=>$('endCards').append(review(byId.get(id),session.takes[i])));
+ $('redo').hidden=!again.length;$('endTitle').focus();
+}
+function safeResume(){const s=running(session)?session:read(storageKey);if(!running(s))return;session=s;selectedBank=s.bank||'todos';$('bank').value=selectedBank;if(s.screen==='stage')showTake();else if(s.screen==='transfer')showTransfer();else end();}
+$('start').addEventListener('click',begin);$('resume').addEventListener('click',safeResume);$('back').addEventListener('click',openMenu);$('bank').addEventListener('change',()=>selectedBank=$('bank').value);
+$('confirm').addEventListener('click',checkEdit);
+$('hint').addEventListener('click',()=>{const t=state();t.hints=Math.min(3,t.hints+1);supports();save();if(t.hints===3)$('draft').focus();});
+$('draft').addEventListener('input',()=>{saveDraft();$('writeFeedback').textContent='';});
+$('showModel').addEventListener('click',()=>{if(!$('draft').value.trim()){note('writeFeedback','Regista a tua primeira interpretação para a poderes comparar. Se precisares, abre a primeira pista.');$('draft').focus();return;}saveDraft();state().model=true;save();below();$('modelTitle').focus();});
+$('fix').addEventListener('click',()=>{if(!$('draft').value.trim()){note('writeFeedback','Escreve a tua versão antes de a fixares.');$('draft').focus();return;}saveDraft(true);note('writeFeedback','A tua versão revista ficou associada a esta montagem.',true);});
+$('advance').addEventListener('click',()=>{if(area==='exame'&&!state().draft.trim()){note('writeFeedback','Conserva a tua justificação no rascunho antes de avançares.');$('draft').focus();return;}if(session.at+1<session.ids.length){session.at++;save();showTake();}else showTransfer();});
+$('finishTransfer').addEventListener('click',end);$('toMenu').addEventListener('click',openMenu);$('repeat').addEventListener('click',begin);
+$('redo').addEventListener('click',()=>{const i=session.takes.findIndex(t=>t.editMiss||t.readMiss);if(i>=0)makeSession([byId.get(session.ids[i])]);});
+function setup(){
+ if(!set.length){$('menuControls').hidden=true;text('menuTitle','Montagem indisponível');text('menuInfo','Esta ligação não corresponde a um banco disponível. Regressa à atividade que abriu a Sala de Corte.');return;}
+ try{const k=storageKey+'-teste';localStorage.setItem(k,'1');localStorage.removeItem(k);}catch{canStore=false;}
+ text('storeInfo',canStore?'Podes retomar a montagem neste navegador.':'A montagem e os rascunhos estão disponíveis durante esta sessão.');
+ const opts=[['todos',requested?'Cenas desta atividade':area==='exame'?'Mistura de exame':'Mistura geral']];
+ if(!requested&&!Object.hasOwn(groups,topic))for(const [k,[name,slugs]] of Object.entries(groups))if(set.some(c=>slugs.includes(c.ficha)))opts.push([k,name]);
+ for(const [id,title] of opts){const o=document.createElement('option');o.value=id;o.textContent=title;$('bank').append(o);}
+ if(opts.length===1){$('bank').hidden=true;document.querySelector('label[for="bank"]').hidden=true;}
+ text('menuInfo',area==='exame'?'Escolhe a alteração que cumpre cada missão. Fundamenta a tua leitura e confronta-a com uma resposta possível. Cada montagem termina com um caso novo.':'Uma montagem reúne até três takes do banco escolhido. Em cada take, altera um elemento, observa o efeito e escolhe a leitura que o explica.');
+ if(inline){const s=read(storageKey);if(running(s)&&s.screen!=='end')safeResume();else begin();}else openMenu();
+}
+setup();
+})();
+</script></body></html>

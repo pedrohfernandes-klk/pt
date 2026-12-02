@@ -1,0 +1,49 @@
+/* Os jogos usam as mesmas cores de leitura e o mesmo comando de aparência do PT. */
+.pt-apoio {
+  --base: var(--papel, white);
+  --plate: var(--fundo, #f3f2ee);
+  --ink: var(--tinta, #191919);
+  --fog: var(--suave, #474747);
+  --muted: var(--suave, #474747);
+  --rule: var(--suave, #474747);
+  --line: var(--suave, #474747);
+  --paper: var(--papel, white);
+  --gold: var(--tinta, #191919);
+  --blue: var(--tinta, #191919);
+  --coral: var(--vermelho, #b5272e);
+  --bad: var(--vermelho, #b5272e);
+  --pale: var(--fundo, #f3f2ee);
+  --accent: var(--tinta, #191919);
+}
+.pt-apoio .pt-percurso, .pt-apoio .pt-continuar {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: .2rem 1rem; padding: .45rem 0; color: var(--ink);
+}
+.pt-apoio .pt-percurso { border-bottom: 1px solid var(--rule); margin: 0 0 1rem; }
+.pt-apoio .pt-continuar { border-top: 1px solid var(--rule); margin: 2rem 0 0; }
+.pt-apoio :is(.pt-percurso,.pt-continuar) a {
+  display: inline-flex; align-items: center; min-height: 46px; border: 0; border-radius: 0;
+  padding: 0; font: 700 .95rem/1.35 Arial, sans-serif; color: inherit;
+  text-decoration: underline; text-underline-offset: .2em;
+}
+.pt-apoio .pt-percurso [data-appearance-control] { margin-inline-start: auto; }
+.pt-embutido :is(.pt-percurso,.pt-continuar){display:none}
+.pt-apoio .apagao :is(button.primary,.mark[data-grade="solo"]),
+.pt-apoio .studio button.primary{background:var(--ink);color:var(--base)}
+.pt-apoio .apagao input[type="text"], .pt-apoio .studio :is(button,select,textarea),
+.pt-apoio-exame textarea {background:var(--base);color:var(--ink)}
+.pt-apoio .studio button[aria-pressed="true"],
+.pt-apoio .studio :is(.mission,.response), .pt-apoio-exame :is(.texto,.writing-guide){background:var(--plate)}
+.pt-apoio .studio .steps li {background:var(--rule)}
+.pt-apoio .studio .steps li.done{background:var(--gold)}
+.pt-apoio .studio .cut{background:var(--errado-fundo,#fbe5e3);color:var(--ink)}
+.pt-apoio .studio .splice{background:var(--certo-fundo,#e2f3e8);color:var(--ink)}
+.pt-apoio .pt-percurso a:focus-visible,.pt-apoio .pt-continuar a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.pt-apoio-exame :is(button,a,input,summary,textarea):focus-visible{outline-color:var(--ink)}
+.pt-apoio-exame .project{color:var(--base);background:var(--ink)}
+.pt-apoio-exame dialog{color:var(--ink);background:var(--base)}
+@media print{.pt-apoio :is(.pt-percurso,.pt-continuar){display:none}}
+.pt-apoio .studio .steps li.current { background:var(--coral); }
+.pt-apoio-exame button:not(.epi-appearance-toggle), .pt-apoio-exame a.jogo {
+  background:var(--ink);color:var(--base);
+}
