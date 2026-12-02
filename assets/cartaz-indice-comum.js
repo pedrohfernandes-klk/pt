@@ -20,7 +20,7 @@
       const header = main.querySelector('[data-unidade="' + unitNumber + '"] .grupo-topo');
       if (!header) continue;
       const paragraph = document.createElement('p');
-      paragraph.className = 'prova-esperada';
+      paragraph.className = 'leitura-complementar';
       const link = document.createElement('a');
       link.href = href;
       link.textContent = title;
