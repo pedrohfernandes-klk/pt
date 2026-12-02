@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="pt-PT" data-appearance-site="pt" data-appearance-family="cards">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APAGÃO — jogo de conceitos · Português</title>
+<style>
+/* Estilo de referência. Os bancos e o motor são independentes da folha de estilos. */
+:root{color-scheme:dark;--base:#181918;--ink:#f7f6ed;--muted:#c0c3ba;--line:#666a61;--accent:#d9ff67;--bad:#ffc9a9}
+*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:1rem/1.53 system-ui,sans-serif}
+.apagao{max-width:48rem;margin:auto;padding:1.4rem 1rem 3rem}.apagao a{color:inherit}.apagao h1{font-size:clamp(3.4rem,14vw,8rem);letter-spacing:-.08em;line-height:.9;margin:.3rem 0 1rem}.apagao h2{line-height:1.13}
+.apagao .label{text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;font-weight:850;color:var(--accent)}
+.apagao .sub,.apagao .micro{color:var(--muted)}.apagao .micro{font-size:.89rem}
+.apagao section,.apagao footer{border-top:1px solid var(--line);padding:1rem 0}.apagao fieldset{margin:0 0 1rem;padding:.7rem;min-width:0;border:1px solid var(--line)}.apagao legend{font-weight:750}
+.apagao button,.apagao input{font:inherit}.apagao button{min-height:44px;background:transparent;color:inherit;border:1px solid var(--line);border-radius:3px;padding:.45rem .8rem;cursor:pointer}
+.apagao button.primary{background:var(--accent);border-color:var(--accent);color:#181d0d;font-weight:800}.apagao button:disabled{opacity:.55;cursor:default}
+.apagao input[type=text]{min-height:44px;width:min(100%,24rem);background:#242824;border:1px solid var(--line);color:inherit;padding:.45rem .65rem}
+.apagao :focus-visible{outline:2px solid var(--accent);outline-offset:3px}.apagao [hidden]{display:none!important}.apagao .buttons{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.55rem 0}
+.apagao .stack{display:grid;gap:.4rem}.apagao .stack label{display:block}.apagao .options button{text-align:left}.apagao .markers{display:flex;gap:.3rem;flex-wrap:wrap}.apagao .mark{display:grid;place-items:center;min-width:1.6rem;height:1.6rem;border:1px solid var(--line);font-size:.76rem}
+.apagao .mark[data-grade="solo"]{color:#181d0d;background:var(--accent)}.apagao .mark[data-grade="aid"]{color:var(--accent)}.apagao .mark[data-grade="miss"]{color:var(--bad)}
+.apagao .case strong{font-weight:850;display:block;margin-top:.35rem}.apagao .case{font-size:clamp(1.13rem,4vw,1.43rem);border-left:3px solid var(--accent);padding-left:.9rem}.apagao .good{color:var(--accent)}.apagao .retry{color:var(--bad)}
+.apagao .feedback{border:1px solid var(--line);padding:.75rem;margin:.75rem 0}.apagao #ap-clock{font-variant-numeric:tabular-nums}.apagao.ap-inline{padding-top:.6rem}.apagao.ap-inline h1{font-size:clamp(2rem,10vw,3.8rem)}.apagao.ap-inline header .label,.apagao.ap-inline footer{display:none}.apagao summary{cursor:pointer}.apagao ul{padding-left:1.2rem}
+.apagao .case>span{display:block;color:var(--muted);font-size:.92em;line-height:1.55}.apagao .case>strong{font-family:Georgia,"Times New Roman",serif;font-size:1.13em;line-height:1.3}.apagao #ap-evidence{margin:.8rem 0 1.1rem;padding:.7rem 0;border-top:1px solid var(--line)}.apagao #ap-evidence h3{margin:.1rem 0 .55rem}.apagao #ap-evidence-feedback{margin:.5rem 0}.apagao .mark[aria-current="step"]{border:2px solid var(--accent)}.apagao #ap-stop-clock{font-size:.82rem}.apagao .feedback.seen{animation:ap-enter .23s ease-out}.apagao .case.seen{animation:ap-enter .25s ease-out}@keyframes ap-enter{from{transform:translateY(.28rem);opacity:.5}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.apagao *{animation:none!important}}
+</style>
+<link rel="stylesheet" href="../../assets/appearance.css?v=20261025-universal-1">
+<link rel="stylesheet" href="../../assets/apoios-leitura.css">
+<script src="../../assets/appearance.js?v=20261025-universal-1"></script>
+<script>
+if (window.self !== window.top && new URLSearchParams(location.search).get('embutido') === '1') {
+  document.documentElement.classList.add('pt-embutido');
+}
+</script></head>
+<body class="pt-apoio pt-apoio-apagao">
+<!-- Integração: componente transversal do PT. Pode abrir com ?tema=cantigas, cronica, teatro, poesia ou exame. -->
+<main class="apagao" id="apagao"><nav class="pt-percurso" aria-label="Percurso"><a href="../../">Português</a><a href="../../1/">10.º ano</a><span data-appearance-control></span></nav>
+<header><p class="label">PT / Treino individual / Conceitos-chave</p><h1>APAGÃO</h1>
+<p class="sub">Lê a pista. Recupera o conceito. No contra-ataque, descobre se consegues reconhecê-lo noutro texto.</p></header>
+<section id="ap-menu" aria-labelledby="ap-menu-title">
+<h2 id="ap-menu-title">Escolhe a tua ronda</h2>
+<p id="ap-intro">Seis sinais e um <strong>contra-ataque</strong>. Escreve a resposta de memória ou abre três opções. No fim, um dos conceitos regressa num caso novo. Consegues encontrar o pormenor que o prova?</p>
+<form id="ap-start">
+<fieldset class="stack" id="ap-banks"><legend>Banco</legend>
+<label><input type="radio" name="bank" value="todos" checked> Mistura geral</label>
+<label><input type="radio" name="bank" value="cantigas"> Cantigas</label>
+<label><input type="radio" name="bank" value="cronica"> Crónica</label>
+<label><input type="radio" name="bank" value="teatro"> Teatro</label>
+<label><input type="radio" name="bank" value="poesia"> Poesia</label>
+<label hidden><input type="radio" name="bank" value="exame"> Ler o enunciado</label>
+</fieldset>
+<p><label><input id="ap-sprint" type="checkbox"> Modo relâmpago · 15 segundos para escrever antes de se abrirem as opções</label></p>
+<button class="primary" type="submit">Começar ronda</button>
+<p id="ap-storage" class="micro"></p>
+</form>
+</section>
+<section id="ap-play" aria-labelledby="ap-turn" hidden>
+<p id="ap-mode" class="label"></p><h2 id="ap-turn" tabindex="-1"></h2>
+<div id="ap-marks" class="markers" aria-label="Resultados da ronda"></div>
+<div class="buttons"><span id="ap-clock" class="micro" hidden></span><button type="button" id="ap-stop-clock" hidden>Continuar sem relógio</button></div>
+<p id="ap-prompt" class="case"></p>
+<form id="ap-guess">
+<label for="ap-input">Escreve o conceito</label>
+<div class="buttons"><input id="ap-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="70" required aria-describedby="ap-prompt"><button class="primary">Testar</button></div>
+</form>
+<p id="ap-notice" class="retry" role="status"></p>
+<div class="buttons"><button id="ap-help" type="button">Abrir opções</button><button id="ap-pass" type="button">Revelar</button></div>
+<div id="ap-options" class="stack options" role="group" aria-label="Opções de resposta" hidden></div>
+<div id="ap-feedback" class="feedback" aria-live="polite" hidden>
+<strong id="ap-result"></strong><p id="ap-explain"></p>
+<div id="ap-evidence" hidden><h3 id="ap-evidence-title">Que pormenor deste caso sustenta a resposta?</h3>
+<div id="ap-evidence-options" class="stack options" role="group" aria-labelledby="ap-evidence-title"></div>
+<p id="ap-evidence-feedback" role="status"></p></div>
+<button id="ap-next" type="button" class="primary">Avançar</button>
+</div>
+<p><button id="ap-exit" type="button">Voltar aos bancos</button></p>
+</section>
+<section id="ap-end" aria-labelledby="ap-end-title" hidden>
+<h2 id="ap-end-title" tabindex="-1">Fim da ronda</h2><p id="ap-distincao" class="label" hidden></p><p id="ap-score"></p><p id="ap-return"></p>
+<div id="ap-review"></div>
+<div class="buttons"><button class="primary" id="ap-replay" type="button">Outra ronda neste banco</button><button id="ap-other" type="button">Mudar de banco</button></div>
+</section>
+<footer class="micro"><details><summary>Como funciona o treino?</summary><p>«De memória» quer dizer sem abrir as opções. «Com ajuda» indica uma escolha certa depois de as abrir. Os exemplos e as definições variam. Se voltares a jogar neste navegador, os conceitos menos seguros têm prioridade. O contra-ataque dá prioridade a uma dificuldade da ronda. A seguir, podes testar a tua leitura escolhendo o indício que sustenta o conceito.</p><p>Este jogo treina reconhecimento e recuperação de conceitos. Os exemplos identificados como inventados e as situações recontadas servem para treinar a leitura. Na tua ficha, sustenta a interpretação com as palavras do texto.</p></details></footer>
+<noscript><p>O jogo precisa de JavaScript.</p></noscript>
+<nav class="pt-continuar" aria-label="Continuar o estudo"><a href="../sala-de-corte/">Sala de Corte</a><a href="../../exame/resposta-restrita/">Treinar a resposta restrita</a></nav></main>
+<script>
+/* Banco inicial. Cada cartão contém duas pistas intercambiáveis, aliases e uma explicação. */
+const APAGAO_CARTOES=[
+ [
+  "cantigas",
+  "Refrão",
+  [],
+  "Que nome tem o verso ou conjunto de versos que regressa regularmente ao longo de um poema?",
+  "Uma cantiga repete «E quem me traz novas?» no fim de todas as estrofes. Como se chama o verso que regressa sempre nessa posição?",
+  "O refrão regressa como unidade reconhecível. Para explicar o efeito, diz o que se repete e por que importa naquele poema."
+ ],
+ [
+  "cantigas",
+  "Paralelismo",
+  [
+   "paralelismo sintático",
+   "paralelismo formal"
+  ],
+  "Que procedimento repete uma estrutura sintática ou de sentido, com ou sem pequenas variações?",
+  "Compara «Viste o meu amigo?» e «Viste o meu amado?». Que recurso dá aos dois versos a mesma construção sintática, com uma pequena variação?",
+  "O molde mantém-se e os termos variam. Não é preciso que todas as palavras sejam iguais."
+ ],
+ [
+  "cantigas",
+  "Leixa-pren",
+  [
+   "leixapren",
+   "deixa e toma"
+  ],
+  "Que nome tem a retomada encadeada de versos de umas estrofes para outras nas cantigas?",
+  "O segundo verso da primeira estrofe abre a terceira. O segundo verso da segunda abre a quarta. Que técnica encadeia assim as estrofes de uma cantiga?",
+  "No leixa-pren, o segundo verso de uma estrofe volta como primeiro de uma estrofe seguinte da mesma série paralela. A repetição liga estrofes diferentes."
+ ],
+ [
+  "cantigas",
+  "Coita de amor",
+  [
+   "coita",
+   "coita amorosa"
+  ],
+  "Como se chama o sofrimento amoroso típico da voz das cantigas de amor?",
+  "A voz diz que sofre por uma dama a quem louva e cujo favor não consegue. Que conceito nomeia esse sofrimento?",
+  "A coita é o sofrimento, não o elogio que o trovador dirige à dama."
+ ],
+ [
+  "cantigas",
+  "Cantiga de amigo",
+  [
+   "amigo"
+  ],
+  "Que subgénero trovadoresco apresenta habitualmente uma voz feminina que fala do amado ou se dirige a ele?",
+  "Uma jovem pergunta às ondas se viram o seu amado. Em que subgénero trovadoresco é habitual esta voz feminina que confia à natureza a sua inquietação?",
+  "O género reconhece-se pela voz feminina que expressa a sua relação com o amado. O género da voz poética pode ser diferente do género do autor."
+ ],
+ [
+  "cantigas",
+  "Maldizer",
+  [
+   "cantiga de maldizer"
+  ],
+  "Como se chama o subgénero satírico em que a crítica se formula de maneira direta, podendo identificar o alvo?",
+  "Um trovador nomeia Roi Queimado e ridiculariza abertamente a sua alegada morte de amor. Em que subgénero satírico se enquadra a crítica direta do trovador a Roi Queimado?",
+  "O trovador cita Roi Queimado e ridiculariza abertamente a sua alegação de morrer de amor. A formulação direta caracteriza o maldizer."
+ ],
+ [
+  "cronica",
+  "Ator coletivo",
+  [
+   "personagem coletiva",
+   "heroi coletivo",
+   "actor colectivo",
+   "personagem colectiva",
+   "protagonista coletivo",
+   "herói colectivo",
+   "ator coletivo da ação"
+  ],
+  "Que conceito narrativo designa um grupo cujos membros agem em conjunto e influenciam os acontecimentos?",
+  "O povo de Lisboa ouve gritar que matam o Mestre de Avis e corre para os paços. Que conceito designa o papel da população que se mobiliza para socorrer o Mestre?",
+  "O grito de alarme põe a população em movimento. A concentração do povo junto dos paços leva o Mestre a mostrar-se à janela."
+ ],
+ [
+  "cronica",
+  "Discurso direto",
+  [
+   "fala direta",
+   "discurso directo"
+  ],
+  "Que forma de reprodução apresenta as falas tal como são enunciadas na cena, em vez de as resumir?",
+  "Num exemplo inventado, o Mestre diz à multidão «Amigos, acalmai-vos!». Que modalidade de reprodução do discurso permite ouvir as palavras da personagem?",
+  "O narrador dá a palavra à personagem. Reproduzir a fala não prova que tudo o que ela diz seja verdadeiro."
+ ],
+ [
+  "cronica",
+  "Interpelação",
+  [
+   "interpelacao ao leitor",
+   "interpelacao do leitor",
+   "interpelacao ao leitor ouvinte",
+   "interpelacao ao leitor/ouvinte",
+   "apelo ao leitor",
+   "apelo ao ouvinte",
+   "interpelação do leitor ouvinte",
+   "interpelação direta ao leitor"
+  ],
+  "Que operação o narrador realiza quando se dirige explicitamente a quem lê ou ouve?",
+  "Ao narrar a fome durante o cerco, Fernão Lopes convida quem o ouve a imaginar Lisboa como se estivesse lá. Como se chama este gesto de o narrador se dirigir ao seu público?",
+  "O narrador dirige um pedido a quem o lê ou ouve. Convida esse destinatário a imaginar-se entre as pessoas cercadas."
+ ],
+ [
+  "cronica",
+  "Plano de pormenor",
+  [
+   "plano de detalhe",
+   "pormenor"
+  ],
+  "Que plano narrativo isola uma figura, um gesto ou um objeto em vez de mostrar o conjunto?",
+  "A narração passa de uma vista de toda a cidade para a reação de uma família à fome. Que plano narrativo usa o cronista ao concentrar a atenção numa família?",
+  "O plano de pormenor torna concreta uma experiência que o plano geral apresenta em conjunto."
+ ],
+ [
+  "cronica",
+  "Enumeração",
+  [
+   "enumeracao de elementos"
+  ],
+  "Que recurso consiste em apresentar sucessivamente vários elementos numa lista?",
+  "O cronista menciona escudos, lanças, dardos e bestas. Que recurso usa o cronista ao apresentar sucessivamente estas armas?",
+  "A sucessão dos nomes faz perceber a variedade das armas com que Lisboa prepara a defesa."
+ ],
+ [
+  "cronica",
+  "Verbos de movimento",
+  [
+   "verbo de movimento",
+   "verbos de deslocação",
+   "verbos de deslocamento"
+  ],
+  "Que grupo de verbos exprime ações como deslocar-se, correr ou atravessar?",
+  "A multidão corre, atravessa as ruas e chega aos paços. A que grupo pertencem os verbos que revelam o percurso físico da população de Lisboa?",
+  "Estes verbos tornam percetível o trajeto da multidão. Num texto de análise, diz quem se move, para onde e com que efeito."
+ ],
+ [
+  "teatro",
+  "Aparte",
+  [
+   "um à-parte"
+  ],
+  "Como se chama uma fala que o público ouve, mas que não é ouvida por uma ou mais personagens em cena?",
+  "Na cena do segundo casamento, Pêro hesita em abraçar Inês. A jovem comenta a sua decisão sem que Pêro a ouça. Como se chama a fala de Inês que só o público ouve?",
+  "O aparte distribui a informação de forma desigual entre público e personagens."
+ ],
+ [
+  "teatro",
+  "Didascália",
+  [
+   "indicacao cenica",
+   "rubrica",
+   "texto didascalico",
+   "didascálias",
+   "indicações cénicas",
+   "texto secundário",
+   "rubrica cénica"
+  ],
+  "Que nome tem uma indicação escrita sobre entradas, saídas, gestos, objetos ou modo de dizer uma fala?",
+  "Imagina esta linha num guião de palco «[Abre o cofre e vira o espelho para Roma.]». Como se chama a indicação escrita que orienta os gestos do ator?",
+  "A didascália indica uma ação cénica. Não é uma fala da personagem."
+ ],
+ [
+  "teatro",
+  "Alegoria",
+  [],
+  "Que modo de representação dá forma concreta a ideias abstratas através de figuras, ações ou objetos articulados?",
+  "Numa feira, a mentira põe-se à venda e a negociação da paz acaba num espelho. Como se chama o modo de representar ideias abstratas através das bancas, das trocas e do espelho?",
+  "As bancas e as trocas dão forma visível a uma escolha moral. No Auto da Feira, a tentativa de Roma de comprar a paz expõe a relação entre dinheiro e religião."
+ ],
+ [
+  "teatro",
+  "Caracterização indireta",
+  [],
+  "Como se chama a caracterização em que o leitor infere um traço a partir de uma fala, ação ou gesto?",
+  "Depois do casamento, Brás da Mata proíbe Inês de se mostrar à janela. Como se chama o processo pelo qual o público deduz o autoritarismo de Brás a partir desta ordem?",
+  "A proibição permite deduzir o controlo que Brás pretende exercer sobre Inês. A ordem dada em cena fornece o indício para a interpretação."
+ ],
+ [
+  "teatro",
+  "Cómico de linguagem",
+  [
+   "comico da linguagem",
+   "cómico verbal"
+  ],
+  "Que tipo de cómico nasce sobretudo de um equívoco verbal, de um duplo sentido ou de um trocadilho?",
+  "Duas personagens ouvem a mesma palavra, mas entendem a palavra em sentidos diferentes. Que tipo de cómico nasce deste equívoco verbal?",
+  "Os tipos de cómico podem cruzar-se. Aqui, o motor do efeito é a diferença de sentidos da palavra."
+ ],
+ [
+  "teatro",
+  "Personagem-tipo",
+  [
+   "personagem tipo"
+  ],
+  "Como se chama uma personagem construída para representar traços reconhecíveis de um grupo social ou profissional?",
+  "Uma alcoviteira é construída em torno da função de promover casamentos e do interesse que tira dela. Como se chama uma personagem que representa traços de um grupo social ou profissional?",
+  "A classificação depende da função representativa, não de a personagem ter muitas ou poucas falas."
+ ],
+ [
+  "poesia",
+  "Antítese",
+  [
+   "antítese de ideias"
+  ],
+  "Que recurso aproxima palavras ou ideias opostas de modo a realçar o contraste?",
+  "Num exemplo inventado, a voz diz «Ontem cantava, hoje choro». Que recurso opõe a alegria passada à tristeza presente?",
+  "Em «Ontem cantava, hoje choro», as duas ações exprimem estados de espírito opostos. A aproximação dos termos torna sensível a mudança de humor."
+ ],
+ [
+  "poesia",
+  "Hipérbole",
+  [
+   "exagero"
+  ],
+  "Que recurso intensifica uma ideia por meio de um exagero intencional?",
+  "Num exemplo inventado, a voz diz «Já te esperei mil anos». Que recurso permite à voz poética exagerar a duração da espera?",
+  "O exagero torna sensível a intensidade. Não é uma indicação cronológica."
+ ],
+ [
+  "poesia",
+  "Interrogação retórica",
+  [
+   "pergunta retorica"
+  ],
+  "Como se chama uma pergunta que não procura normalmente obter uma resposta do destinatário?",
+  "Camões abre um vilancete perguntando de que lhe serve fugir se tem de se levar consigo. Que recurso usa a voz poética ao formular uma pergunta que torna evidente o seu impasse?",
+  "A pergunta pode levar a pensar ou realçar um sentimento, sem esperar informação nova."
+ ],
+ [
+  "poesia",
+  "Soneto",
+  [],
+  "Que forma fixa tem catorze versos e, na sua organização clássica mais habitual em português, duas quadras e dois tercetos?",
+  "Um poema de Camões distribui catorze versos por estrofes com 4, 4, 3 e 3 versos. Que forma fixa reconheces nesta organização do poema?",
+  "A forma ajuda a ler o percurso do pensamento, mas não nos diz de antemão em que estrofe surge a mudança."
+ ],
+ [
+  "poesia",
+  "Redondilha maior",
+  [
+   "heptassilabo",
+   "verso heptassilabico",
+   "redondilha de sete sílabas",
+   "verso de redondilha maior",
+   "verso de sete sílabas métricas"
+  ],
+  "Como se chama a medida velha de sete sílabas métricas?",
+  "«De / que / me / ser / ve / fu / gir». Que medida é exemplificada por esta contagem?",
+  "A redondilha maior tem sete sílabas métricas. A menor tem cinco."
+ ],
+ [
+  "poesia",
+  "Rima interpolada",
+  [
+   "interpolada",
+   "rima abracada",
+   "rima envolvente",
+   "rima abraçada"
+  ],
+  "Como se chama a disposição em que o primeiro verso rima com o quarto num esquema ABBA?",
+  "Numa quadra, «chorando» (verso 1) rima com «criando» (verso 4), e os dois versos centrais rimam entre si. Como se chama a rima exterior que liga os versos 1 e 4?",
+  "A rima A envolve os dois versos centrais. A relação BB, em contraste, é emparelhada."
+ ],
+ [
+  "exame",
+  "Identificar",
+  [
+   "identifica",
+   "identificacao",
+   "nomear",
+   "nomeia",
+   "indicar",
+   "indica"
+  ],
+  "Qual é o verbo de comando habitual para pedir ao aluno que dê o nome de um elemento do texto?",
+  "O enunciado pede apenas que dês o nome do recurso expressivo. Que verbo de comando corresponde ao pedido?",
+  "Identificar é dizer qual é o elemento. Se o enunciado acrescentar «e explica», há uma segunda tarefa."
+ ],
+ [
+  "exame",
+  "Transcrever",
+  [
+   "transcreve",
+   "transcricao",
+   "citar"
+  ],
+  "Que verbo de comando pede que copies as palavras do texto sem as substituir por palavras tuas?",
+  "A pergunta pede que reproduzas exatamente as palavras que o narrador usa. Que operação consiste em copiar exatamente as palavras do narrador?",
+  "Uma transcrição reproduz a formulação do texto. Assinala a citação com aspas quando a integrares na tua resposta."
+ ],
+ [
+  "exame",
+  "Justificar",
+  [
+   "justifica",
+   "justificacao",
+   "fundamentar",
+   "fundamenta",
+   "fundamentacao"
+  ],
+  "Que verbo pede que sustentes a tua resposta com uma razão ou uma prova pertinente?",
+  "Deste a tua interpretação. O enunciado pede ainda que mostres, com elementos do texto, por que se sustenta. Que operação de escrita falta para cumprir esta segunda instrução?",
+  "Uma citação sozinha nem sempre justifica. Liga o pormenor escolhido à ideia que queres sustentar."
+ ],
+ [
+  "exame",
+  "Comparar",
+  [
+   "compara",
+   "comparacao"
+  ],
+  "Que verbo pede que ponhas dois elementos em relação segundo um critério comum?",
+  "Pedem-te que mostres o que muda no papel das interlocutoras de duas cantigas. Que operação exige a pergunta?",
+  "Ao comparar, mantém o mesmo critério nos dois lados. Dois resumos separados não fazem a comparação por ti."
+ ],
+ [
+  "exame",
+  "Explicar",
+  [
+   "explica",
+   "explicacao",
+   "explicitar"
+  ],
+  "Que verbo pede que tornes claro como ou por que razão se produz um efeito?",
+  "Já disseste que há um aparte. Pedem-te agora que mostres como isso muda o que o público sabe. Que operação de escrita falta para cumprir esta segunda instrução?",
+  "Explicar liga o mecanismo ao efeito. Nomear o mecanismo não responde, por si só, a essa parte."
+ ],
+ [
+  "exame",
+  "Parafrasear",
+  [
+   "parafraseia",
+   "parafrase",
+   "reformular",
+   "reformula"
+  ],
+  "Que verbo pede que reconstruas uma ideia com palavras tuas, conservando o sentido, sem a copiar?",
+  "Um item pede que reformules com palavras tuas o sentido de um verso, preservando a ideia original. Que operação de escrita exige este pedido?",
+  "Uma paráfrase muda a formulação sem mudar a ideia de base. Não é uma transcrição."
+ ],
+ [
+  "cantigas",
+  "Escárnio",
+  [
+   "cantiga de escárnio"
+  ],
+  "Que subgénero trovadoresco constrói uma crítica indireta, explorando a ambiguidade das palavras?",
+  "Um trovador chama «muito generoso» ao avarento que nunca dá nada. Em que subgénero satírico se enquadra esta censura indireta?",
+  "O louvor aparente ganha um sentido de censura quando o confrontamos com as ações do avarento. A crítica chega por palavras de duplo sentido."
+ ],
+ [
+  "cantigas",
+  "Cantiga de amor",
+  [],
+  "Em que subgénero da poesia medieval uma voz masculina idealiza a dama a quem presta serviço amoroso?",
+  "Um trovador dirige-se à sua «senhor», elogia-a e suplica que lhe conceda o seu favor. A que subgénero lírico pertence esta súplica cortês?",
+  "A designação «senhor» e a atitude de serviço exprimem a submissão do trovador à dama, segundo o código do amor cortês."
+ ],
+ [
+  "cronica",
+  "Advérbio de modo",
+  [
+   "advérbio de predicado",
+   "advérbio de predicado com valor de modo",
+   "advérbio com valor de modo",
+   "advérbio de predicado de valor modal"
+  ],
+  "Que designação indica a classe e o valor de uma palavra invariável que modifica um verbo e diz como se realiza a ação?",
+  "Em «logo todos rijamente corriam pera ela», «rijamente» exprime o vigor com que os defensores correm. Que designação gramatical indica a classe e o valor de modo de «rijamente»?",
+  "«Rijamente» modifica «corriam» e indica com que ímpeto os defensores respondem. É um advérbio de predicado com valor de modo."
+ ],
+ [
+  "cronica",
+  "Consciência coletiva",
+  [
+   "consciência colectiva",
+   "afirmação da consciência coletiva"
+  ],
+  "Como se chama a perceção de pertencer a uma comunidade e de partilhar com ela uma responsabilidade ou um objetivo?",
+  "O sino toca e, em Lisboa, os artesãos interrompem o trabalho para ajudar a defender a cidade. Que conceito exprime a perceção de que a defesa é uma responsabilidade comum?",
+  "A defesa de Lisboa orienta grupos com ofícios diferentes para a mesma finalidade. Essa vontade partilhada mostra que os habitantes se reconhecem como comunidade."
+ ],
+ [
+  "teatro",
+  "Ironia",
+  [],
+  "Que recurso leva o destinatário a reconhecer um sentido diferente do que as palavras parecem afirmar, por vezes contrário?",
+  "Um criado vê o amo fugir e exclama «Que valentia!». Que recurso transforma as palavras de elogio do criado numa censura?",
+  "A fuga torna incompatíveis o elogio e a ação. O público percebe pela situação que o criado ridiculariza a cobardia do amo."
+ ],
+ [
+  "teatro",
+  "Cómico de situação",
+  [
+   "cómico situacional",
+   "cómico da situação"
+  ],
+  "Como se chama o tipo de cómico que decorre sobretudo de um desencontro ou de uma circunstância inesperada da ação?",
+  "No fim da farsa, Pêro leva Inês às costas ao encontro do Ermitão. Que tipo de cómico resulta de o próprio marido facilitar o encontro que o engana?",
+  "A disposição das personagens produz o riso. Pêro colabora com a ação cujas implicações desconhece, enquanto o público percebe o que se passa."
+ ],
+ [
+  "poesia",
+  "Paradoxo",
+  [],
+  "Que recurso reúne, numa mesma afirmação, ideias aparentemente incompatíveis que obrigam o leitor a procurar outro sentido?",
+  "Camões escreve «num’hora acho mil anos». Que recurso faz de uma só hora o equivalente a mil anos na experiência de quem ama?",
+  "As duas medidas de tempo são incompatíveis no calendário. Tornam-se conciliáveis quando distinguimos a duração medida do tempo sentido."
+ ],
+ [
+  "poesia",
+  "Redondilha menor",
+  [
+   "pentassílabo",
+   "verso pentassilábico",
+   "verso de redondilha menor",
+   "verso de cinco sílabas métricas"
+  ],
+  "Que nome tem a medida velha de cinco sílabas métricas?",
+  "No verso «Aquela cativa», conta-se A / que / la / ca / ti. Como se chama esta medida tradicional de cinco sílabas métricas?",
+  "A contagem termina na última sílaba tónica, «ti». A sílaba final de «cativa» fica fora da contagem métrica."
+ ]
+];
+const CONTEXTOS={
+ "Refrão": [
+  "Uma cantiga repete «E quem me traz novas?» no fim de todas as estrofes.",
+  "Como se chama o verso que regressa sempre nessa posição?"
+ ],
+ "Paralelismo": [
+  "Compara «Viste o meu amigo?» e «Viste o meu amado?».",
+  "Que recurso dá aos dois versos a mesma construção sintática, com uma pequena variação?"
+ ],
+ "Leixa-pren": [
+  "O segundo verso da primeira estrofe abre a terceira. O segundo verso da segunda abre a quarta.",
+  "Que técnica encadeia assim as estrofes de uma cantiga?"
+ ],
+ "Coita de amor": [
+  "A voz diz que sofre por uma dama a quem louva e cujo favor não consegue.",
+  "Que conceito nomeia esse sofrimento?"
+ ],
+ "Cantiga de amigo": [
+  "Uma jovem pergunta às ondas se viram o seu amado.",
+  "Em que subgénero trovadoresco é habitual esta voz feminina que confia à natureza a sua inquietação?"
+ ],
+ "Maldizer": [
+  "Um trovador nomeia Roi Queimado e ridiculariza abertamente a sua alegada morte de amor.",
+  "Em que subgénero satírico se enquadra a crítica direta do trovador a Roi Queimado?"
+ ],
+ "Ator coletivo": [
+  "O povo de Lisboa ouve gritar que matam o Mestre de Avis e corre para os paços.",
+  "Que conceito designa o papel da população que se mobiliza para socorrer o Mestre?"
+ ],
+ "Discurso direto": [
+  "Num exemplo inventado, o Mestre diz à multidão «Amigos, acalmai-vos!».",
+  "Que modalidade de reprodução do discurso permite ouvir as palavras da personagem?"
+ ],
+ "Interpelação": [
+  "Ao narrar a fome durante o cerco, Fernão Lopes convida quem o ouve a imaginar Lisboa como se estivesse lá.",
+  "Como se chama este gesto de o narrador se dirigir ao seu público?"
+ ],
+ "Plano de pormenor": [
+  "A narração passa de uma vista de toda a cidade para a reação de uma família à fome.",
+  "Que plano narrativo usa o cronista ao concentrar a atenção numa família?"
+ ],
+ "Enumeração": [
+  "O cronista menciona escudos, lanças, dardos e bestas.",
+  "Que recurso usa o cronista ao apresentar sucessivamente estas armas?"
+ ],
+ "Verbos de movimento": [
+  "A multidão corre, atravessa as ruas e chega aos paços.",
+  "A que grupo pertencem os verbos que revelam o percurso físico da população de Lisboa?"
+ ],
+ "Aparte": [
+  "Na cena do segundo casamento, Pêro hesita em abraçar Inês. A jovem comenta a sua decisão sem que Pêro a ouça.",
+  "Como se chama a fala de Inês que só o público ouve?"
+ ],
+ "Didascália": [
+  "Imagina esta linha num guião de palco «[Abre o cofre e vira o espelho para Roma.]».",
+  "Como se chama a indicação escrita que orienta os gestos do ator?"
+ ],
+ "Alegoria": [
+  "Numa feira, a mentira põe-se à venda e a negociação da paz acaba num espelho.",
+  "Como se chama o modo de representar ideias abstratas através das bancas, das trocas e do espelho?"
+ ],
+ "Caracterização indireta": [
+  "Depois do casamento, Brás da Mata proíbe Inês de se mostrar à janela.",
+  "Como se chama o processo pelo qual o público deduz o autoritarismo de Brás a partir desta ordem?"
+ ],
+ "Cómico de linguagem": [
+  "Duas personagens ouvem a mesma palavra, mas entendem a palavra em sentidos diferentes.",
+  "Que tipo de cómico nasce deste equívoco verbal?"
+ ],
+ "Personagem-tipo": [
+  "Uma alcoviteira é construída em torno da função de promover casamentos e do interesse que tira dela.",
+  "Como se chama uma personagem que representa traços de um grupo social ou profissional?"
+ ],
+ "Antítese": [
+  "Num exemplo inventado, a voz diz «Ontem cantava, hoje choro».",
+  "Que recurso opõe a alegria passada à tristeza presente?"
+ ],
+ "Hipérbole": [
+  "Num exemplo inventado, a voz diz «Já te esperei mil anos».",
+  "Que recurso permite à voz poética exagerar a duração da espera?"
+ ],
+ "Interrogação retórica": [
+  "Camões abre um vilancete perguntando de que lhe serve fugir se tem de se levar consigo.",
+  "Que recurso usa a voz poética ao formular uma pergunta que torna evidente o seu impasse?"
+ ],
+ "Soneto": [
+  "Um poema de Camões distribui catorze versos por estrofes com 4, 4, 3 e 3 versos.",
+  "Que forma fixa reconheces nesta organização do poema?"
+ ],
+ "Redondilha maior": [
+  "«De / que / me / ser / ve / fu / gir».",
+  "Que medida é exemplificada por esta contagem?"
+ ],
+ "Rima interpolada": [
+  "Numa quadra, «chorando» (verso 1) rima com «criando» (verso 4), e os dois versos centrais rimam entre si.",
+  "Como se chama a rima exterior que liga os versos 1 e 4?"
+ ],
+ "Identificar": [
+  "O enunciado pede apenas que dês o nome do recurso expressivo.",
+  "Que verbo de comando corresponde ao pedido?"
+ ],
+ "Transcrever": [
+  "A pergunta pede que reproduzas exatamente as palavras que o narrador usa.",
+  "Que operação consiste em copiar exatamente as palavras do narrador?"
+ ],
+ "Justificar": [
+  "Deste a tua interpretação. O enunciado pede ainda que mostres, com elementos do texto, por que se sustenta.",
+  "Que operação de escrita falta para cumprir esta segunda instrução?"
+ ],
+ "Comparar": [
+  "Pedem-te que mostres o que muda no papel das interlocutoras de duas cantigas.",
+  "Que operação exige a pergunta?"
+ ],
+ "Explicar": [
+  "Já disseste que há um aparte. Pedem-te agora que mostres como isso muda o que o público sabe.",
+  "Que operação de escrita falta para cumprir esta segunda instrução?"
+ ],
+ "Parafrasear": [
+  "Um item pede que reformules com palavras tuas o sentido de um verso, preservando a ideia original.",
+  "Que operação de escrita exige este pedido?"
+ ],
+ "Escárnio": [
+  "Um trovador chama «muito generoso» ao avarento que nunca dá nada.",
+  "Em que subgénero satírico se enquadra esta censura indireta?"
+ ],
+ "Cantiga de amor": [
+  "Um trovador dirige-se à sua «senhor», elogia-a e suplica que lhe conceda o seu favor.",
+  "A que subgénero lírico pertence esta súplica cortês?"
+ ],
+ "Advérbio de modo": [
+  "Em «logo todos rijamente corriam pera ela», «rijamente» exprime o vigor com que os defensores correm.",
+  "Que designação gramatical indica a classe e o valor de modo de «rijamente»?"
+ ],
+ "Consciência coletiva": [
+  "O sino toca e, em Lisboa, os artesãos interrompem o trabalho para ajudar a defender a cidade.",
+  "Que conceito exprime a perceção de que a defesa é uma responsabilidade comum?"
+ ],
+ "Ironia": [
+  "Um criado vê o amo fugir e exclama «Que valentia!».",
+  "Que recurso transforma as palavras de elogio do criado numa censura?"
+ ],
+ "Cómico de situação": [
+  "No fim da farsa, Pêro leva Inês às costas ao encontro do Ermitão.",
+  "Que tipo de cómico resulta de o próprio marido facilitar o encontro que o engana?"
+ ],
+ "Paradoxo": [
+  "Camões escreve «num’hora acho mil anos».",
+  "Que recurso faz de uma só hora o equivalente a mil anos na experiência de quem ama?"
+ ],
+ "Redondilha menor": [
+  "No verso «Aquela cativa», conta-se A / que / la / ca / ti.",
+  "Como se chama esta medida tradicional de cinco sílabas métricas?"
+ ]
+};
+const TRANSFERENCIA={
+ "Refrão": [
+  "Duas estrofes inventadas contam momentos diferentes. A primeira termina «Ai, se soubesse dele!» e a segunda também.",
+  "Que elemento formal exprime a persistência da dúvida da jovem?",
+  "O regresso do verso inteiro na mesma posição.",
+  "A presença de uma exclamação no fim de um verso.",
+  "A exclamação transmite emoção. A repetição regular do verso é que permite reconhecer o refrão e ouvir a insistência da dúvida."
+ ],
+ "Paralelismo": [
+  "Compara dois versos inventados. «Pelo rio vai a barca» e «pelo monte vai a nuvem».",
+  "Que procedimento aproxima os dois versos, apesar da mudança de paisagem?",
+  "A construção «pelo … vai a …» repete-se.",
+  "O último verso de cada estrofe repete-se integralmente.",
+  "Podes sobrepor os dois moldes sintáticos e observar quais as palavras que mudam. Temos duas construções equivalentes."
+ ],
+ "Leixa-pren": [
+  "Numa cantiga, lê-se «pela noite vou» no fim do dístico da estrofe 2. A estrofe 4 começa precisamente com «pela noite vou». O mesmo acontece entre as estrofes 1 e 3.",
+  "Que técnica encadeia os dísticos desta cantiga?",
+  "Um verso passa do fim de um dístico para o início de outro.",
+  "Todas as estrofes acabam com um verso idêntico.",
+  "Segue o lugar do verso. A mudança de posição faz avançar a cadeia de estrofes."
+ ],
+ "Coita de amor": [
+  "Numa cantiga de amor, o trovador pede a Deus que o deixe ver a dama. A separação é tão dolorosa que ele diz preferir morrer.",
+  "Que conceito da lírica trovadoresca nomeia a dor expressa pelo trovador?",
+  "O trovador afirma que a distância da dama torna a vida insuportável.",
+  "O trovador dirige a Deus uma súplica.",
+  "A intensidade da dor amorosa é o indício. A súplica identifica o destinatário das palavras e, isoladamente, pode ter muitos motivos."
+ ],
+ "Cantiga de amigo": [
+  "Uma voz diz à mãe que esperou em vão pelo homem que ama. A mãe escuta a confidência da filha.",
+  "Que subgénero da lírica trovadoresca reconheces nesta situação de enunciação?",
+  "Uma filha confia à mãe a inquietação que sente pelo amado.",
+  "A composição pode ser cantada.",
+  "O vínculo entre a jovem, o amado ausente e a confidente distingue esta situação. Muitos outros géneros medievais também se cantavam."
+ ],
+ "Maldizer": [
+  "Num exemplo inventado, o trovador declara que um cavaleiro é mentiroso e descreve abertamente uma das suas mentiras.",
+  "Que subgénero trovadoresco pratica o trovador ao acusar o cavaleiro desta forma?",
+  "O trovador explicita a acusação contra o cavaleiro.",
+  "O alvo da crítica pertence à nobreza.",
+  "A crítica formula-se abertamente. O grupo social do alvo, por si só, também poderia aparecer numa cantiga de escárnio."
+ ],
+ "Ator coletivo": [
+  "Durante o cerco de Lisboa, artesãos e moradores deixam os seus afazeres e acorrem às muralhas. Juntos asseguram a defesa da cidade.",
+  "Que conceito narrativo descreve o papel destes habitantes na defesa de Lisboa?",
+  "Os habitantes intervêm em conjunto e asseguram a defesa.",
+  "O episódio decorre numa cidade populosa.",
+  "Uma cidade pode estar cheia de gente que apenas assiste. Aqui, a ação concertada dos habitantes determina o que acontece."
+ ],
+ "Discurso direto": [
+  "Compara dois relatos inventados. A diz «O vigia pediu silêncio». B diz «O vigia gritou “Calai-vos!”».",
+  "Que modalidade de reprodução do discurso distingue o relato B?",
+  "Em B podemos ouvir as palavras atribuídas ao vigia.",
+  "Em B ficamos a saber que alguém falou em voz alta.",
+  "A reprodução das palavras da personagem identifica o discurso direto. Também se pode referir um grito sem reproduzir as palavras gritadas."
+ ],
+ "Interpelação": [
+  "Num relato inventado, o cronista interrompe a descrição da praça com «Imaginai agora o rumor à vossa volta».",
+  "Que gesto estabelece o cronista ao dirigir «imaginai» a quem acompanha o relato?",
+  "O cronista convoca diretamente a imaginação de quem ouve.",
+  "A palavra «rumor» evoca uma sensação auditiva.",
+  "O som ajuda a imaginar a praça. O contacto com o destinatário nasce da forma verbal dirigida a esse destinatário."
+ ],
+ "Plano de pormenor": [
+  "Uma narrativa começa por mostrar Lisboa inteira durante o cerco. Depois detém-se na mão de uma criança que procura um grão de trigo na terra.",
+  "Que plano narrativo destaca a mão da criança neste exemplo inventado?",
+  "A atenção concentra-se num gesto individual.",
+  "O leitor já sabe que a cidade está cercada.",
+  "A passagem do conjunto da cidade para uma mão torna o sofrimento visível num gesto concreto."
+ ],
+ "Enumeração": [
+  "Num relato inventado, as famílias recolhem «pão, sal, fruta e sementes» antes de entrar em Lisboa.",
+  "Que recurso linguístico organiza os nomes dos mantimentos?",
+  "Uma sequência de nomes apresenta diferentes alimentos.",
+  "O relato localiza a ação antes da entrada em Lisboa.",
+  "Os nomes ocupam posições equivalentes e acumulam elementos de uma lista. A indicação temporal organiza outro aspeto do relato."
+ ],
+ "Verbos de movimento": [
+  "Lê este percurso inventado. «O pajem saiu do paço, atravessou a praça e subiu a rua.»",
+  "Que grupo de verbos permite seguir o trajeto do pajem?",
+  "«Saiu», «atravessou» e «subiu» assinalam deslocações.",
+  "Os três verbos apresentam ações concluídas no passado.",
+  "O tempo verbal situa as ações. O significado de cada verbo permite reconstruir o trajeto."
+ ],
+ "Aparte": [
+  "Numa cena inventada, uma noiva sorri e diz ao noivo que aceita. Ainda diante dele, vira-se para o público e murmura que tem outros planos. O noivo continua a sorrir.",
+  "Como se chama a segunda fala da noiva, que o noivo presente em cena desconhece?",
+  "Só o público recebe a confidência, embora o noivo esteja ali.",
+  "A noiva fala com um tom de voz mais baixo.",
+  "A convenção do aparte distribui a informação de forma desigual. Uma fala em voz baixa pode ser perfeitamente ouvida por outra personagem."
+ ],
+ "Didascália": [
+  "Num texto teatral inventado, entre duas falas de um criado, lê-se em itálico «Recua e fecha a porta devagar».",
+  "Que nome recebe a indicação que orienta os movimentos do ator?",
+  "O trecho indica uma ação a executar em palco.",
+  "As palavras estão em itálico.",
+  "A função cénica é decisiva. O itálico pode ajudar a localizar a indicação, mas outros tipos de texto também o usam."
+ ],
+ "Alegoria": [
+  "Imagina uma peça em que a Justiça percorre uma feira. Cada mercador oferece um peso diferente para a sua balança consoante a riqueza do cliente.",
+  "Que modo de representação transforma toda a negociação numa crítica à desigualdade perante a lei?",
+  "Mercadores, pesos e balança representam em conjunto um problema moral.",
+  "Uma das personagens tem um nome abstrato.",
+  "A personificação da Justiça é uma pista inicial. O sentido alegórico abrange também os pesos, os clientes e as trocas realizadas em cena."
+ ],
+ "Caracterização indireta": [
+  "Numa cena inventada, um homem conta as moedas três vezes e esconde-as quando alguém pede ajuda. O texto deixa ao público a conclusão sobre o seu caráter.",
+  "Que processo de caracterização permite ao público inferir a avareza deste homem?",
+  "O público deduz o traço a partir das ações do homem.",
+  "Um narrador chama explicitamente avarento ao homem.",
+  "A contagem insistente e o gesto de esconder as moedas fornecem os indícios a partir dos quais o público interpreta o caráter."
+ ],
+ "Cómico de linguagem": [
+  "Na Farsa de Inês Pereira, a Mãe ouve Pêro como se ele fosse «morgado». Os dois falam afinal de coisas diferentes, entre herança e quantidade de gado.",
+  "Que tipo de cómico nasce deste equívoco no diálogo entre a Mãe e Pêro?",
+  "O jogo entre palavras de som próximo altera o sentido da conversa.",
+  "A Mãe e Pêro pertencem a gerações diferentes.",
+  "A expetativa de uma herança nasce daquilo que a Mãe julga ouvir. O riso depende da linguagem."
+ ],
+ "Personagem-tipo": [
+  "Numa farsa inventada, um escudeiro preocupa-se sempre em mostrar elegância, apesar de viver à custa de outros. A figura concentra vícios atribuídos à pequena nobreza da época.",
+  "Que designação recebe este escudeiro pela sua função de representar um grupo social?",
+  "O escudeiro condensa comportamentos socialmente reconhecíveis.",
+  "O escudeiro intervém numa cena curta.",
+  "A personagem remete para um grupo e os seus costumes. Uma cena curta também pode incluir uma figura individual complexa."
+ ],
+ "Antítese": [
+  "Num exemplo inventado, «Ao romper do dia, chega a luz e parte a sombra».",
+  "Que recurso aproxima os pares «chega» e «parte», «luz» e «sombra»?",
+  "Os pares reúnem sentidos opostos em estruturas próximas.",
+  "O verso descreve uma situação impossível.",
+  "Chegar e partir, luz e sombra, opõem-se. A mudança de luminosidade descrita pode acontecer sem contradição lógica."
+ ],
+ "Hipérbole": [
+  "Num verso inventado, uma pessoa diz que as lágrimas de uma despedida encheriam o mar.",
+  "Que recurso torna percetível a intensidade da tristeza de quem fala?",
+  "A quantidade de lágrimas ultrapassa deliberadamente qualquer medida plausível.",
+  "A tristeza aparece associada à água.",
+  "A relação com a água interessa, mas é o excesso de escala que torna a formulação hiperbólica."
+ ],
+ "Interrogação retórica": [
+  "«Quem poderá deter o tempo?» encerra um poema inventado sobre o envelhecimento. A voz poética exprime a convicção de que o tempo avança.",
+  "Como se chama a pergunta através da qual a voz poética reforça essa convicção?",
+  "O leitor reconhece na própria pergunta a resposta sugerida.",
+  "A frase acaba com um ponto de interrogação.",
+  "O ponto de interrogação também marca perguntas que pedem informação. Aqui, a pergunta conduz o leitor a uma conclusão já sugerida."
+ ],
+ "Soneto": [
+  "Uma leitora conta catorze versos. Encontra duas estrofes de quatro versos, seguidas de duas de três.",
+  "Que forma poética de tradição italiana reconheces nesta distribuição?",
+  "Os catorze versos repartem-se em duas quadras e dois tercetos.",
+  "A leitora encontrou uma rima entre dois versos.",
+  "A organização estrófica identifica aqui o soneto italiano. Uma rima isolada pode surgir em muitas outras formas."
+ ],
+ "Redondilha maior": [
+  "Num verso inventado, «Todo o cais ficou deserto», podes ligar «do» e «o» ao ler. Conta To / do_o / cais / fi / cou / de / ser.",
+  "Que medida tradicional tem este verso depois de contares até «ser»?",
+  "A contagem chega à sétima sílaba métrica em «ser».",
+  "A palavra «deserto» tem três sílabas gramaticais.",
+  "Conta as sílabas do verso até à última tónica, respeitando a ligação indicada. A divisão de uma palavra isolada é insuficiente."
+ ],
+ "Rima interpolada": [
+  "Numa quadra inventada, os versos acabam em «vento», «mar», «olhar», «lento».",
+  "Como se chama a rima de «vento» com «lento», dada a posição dessas palavras na quadra?",
+  "Os versos 1 e 4 rimam entre si e enquadram o par central.",
+  "Os versos 2 e 3 rimam um a seguir ao outro.",
+  "O pedido aponta para o par exterior, A…A. O par central é BB, uma rima emparelhada."
+ ],
+ "Identificar": [
+  "Num item de treino, o aluno só tem de dar o nome da personagem que chama os habitantes à rua.",
+  "Qual é o verbo de comando adequado à tarefa de dar o nome dessa personagem?",
+  "Basta indicar a personagem pedida.",
+  "É necessário demonstrar o efeito da intervenção da personagem.",
+  "O segundo pedido acrescentaria uma explicação. Neste caso, o enunciado delimita a tarefa ao nome da personagem."
+ ],
+ "Transcrever": [
+  "Um item exige as duas palavras exatas com que o narrador caracteriza o ambiente. Um aluno escreve dois sinónimos que não se encontram no excerto.",
+  "Que operação deveria o aluno ter realizado para cumprir o pedido?",
+  "Copiar fielmente as duas palavras do excerto.",
+  "Manter a ideia das palavras substituindo-as por sinónimos.",
+  "A exigência de reproduzir palavras exatas determina a operação. Uma substituição por sinónimos já altera a formulação."
+ ],
+ "Justificar": [
+  "Uma aluna afirma que o criado receia o amo. O item pede que fundamente essa leitura com base no comportamento do criado.",
+  "Que operação tem a aluna de realizar depois de apresentar a interpretação?",
+  "Associar uma ação do criado à interpretação que defende.",
+  "Repetir a interpretação com palavras diferentes.",
+  "A ação observável fornece um fundamento para a leitura. Reformular a afirmação mantém-na sem apoio."
+ ],
+ "Comparar": [
+  "Dois textos mostram a multidão. Num, a multidão observa. No outro, a multidão intervém. Um item pede que relaciones os seus papéis.",
+  "Que operação exige tratar os dois textos segundo o mesmo critério?",
+  "Relacionar a capacidade de intervenção da multidão em cada texto.",
+  "Apresentar o resumo do primeiro texto e a data do segundo.",
+  "A capacidade de intervenção constitui o critério comum que torna possível aproximar ou distinguir os dois papéis."
+ ],
+ "Explicar": [
+  "Um aluno diz que o narrador usa a segunda pessoa. O item pede ainda que mostre de que modo o leitor é envolvido no episódio.",
+  "Que operação falta ao aluno depois de identificar a segunda pessoa?",
+  "Mostrar como a forma verbal interpela o leitor e o aproxima da cena.",
+  "Acrescentar o nome de outra pessoa gramatical.",
+  "O item requer a passagem da observação de uma forma linguística para a interpretação do efeito dessa forma."
+ ],
+ "Parafrasear": [
+  "Um aluno recebe o verso «Mudam-se os tempos, mudam-se as vontades». Tem de preservar o sentido e reescrever a ideia com outra formulação.",
+  "Que operação de escrita deve o aluno realizar sobre o verso?",
+  "Escrever, por exemplo, que os desejos das pessoas mudam com o passar do tempo.",
+  "Afirmar, por exemplo, que o poeta tem razão.",
+  "A primeira resposta reformula a ideia. Concordar com o poeta é já formular uma apreciação."
+ ],
+ "Escárnio": [
+  "Um trovador descreve a «generosidade» de um senhor que recebe hóspedes e lhes dá apenas água. O elogio aparente deixa perceber a censura à avareza.",
+  "Que subgénero satírico permite ao trovador explorar este duplo sentido?",
+  "A censura à avareza emerge de um aparente louvor.",
+  "O senhor figura num episódio que pode provocar riso.",
+  "O mecanismo decisivo é o duplo sentido com que se constrói a censura. O riso pode ocorrer nos dois subgéneros satíricos."
+ ],
+ "Cantiga de amor": [
+  "Um trovador chama «mia senhor» à mulher a quem oferece o seu serviço. Dá voz à própria paixão e considera a dama digna de louvor.",
+  "A que subgénero pertence esta composição segundo a relação entre as duas figuras?",
+  "A voz masculina apresenta-se ao serviço de uma dama idealizada.",
+  "O texto termina com dois versos que rimam entre si.",
+  "É o conjunto da situação enunciativa e do código de serviço amoroso que permite situar a composição."
+ ],
+ "Advérbio de modo": [
+  "Num relato inventado, «os vigias responderam prontamente». A palavra «prontamente» informa sobre a prontidão com que os vigias reagiram.",
+  "Que designação indica a classe e o valor com que «prontamente» modifica «responderam»?",
+  "O advérbio especifica como os vigias responderam.",
+  "A palavra indica quantos vigias responderam.",
+  "Experimenta reformular por «com prontidão». A expressão esclarece o modo da resposta e modifica o verbo."
+ ],
+ "Consciência coletiva": [
+  "Na preparação do cerco, mulheres recolhem pedras e outros moradores guardam as muralhas. Cada grupo tem uma tarefa, mas todos defendem a mesma cidade.",
+  "Que conceito designa o sentimento de responsabilidade comum expresso por estes grupos?",
+  "As tarefas diferentes convergem na defesa do bem comum.",
+  "Os participantes encontram-se todos no mesmo espaço.",
+  "A presença de várias pessoas descreve uma multidão. A convergência das suas ações revela o reconhecimento de um destino comum."
+ ],
+ "Ironia": [
+  "Numa cena inventada, o público acaba de ver um juiz aceitar dinheiro. O criado comenta «Que exemplo de honestidade!».",
+  "Que recurso dá à fala do criado o valor de crítica à corrupção do juiz?",
+  "A ação do juiz leva o público a reinterpretar o elogio do criado.",
+  "O elogio do criado termina com uma exclamação.",
+  "O contexto inverte o sentido do elogio. Uma exclamação, por si só, pode acompanhar um elogio sincero."
+ ],
+ "Cómico de situação": [
+  "Dois camponeses escondem-se para ouvir as esposas. Querem sair mas têm medo de revelar que ouviram a conversa.",
+  "Que tipo de cómico nasce do aperto em que se encontram os dois homens?",
+  "O esconderijo escolhido pelos homens torna embaraçosa a sua saída.",
+  "Os homens usam palavras com dois sentidos.",
+  "O riso nasce da situação produzida pela própria escolha de se esconderem. O efeito mantém-se mesmo se mudarmos as palavras."
+ ],
+ "Paradoxo": [
+  "Num verso inventado, uma personagem descreve a sua solidão dizendo «No meio de toda a gente, estou só».",
+  "Que recurso reúne numa mesma afirmação a companhia física e a experiência de solidão?",
+  "A contradição aparente ganha sentido quando distinguimos presença física e ligação afetiva.",
+  "A personagem exagera um número para sublinhar a quantidade.",
+  "O paradoxo leva-nos a distinguir dois planos da experiência e a compreender como podem coexistir."
+ ],
+ "Redondilha menor": [
+  "Lê este verso inventado em voz alta. «Vem por este mar» conta-se Vem / por / es / te / mar.",
+  "Que nome recebe a medida tradicional deste verso?",
+  "O verso tem cinco sílabas até à última tónica.",
+  "Todas as palavras do verso são monossílabos.",
+  "A palavra «este» conta duas sílabas. Ao somar as sílabas do verso até «mar», obtemos cinco."
+ ]
+};
+/* Motor autónomo, sem API nem dependências. */
+const ApagaoMotor=(()=>{
+ const normalizar=x=>x.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]/g,'');
+ const deck=APAGAO_CARTOES.map(([bank,name,alias,def,example,why],i)=>({i,bank,name,alias:alias.map(normalizar),def,example,why,context:CONTEXTOS[name],transfer:TRANSFERENCIA[name]}));
+ const mistura=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+ const acerta=(c,s)=>{
+  const raw=String(s).trim();
+  const semIntro=raw.replace(/^(?:(?:trata-se de|é|penso que é)\s+)?(?:(?:um|uma|o|a|os|as)\s+)?/iu,'');
+  const validos=[normalizar(c.name),...c.alias];
+  return [raw,semIntro].some(v=>validos.includes(normalizar(v)));
+ };
+ const lista=(bank,p,r=Math.random)=>{
+  const escolhido=deck.filter(c=>bank==='todos'?c.bank!=='exame':c.bank===bank);
+  return mistura(escolhido,r).sort((a,b)=>{
+   const x=p[a.i],y=p[b.i],score=v=>!v?0:v.debt>0?-1:1;
+   return score(x)-score(y)||(x?.last||0)-(y?.last||0);
+  }).slice(0,6);
+ };
+ const guarda=(p,i,g)=>{
+  const seq=(p.seq||0)+1,x=p[i]||{debt:0,turns:0};
+  p.seq=seq;p[i]={debt:g==='solo'?Math.max(0,x.debt-1):Math.min(3,x.debt+1),last:seq,turns:x.turns+1};
+ };
+ const retorno=(reg,r=Math.random)=>{
+  const prioridade={miss:0,aid:1,solo:2};
+  const melhor=Math.min(...reg.map(x=>prioridade[x.grade]));
+  const candidatos=reg.filter(x=>prioridade[x.grade]===melhor);
+  const espaçados=candidatos.filter(x=>x!==reg[reg.length-1]);
+  const alvo=mistura(espaçados.length?espaçados:candidatos,r)[0];
+  return {card:alvo.card,mode:'transfer',isBoss:true};
+ };
+ const opcoes=(c,r=Math.random)=>{
+  const mesmas=mistura(deck.filter(d=>d.i!==c.i&&d.bank===c.bank),r).slice(0,2);
+  return mistura([c,...mesmas],r);
+ };
+ return {deck,acerta,lista,guarda,retorno,opcoes,mistura,normalizar};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=ApagaoMotor;
+if(typeof document!=='undefined')(()=>{
+'use strict';
+const M=ApagaoMotor, $=x=>document.getElementById('ap-'+x), key='pt-apagao-conceitos-v1';
+const nomes={todos:'Mistura geral',cantigas:'Cantigas',cronica:'Crónica',teatro:'Teatro',poesia:'Poesia',exame:'Ler o enunciado'};
+let progresso={},disco=true;
+try {const probe=key+'-probe';localStorage.setItem(probe,'1');localStorage.removeItem(probe);const obj=JSON.parse(localStorage.getItem(key)||'{}');if(obj&&typeof obj==='object')progresso=obj;}catch{disco=false;}
+function notaDisco(){$('storage').textContent=disco?'Os conceitos a recuperar ficam guardados neste navegador.':'Neste contexto não é possível guardar o progresso depois de fechar a página.';}
+notaDisco();
+const tema=new URLSearchParams(location.search).get('tema');
+const params=new URLSearchParams(location.search);
+const embutido=params.get('embutido')==='1'&&['cantigas','cronica','teatro','poesia'].includes(tema);
+const chaves=new Set((params.get('termos')||'').split(',').map(M.normalizar).filter(Boolean));
+const alvo=embutido?[...chaves].map(chave=>M.deck.find(c=>c.bank===tema&&(M.normalizar(c.name)===chave||c.alias.includes(chave)))).filter((card,i,lista)=>card&&lista.indexOf(card)===i).slice(0,6):[];
+const mini=alvo.length>0;
+const soExame=tema==='exame';
+if(tema&&Object.hasOwn(nomes,tema)){const radio=$('start').querySelector('[value="'+tema+'"]');if(radio){radio.checked=true;if(radio.parentElement)radio.parentElement.hidden=false;}}
+if(mini||soExame)$('banks').hidden=true;
+if(mini){
+ document.getElementById('apagao').classList.add('ap-inline');
+ $('menu-title').textContent='APAGÃO · '+nomes[tema];
+ $('intro').textContent=(alvo.length===1?'Um conceito em duas situações. ':alvo.length+' conceitos desta ficha e um contra-ataque. ')+'Lê, responde de memória e procura o indício no caso final.';
+ $('other').hidden=true;$('exit').textContent='Voltar ao início';
+}
+if(soExame){$('intro').textContent='Seis verbos do enunciado e um contra-ataque. Descobre o que cada pergunta te pede para fazer.';$('other').hidden=true;$('exit').textContent='Voltar ao início';}
+let bank='todos',sprint=false,sinais=[],feitas=[],atual=null,bloqueado=false,ajuda=false,timer=null;
+function parar(){clearInterval(timer);timer=null;$('clock').hidden=true;$('stop-clock').hidden=true;}
+const screen=(x)=>{for(const t of ['menu','play','end'])$(t).hidden=t!==x;};
+function iniciar(){
+ parar();feitas=[];
+ sinais=(mini?alvo:M.lista(bank,progresso)).map((card,i)=>({card,mode:(i+(progresso[card.i]?.turns||0))%2?'def':'example'}));
+ screen('play');avancar();
+}
+function cronometro(){
+ $('clock').hidden=false;$('stop-clock').hidden=false;let restam=15;$('clock').textContent='Relâmpago · '+restam+' s';
+ timer=setInterval(()=>{restam--;$('clock').textContent='Relâmpago · '+restam+' s';if(restam===0){abrirOpcoes();}},1000);
+}
+function marcas(){
+ const base=$('marks');base.replaceChildren();
+ for(let i=0;i<sinais.length+1;i++){
+  const g=feitas[i]?.grade;const span=document.createElement('span');span.className='mark';
+  if(g)span.dataset.grade=g;else if(i===feitas.length)span.setAttribute('aria-current','step');
+  span.textContent=g==='solo'?'✓':g==='aid'?'~':g==='miss'?'×':'·';
+  span.setAttribute('aria-label',(i===sinais.length?'Contra-ataque':'Sinal '+(i+1))+', '+(g==='solo'?'de memória':g==='aid'?'com ajuda':g==='miss'?'a recuperar':'por jogar'));
+  base.append(span);
+ }
+}
+function avancar(){
+ parar();if(feitas.length===sinais.length+1){resumo();return;}
+ atual=feitas.length<sinais.length?sinais[feitas.length]:M.retorno(feitas);
+ ajuda=false;bloqueado=false;
+ $('mode').textContent=nomes[bank]+' / '+(atual.isBoss?'Aplicação num caso novo':atual.mode==='def'?'Definição':'Pista em contexto');
+ $('turn').textContent=atual.isBoss?'Contra-ataque':('Sinal '+(feitas.length+1)+' de '+sinais.length);
+ marcas();
+ const div=$('prompt'),card=atual.card;
+ const [contexto,pergunta]=atual.isBoss?card.transfer:atual.mode==='def'?['',card.def]:card.context;
+ const pedido=document.createElement('strong');pedido.textContent=pergunta;
+ div.replaceChildren();
+ if(contexto){const cena=document.createElement('span');cena.textContent=contexto;div.append(cena);}
+ div.append(pedido);div.dataset.prompt=contexto?contexto+' '+pergunta:pergunta;
+ div.classList.remove('seen');void div.offsetWidth;div.classList.add('seen');
+ $('evidence').hidden=true;$('evidence-feedback').textContent='';
+ $('guess').hidden=false;$('input').value='';$('notice').textContent='';
+ $('help').hidden=false;$('pass').hidden=false;$('options').hidden=true;$('options').replaceChildren();$('feedback').hidden=true;
+ $('turn').focus();if(sprint&&!atual.isBoss)cronometro();
+}
+function abrirOpcoes(){
+ if(bloqueado||ajuda)return;parar();ajuda=true;
+ $('notice').textContent='Lê as três hipóteses e escolhe o conceito que o enunciado pede.';
+ $('guess').hidden=true;$('help').hidden=true;
+ const g=$('options');g.hidden=false;g.replaceChildren();
+ for(const c of M.opcoes(atual.card)){
+  const b=document.createElement('button');b.type='button';b.textContent=c.name;
+  b.addEventListener('click',()=>terminar(c.i===atual.card.i?'aid':'miss',c.i===atual.card.i?'':c.name));g.append(b);
+ }
+ g.firstElementChild.focus();
+}
+function prepararIndicio(){
+ const card=atual.card;
+ const box=$('evidence-options');box.replaceChildren();let resolvido=false;
+ for(const [texto,certo] of M.mistura([[card.transfer[2],true],[card.transfer[3],false]])){
+  const b=document.createElement('button');b.type='button';b.textContent=texto;
+  b.addEventListener('click',()=>{
+   if(resolvido)return;
+   $('evidence-feedback').textContent=(certo?'Indício confirmado. ':'Relê o caso. ')+card.transfer[4];
+   if(certo){resolvido=true;for(const btn of box.children)btn.disabled=true;feitas[feitas.length-1].indicio=true;$('next').focus();}
+   else{b.disabled=true;const restante=[...box.children].find(btn=>!btn.disabled);if(restante)restante.focus();}
+  });
+  box.append(b);
+ }
+ $('evidence').hidden=false;
+}
+function terminar(grade,escolhida=''){
+ if(bloqueado)return;parar();bloqueado=true;
+ feitas.push({...atual,grade});M.guarda(progresso,atual.card.i,grade);
+ if(disco)try{localStorage.setItem(key,JSON.stringify(progresso));}catch{disco=false;notaDisco();}
+ marcas();$('guess').hidden=true;$('help').hidden=true;$('pass').hidden=true;$('options').hidden=true;$('notice').textContent='';
+ $('result').textContent=(grade==='solo'?'Recuperado de memória · ':grade==='aid'?'Recuperado com ajuda · ':'A recuperar · ')+atual.card.name;
+ $('result').className=grade==='miss'?'retry':'good';
+ const nota=escolhida?'Escolheste «'+escolhida+'». ':'';
+ $('explain').textContent=nota+(atual.isBoss?'Aplica o conceito ao caso que acabaste de ler. Escolhe o indício que melhor sustenta a tua resposta.':atual.card.why);
+ $('feedback').hidden=false;$('feedback').classList.add('seen');
+ $('next').textContent=atual.isBoss?'Ver balanço da ronda':feitas.length===sinais.length?'Entrar no contra-ataque':'Próximo sinal';
+ if(atual.isBoss){prepararIndicio();$('evidence-options').firstElementChild.focus();}else $('next').focus();
+}
+function resumo(){
+ screen('end');const normal=feitas.slice(0,sinais.length),boss=feitas[sinais.length];
+ const n=g=>normal.filter(x=>x.grade===g).length;
+ const destaque=$('distincao');
+ destaque.textContent=n('solo')===sinais.length&&boss.grade==='solo'?'Sinal limpo · '+(sinais.length+1)+' de memória':normal.some(x=>x.card.i===boss.card.i&&x.grade==='miss')&&boss.grade==='solo'?'Recuperação · o erro tornou-se acerto de memória':'';
+ destaque.hidden=!destaque.textContent;
+ $('score').textContent=n('solo')+' de memória · '+n('aid')+' com ajuda · '+n('miss')+' a recuperar, antes do contra-ataque.';
+ $('return').textContent='Contra-ataque · '+boss.card.name+' — '+({solo:'recuperado de memória',aid:'recuperado com ajuda',miss:'fica para recuperar'})[boss.grade]+'.'+(boss.indicio?' Confirmaste o indício no caso novo.':'');
+ const out=$('review');out.replaceChildren();const mapa=new Map(feitas.map(x=>[x.card.i,x]));const porRever=[...mapa.values()].filter(x=>progresso[x.card.i].debt>0);
+ const h=document.createElement('h3');h.textContent=porRever.length?'Para recuperar':'Experimenta dizer o porquê';out.append(h);
+ if(porRever.length){const ul=document.createElement('ul');for(const x of porRever){const li=document.createElement('li');li.textContent=x.card.name+' — '+x.card.why;ul.append(li);}out.append(ul);}
+ else{const p=document.createElement('p');p.textContent='Escolhe um dos conceitos e explica em voz alta que pormenor da pista te levou até ele.';out.append(p);}
+ $('end-title').focus();
+}
+$('start').addEventListener('submit',e=>{e.preventDefault();bank=(mini||soExame)?tema:(new FormData(e.target).get('bank')||'todos');sprint=$('sprint').checked;iniciar();});
+$('guess').addEventListener('submit',e=>{
+ e.preventDefault();if(bloqueado||ajuda)return;
+ const x=$('input').value;if(!M.normalizar(x)){$('notice').textContent='Escreve um conceito ou abre as opções.';return;}
+ if(M.acerta(atual.card,x))terminar('solo');
+ else {const banco=atual.card.bank;const ajudas={cantigas:'Procura o indício na voz, na forma dos versos ou no modo de criticar.',cronica:'Observa quem atua, como o narrador conta e que palavras usa.',teatro:'Repara em quem fala, em quem ouve e no que o público vê em palco.',poesia:'Observa o que o pedido destaca nos versos, nos sons ou nas ideias.',exame:'Responde com o verbo que designa a tarefa pedida.'};$('notice').textContent='O jogo ainda não reconheceu essa formulação. '+ajudas[banco]+' Podes reformular ou abrir as opções.';$('input').focus();$('input').select();}
+});
+$('stop-clock').addEventListener('click',()=>{sprint=false;$('sprint').checked=false;parar();$('notice').textContent='A ronda continua ao teu ritmo.';$('input').focus();});
+$('help').addEventListener('click',abrirOpcoes);
+$('pass').addEventListener('click',()=>terminar('miss'));
+$('next').addEventListener('click',avancar);$('replay').addEventListener('click',iniciar);
+function menu(){parar();screen('menu');$('start').querySelector('button').focus();}
+$('other').addEventListener('click',menu);$('exit').addEventListener('click',menu);
+})();
+</script>
+</body></html>

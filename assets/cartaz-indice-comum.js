@@ -5,27 +5,76 @@
   if (!main) return;
   const resources = main.querySelector('.cz-recursos');
   if (!resources) return;
-  const moduleRoute = window.location.pathname.match(/\/(m[34])(?:\/(?:index\.html)?)?$/);
+  const moduleRoute = window.location.pathname.match(/\/(m[1-5])(?:\/(?:index\.html)?)?$/);
   const readings = {
+    m1: [
+      [1, [
+        ['quando-o-amor-vira-troca', 'Quando o amor vira troça'],
+        ['da-danca-a-espera', 'Da dança à espera']
+      ]],
+      [2, [
+        ['sem-rijamente', 'O que muda sem «rijamente»?'],
+        ['ouvir-nao-basta', 'Ouvir não basta']
+      ]]
+    ],
+    m2: [
+      [2, [
+        ['quem-ouve-ines', 'Quem ouve Inês?'],
+        ['o-que-nao-se-compra', 'O que não se compra']
+      ]]
+    ],
     m3: [
-      [2, './quem-merece-ser-cantado/', 'Quem merece ser cantado?']
+      [1, [['o-presente-muda-o-passado', 'O presente muda o passado?']]],
+      [2, [['quem-merece-ser-cantado', 'Quem merece ser cantado?']]]
     ],
     m4: [
-      [1, './vieira-ouvir-o-argumento/', 'Quando é que o ouvinte entra no argumento?'],
-      [2, './garrett-o-silencio-de-manuel/', 'Como pode Maria ficar «órfã» com os pais vivos?']
+      [1, [['vieira-ouvir-o-argumento', 'Quando é que o ouvinte entra no argumento?']]],
+      [2, [['garrett-o-silencio-de-manuel', 'Como pode Maria ficar «órfã» com os pais vivos?']]]
+    ],
+    m5: [
+      [1, [
+        ['camilo-antes-do-primeiro-capitulo', 'Para que serve contar o fim antes do primeiro capítulo?'],
+        ['garrett-ceu-de-papel', 'Quanto vale um céu de papel?']
+      ]],
+      [2, [['eca-o-tempo-do-ramalhete', 'Porque passa uma década tão depressa em Os Maias?']]]
     ]
   };
+
   if (moduleRoute) {
-    for (const [unitNumber, href, title] of readings[moduleRoute[1]]) {
-      const header = main.querySelector('[data-unidade="' + unitNumber + '"] .grupo-topo');
-      if (!header) continue;
-      const paragraph = document.createElement('p');
-      paragraph.className = 'leitura-complementar';
+    for (const [unitNumber, entries] of readings[moduleRoute[1]]) {
+      const unitHeader = main.querySelector('[data-unidade="' + unitNumber + '"] .grupo-topo');
+      if (!unitHeader) continue;
+      const nav = document.createElement('nav');
+      nav.className = 'leitura-complementar';
+      const label = entries.length === 1 ? 'Leitura complementar' : 'Leituras complementares';
+      nav.setAttribute('aria-label', label + ' da unidade ' + unitNumber);
+      const caption = document.createElement('p');
+      caption.textContent = label;
+      const list = document.createElement('ul');
+      for (const [slug, title] of entries) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = './' + slug + '/';
+        link.textContent = title;
+        item.appendChild(link);
+        list.appendChild(item);
+      }
+      nav.append(caption, list);
+      unitHeader.appendChild(nav);
+    }
+  }
+
+  const moduleGames = moduleRoute && ['m1', 'm2', 'm3'].includes(moduleRoute[1]);
+  const resourceNav = resources.querySelector('nav.ligas');
+  if (moduleGames && resourceNav) {
+    for (const [path, label] of [
+      ['apagao', 'APAGÃO · Rever conceitos'],
+      ['sala-de-corte', 'Sala de Corte · Experimentar no texto']
+    ]) {
       const link = document.createElement('a');
-      link.href = href;
-      link.textContent = title;
-      paragraph.append('Leitura complementar · ', link);
-      header.appendChild(paragraph);
+      link.href = '../apoios/' + path + '/';
+      link.textContent = label;
+      resourceNav.appendChild(link);
     }
   }
 
