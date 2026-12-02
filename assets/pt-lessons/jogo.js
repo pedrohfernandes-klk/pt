@@ -35,7 +35,12 @@ var cadernosPorLicao = {
   "licao-m5-f08": [["garrett-ceu-de-papel", "Quanto vale um céu de papel?"]],
   "licao-m5-f10": [["eca-o-tempo-do-ramalhete", "Porque passa uma década tão depressa em Os Maias?"]],
   "licao-m5-f11": [["eca-espacos-sociais", "Quem vai às corridas para ver cavalos?"]],
-  "licao-m5-f13": [["eca-indicios-e-revelacao", "Quando é que um indício se torna uma certeza?"]]
+  "licao-m5-f13": [["eca-indicios-e-revelacao", "Quando é que um indício se torna uma certeza?"]],
+  "licao-m6-f01": [["antero-a-porta-do-palacio", "Quem responde ao cavaleiro?"]],
+  "licao-m6-f15": [["cesario-atraves-da-janela", "O que se ouve do outro lado da rua?"]],
+  "licao-m7-f13": [["pessoa-o-som-da-foice", "Quem ouve a tristeza na cantiga?"]],
+  "licao-m7-f04": [["caeiro-o-que-muda", "Mudam as flores quando muda a luz?"]],
+  "licao-m7-f08": [["mensagem-a-espada-e-a-bencao", "Porque pede o poema uma espada e uma bênção?"]]
 };
 
 function montarCadernos(cfg) {
