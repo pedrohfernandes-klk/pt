@@ -5,6 +5,30 @@
   if (!main) return;
   const resources = main.querySelector('.cz-recursos');
   if (!resources) return;
+  const moduleRoute = window.location.pathname.match(/\/(m[34])(?:\/(?:index\.html)?)?$/);
+  const readings = {
+    m3: [
+      [2, './quem-merece-ser-cantado/', 'Quem merece ser cantado?']
+    ],
+    m4: [
+      [1, './vieira-ouvir-o-argumento/', 'Quando é que o ouvinte entra no argumento?'],
+      [2, './garrett-o-silencio-de-manuel/', 'Como pode Maria ficar «órfã» com os pais vivos?']
+    ]
+  };
+  if (moduleRoute) {
+    for (const [unitNumber, href, title] of readings[moduleRoute[1]]) {
+      const header = main.querySelector('[data-unidade="' + unitNumber + '"] .grupo-topo');
+      if (!header) continue;
+      const paragraph = document.createElement('p');
+      paragraph.className = 'leitura-complementar';
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = title;
+      paragraph.append('Leitura complementar · ', link);
+      header.appendChild(paragraph);
+    }
+  }
+
   document.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape' || !resources.open || !resources.contains(document.activeElement)) return;
     resources.open = false;

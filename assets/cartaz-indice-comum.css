@@ -286,3 +286,17 @@ body.pt-module-layout main.cz-index[data-cz-indice] .passos>li{break-inside:avoi
 body.pt-module-layout main.cz-index[data-cz-indice]>figure.doc{break-inside:avoid;}
 body.pt-module-layout main.cz-index[data-cz-indice] .cabm>.agua{color:#000;}
 }
+
+body.pt-module-layout main.cz-index[data-cz-indice] .leitura-complementar {
+  margin: .75rem 0 0;
+  font: 400 1rem/1.5 Georgia, serif;
+}
+body.pt-module-layout main.cz-index[data-cz-indice] .leitura-complementar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  max-width: 100%;
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
