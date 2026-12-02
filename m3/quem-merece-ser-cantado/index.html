@@ -1,59 +1,7 @@
 <!doctype html>
 <html lang="pt-PT" data-appearance-site="pt" data-appearance-family="cards">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quem merece ser cantado? · Os Lusíadas · Português M3</title>
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:auto}
-body{margin:0; color:var(--tinta,#191919); background:var(--papel,#fff); font:1.04rem/1.53 Arial,Helvetica,sans-serif}
-.folha{max-width:45rem; margin:auto; padding:0 clamp(16px,4vw,36px) 3rem}
-.topo{border-top:5px solid currentColor; padding:.75rem 0 1.5rem}
-.migalhas,.atalhos{display:flex; flex-wrap:wrap; gap:.1rem 1.1rem}
-.migalhas a,.atalhos a,footer a,summary,button{display:inline-flex; align-items:center; min-height:44px}
-.migalhas{font-weight:bold; font-size:.88rem}
-.rot{font:700 .77rem/1.4 Arial,sans-serif; letter-spacing:.11em; text-transform:uppercase; margin:1.2rem 0 .4rem; color:var(--suave,#474747)}
-h1,h2{font-family:var(--cartaz,"Arial Black",Arial,sans-serif); line-height:1.04; letter-spacing:-.03em}
-h1{font-size:clamp(2.95rem,9vw,4.7rem); margin:.3rem 0 .7rem; max-width:12em}
-h2{font-size:clamp(1.7rem,5vw,2.4rem); margin:.45rem 0 .8rem}
-h3{font-size:1.16rem; line-height:1.25}
-.abertura{font:1.35rem/1.38 Georgia,serif}
-.passo,footer{border-top:1px solid currentColor; padding:1rem 0 1.35rem; scroll-margin:.5rem}
-a{color:inherit; text-underline-offset:.2em}
-.versos{font:clamp(1rem,3.8vw,1.3rem)/1.52 Georgia,serif; border-left:3px solid var(--tinta,#171717); padding-left:clamp(.65rem,3vw,1.2rem); margin:1rem 0}
-.versos span{display:block; padding-left:1em; text-indent:-1em}
-.treino{margin:1rem 0 0}
-.treino fieldset{margin:0 0 .65rem; padding:0; border:0}
-.treino legend{font-weight:700; line-height:1.4; margin-bottom:.6rem}
-.treino label{display:flex; align-items:baseline; gap:.65rem; min-height:44px; background:var(--fundo,#f3f2ee); padding:.55rem .7rem; margin:.35rem 0; cursor:pointer}
-.treino input{accent-color:var(--tinta,#151515); flex-shrink:0}
-.treino button{color:var(--papel,#fff); background:var(--tinta,#171717); border:0; padding:.6rem 1rem; font:700 1rem Arial; cursor:pointer}
-.resposta:not(:empty){margin-top:.55rem}
-.resposta.ativa{border-left:4px solid currentColor; padding:.5rem .85rem}
-.resultado{font-weight:bold; margin-right:.3rem}
-details{margin:.45rem 0}
-summary{display:list-item; padding:.6rem 0; cursor:pointer; font-weight:700}
-details p{margin:.15rem 0 .85rem}
-.atalhos{font-size:.92rem}
-footer{font-size:.91rem}
-footer p{margin:.4rem 0}
-.folha :focus-visible{outline:3px solid currentColor; outline-offset:3px}
-[hidden]{display:none!important}
-.duas{padding-left:1.2rem}
-.duas li{margin:.4rem 0}
-@media(prefers-color-scheme:dark){html:not([data-theme]) body{--tinta:#ecebe5; --papel:#141413; --fundo:#292927; --suave:#c6c6bf}
-}
-@media print{body{color:black; background:white; font-size:10.5pt}
-.folha{max-width:none; padding:0}
-.atalhos,.migalhas,.treino button,.resposta,footer nav{display:none!important}
-h1{font-size:26pt}
-h2{font-size:18pt}
-.passo{break-inside:avoid}
-summary{min-height:0}
-.treino label{min-height:0; padding:.15rem 0}
-.versos{font-size:11pt}
-.topo{padding:.3rem 0}
-.rot{margin:.4rem 0}
-}
-</style>
+<link rel="stylesheet" href="../../assets/leituras-complementares.css">
 <link rel="stylesheet" href="../../assets/appearance.css?v=20261025-universal-1">
 <script src="../../assets/appearance.js?v=20261025-universal-1">
 </script>
@@ -202,21 +150,7 @@ summary{min-height:0}
 </details>
 </footer>
 </main>
-<script>document.querySelectorAll('.treino').forEach(form => {
- const result = form.querySelector('.resultado');
- const box = form.querySelector('.resposta');
- const replies = [...box.querySelectorAll('[data-reply]')];
- function clear() {result.textContent = ''; box.classList.remove('ativa'); replies.forEach(node => node.hidden = true);}
- form.addEventListener('change', clear);
- form.addEventListener('submit', event => {
-   event.preventDefault();
-   const chosen = form.querySelector('input:checked');
-   clear(); box.classList.add('ativa');
-   if (!chosen) {result.textContent = 'Escolhe uma leitura para a confrontares com o texto.'; form.querySelector('input').focus(); return;}
-   const correct = chosen.value === form.dataset.answer;
-   result.textContent = correct ? 'Leitura confirmada.' : 'Relê os versos.';
-   replies.find(node => node.dataset.reply === chosen.value).hidden = false;
- });
-});</script>
+<script src="../../assets/leituras-complementares.js"></script>
 </body>
 </html>
+
