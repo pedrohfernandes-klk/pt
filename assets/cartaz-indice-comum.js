@@ -100,16 +100,16 @@
 
   const examPractice = {
     m1: {
-      prompt: 'Podes comparar duas vozes que esperam por alguém ou explicar como Fernão Lopes põe uma multidão em movimento. Escolhe um pormenor do texto para sustentar a tua resposta.',
-      sessions: [['s01', 'Comparar duas cantigas'], ['s02', 'Ler a multidão em Fernão Lopes']]
+      prompt: 'Que papel tem o mar para a voz de cada cantiga? Como passa uma multidão a agir como uma personagem? Escolhe uma pergunta e procura dois pormenores que te ajudem a responder.',
+      sessions: [['s01', 'Comparar o mar em Martim Codax e Mendinho'], ['s02', 'Acompanhar a multidão em Fernão Lopes']]
     },
     m2: {
-      prompt: 'Escolhe uma fala de Inês e experimenta explicar o que ela deseja, o que decide e como Gil Vicente faz rir com essa diferença.',
-      sessions: [['s03', 'Interpretar uma escolha de Inês Pereira']]
+      prompt: 'O que aprendeu Inês entre o primeiro e o segundo casamento? Confronta uma fala com uma decisão da personagem e explica o que o público percebe nessa diferença.',
+      sessions: [['s03', 'Interpretar as duas escolhas de Inês Pereira']]
     },
     m3: {
-      prompt: 'Experimenta mostrar como uma escolha de palavras muda o que sentimos num poema ou como uma intervenção do Poeta altera a leitura dos feitos narrados.',
-      sessions: [['s04', 'Ler um poema de Camões'], ['s05', 'Interpretar uma reflexão em Os Lusíadas']],
+      prompt: 'Na lírica, observa como duas formas poéticas tratam um tema próximo. Na epopeia, procura o ponto em que o Poeta interrompe a viagem para pensar no que ela revela.',
+      sessions: [['s04', 'Comparar um soneto e uma redondilha de Camões'], ['s05', 'Interpretar uma reflexão em Os Lusíadas']],
       year: ['10.º', '../exame/resposta-restrita/', 'Escrever e rever uma resposta restrita']
     },
     m4: {
@@ -117,8 +117,8 @@
       sessions: [['s06', 'Seguir o argumento de Vieira'], ['s07', 'Ler o reconhecimento em Frei Luís de Sousa']]
     },
     m5: {
-      prompt: 'Podes acompanhar uma personagem perante uma regra social ou escolher um pormenor de Eça que deixe perceber um juízo do narrador.',
-      sessions: [['s08', 'Ler uma escolha na prosa romântica'], ['s09', 'Encontrar a crítica num pormenor de Eça']]
+      prompt: 'Em Camilo, pergunta que liberdade tem uma personagem para decidir. Em Eça, escolhe dois pormenores de uma cena e mostra que ideia de Lisboa ou dos seus habitantes te ajudam a construir.',
+      sessions: [['s08', 'Explicar uma escolha em Amor de Perdição'], ['s09', 'Ler a crítica social em dois pormenores de Os Maias']]
     },
     m6: {
       prompt: 'Experimenta seguir um pensamento de Antero de estrofe em estrofe ou o olhar de Cesário de rua em rua. Localiza a passagem em que alguma coisa muda.',
@@ -126,8 +126,14 @@
       year: ['11.º', '../exame/#s23', 'Organizar uma exposição escrita']
     },
     m7: {
-      prompt: 'Podes retomar a relação entre sentir e escrever no ortónimo, o desencontro de Campos ou a transformação de uma figura histórica em símbolo na Mensagem.',
-      sessions: [['s12', 'Distinguir experiência e poema no ortónimo'], ['s15', 'Explicar uma tensão em Álvaro de Campos'], ['s16', 'Interpretar um símbolo em Mensagem']]
+      prompt: 'Escolhe um poema e mostra como um verso sustenta a tua leitura.',
+      sessions: [
+        ['s12', 'Distinguir experiência e poema no ortónimo'],
+        ['s13', 'Comparar os dois rios de Alberto Caeiro'],
+        ['s14', 'Ler nas rosas de Ricardo Reis uma atitude perante o tempo'],
+        ['s15', 'Explicar uma tensão em Álvaro de Campos'],
+        ['s16', 'Interpretar um símbolo em Mensagem']
+      ]
     },
     m8: {
       prompt: 'Podes aproximar dois poemas através de uma imagem ou justificar o que inferiste numa passagem de «George». Que palavras permitem defender a tua leitura?',
