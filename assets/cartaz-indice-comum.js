@@ -41,6 +41,15 @@
         ['eca-espacos-sociais', 'Quem vai às corridas para ver cavalos?'],
         ['eca-indicios-e-revelacao', 'Quando é que um indício se torna uma certeza?']
       ]]
+    ],
+    m6: [
+      [1, [['antero-a-porta-do-palacio', 'Quem responde ao cavaleiro?']]],
+      [2, [['cesario-atraves-da-janela', 'O que se ouve do outro lado da rua?']]]
+    ],
+    m7: [
+      [1, [['pessoa-o-som-da-foice', 'Quem ouve a tristeza na cantiga?']]],
+      [2, [['caeiro-o-que-muda', 'Mudam as flores quando muda a luz?']]],
+      [3, [['mensagem-a-espada-e-a-bencao', 'Porque pede o poema uma espada e uma bênção?']]]
     ]
   };
 
@@ -130,9 +139,8 @@
       year: ['12.º', '../exame/provas/', 'Resolver uma prova em cartões']
     }
   };
-  const units = main.querySelectorAll(':scope > [data-unidade]');
-  const lastUnit = units[units.length - 1];
-  if (moduleRoute && lastUnit) {
+  const moduleFigure = main.querySelector(':scope > figure.doc');
+  if (moduleRoute && moduleFigure) {
     const practice = examPractice[moduleRoute[1]];
     const area = document.createElement('aside');
     area.className = 'exame-modulo';
@@ -162,7 +170,7 @@
       yearEnd.append('No fim do ' + year + ' ano · ', link);
       area.appendChild(yearEnd);
     }
-    lastUnit.after(area);
+    moduleFigure.after(area);
   }
 
   document.addEventListener('keydown', function (event) {

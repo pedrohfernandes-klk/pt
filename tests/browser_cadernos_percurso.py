@@ -26,10 +26,28 @@ class Pages(SimpleHTTPRequestHandler):
         pass
 
 
+def verificar_quadro(page):
+    sintese = page.locator("details[data-sintese] li")
+    total = sintese.count()
+    assert total == 3, page.url
+    abrir = page.get_by_role("button", name="Quadro-síntese")
+    abrir.click()
+    quadro = page.get_by_role("dialog")
+    ideias = quadro.locator("li:visible")
+    assert ideias.all_text_contents() == sintese.all_text_contents(), page.url
+    quadro.get_by_role("button", name="Tapar as ideias").click()
+    assert ideias.count() == 0, page.url
+    for numero in range(1, total + 1):
+        quadro.get_by_role("button", name=f"Revelar ideia {numero} de {total}").click()
+        assert ideias.count() == numero, page.url
+    page.keyboard.press("Escape")
+    assert not quadro.is_visible() and abrir.evaluate("b => document.activeElement === b")
+
+
 def verificar(page, origin):
     leituras = set()
     ligacoes = set()
-    for modulo in range(1, 6):
+    for modulo in range(1, 8):
         page.goto(f"{origin}/pt/m{modulo}/")
         destinos = page.locator("nav.leitura-complementar a").evaluate_all(
             "(links) => links.map(a => a.href)"
@@ -39,6 +57,8 @@ def verificar(page, origin):
             assert caderno not in leituras, f"Caderno repetido no índice: {caderno}"
             leituras.add(caderno)
             page.goto(caderno)
+            if page.locator("main.folha").count():
+                verificar_quadro(page)
             licoes = page.locator('header a[href*="licao-"]').evaluate_all(
                 "(links) => [...new Set(links.map(a => a.href))]"
             )
