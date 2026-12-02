@@ -131,6 +131,9 @@ def undo(text, numero):
 
 
 def undo_for_path(rel, text):
+    if str(rel) in ('m8/opiniao-ramos/index.html', 'm9/passarola-ramos/index.html'):
+        from ramos_historicos import reverter_ramos
+        return reverter_ramos(str(rel), text)
     match = re.fullmatch(r'm([1-9])/index\.html', str(rel))
     if match:
         return undo(text, int(match[1]))
