@@ -68,7 +68,8 @@ def labels(text, number, reverse=False):
     pairs = [
         (f'{year_link}{year}.º{separator}ano</a>', f'{year_link}{year + 9}.º ano</a>'),
         (f'<span>{old_note}</span>',
-         '<span>Cada unidade termina com uma tarefa. As propostas de aprofundamento e o treino de exame são opcionais.</span>'),
+         '<span>' + old_note.removeprefix('As lições mantêm a ordem. ') +
+         ' As propostas de aprofundamento e o treino de exame são opcionais.</span>'),
         ('cartaz-indice-comum.css?v=20261107', 'cartaz-indice-comum.css?v=20261202'),
         ('cartaz-indice-comum.js?v=20261106', 'cartaz-indice-comum.js?v=20261202'),
         ('<title>Percurso do módulo ', '<title>Caderno do módulo '),
