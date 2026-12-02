@@ -18,6 +18,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from auditoria_20261028 import undo_cartaz_148_0611
+from caderno_modulo import undo_for_path
 # 07/11/2026: por cima desta camada ficam os acertos da decisão 173 (camada indices_acertos_20261107).
 from auditoria_20261028 import undo_acertos_0711
 # 07/11/2026: por cima de tudo ficam os créditos atrás de um «i» do pedido pt-1 (camada creditos_i_pt1_20261107).
@@ -256,7 +257,7 @@ class Camada148(unittest.TestCase):
 
     def test_o_mesmo_desenho_nos_nove(self):
         for n, rel in enumerate(NOVE, 1):
-            s = ler(rel)
+            s = undo_for_path(rel, ler(rel))
             with self.subTest(indice=rel):
                 main = s[s.index('<main'):s.index('</main>')]
                 self.assertEqual(s.count('<main data-cartaz="2" class="cz-index" data-cz-indice="20261106">'), 1)

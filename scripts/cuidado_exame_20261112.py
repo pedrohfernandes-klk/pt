@@ -81,6 +81,7 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from caderno_modulo import undo_for_path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -753,7 +754,7 @@ for _x in ACHADOS_B:
 def ler(rel):
     # 15/11/2026: por cima desta camada fica a fila final (fila_final_20261115), que muda assets/exame/app.js e assets/exame/sessoes.json
     # (as sessões do Exame que esta camada também muda): desfaz-se primeiro, com contagem estrita, quando o ficheiro a traz.
-    texto = (ROOT / rel).read_bytes().decode('utf-8')
+    texto = undo_for_path(rel, (ROOT / rel).read_bytes().decode('utf-8'))
     # 15/11/2026: e, por cima da fila final, a revisão geral (revisao_geral_20261115), que muda assets/exame/sessoes.json (a sessão 27) e
     # as provas em cartões (a secção, as lições dos Grupos I e II e os seus dados, seccao.json incluído): desfaz-se antes de todas, com
     # contagem estrita, quando o ficheiro a traz.

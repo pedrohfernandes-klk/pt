@@ -60,6 +60,7 @@ import json
 ROOT = Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT / 'scripts'))
+from caderno_modulo import undo_for_path
 # 28/10/2026: o mais recente primeiro (o segundo lote foi aplicado por cima do #128).
 MANIFESTS = (
     ROOT / 'tests/fixtures/auditoria-m4-m7-edits-20261028.json',
@@ -410,7 +411,9 @@ def undo_revisao_geral_1115(path, text):
     # Pela mesma regra das outras camadas: esta camada está no topo, por isso o ficheiro da árvore é exatamente a página como ela a deixou
     # (o hash «after» do manifesto, que scripts/verificar_camadas.py e tests/test_revisao_geral_20261115.py conferem). Só esse texto se
     # desfaz, com contagem estrita; quem já a desfez (ou entrega um texto histórico) recebe o texto como o deu.
-    entrada = _REVISAO_GERAL_1115.get(_relative(path))
+    rel = _relative(path)
+    text = undo_for_path(rel, text)
+    entrada = _REVISAO_GERAL_1115.get(rel)
     if not entrada or hashlib.sha256(text.replace('\r\n', '\n').encode('utf-8')).hexdigest() != entrada['after_sha256_lf']:
         return text
     for edit in reversed(entrada['edits']):

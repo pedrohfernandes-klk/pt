@@ -37,6 +37,7 @@ No M4 (que já tinha o piloto):
 import json
 import re
 from pathlib import Path
+from caderno_modulo import undo_for_path
 
 ROOT = Path(__file__).resolve().parents[1]
 CAMADA = ROOT / 'scripts/cartaz_indices_148_20261106.json'
@@ -105,7 +106,7 @@ COMENTARIO_PILOTO = next(t['novo'] for t in PILOTO if t['local'] == 'M4 retirar 
 
 def base(rel):
     """O texto da página sem esta camada (desfeita pelo manifesto, da última troca para a primeira)."""
-    texto = (ROOT / rel).read_bytes().decode('utf-8')
+    texto = undo_for_path(rel, (ROOT / rel).read_bytes().decode('utf-8'))
     # 12/11/2026: antes de tudo, as tarefas do M3 mais fáceis de fazer (camada tarefas_faceis_m3_20261112, a mais recente, que muda
     # o índice do M3), com contagem estrita.
     # 13/11/2026: antes dessa, as tarefas do M1 mais fáceis de fazer (camada tarefas_faceis_m1_20261113, a mais recente, que muda o

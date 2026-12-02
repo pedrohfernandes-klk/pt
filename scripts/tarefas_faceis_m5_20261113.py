@@ -96,6 +96,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from caderno_modulo import undo_for_path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -218,6 +219,7 @@ def ler(rel):
     # os dados das grelhas: desfaz-se primeiro, com contagem estrita, quando o ficheiro a traz (a «árvore» desta camada é o
     # ficheiro como ela o deixou).
     texto = (ROOT / rel).read_bytes().decode('utf-8')
+    texto = undo_for_path(rel, texto)
     # 15/11/2026: e, antes de todas, a revisão geral (revisao_geral_20261115), que muda a tarefa M5-U2 e os seus dados (sai o facto de
     # 2025 do dossiê do tema B, cuja única fonte era o vídeo que sai da M5-F15): desfaz-se primeiro, com contagem estrita.
     revisao = ROOT / 'tests/fixtures/revisao-geral-edits-20261115.json'

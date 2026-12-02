@@ -36,6 +36,7 @@ finais, como no pt-2 e no lente-1), a primeira letra que fica a abrir uma frase 
 import json
 import re
 from pathlib import Path
+from caderno_modulo import undo_for_path
 
 ROOT = Path(__file__).resolve().parents[1]
 CAMADA = ROOT / 'scripts/creditos_i_pt1_20261107.json'
@@ -56,7 +57,7 @@ INDICES = tuple(f'm{n}/index.html' for n in range(1, 10))
 
 def base(rel):
     """O texto da página sem esta camada (desfeita pelo manifesto, da última troca para a primeira)."""
-    texto = (ROOT / rel).read_bytes().decode('utf-8')
+    texto = undo_for_path(rel, (ROOT / rel).read_bytes().decode('utf-8'))
     # 15/11/2026: antes de tudo, a revisão geral (camada revisao_geral_20261115, a mais recente), que muda no Atlas as versões do
     # atlas-editorial.js e do atlas-explorar.js, com contagem estrita.
     revisao = ROOT / 'tests/fixtures/revisao-geral-edits-20261115.json'

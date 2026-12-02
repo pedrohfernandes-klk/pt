@@ -77,7 +77,7 @@ for(const n of MODULOS)for(const width of [320,390,640,700,720,768,1024,1279,128
  await button.focus();const theme=await p.locator('html').getAttribute('data-theme');await p.keyboard.press('Enter');assert.notEqual(await p.locator('html').getAttribute('data-theme'),theme);assert(await button.evaluate(e=>document.activeElement===e));row.targets=await p.locator('summary.teacher-access,.epi-appearance-toggle').evaluateAll(es=>es.map(e=>({w:e.getBoundingClientRect().width,h:e.getBoundingClientRect().height})));if(mode!=='projection')assert.equal(row.targets.length,2);assert(row.targets.every(t=>t.w>=48&&t.h>=48));
  // 06/11/2026: o Escape fecha os recursos quando o foco está dentro deles (o modo noturno já não está lá dentro).
  await res.locator('nav.ligas a').first().focus();await p.keyboard.press('Escape');assert(await res.evaluate(e=>!e.open&&document.activeElement===e.querySelector('summary')));
- await p.locator('.unit-index a').nth(1).click();// 03/11/2026: aguardar a tarefa carregada antes de pedir o histórico ao Chromium.
+ await p.locator('.unit-index a[href="#unidade-pedagogica-2"]').click();// 03/11/2026: aguardar a tarefa carregada antes de pedir o histórico ao Chromium.
  // 06/11/2026: a tarefa da unidade 2 de cada módulo (o endereço lê-se na própria linha do percurso).
  const tarefa=new URL(await p.locator('#tarefa-unidade-2 a').getAttribute('href'),p.url()).pathname;
  // 06/11/2026: decisão 148, contagens exatas por módulo na impressão (contadas no main 8dbcb419: filhos diretos .passos>li e

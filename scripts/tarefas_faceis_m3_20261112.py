@@ -88,6 +88,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from caderno_modulo import undo_for_path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -187,6 +188,7 @@ def ler(rel):
     # 13/11/2026: e por cima da do M1 fica a das tarefas do M5 (tarefas_faceis_m5_20261113), que muda os dados das grelhas e, nos dois
     # acertos do M3, os dados e o enunciado da m3-u2: desfaz-se antes da do M1, com contagem estrita.
     texto = (ROOT / rel).read_bytes().decode('utf-8')
+    texto = undo_for_path(rel, texto)
     # 15/11/2026: e, antes de todas, a fila final (fila_final_20261115), que muda o portefólio do M4 e do M8, o guia da tarefa do M2 e
     # outras páginas que estas camadas também mudam: desfaz-se primeiro, com contagem estrita.
     fila_final = ROOT / 'tests/fixtures/fila-final-edits-20261115.json'

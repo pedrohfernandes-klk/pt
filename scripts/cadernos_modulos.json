@@ -1,0 +1,353 @@
+{
+  "m1": {
+    "titulo": "Literatura medieval",
+    "unidades": [
+      [
+        {
+          "tipo": "leitura",
+          "rota": "quando-o-amor-vira-troca",
+          "titulo": "Que verso transforma um lamento de amor em troça?"
+        },
+        {
+          "tipo": "leitura",
+          "rota": "da-danca-a-espera",
+          "titulo": "Como se ouve a diferença entre dançar já e esperar pelo amado?"
+        }
+      ],
+      [
+        {
+          "tipo": "leitura",
+          "rota": "sem-rijamente",
+          "titulo": "O que muda sem «rijamente»?"
+        },
+        {
+          "tipo": "leitura",
+          "rota": "ouvir-nao-basta",
+          "titulo": "Porque pede a multidão para ver o Mestre à janela?"
+        }
+      ]
+    ],
+    "exame": {
+      "prompt": "Que papel tem o mar para a voz de cada cantiga? Como passa uma multidão a agir como uma personagem? Escolhe uma pergunta e procura dois pormenores que te ajudem a responder.",
+      "sessions": [
+        [
+          "s01",
+          "Comparar o mar em Martim Codax e Mendinho"
+        ],
+        [
+          "s02",
+          "Acompanhar a multidão em Fernão Lopes"
+        ]
+      ]
+    }
+  },
+  "m2": {
+    "titulo": "Teatro vicentino",
+    "unidades": [
+      [
+        {
+          "tipo": "apoio",
+          "rota": "ines-escolhe",
+          "titulo": "E se Inês escolhesse Pêro primeiro?"
+        }
+      ],
+      [
+        {
+          "tipo": "leitura",
+          "rota": "quem-ouve-ines",
+          "titulo": "Quem ouve Inês?"
+        },
+        {
+          "tipo": "leitura",
+          "rota": "o-que-nao-se-compra",
+          "titulo": "Que vê Roma no espelho quando tenta comprar a paz?"
+        }
+      ]
+    ],
+    "exame": {
+      "prompt": "O que aprendeu Inês entre o primeiro e o segundo casamento? Confronta uma fala com uma decisão da personagem e explica o que o público percebe nessa diferença.",
+      "sessions": [
+        [
+          "s03",
+          "Interpretar as duas escolhas de Inês Pereira"
+        ]
+      ]
+    }
+  },
+  "m3": {
+    "titulo": "Lírica e épica camonianas",
+    "unidades": [
+      [
+        {
+          "tipo": "leitura",
+          "rota": "o-presente-muda-o-passado",
+          "titulo": "O presente muda o passado?"
+        }
+      ],
+      [
+        {
+          "tipo": "leitura",
+          "rota": "quem-merece-ser-cantado",
+          "titulo": "Quem merece ser cantado?"
+        }
+      ]
+    ],
+    "exame": {
+      "prompt": "Na lírica, observa como duas formas poéticas tratam um tema próximo. Na epopeia, procura o ponto em que o Poeta interrompe a viagem para pensar no que ela revela.",
+      "sessions": [
+        [
+          "s04",
+          "Comparar um soneto e uma redondilha de Camões"
+        ],
+        [
+          "s05",
+          "Interpretar uma reflexão em Os Lusíadas"
+        ]
+      ],
+      "year": [
+        "10.º",
+        "../exame/resposta-restrita/",
+        "Escrever e rever uma resposta restrita"
+      ]
+    }
+  },
+  "m4": {
+    "titulo": "Literatura barroca e romântica",
+    "unidades": [
+      [
+        {
+          "tipo": "leitura",
+          "rota": "vieira-ouvir-o-argumento",
+          "titulo": "Quando é que o ouvinte entra no argumento?"
+        }
+      ],
+      [
+        {
+          "tipo": "leitura",
+          "rota": "garrett-o-silencio-de-manuel",
+          "titulo": "Como pode Maria ficar «órfã» com os pais vivos?"
+        }
+      ],
+      [
+        {
+          "tipo": "apoio",
+          "rota": "painel-m4-f14",
+          "titulo": "Como responder a uma objeção no abrigo?"
+        }
+      ]
+    ],
+    "exame": {
+      "prompt": "Podes seguir o raciocínio do sermão ou descobrir quem sabe o quê em cena. Em cada caso, explica o efeito de uma passagem curta em quem a ouve.",
+      "sessions": [
+        [
+          "s06",
+          "Seguir o argumento de Vieira"
+        ],
+        [
+          "s07",
+          "Ler o reconhecimento em Frei Luís de Sousa"
+        ]
+      ]
+    }
+  },
+  "m5": {
+    "titulo": "Narrativa do século XIX",
+    "unidades": [
+      [
+        {
+          "tipo": "leitura",
+          "rota": "camilo-antes-do-primeiro-capitulo",
+          "titulo": "Para que serve contar o fim antes do primeiro capítulo?"
+        },
+        {
+          "tipo": "leitura",
+          "rota": "garrett-ceu-de-papel",
+          "titulo": "Quanto vale um céu de papel?"
+        }
+      ],
+      [
+        {
+          "tipo": "leitura",
+          "rota": "eca-o-tempo-do-ramalhete",
+          "titulo": "Porque passa uma década tão depressa em Os Maias?"
+        },
+        {
+          "tipo": "leitura",
+          "rota": "eca-espacos-sociais",
+          "titulo": "Quem vai às corridas para ver cavalos?"
+        },
+        {
+          "tipo": "leitura",
+          "rota": "eca-indicios-e-revelacao",
+          "titulo": "Quando é que um indício se torna uma certeza?"
+        }
+      ]
+    ],
+    "exame": {
+      "prompt": "Em Camilo, pergunta que liberdade tem uma personagem para decidir. Em Eça, escolhe dois pormenores de uma cena e mostra que ideia de Lisboa ou dos seus habitantes te ajudam a construir.",
+      "sessions": [
+        [
+          "s08",
+          "Explicar uma escolha em Amor de Perdição"
+        ],
+        [
+          "s09",
+          "Ler a crítica social em dois pormenores de Os Maias"
+        ]
+      ]
+    }
+  },
+  "m6": {
+    "titulo": "Poesia Realista",
+    "unidades": [
+      [
+        {
+          "tipo": "leitura",
+          "rota": "antero-a-porta-do-palacio",
+          "titulo": "Quem responde ao cavaleiro?"
+        }
+      ],
+      [
+        {
+          "tipo": "leitura",
+          "rota": "cesario-atraves-da-janela",
+          "titulo": "O que se ouve do outro lado da rua?"
+        }
+      ]
+    ],
+    "exame": {
+      "prompt": "Experimenta seguir um pensamento de Antero de estrofe em estrofe ou o olhar de Cesário de rua em rua. Localiza a passagem em que alguma coisa muda.",
+      "sessions": [
+        [
+          "s10",
+          "Seguir o pensamento de Antero"
+        ],
+        [
+          "s11",
+          "Percorrer a cidade de Cesário"
+        ]
+      ],
+      "year": [
+        "11.º",
+        "../exame/#s23",
+        "Organizar uma exposição escrita"
+      ]
+    }
+  },
+  "m7": {
+    "titulo": "Lírica pessoana",
+    "unidades": [
+      [
+        {
+          "tipo": "leitura",
+          "rota": "pessoa-o-som-da-foice",
+          "titulo": "Quem ouve a tristeza na cantiga?"
+        }
+      ],
+      [
+        {
+          "tipo": "leitura",
+          "rota": "caeiro-o-que-muda",
+          "titulo": "Mudam as flores quando muda a luz?"
+        }
+      ],
+      [
+        {
+          "tipo": "leitura",
+          "rota": "mensagem-a-espada-e-a-bencao",
+          "titulo": "Porque pede o poema uma espada e uma bênção?"
+        }
+      ]
+    ],
+    "exame": {
+      "prompt": "Escolhe um poema e mostra como um verso sustenta a tua leitura.",
+      "sessions": [
+        [
+          "s12",
+          "Distinguir experiência e poema no ortónimo"
+        ],
+        [
+          "s13",
+          "Comparar os dois rios de Alberto Caeiro"
+        ],
+        [
+          "s14",
+          "Ler nas rosas de Ricardo Reis uma atitude perante o tempo"
+        ],
+        [
+          "s15",
+          "Explicar uma tensão em Álvaro de Campos"
+        ],
+        [
+          "s16",
+          "Interpretar um símbolo em Mensagem"
+        ]
+      ]
+    }
+  },
+  "m8": {
+    "titulo": "Poesia e conto do século XX",
+    "unidades": [
+      [
+        {
+          "tipo": "apoio",
+          "rota": "lentes-poema",
+          "titulo": "Como muda a leitura de «Autopsicografia» com quatro lentes?"
+        }
+      ],
+      [
+        {
+          "tipo": "apoio",
+          "rota": "conto-perguntas",
+          "titulo": "O que sugere um envelope fechado?"
+        }
+      ]
+    ],
+    "exame": {
+      "prompt": "Podes aproximar dois poemas através de uma imagem ou justificar o que inferiste numa passagem de «George». Que palavras permitem defender a tua leitura?",
+      "sessions": [
+        [
+          "s17",
+          "Comparar dois poemas contemporâneos"
+        ],
+        [
+          "s18",
+          "Ler o que fica implícito em «George»"
+        ]
+      ]
+    }
+  },
+  "m9": {
+    "titulo": "Romance Saramaguiano",
+    "unidades": [
+      [
+        {
+          "tipo": "apoio",
+          "rota": "memorial-promessa",
+          "titulo": "Quem transforma a promessa do rei em pedra?"
+        }
+      ],
+      [
+        {
+          "tipo": "apoio",
+          "rota": "painel-m9-f05",
+          "titulo": "Quem carregou a pedra?"
+        }
+      ]
+    ],
+    "exame": {
+      "prompt": "Escolhe um acontecimento do romance. Experimenta separar aquilo que uma personagem faz do modo como a voz narrativa comenta essa ação.",
+      "sessions": [
+        [
+          "s19",
+          "Distinguir ação e comentário em Saramago"
+        ]
+      ],
+      "year": [
+        "12.º",
+        "../exame/provas/",
+        "Resolver uma prova em cartões"
+      ]
+    }
+  }
+}

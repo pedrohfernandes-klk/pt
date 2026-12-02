@@ -49,7 +49,7 @@ def verificar(page, origin):
     ligacoes = set()
     for modulo in range(1, 8):
         page.goto(f"{origin}/pt/m{modulo}/")
-        destinos = page.locator("nav.leitura-complementar a").evaluate_all(
+        destinos = page.locator("nav.leitura-complementar a[data-tipo=leitura]").evaluate_all(
             "(links) => links.map(a => a.href)"
         )
         assert destinos, f"M{modulo} sem cadernos no índice"
