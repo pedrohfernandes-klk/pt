@@ -146,3 +146,16 @@
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', ready, {once: true});
   else ready();
 }(window, document));
+
+/* Os três índices de ano partilham este carregamento inicial. */
+(function (doc, loc) {
+  'use strict';
+  if (doc.documentElement.getAttribute('data-appearance-site') !== 'pt' || !doc.currentScript) return;
+  var root = new URL('../', doc.currentScript.src);
+  var match = /^([123])\/(?:index\.html)?$/.exec(loc.pathname.slice(root.pathname.length));
+  if (!match || loc.pathname.indexOf(root.pathname) !== 0 || loc.origin !== root.origin) return;
+  var module = doc.createElement('script');
+  module.src = new URL('assets/ano-exame.js', root).href;
+  module.setAttribute('data-ano', match[1]);
+  doc.head.appendChild(module);
+}(document, window.location));

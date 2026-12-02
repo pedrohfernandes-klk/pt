@@ -40,7 +40,7 @@ body.pt-module-layout main.cz-index[data-cz-indice] .unit-index ol{display:grid;
 body.pt-module-layout main.cz-index[data-cz-indice] .unit-index a{border:0;border-top:2px solid var(--tinta);min-height:88px;padding:16px 0;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;background:none;color:var(--tinta);text-decoration:none;}
 body.pt-module-layout main.cz-index[data-cz-indice] .unit-index a span{font:700 1.25rem/1.3 Arial;}
 body.pt-module-layout main.cz-index[data-cz-indice] .unit-index a b{font:400 1.5625rem/1 "Cartaz Indice",var(--cz-font-poster);}
-body.pt-module-layout main.cz-index[data-cz-indice] .unit-index small{grid-column:2;font:400 0.8125rem/1.5 Arial;color:var(--suave);}
+body.pt-module-layout main.cz-index[data-cz-indice] .unit-index small{grid-column:2;overflow-wrap:anywhere;font:400 0.8125rem/1.5 Arial;color:var(--suave);}
 /* 06/11/2026: a frase que acompanha as unidades fica à vista nos nove (nenhum texto se perde). */
 body.pt-module-layout main.cz-index[data-cz-indice] .unit-index>span{display:block;max-width:60ch;margin:16px 0 0;font:400 0.8125rem/1.5 Arial;color:var(--suave);}
 /* 06/11/2026: as notas e o progresso que alguns módulos têm entre as unidades e o percurso, no mesmo desenho. */
