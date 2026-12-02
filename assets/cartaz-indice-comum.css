@@ -37,10 +37,10 @@ body.pt-module-layout main.cz-index[data-cz-indice] .unit-index>p{font:700 0.812
 /* 06/11/2026: revisão da decisão 148, grid-template-columns:none anula as colunas de 280 px de module-cartaz.css (sem isso,
    entre 640 e 876 px a terceira coluna de «Neste módulo» saía do ecrã nos módulos de três unidades). */
 body.pt-module-layout main.cz-index[data-cz-indice] .unit-index ol{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:24px;margin:0;padding:0;list-style:none;}
-body.pt-module-layout main.cz-index[data-cz-indice] .unit-index a{border:0;border-top:2px solid var(--tinta);min-height:88px;padding:16px 0;display:grid;grid-template-columns:24px 1fr;gap:8px;background:none;color:var(--tinta);text-decoration:none;}
+body.pt-module-layout main.cz-index[data-cz-indice] .unit-index a{border:0;border-top:2px solid var(--tinta);min-height:88px;padding:16px 0;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px;background:none;color:var(--tinta);text-decoration:none;}
 body.pt-module-layout main.cz-index[data-cz-indice] .unit-index a span{font:700 1.25rem/1.3 Arial;}
 body.pt-module-layout main.cz-index[data-cz-indice] .unit-index a b{font:400 1.5625rem/1 "Cartaz Indice",var(--cz-font-poster);}
-body.pt-module-layout main.cz-index[data-cz-indice] .unit-index small{grid-column:2;font:400 0.8125rem/1.5 Arial;color:var(--suave);}
+body.pt-module-layout main.cz-index[data-cz-indice] .unit-index small{grid-column:2;overflow-wrap:anywhere;font:400 0.8125rem/1.5 Arial;color:var(--suave);}
 /* 06/11/2026: a frase que acompanha as unidades fica à vista nos nove (nenhum texto se perde). */
 body.pt-module-layout main.cz-index[data-cz-indice] .unit-index>span{display:block;max-width:60ch;margin:16px 0 0;font:400 0.8125rem/1.5 Arial;color:var(--suave);}
 /* 06/11/2026: as notas e o progresso que alguns módulos têm entre as unidades e o percurso, no mesmo desenho. */
@@ -308,4 +308,45 @@ body.pt-module-layout main.cz-index[data-cz-indice] .leitura-complementar a {
   color: inherit;
   font-weight: 700;
   text-underline-offset: .2em;
+}
+
+body.pt-module-layout main.cz-index[data-cz-indice] .exame-modulo {
+  margin-block: 2.5rem 1.5rem;
+  padding-block: 1.25rem .5rem;
+  border-block-start: 2px solid var(--tinta);
+  color: var(--tinta);
+}
+body.pt-module-layout main.cz-index[data-cz-indice] .exame-modulo h2 {
+  margin: 0 0 .6rem;
+  font: 700 var(--cz-t25, 1.5625rem)/1.15 Arial, sans-serif;
+}
+body.pt-module-layout main.cz-index[data-cz-indice] .exame-modulo p {
+  max-width: 61ch;
+  margin: .35rem 0;
+  font: 400 1.06rem/1.5 Georgia, serif;
+}
+body.pt-module-layout main.cz-index[data-cz-indice] .exame-modulo ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin: .4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+body.pt-module-layout main.cz-index[data-cz-indice] .exame-modulo a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  max-width: 100%;
+  color: inherit;
+  font: 700 1rem/1.4 Arial, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+body.pt-module-layout main.cz-index[data-cz-indice] .exame-fim-ano {
+  border-block-start: 1px solid var(--cinza);
+  padding-block-start: .25rem;
+}
+@media print {
+  body.pt-module-layout main.cz-index[data-cz-indice] .exame-modulo { display: none; }
 }

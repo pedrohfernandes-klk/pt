@@ -58,9 +58,16 @@ h1, h2 {
   line-height: 1.04;
   text-wrap: balance;
 }
-h1 { max-width: 22ch; margin: .3rem 0 .7rem; font-size: clamp(2.65rem, 8vw, 4.7rem); }
-h2 { margin: .45rem 0 .8rem; font-size: clamp(1.8rem, 5vw, 2.5rem); }
-h3 { font-size: 1.16rem; line-height: 1.25; }
+h1 { max-width: 22ch; margin: .3rem 0 .7rem; font-size: var(--cz-t39, 2.4375rem); }
+h2 { margin: .45rem 0 .8rem; font-size: var(--cz-t31, 1.9375rem); }
+h3 { font-size: var(--cz-t20, 1.25rem); line-height: 1.25; }
+@media (min-width: 38rem) {
+  h1 { font-size: var(--cz-t49, 3.0625rem); }
+  h2 { font-size: var(--cz-t39, 2.4375rem); }
+}
+@media (min-width: 48rem) {
+  h1 { font-size: var(--cz-t61, 3.8125rem); }
+}
 .abertura { font: 1.35rem/1.38 var(--cz-font-text, Georgia, serif); }
 .passo, footer { border-top: 1px solid currentColor; padding: 1rem 0 1.35rem; scroll-margin: .75rem; }
 .versos {

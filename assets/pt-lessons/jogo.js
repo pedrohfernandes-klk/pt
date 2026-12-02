@@ -19,7 +19,54 @@ function fase(x){return x.escuro||/Para levar|Resultado/.test(x.rot||"")?"leva":
 function forma(f){return '<svg class="forma" viewBox="0 0 12 12" aria-hidden="true">'+(f==="le"?'<circle cx="6" cy="6" r="4.6"/>':f==="faz"?'<rect x="1.4" y="1.4" width="9.2" height="9.2"/>':'<path d="M6 1.2 10.9 10.6H1.1z"/>')+'</svg>'}
 // 16/10/2026 (decisão do docente: «feedback que ensina»): fe = a explicação da opção errada escolhida (lista alinhada com as opções, ou texto no verdadeiro ou falso); liga = destinos noutros blocos, no cartão a que dizem respeito
 function fb(x,j,ok){var f=it(x.f||"");var r=(x.t==="escolha"||x.t==="pistas"||x.t==="mapa")?x.o[x.c]:null;if(r){var rr=it(String(r));if(rr&&f.indexOf(rr)>=0&&f.indexOf("<b>")<0)f=f.split(rr).join("<b>"+rr+"</b>")}var fe=ok||!x.fe?null:typeof x.fe==="string"?x.fe:(j!=null?x.fe[j]:null);if(fe)f='<span class="fe">'+it(fe)+'</span>'+f;if(x.liga&&x.liga.length)f+='<span class="liga">'+x.liga.map(function(l){return '<a href="'+esc(l.href)+'" target="_blank" rel="noopener">'+it(l.t)+'</a>'}).join("")+'</span>';return f}
+var cadernosPorLicao = {
+  "licao-m1-f19": [["quando-o-amor-vira-troca", "Quando o amor vira troça"]],
+  "licao-m1-f02": [["da-danca-a-espera", "Da dança à espera"]],
+  "licao-m1-f07": [["sem-rijamente", "O que muda sem «rijamente»?"], ["ouvir-nao-basta", "Ouvir não basta"]],
+  "licao-m1-f06": [["ouvir-nao-basta", "Ouvir não basta"]],
+  "licao-m2-f10": [["quem-ouve-ines", "Quem ouve Inês?"]],
+  "licao-m2-f11": [["o-que-nao-se-compra", "O que não se compra"]],
+  "licao-m3-f19": [["o-presente-muda-o-passado", "O presente muda o passado?"]],
+  "licao-m3-f13": [["quem-merece-ser-cantado", "Quem merece ser cantado?"]],
+  "licao-m3-f17": [["quem-merece-ser-cantado", "Quem merece ser cantado?"]],
+  "licao-m4-f02": [["vieira-ouvir-o-argumento", "Quando é que o ouvinte entra no argumento?"]],
+  "licao-m4-f09": [["garrett-o-silencio-de-manuel", "Como pode Maria ficar «órfã» com os pais vivos?"]],
+  "licao-m5-f02": [["camilo-antes-do-primeiro-capitulo", "Para que serve contar o fim antes do primeiro capítulo?"]],
+  "licao-m5-f08": [["garrett-ceu-de-papel", "Quanto vale um céu de papel?"]],
+  "licao-m5-f10": [["eca-o-tempo-do-ramalhete", "Porque passa uma década tão depressa em Os Maias?"]],
+  "licao-m5-f11": [["eca-espacos-sociais", "Quem vai às corridas para ver cavalos?"]],
+  "licao-m5-f13": [["eca-indicios-e-revelacao", "Quando é que um indício se torna uma certeza?"]]
+};
+
+function montarCadernos(cfg) {
+  var leituras = cadernosPorLicao[cfg.chave];
+  var casca = cfg.casca;
+  if (!Array.isArray(leituras) || !casca || casca.raiz.classList.contains("sobreposta")) return cfg;
+
+  var menu = casca.raiz.querySelector("[data-c-painel] .c-menu-in > nav");
+  var inserirAntes = menu && (menu.querySelector(':scope > a[href*="/mapa-do-modulo-"]') ||
+    menu.querySelector(':scope > a[href*="#"] + a'));
+  var finalDaLicao = document.createElement("nav");
+  finalDaLicao.className = "prox";
+  finalDaLicao.setAttribute("aria-label", "Cadernos de leitura");
+
+  leituras.forEach(function (leitura) {
+    var slug = leitura[0];
+    var link = document.createElement("a");
+    link.href = "../" + slug + "/";
+    link.dataset.caderno = slug;
+    link.textContent = "Caderno · " + leitura[1];
+    finalDaLicao.appendChild(link);
+    if (menu && !menu.querySelector('[data-caderno="' + slug + '"]')) {
+      menu.insertBefore(link.cloneNode(true), inserirAntes);
+    }
+  });
+
+  return Object.assign({}, cfg, {depois: (cfg.depois || "") + finalDaLicao.outerHTML});
+}
+
 function montar(cfg){
+ cfg = montarCadernos(cfg);
  // casca «ecrã de aplicação» (11/10/2026): o cartão vive no corpo da casca; sem casca dada, abre-se uma sobreposição (Desafio, Atlas)
  var C=cfg.casca||null;if(!C&&window.EPICasca)C=EPICasca.abrir({marca:cfg.marca||cfg.titulo||"",aoFechar:cfg.aoFechar});var el=cfg.el;if(C){if(!el||!C.corpo.contains(el)){el=document.createElement("div");C.corpo.appendChild(el)}el.classList.add("jogo-alvo")}var ultimaFolha=null;
  // A page lesson returns to its curricular unit; overlays keep their own context.

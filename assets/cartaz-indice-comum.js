@@ -5,7 +5,7 @@
   if (!main) return;
   const resources = main.querySelector('.cz-recursos');
   if (!resources) return;
-  const moduleRoute = window.location.pathname.match(/\/(m[1-5])(?:\/(?:index\.html)?)?$/);
+  const moduleRoute = window.location.pathname.match(/\/(m[1-9])(?:\/(?:index\.html)?)?$/);
   const readings = {
     m1: [
       [1, [
@@ -36,17 +36,21 @@
         ['camilo-antes-do-primeiro-capitulo', 'Para que serve contar o fim antes do primeiro capítulo?'],
         ['garrett-ceu-de-papel', 'Quanto vale um céu de papel?']
       ]],
-      [2, [['eca-o-tempo-do-ramalhete', 'Porque passa uma década tão depressa em Os Maias?']]]
+      [2, [
+        ['eca-o-tempo-do-ramalhete', 'Porque passa uma década tão depressa em Os Maias?'],
+        ['eca-espacos-sociais', 'Quem vai às corridas para ver cavalos?'],
+        ['eca-indicios-e-revelacao', 'Quando é que um indício se torna uma certeza?']
+      ]]
     ]
   };
 
-  if (moduleRoute) {
+  if (moduleRoute && readings[moduleRoute[1]]) {
     for (const [unitNumber, entries] of readings[moduleRoute[1]]) {
       const unitHeader = main.querySelector('[data-unidade="' + unitNumber + '"] .grupo-topo');
       if (!unitHeader) continue;
       const nav = document.createElement('nav');
       nav.className = 'leitura-complementar';
-      const label = entries.length === 1 ? 'Leitura complementar' : 'Leituras complementares';
+      const label = entries.length === 1 ? 'Caderno de leitura' : 'Cadernos de leitura';
       nav.setAttribute('aria-label', label + ' da unidade ' + unitNumber);
       const caption = document.createElement('p');
       caption.textContent = label;
@@ -64,18 +68,101 @@
     }
   }
 
-  const moduleGames = moduleRoute && ['m1', 'm2', 'm3'].includes(moduleRoute[1]);
+  const gameResources = [
+    ['../apoios/apagao/', 'APAGÃO · Rever conceitos'],
+    ['../apoios/sala-de-corte/', 'Sala de Corte · Experimentar no texto']
+  ];
+  const printResources = {
+    m3: ['./Os_Lusiadas_10_ano.pdf', 'Os Lusíadas · Caderno para imprimir (PDF)'],
+    m4: ['./Vieira_e_Garrett_11_ano.pdf', 'Vieira e Frei Luís de Sousa · Caderno para imprimir (PDF)']
+  };
   const resourceNav = resources.querySelector('nav.ligas');
-  if (moduleGames && resourceNav) {
-    for (const [path, label] of [
-      ['apagao', 'APAGÃO · Rever conceitos'],
-      ['sala-de-corte', 'Sala de Corte · Experimentar no texto']
-    ]) {
+  if (moduleRoute && resourceNav) {
+    const moduleId = moduleRoute[1];
+    const links = ['m1', 'm2', 'm3'].includes(moduleId) ? gameResources.slice() : [];
+    if (printResources[moduleId]) links.push(printResources[moduleId]);
+    for (const [href, label] of links) {
       const link = document.createElement('a');
-      link.href = '../apoios/' + path + '/';
+      link.href = href;
       link.textContent = label;
       resourceNav.appendChild(link);
     }
+  }
+
+  const examPractice = {
+    m1: {
+      prompt: 'Podes comparar duas vozes que esperam por alguém ou explicar como Fernão Lopes põe uma multidão em movimento. Escolhe um pormenor do texto para sustentar a tua resposta.',
+      sessions: [['s01', 'Comparar duas cantigas'], ['s02', 'Ler a multidão em Fernão Lopes']]
+    },
+    m2: {
+      prompt: 'Escolhe uma fala de Inês e experimenta explicar o que ela deseja, o que decide e como Gil Vicente faz rir com essa diferença.',
+      sessions: [['s03', 'Interpretar uma escolha de Inês Pereira']]
+    },
+    m3: {
+      prompt: 'Experimenta mostrar como uma escolha de palavras muda o que sentimos num poema ou como uma intervenção do Poeta altera a leitura dos feitos narrados.',
+      sessions: [['s04', 'Ler um poema de Camões'], ['s05', 'Interpretar uma reflexão em Os Lusíadas']],
+      year: ['10.º', '../exame/resposta-restrita/', 'Escrever e rever uma resposta restrita']
+    },
+    m4: {
+      prompt: 'Podes seguir o raciocínio do sermão ou descobrir quem sabe o quê em cena. Em cada caso, explica o efeito de uma passagem curta em quem a ouve.',
+      sessions: [['s06', 'Seguir o argumento de Vieira'], ['s07', 'Ler o reconhecimento em Frei Luís de Sousa']]
+    },
+    m5: {
+      prompt: 'Podes acompanhar uma personagem perante uma regra social ou escolher um pormenor de Eça que deixe perceber um juízo do narrador.',
+      sessions: [['s08', 'Ler uma escolha na prosa romântica'], ['s09', 'Encontrar a crítica num pormenor de Eça']]
+    },
+    m6: {
+      prompt: 'Experimenta seguir um pensamento de Antero de estrofe em estrofe ou o olhar de Cesário de rua em rua. Localiza a passagem em que alguma coisa muda.',
+      sessions: [['s10', 'Seguir o pensamento de Antero'], ['s11', 'Percorrer a cidade de Cesário']],
+      year: ['11.º', '../exame/#s23', 'Organizar uma exposição escrita']
+    },
+    m7: {
+      prompt: 'Podes retomar a relação entre sentir e escrever no ortónimo, o desencontro de Campos ou a transformação de uma figura histórica em símbolo na Mensagem.',
+      sessions: [['s12', 'Distinguir experiência e poema no ortónimo'], ['s15', 'Explicar uma tensão em Álvaro de Campos'], ['s16', 'Interpretar um símbolo em Mensagem']]
+    },
+    m8: {
+      prompt: 'Podes aproximar dois poemas através de uma imagem ou justificar o que inferiste numa passagem de «George». Que palavras permitem defender a tua leitura?',
+      sessions: [['s17', 'Comparar dois poemas contemporâneos'], ['s18', 'Ler o que fica implícito em «George»']]
+    },
+    m9: {
+      prompt: 'Escolhe um acontecimento do romance. Experimenta separar aquilo que uma personagem faz do modo como a voz narrativa comenta essa ação.',
+      sessions: [['s19', 'Distinguir ação e comentário em Saramago']],
+      year: ['12.º', '../exame/provas/', 'Resolver uma prova em cartões']
+    }
+  };
+  const units = main.querySelectorAll(':scope > [data-unidade]');
+  const lastUnit = units[units.length - 1];
+  if (moduleRoute && lastUnit) {
+    const practice = examPractice[moduleRoute[1]];
+    const area = document.createElement('aside');
+    area.className = 'exame-modulo';
+    area.setAttribute('aria-labelledby', 'exame-modulo-titulo');
+    const heading = document.createElement('h2');
+    heading.id = 'exame-modulo-titulo';
+    heading.textContent = 'Praticar para o exame';
+    const prompt = document.createElement('p');
+    prompt.textContent = practice.prompt;
+    const list = document.createElement('ul');
+    for (const [id, title] of practice.sessions) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = '../exame/#' + id;
+      link.textContent = title;
+      item.appendChild(link);
+      list.appendChild(item);
+    }
+    area.append(heading, prompt, list);
+    if (practice.year) {
+      const [year, href, label] = practice.year;
+      const yearEnd = document.createElement('p');
+      yearEnd.className = 'exame-fim-ano';
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = label;
+      yearEnd.append('No fim do ' + year + ' ano · ', link);
+      area.appendChild(yearEnd);
+    }
+    lastUnit.after(area);
   }
 
   document.addEventListener('keydown', function (event) {
