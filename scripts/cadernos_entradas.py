@@ -1,0 +1,40 @@
+"""Reconstrói os quatro índices de ano e de entrada para as verificações históricas."""
+
+import json
+from functools import lru_cache
+from pathlib import Path
+
+
+@lru_cache(maxsize=1)
+def _edicoes():
+    # Cada registo guarda a posição no HTML original, o texto antigo e o novo.
+    return json.loads(Path(__file__).with_suffix('.json').read_text(encoding='utf-8'))
+
+
+def _transformar(rel, texto, reverter):
+    partes = []
+    fim = 0
+    desvio = 0
+    for posicao, antigo, novo in _edicoes().get(str(rel), ()):
+        if reverter:
+            posicao += desvio
+            desvio += len(novo) - len(antigo)
+            antigo, novo = novo, antigo
+        if posicao < fim or not texto.startswith(antigo, posicao):
+            raise ValueError(f'{rel}: edição inesperada na posição {posicao}')
+        partes.extend((texto[fim:posicao], novo))
+        fim = posicao + len(antigo)
+    partes.append(texto[fim:])
+    return ''.join(partes)
+
+
+def aplicar_entrada(rel, texto):
+    if 'id="cadernos-de-modulo"' in texto:
+        return texto
+    return _transformar(rel, texto, False)
+
+
+def reverter_entrada(rel, texto):
+    if 'id="cadernos-de-modulo"' not in texto:
+        return texto
+    return _transformar(rel, texto, True)

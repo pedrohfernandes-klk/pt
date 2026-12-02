@@ -26,6 +26,7 @@ do main 93907af1 letra a letra.
 import json
 import re
 from pathlib import Path
+from caderno_modulo import undo_for_path
 
 ROOT = Path(__file__).resolve().parents[1]
 CAMADA = ROOT / 'scripts/indices_acertos_20261107.json'
@@ -50,7 +51,7 @@ PONTO_MEDIO = (8, 9)
 
 def base(rel):
     """O texto da página sem esta camada (desfeita pelo manifesto, da última troca para a primeira)."""
-    texto = (ROOT / rel).read_bytes().decode('utf-8')
+    texto = undo_for_path(rel, (ROOT / rel).read_bytes().decode('utf-8'))
     # 12/11/2026: antes de tudo, a decisão 152 no Exame e nas páginas transversais (camada cuidado_exame_20261112), a mais recente,
     # com contagem estrita.
     if CUIDADO_EXAME.is_file():

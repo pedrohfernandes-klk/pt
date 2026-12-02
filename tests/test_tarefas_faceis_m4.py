@@ -40,6 +40,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tests'))
 sys.path.insert(0, str(ROOT / 'scripts'))
+from caderno_modulo import undo_for_path
 from auditoria_20261028 import undo_tarefa_m4u2_1115, undo_tarefas_faceis_m9_1114  # noqa: E402
 # 15/11/2026: a revisão geral (revisao_geral_20261115), por cima de todas, muda a página e os dados da m5-u2 (sai o facto de 2025 do
 # dossiê, cuja única fonte era o vídeo que sai da M5-F15): esses dois ficheiros leem-se com ela desfeita, com contagem estrita.
@@ -167,7 +168,7 @@ def molde_sem_a_camada(texto):
 
 
 def ler(rel):
-    return (ROOT / rel).read_bytes().decode('utf-8')
+    return undo_for_path(rel, (ROOT / rel).read_bytes().decode('utf-8'))
 
 
 def ler_sem_fila(rel):

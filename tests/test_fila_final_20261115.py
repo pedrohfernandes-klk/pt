@@ -32,6 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
+from caderno_modulo import undo_for_path
 sys.path.insert(0, str(ROOT / 'tests'))
 import verificar_camadas  # noqa: E402
 from auditoria_20261028 import undo_fila_final_1115  # noqa: E402
@@ -62,7 +63,7 @@ WJ = '⁠'
 
 
 def ler(rel):
-    return (ROOT / rel).read_bytes().decode('utf-8')
+    return undo_for_path(rel, (ROOT / rel).read_bytes().decode('utf-8'))
 
 
 def sha_lf(texto):

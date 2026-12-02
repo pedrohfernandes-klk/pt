@@ -326,7 +326,7 @@ class Acertos0711(unittest.TestCase):
                 estilos = re.findall(r'<nav aria-label="Materiais do docente" style="([^"]*)">', s)
                 self.assertEqual(estilos, [ESTILO_MENU])
                 self.assertNotRegex(estilos[0], r'(?:^|;)\s*(?:position|left|bottom|top|right|inset)\s*:')
-                self.assertEqual(s.count('<link rel="stylesheet" href="../assets/cartaz-indice-comum.css?v=20261107">'), 1)
+                self.assertEqual(re.findall(r'<link rel="stylesheet" href="(\.\./assets/cartaz-indice-comum\.css)\?v=[^"]+">', s), ['../assets/cartaz-indice-comum.css'])
                 self.assertNotIn('cartaz-indice-comum.css?v=20261106', s)
         css = ler('assets/cartaz-indice-comum.css')
         self.assertNotIn('!important', css)

@@ -7,6 +7,8 @@ on:
       - 'tests/**'
       - 'tools/medir-hierarquia.js'
       - 'docs/pedagogia/percursos-unidades-20261020.json'
+      - 'assets/cartaz-indice-comum.*'
+      - 'assets/cartaz-indices.js'
       # 05/11/2026: decisão 153, a peça comum dos créditos atrás de um «i».
       - 'assets/info-i.*'
       # 05/11/2026: pedido pt-2, fatia 2: o «i» dos retratos e da imagem do campo ver depende destes dois.
@@ -46,6 +48,7 @@ jobs:
           # 02/11/2026: documentos ampliados, teclado, foco e progresso.
           python tests/browser_documentos_lote2.py
           python tests/browser_unit_routes.py
+          python tests/browser_caderno_modulo.py
           python tests/browser_unit_support.py
           python tests/browser_ux06_pt.py
       - name: Hierarquia em todo o sítio, sem casos nas páginas novas

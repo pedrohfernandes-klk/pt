@@ -42,6 +42,7 @@ gerador em scripts/ ou em docs/ escreve hoje a frase ou o nome antigo numa pági
 import json
 import subprocess
 from pathlib import Path
+from caderno_modulo import undo_for_path
 
 ROOT = Path(__file__).resolve().parents[1]
 CAMADA = ROOT / 'scripts/cidade_cartaz_20261108.json'
@@ -60,7 +61,7 @@ _BASES = {}
 def base(rel):
     """O texto da página sem esta camada (desfeita pelo manifesto, da última troca para a primeira)."""
     if rel not in _BASES:
-        texto = (ROOT / rel).read_bytes().decode('utf-8')
+        texto = undo_for_path(rel, (ROOT / rel).read_bytes().decode('utf-8'))
         # 15/11/2026: e, por cima da fila final, a revisão geral (revisao_geral_20261115), que muda a M5-F14 e a M5-F15 (os vídeos que
         # saem): desfaz-se antes de todas, com contagem estrita, quando o ficheiro a traz.
         revisao = ROOT / 'tests/fixtures/revisao-geral-edits-20261115.json'

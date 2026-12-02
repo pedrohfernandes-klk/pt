@@ -186,6 +186,12 @@ def main(argv=None):
         return 2
     # 29/10/2026 (revisão): cada ficheiro é independente. Um ficheiro em que alguma troca não confere fica como
     # estava (nenhuma das suas trocas se aplica) e é listado no fim; os outros aplicam-se na mesma.
+    # As trocas arquivadas comparam o índice que existia antes da capa do caderno.
+    # A aplicação de trocas e as verificações de novos lotes leem sempre a página atual.
+    from verificar_camadas import LAYERS
+    limite = LAYERS.index(('revisao_geral_20261115', 'revisao-geral-edits-20261115'))
+    lotes_historicos = {ROOT / 'scripts' / (nome + '.json') for nome, _ in LAYERS[limite:]}
+    arquivo = args.verificar and Path(args.trocas).resolve() in lotes_historicos
     resultados, falhas = {}, {}
     for ficheiro, trocas in por_ficheiro.items():
         if ficheiro in args.fora:
@@ -195,6 +201,9 @@ def main(argv=None):
             if not caminho.is_file():
                 raise TrocaFalhou(f'{ficheiro}: o ficheiro não existe')
             text = caminho.read_bytes().decode('utf-8')
+            if arquivo:
+                from caderno_modulo import undo_for_path
+                text = undo_for_path(ficheiro, text)
             text = desfazer_camadas(ficheiro, text, camadas)
             resultados[ficheiro] = (text,) + processar(ficheiro, trocas, text)
         except TrocaFalhou as erro:

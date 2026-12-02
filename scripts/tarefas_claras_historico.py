@@ -1,6 +1,7 @@
 """Reconstitui o texto anterior à revisão dos enunciados para os contratos históricos."""
 from pathlib import Path
 import hashlib
+from caderno_modulo import undo_for_path
 import json
 ROOT = Path(__file__).resolve().parents[1]
 FILES = json.loads((ROOT / 'tests/fixtures/tarefas-claras-edits-20261110.json').read_text('utf-8'))['files']
@@ -80,6 +81,7 @@ def desfazer_faceis(path, text):
     p = Path(path)
     rel = p.relative_to(ROOT).as_posix() if p.is_absolute() else p.as_posix()
     # 15/11/2026: antes de tudo, a revisão geral, por cima de todas, também da fila final (nos seus 24 ficheiros).
+    text = undo_for_path(rel, text)
     por_cima = REVISAO_GERAL.get(rel)
     if por_cima and _sha_lf(text) == por_cima['after_sha256_lf']:
         for edit in reversed(por_cima['edits']):

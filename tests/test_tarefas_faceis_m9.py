@@ -42,6 +42,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tests'))
 sys.path.insert(0, str(ROOT / 'scripts'))
+from caderno_modulo import undo_for_path
 from auditoria_20261028 import (undo_tarefas_faceis_m9_1114, undo_tarefas_faceis_m8_1113, undo_tarefas_faceis_m7_1113,  # noqa: E402
                                 undo_tarefas_faceis_m3_1112)
 from auditoria_20261028 import undo_tarefa_m4u2_1115  # noqa: E402  (15/11/2026: a camada da tarefa m4-u2, a mais recente)
@@ -281,7 +282,7 @@ DADOS_M4U2 = 'docs/pedagogia/tarefas-escolha/m4-u2.json'  # 15/11/2026: os dados
 
 
 def ler(rel):
-    texto = (ROOT / rel).read_bytes().decode('utf-8')
+    texto = undo_for_path(rel, (ROOT / rel).read_bytes().decode('utf-8'))
     # 15/11/2026: por cima da fila final fica a revisão geral (revisao_geral_20261115), a camada mais recente: desfaz-se primeiro, com a mesma exigência, sem nada pelo meio.
     if rel in M4U2_DE_CIMA or rel in SINTESE_DE_CIMA or rel in FILA_DE_CIMA or rel in REVISAO_DE_CIMA:  # 15/11/2026: e os da camada das duas linhas finais, por cima de todas
         texto = undo_tarefa_m4u2_1115(rel, texto)

@@ -1,0 +1,162 @@
+"""Constrói a capa de cada caderno a partir do índice e do percurso do módulo."""
+
+import argparse
+import json
+import re
+import sys
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA = json.loads((ROOT / "scripts/cadernos_modulos.json").read_text(encoding="utf-8"))
+START = "<!--sumario-do-caderno-->"
+END = "<!--fim-do-sumario-->"
+TOOLS_END = "<!--fim-dos-recursos-->"
+CLOSE = "</div></details></section>"
+BACK = '<a class="caderno-voltar" href="#sumario-do-caderno">Voltar ao sumário</a>'
+SHORTCUT = '<a class="caderno-sumario-link" href="#sumario-do-caderno">Ver o sumário</a>'
+SCOPE = 'Segue as lições por ordem ou escolhe uma unidade no sumário. Podes retomar o percurso neste dispositivo.'
+AREAS = {
+    3: 'Duas unidades com lições, dois exercícios longos e duas aulas de tarefa.',
+    5: 'Onze lições em duas unidades, com dois exercícios longos.',
+    6: 'Onze lições em duas unidades, com dois exercícios longos.',
+    8: 'Dez lições em duas unidades, com dois exercícios longos.',
+    9: 'Dez lições em duas unidades, com dois exercícios longos.',
+}
+INDEX = r'<nav(?=[^>]*class="unit-index")[^>]*>.*?</nav>'
+TOOLS = r'<details class="cz-recursos">.*?</div></details>'
+
+
+def guided(unit, resources):
+    links = ''.join(
+        '<li><a href="./{}/" data-tipo="{}">{}</a></li>'.format(
+            escape(r['rota'], quote=True), r['tipo'], escape(r['titulo']))
+        for r in resources
+    )
+    return (f'<nav class="leitura-complementar" aria-label="Aprofundar a unidade {unit}">'
+            f'<p>Aprofundar</p><ul>{links}</ul></nav>')
+
+
+def exam(number):
+    info = DATA[f'm{number}']['exame']
+    items = ''.join(f'<li><a href="../exame/#{key}">{escape(label)}</a></li>'
+                    for key, label in info['sessions'])
+    year = ''
+    if 'year' in info:
+        level, url, title = info['year']
+        year = f'<p class="exame-fim-ano">No fim do {level} ano · <a href="{url}">{escape(title)}</a></p>'
+    if number < 9:
+        title = escape(DATA[f'm{number + 1}']['titulo'])
+        next_link = f'<a href="../m{number + 1}/">Caderno seguinte · Módulo {number + 1} · {title}</a>'
+    else:
+        next_link = '<a href="../3/">Voltar aos cadernos do 12.º ano</a>'
+    return ('<!--fecho-do-caderno--><aside class="exame-modulo" aria-labelledby="exame-modulo-titulo">'
+            '<h2 id="exame-modulo-titulo">Praticar para o exame</h2>'
+            f'<p>{escape(info["prompt"])}</p><ul>{items}</ul>{year}</aside>'
+            f'<nav class="caderno-seguinte" aria-label="Continuar depois do módulo">{next_link}</nav>'
+            '<!--fim-do-fecho-->')
+
+
+def labels(text, number, reverse=False):
+    year = (number - 1) // 3 + 1
+    count = len(DATA[f'm{number}']['unidades'])
+    old_scope = AREAS.get(number, f'{count} unidades. Cada uma encerra com uma aula de tarefa de 90\xa0minutos, com consulta.')
+    old_note = 'As lições mantêm a ordem. Cada unidade termina na sua aula de tarefa, '
+    old_note += 'e as duas linhas finais fazem parte da entrega.' if number == 9 else 'com as duas linhas finais.'
+    separator = ' ' if number == 6 else '\xa0'
+    year_link = f'<a href="https://pedrohfernandes-klk.github.io/pt/{year}/">'
+    pairs = [
+        (f'{year_link}{year}.º{separator}ano</a>', f'{year_link}{year + 9}.º ano</a>'),
+        (f'<span>{old_note}</span>',
+         '<span>' + old_note.removeprefix('As lições mantêm a ordem. ') +
+         ' As propostas de aprofundamento e o treino de exame são opcionais.</span>'),
+        ('cartaz-indice-comum.css?v=20261107', 'cartaz-indice-comum.css?v=20261202'),
+        ('cartaz-indice-comum.js?v=20261106', 'cartaz-indice-comum.js?v=20261202'),
+        ('<title>Percurso do módulo ', '<title>Caderno do módulo '),
+        ('data-cz-indice="20261106">', f'data-cz-indice="20261106" data-caderno-modulo="{number}">'),
+        (f'<div class="marca">Português, {year}.º\xa0ano, percurso do módulo</div>',
+         f'<div class="marca">Caderno do módulo {number} · {year + 9}.º ano</div>'),
+        (f'<p class="lead mod-ambito">{old_scope}</p>', f'<p class="lead mod-ambito">{SCOPE}</p>'),
+    ]
+    for before, after in pairs:
+        old, new = (after, before) if reverse else (before, after)
+        if text.count(old) != 1:
+            raise ValueError(f'M{number}: falta o ponto de integração {old[:65]}')
+        text = text.replace(old, new)
+    return text
+
+
+def apply(text, numero):
+    if f' data-caderno-modulo="{numero}"' in text:
+        return text
+    data = DATA[f'm{numero}']
+    text = labels(text, numero)
+    text = re.sub(r'(<div class="module-entry">.*?</a>)', r'\g<1>' + SHORTCUT, text, count=1)
+    group = re.search(rf'({TOOLS})(\s*)({INDEX})', text, re.S)
+    if not group:
+        raise ValueError(f'M{numero}: sumário ou recursos em falta')
+    tools, space, index = group.groups()
+    index = index.replace('class="unit-index"', 'class="unit-index" id="sumario-do-caderno" tabindex="-1"')
+    index = index.replace('<p>Neste módulo</p>', '<h2>Sumário do caderno</h2>')
+    unit_iter = iter(enumerate(data['unidades'], 1))
+    def add_links(match):
+        unit, links = next(unit_iter)
+        return match[1] + guided(unit, links) + '</li>'
+    index, count = re.subn(r'(<li><a[^>]*>.*?</a>)</li>', add_links, index, flags=re.S)
+    if count != len(data['unidades']) or text.count(CLOSE) != count:
+        raise ValueError(f'M{numero}: a estrutura das unidades mudou')
+    text = text[:group.start()] + START + index + END + space + tools + TOOLS_END + text[group.end():]
+    text = text.replace(CLOSE, BACK + CLOSE)
+    text, count = re.subn(r'(<figure class="doc">.*?</figure>)', lambda m: m[0] + exam(numero),
+                          text, count=1, flags=re.S)
+    if count != 1:
+        raise ValueError(f'M{numero}: fim das unidades em falta')
+    return text
+
+
+def undo(text, numero):
+    if f' data-caderno-modulo="{numero}"' not in text:
+        return text
+    text = re.sub(r'<!--fecho-do-caderno-->.*?<!--fim-do-fecho-->', '', text, count=1, flags=re.S)
+    text = text.replace(BACK + CLOSE, CLOSE).replace(SHORTCUT, '')
+    group = re.search(rf'{START}(.*?){END}(\s*)({TOOLS}){TOOLS_END}', text, re.S)
+    if not group:
+        raise ValueError(f'M{numero}: limites do sumário em falta')
+    index, space, tools = group.groups()
+    index = re.sub(r'<nav class="leitura-complementar".*?</nav>', '', index, flags=re.S)
+    index = index.replace('<h2>Sumário do caderno</h2>', '<p>Neste módulo</p>')
+    index = index.replace(' id="sumario-do-caderno" tabindex="-1"', '')
+    text = text[:group.start()] + tools + space + index + text[group.end():]
+    return labels(text, numero, reverse=True)
+
+
+def undo_for_path(rel, text):
+    match = re.fullmatch(r'm([1-9])/index\.html', str(rel))
+    if match:
+        return undo(text, int(match[1]))
+    if str(rel) in ('index.html', '1/index.html', '2/index.html', '3/index.html'):
+        from cadernos_entradas import reverter_entrada
+        return reverter_entrada(str(rel), text)
+    return text
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--historico', metavar='CAMINHO')
+    parser.add_argument('--aplicar', action='store_true')
+    args = parser.parse_args()
+    if args.historico:
+        path = ROOT / args.historico
+        sys.stdout.write(undo_for_path(args.historico, path.read_text(encoding='utf-8')))
+    else:
+        for i in range(1, 10):
+            path = ROOT / f'm{i}/index.html'
+            source = path.read_text(encoding='utf-8')
+            historical = undo(source, i)
+            result = apply(historical, i)
+            if undo(result, i) != historical:
+                raise ValueError(f'M{i}: diferença na reconstituição do índice')
+            if args.aplicar:
+                path.write_text(result, encoding='utf-8')
+            elif result != source:
+                raise SystemExit(f'M{i}: executar novamente com --aplicar')

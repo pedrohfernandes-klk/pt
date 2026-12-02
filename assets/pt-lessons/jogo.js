@@ -70,8 +70,105 @@ function montarCadernos(cfg) {
   return Object.assign({}, cfg, {depois: (cfg.depois || "") + finalDaLicao.outerHTML});
 }
 
+// O índice do módulo contém a ordem curricular, incluindo os casos e as aulas de tarefa.
+function orientarNoCaderno(cfg) {
+  var licao = /^licao-(m([1-9])-f\d+)$/.exec(cfg.chave || "");
+  if (!licao || !cfg.casca || cfg.casca.raiz.classList.contains("sobreposta")) return;
+  var unidade = document.body.getAttribute("data-unit-number");
+  var retorno = document.body.getAttribute("data-unit-return");
+  if (!unidade || !retorno) return;
+
+  var raiz = cfg.casca.raiz;
+  var modulo = "M" + licao[2];
+  var titulo = "Caderno " + modulo + " · Unidade " + unidade;
+  var marca = raiz.querySelector(".casca-topo a.c-marca");
+  if (marca) {
+    marca.href = retorno;
+    marca.setAttribute("aria-label", titulo);
+    marca.title = titulo;
+    var nome = document.createElement("span");
+    nome.append("Caderno", document.createElement("br"), modulo + " · U" + unidade);
+    marca.replaceChildren(nome);
+  }
+  var urlModulo = new URL(retorno, document.baseURI);
+  urlModulo.hash = "";
+  var menu = raiz.querySelector("[data-c-painel] .c-menu-in > nav");
+  if (menu && !menu.querySelector("[data-sumario-caderno]")) {
+    var sumario = document.createElement("a");
+    sumario.href = urlModulo.href + "#sumario-do-caderno";
+    sumario.setAttribute("data-sumario-caderno", "");
+    sumario.textContent = "Sumário do caderno " + modulo;
+    menu.insertBefore(sumario, menu.querySelector(":scope > a"));
+  }
+
+  var caminhoSeguinte = cfg.seguinte && new URL(cfg.seguinte, document.baseURI).pathname;
+  function indicaEtapaSeguinte(link) {
+    return link.hasAttribute("data-etapa-seguinte") ||
+      (caminhoSeguinte && new URL(link.href).pathname === caminhoSeguinte) ||
+      /^(lição seguinte|seguinte\s*:|próximo passo)/i.test(link.textContent.trim());
+  }
+  var passoNoMenu = menu && Array.from(menu.querySelectorAll(":scope > a")).find(indicaEtapaSeguinte);
+  if (menu && !passoNoMenu) {
+    passoNoMenu = document.createElement("a");
+    if (cfg.seguinte) {
+      passoNoMenu.href = cfg.seguinte;
+      passoNoMenu.textContent = cfg.seguinteRotulo || "Passo seguinte";
+    } else {
+      passoNoMenu.hidden = true;
+    }
+    menu.querySelector("[data-sumario-caderno]").after(passoNoMenu);
+  }
+  var tituloSeguinte;
+  function atualizarLigacoes() {
+    if (!tituloSeguinte) return;
+    var atual = "A seguir · " + tituloSeguinte;
+    if (passoNoMenu) {
+      passoNoMenu.hidden = false;
+      passoNoMenu.setAttribute("data-etapa-seguinte", "");
+      passoNoMenu.href = cfg.seguinte;
+      passoNoMenu.textContent = atual;
+    }
+    var links = raiz.querySelectorAll("[data-licao-seguinte], .depois a[href]");
+    Array.prototype.forEach.call(links, function (link) {
+      if (link.hasAttribute("data-licao-seguinte")) {
+        link.textContent = cfg.seguinteRotulo;
+        link.setAttribute("aria-label", atual);
+      } else if (indicaEtapaSeguinte(link)) {
+        link.setAttribute("data-etapa-seguinte", "");
+        link.textContent = atual;
+      } else {
+        return;
+      }
+      link.href = cfg.seguinte;
+    });
+  }
+  if (typeof fetch !== "function" || !/^https?:$/.test(urlModulo.protocol)) return;
+  fetch(urlModulo.href).then(function (res) {
+    if (!res.ok) return "";
+    return res.text();
+  }).then(function (texto) {
+    if (!texto) return;
+    var indice = document.createElement("template");
+    indice.innerHTML = texto;
+    var corrente = indice.content.querySelector('.unidade-pedagogica[data-unidade="' + unidade + '"] [data-passo="' + licao[1] + '"]');
+    if (!corrente) return;
+    var passos = Array.from(corrente.closest(".unidade-pedagogica").querySelectorAll("ol.passos > li"));
+    var proximo = passos[passos.indexOf(corrente) + 1];
+    var link = proximo && proximo.querySelector("a.cz-row[href]");
+    var nome = link && link.querySelector(".t");
+    if (!nome) return;
+    tituloSeguinte = nome.textContent.trim();
+    cfg.seguinte = new URL(link.getAttribute("href"), urlModulo).href;
+    cfg.seguinteRotulo = proximo.id.indexOf("aquecimento-unidade-") === 0 ? "Abrir aquecimento" :
+      proximo.id.indexOf("tarefa-unidade-") === 0 ? "Abrir tarefa" : "Passo seguinte";
+    atualizarLigacoes();
+  }).catch(function () { /* A navegação indicada na própria lição continua disponível. */ });
+  return atualizarLigacoes;
+}
+
 function montar(cfg){
  cfg = montarCadernos(cfg);
+ var atualizarPercurso = orientarNoCaderno(cfg);
  // casca «ecrã de aplicação» (11/10/2026): o cartão vive no corpo da casca; sem casca dada, abre-se uma sobreposição (Desafio, Atlas)
  var C=cfg.casca||null;if(!C&&window.EPICasca)C=EPICasca.abrir({marca:cfg.marca||cfg.titulo||"",aoFechar:cfg.aoFechar});var el=cfg.el;if(C){if(!el||!C.corpo.contains(el)){el=document.createElement("div");C.corpo.appendChild(el)}el.classList.add("jogo-alvo")}var ultimaFolha=null;
  // A page lesson returns to its curricular unit; overlays keep their own context.
@@ -248,9 +345,10 @@ function montar(cfg){
     if(window.ResizeObserver&&box)new ResizeObserver(function(){requestAnimationFrame(desenha)}).observe(box)}}}
  function aprendeste(){if(!errados.length)return "";return '<div class="leste"><button type="button" data-aprendeste>O que rever ('+errados.length+')</button><ul class="aprendeste" hidden>'+errados.map(function(x){return '<li><b>'+it(x.p||x.frase||x.verso||"")+'</b>'+it(x.f||"")+'</li>'}).join("")+'</ul></div>'}
  // fim (ronda final): «Lição seguinte» é o botão principal; «Percurso» e «Nova tentativa» em texto ao lado
+ function acaoSeguinte(){return cfg.seguinte ? {t:cfg.seguinteRotulo||"Lição seguinte",cls:"prim",vai:true,href:cfg.seguinte,attrs:{"data-licao-seguinte":""}} : null}
  function acoesFim(){if(!C)return;var rep={t:"Nova tentativa",cls:"sec",esq:true,attrs:{"data-repetir":""},onclick:function(){soErrados=false;emMais=false;reiniciar()}};
   if(!nFazer())rep=null; /* 15/10/2026: uma aula só de leitura não se «tenta» outra vez */
-  if(cfg.seguinte)C.acoes([rep,cfg.percurso?{t:cfg.percursoRotulo||"Percurso",cls:"sec",href:cfg.percurso,attrs:{"data-ao-percurso":""}}:null,{t:cfg.seguinteRotulo||"Lição seguinte",cls:"prim",vai:true,href:cfg.seguinte,attrs:{"data-licao-seguinte":""}}]);
+  if(cfg.seguinte)C.acoes([rep,cfg.percurso?{t:cfg.percursoRotulo||"Percurso",cls:"sec",href:cfg.percurso,attrs:{"data-ao-percurso":""}}:null,acaoSeguinte()]);
   else C.acoes([rep,cfg.percurso?{t:cfg.voltarRotulo||"Voltar ao percurso",cls:"prim",href:cfg.percurso,attrs:{"data-ao-percurso":""}}:(C.raiz.classList.contains("sobreposta")?{t:"Fechar",cls:"prim",onclick:function(){C.fechar()}}:null)])}
  var conquistou=false;
  function fim(){if(emMais){st.mais={feito:true,certas:certas,total:nFazer(),t:Date.now()};if(!PROJ)gravar(K,st)}else if(!soErrados){var ex=st.exposicoes&&typeof st.exposicoes==="object"&&!Array.isArray(st.exposicoes)?st.exposicoes:{};IT.forEach(function(x){var k=TODOS.indexOf(x);if(k>=0&&x.t!=="ler"){var v=ex[k];ex[k]=(typeof v==="number"&&isFinite(v)&&v>=0?v:0)+1}});st.exposicoes=ex;st.tentativas++;st.certas=certas;st.total=nFazer();var mAnt=st.melhor||0;if(certas>mAnt||(certas===mAnt&&nFazer()<(st.totalMelhor||1e9)))st.totalMelhor=nFazer();st.melhor=Math.max(st.melhor||0,certas);st.xp=Math.max(st.xp||0,xp);st.seq=Math.max(st.seq||0,melhorSeq);st.lida=true;st.t=Date.now();if(!PROJ)gravar(K,st)}
@@ -269,15 +367,16 @@ function montar(cfg){
  function irMais(){emMais=true;soErrados=false;IT=deckMais();usarP2=false;reiniciar()}
  /* 12/10/2026: na repetição dos errados, cada pergunta vai precedida do último cartão «ler» que a antecedia no baralho (uma vez só) */
  function comLeitura(E){var lst=[],vistos={};E.forEach(function(x){var k=IT.indexOf(x);for(var j=k-1;j>=0;j--){if(IT[j].t==="ler"){if(!vistos[j]){vistos[j]=1;lst.push(IT[j])}break}}lst.push(variante(x))});return lst}
- function ligarFim(){var E=errados.slice();
+ function ligarFim(){if(atualizarPercurso)atualizarPercurso();var E=errados.slice();
   var br=$("[data-rever]",el);if(br)br.onclick=function(){rever(0)};
   var ba=$("[data-aprendeste]",el);if(ba)ba.onclick=function(){var u=ba.nextElementSibling;u.hidden=!u.hidden};
   var bl=$("[data-leste]",el);if(bl)bl.onclick=function(){var d=bl.nextElementSibling;d.hidden=!d.hidden};
   var be=$("[data-errados]",el);if(be)be.onclick=function(){soErrados=true;emMais=false;IT=comLeitura(E);usarP2=false;reiniciar()};var bm=$("[data-mais]",el);if(bm)bm.onclick=irMais;if(window.EPICartaz)try{EPICartaz.montar(el)}catch(x){}
   if(cfg.aoDepois)try{cfg.aoDepois(el)}catch(x){}} /* 12/10/2026: aoDepois corre quando o «depois» já está no DOM (antes corria só ao montar) */
  function reiniciar(){ultimaFolha=null;slotFim=null;conquistou=false;if(C)C.folha.fechar();if(!soErrados&&!emMais)novoBaralho();i=0;certas=0;seq=0;melhorSeq=0;xp=0;hist=[];errados=[];acesas={};snaps=[];revendo=false;naFim=false;fimHTML="";mostrar()}
- if(st.lida&&cfg.mostrarAnterior!==false){el.innerHTML='<div class="jogo feita"><div class="cartao fim">'+(imagem?'<img class="fim-img'+(imagemCor?" cor":"")+'" src="'+imagem+'" alt="">':'')+'<p class="rot">'+forma("leva")+'<span>Já feita</span></p><p class="grande">'+(st.melhor||0)+' de '+(st.totalMelhor||Math.max(st.total||0,st.melhor||0)||nFazer())+'</p><p>Já respondeste a esta lição ('+st.tentativas+' vez'+(st.tentativas===1?"":"es")+'). O melhor fica guardado.</p>'+(cfg.depois?'<div class="depois">'+cfg.depois+'</div>':'')+'</div></div>';if(C){C.num(0,0);C.modo(null);C.barra([],-1,null,false);C.como(null);C.acoes([{t:"Nova tentativa",cls:"sec",esq:true,attrs:{"data-repetir":""},onclick:function(){emMais=false;reiniciar()}},temMais?{t:"Para ir mais longe",cls:"sec",attrs:{"data-mais":""},onclick:irMais}:null,cfg.percurso?{t:cfg.percursoRotulo||"Percurso",cls:"sec",href:cfg.percurso,attrs:{"data-ao-percurso":""}}:null,cfg.seguinte?{t:cfg.seguinteRotulo||"Lição seguinte",cls:"prim",vai:true,href:cfg.seguinte}:null])}if(cfg.aoDepois)try{cfg.aoDepois(el)}catch(x){}}
+ if(st.lida&&cfg.mostrarAnterior!==false){el.innerHTML='<div class="jogo feita"><div class="cartao fim">'+(imagem?'<img class="fim-img'+(imagemCor?" cor":"")+'" src="'+imagem+'" alt="">':'')+'<p class="rot">'+forma("leva")+'<span>Já feita</span></p><p class="grande">'+(st.melhor||0)+' de '+(st.totalMelhor||Math.max(st.total||0,st.melhor||0)||nFazer())+'</p><p>Já respondeste a esta lição ('+st.tentativas+' vez'+(st.tentativas===1?"":"es")+'). O melhor fica guardado.</p>'+(cfg.depois?'<div class="depois">'+cfg.depois+'</div>':'')+'</div></div>';if(C){C.num(0,0);C.modo(null);C.barra([],-1,null,false);C.como(null);C.acoes([{t:"Nova tentativa",cls:"sec",esq:true,attrs:{"data-repetir":""},onclick:function(){emMais=false;reiniciar()}},temMais?{t:"Para ir mais longe",cls:"sec",attrs:{"data-mais":""},onclick:irMais}:null,cfg.percurso?{t:cfg.percursoRotulo||"Percurso",cls:"sec",href:cfg.percurso,attrs:{"data-ao-percurso":""}}:null,acaoSeguinte()])}if(cfg.aoDepois)try{cfg.aoDepois(el)}catch(x){}}
  else mostrar();
+ if(atualizarPercurso)atualizarPercurso();
  if(PROJ)document.addEventListener("keydown",function(ev){var tg=ev.target&&ev.target.tagName;if(tg==="SELECT"||tg==="INPUT"||tg==="TEXTAREA"||ev.altKey||ev.ctrlKey||ev.metaKey)return;var R=C?C.raiz:document;
   if(ev.key==="ArrowRight"||ev.key==="PageDown"){var b=$("[data-c-folha] [data-seguinte]",R)||$("[data-c-acoes] [data-seguinte]",R)||$('[data-rv="seg"]',R);if(b&&!b.disabled){ev.preventDefault();b.click()}}
   else if(ev.key==="ArrowLeft"||ev.key==="PageUp"){var v=$("[data-volta]",R)||$('[data-rv="ant"]',R);if(v&&!v.disabled){ev.preventDefault();v.click()}}
