@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="pt-PT" data-appearance-site="pt" data-appearance-family="cards"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Forca literária · Português</title><link rel="stylesheet" href="../../assets/appearance.css"><link rel="stylesheet" href="forca.css"><script defer src="../../assets/appearance.js"></script><script defer src="banco.js"></script><script defer src="forca.js"></script></head><body>
+<main><nav aria-label="Percurso"><a href="../../">PT</a><a href="../cinco-letras/">Cinco letras</a><a href="../apagao/">Apagão</a><span data-appearance-control></span></nav>
+<header><h1>Forca literária</h1><p>Que palavra falta ao texto? Lê a pista antes de arriscares uma letra. Uma escolha certa destapa todas as ocorrências dessa letra. À sexta falha, revela-se a solução.</p></header>
+<section class="cartao" aria-labelledby="obra"><div class="topo"><label for="banco">Banco de palavras</label><select id="banco"></select></div>
+<div class="mesa"><div class="leitura"><p class="rotulo" id="modulo"></p><h2 id="obra"></h2><p id="pista"></p></div>
+<figure class="desenho" role="img" aria-label="Forca sem falhas"><div class="trave"><i class="corda"></i><i class="cabeca parte"></i><i class="tronco parte"></i><i class="braco esq parte"></i><i class="braco dir parte"></i><i class="perna esq parte"></i><i class="perna dir parte"></i></div><figcaption id="falhas"></figcaption></figure></div>
+<div class="jogada"><div id="palavra" aria-label="Palavra a descobrir"></div><p class="sr" id="leitura-letras"></p><p id="estado" role="status"></p><div id="teclas" role="group" aria-label="Escolher uma letra"></div><p class="micro" id="instrucao">Podes usar o teclado. Uma vogal abre também as suas formas acentuadas. A tecla C abre C e Ç.</p>
+<details id="ajuda"><summary>Espreitar a passagem</summary><p id="excerto"></p><a id="origem">Abrir a leitura no caderno</a></details>
+<section id="final" hidden><h3 id="solucao"></h3><p id="retoma"></p><div class="acoes"><button id="seguinte" type="button">Jogar outra palavra</button><a id="reler">Voltar à leitura</a></div></section></div></section>
+<noscript>Ativa o JavaScript para jogar. As leituras e as fichas em PDF estão disponíveis nos cadernos do site.</noscript>
+</main></body></html>

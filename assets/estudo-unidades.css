@@ -197,3 +197,34 @@ ul.lessons{list-style:none;padding:0}.lessons li{padding:.75rem 0;border-top:1px
  @keyframes voltar-palavra{from{outline:3px solid #fff;outline-offset:.15em}to{outline:0 solid transparent;outline-offset:0}}
 }
 @media(prefers-reduced-motion:reduce){.quiz .card-text b{animation:none}}
+
+/* A mesma folha das lições reúne texto, pergunta, quadro e escrita. */
+.esquema-leitura{border:0;margin:1.15rem 0;padding:0;break-inside:avoid}
+.esquema-leitura figcaption{font-weight:bold;font-size:1.02rem;color:var(--ink);margin:0;padding:.48rem .7rem;border-top:2px solid var(--ink)}
+.esquema-leitura ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(var(--nos),minmax(0,1fr));gap:.9rem}
+.esquema-leitura li{position:relative;padding:.6rem .7rem;border-top:3px solid var(--leitura);background:var(--leitura-fundo)}
+.esquema-leitura li strong{display:block;color:var(--leitura);margin:0 0 .22rem}.esquema-leitura li span{display:block;line-height:1.43}
+.esquema-leitura.contraste li+li{border-color:var(--escrita);background:var(--escrita-fundo)}.esquema-leitura.contraste li+li strong{color:var(--escrita)}
+.esquema-leitura.sequencia li+li::before{content:'›';position:absolute;right:100%;top:32%;width:.9rem;text-align:center;color:var(--ink);font:700 1rem/1 Arial}
+@media screen{
+ html[data-caderno-leitura] body{background:var(--fundo,#eeeee8)}
+ .unit,.revisao-escrita,.entrada-caderno{background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:clamp(1rem,3.8vw,2.4rem);margin:clamp(.85rem,2.5vw,1.5rem) 0}
+ .unit>.meta,.revisao-escrita>.meta,.cover>.meta{font:700 .78rem/1.35 "Courier New",monospace;text-transform:uppercase;letter-spacing:.065em}
+ .unit>h2{max-width:35ch}.unit .work,.tentativa{border-radius:0}
+ .quiz .jogos-da-leitura{border-top:1px solid #739087;display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;margin:.5rem 0 0}
+ .quiz .jogos-da-leitura a{min-height:44px;display:inline-flex;align-items:center;margin:0}
+ .projection .jogos-da-leitura{display:none}
+}
+@media screen and (max-width:43rem){
+ .esquema-leitura ol{grid-template-columns:1fr;gap:.55rem}
+ .esquema-leitura.sequencia li+li::before{content:'';width:0;height:.55rem;bottom:100%;top:auto;left:1.05rem;border-left:2px solid var(--leitura)}
+ .unit,.revisao-escrita,.entrada-caderno{padding:1rem .82rem}
+}
+@media print{
+ .esquema-leitura{margin:4pt 0 6pt}.esquema-leitura figcaption{font:bold 9.5pt/1.22 Arial;padding:2pt 3pt;border-top:1pt solid #676767}
+ .esquema-leitura ol{gap:7pt}.esquema-leitura li{padding:3pt 4pt;border-top-width:1pt;font:9pt/1.2 Arial}
+ .esquema-leitura li span{line-height:1.2}.esquema-leitura li strong{margin:0 0 1pt}
+ @page{size:A4;margin:13mm 18mm}
+ .unit:has(.esquema-leitura) .work{margin:6pt 0}
+ .unit:has(.esquema-leitura) .lines{height:58pt}.esquema-leitura.sequencia li+li::before{width:7pt}
+}

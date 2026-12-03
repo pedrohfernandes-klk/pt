@@ -79,3 +79,11 @@
 .pt-apoio .studio .steps li.done{background:var(--frio);color:#153b32}
 .pt-apoio .studio #edits button[aria-pressed=true]{background:var(--mesa);color:white;border-bottom:4px solid var(--sinal)}
 @media(max-width:35rem){.pt-apoio .studio .frames{grid-template-columns:1fr}.pt-apoio .apagao #ap-banks{grid-template-columns:1fr 1fr}}
+@media screen{
+ body:is(.pt-apoio-apagao,.pt-apoio-corte){background:var(--plate)}
+ .pt-apoio .apagao>section,.pt-apoio .studio>:is(#menu,#stage,#transfer,#end){
+   background:var(--base);border:1px solid var(--rule);border-top:4px solid var(--ink);
+   margin:.9rem 0;padding:clamp(.85rem,2.7vw,1.7rem)
+ }
+ .pt-apoio .apagao>section>h2:first-child,.pt-apoio .studio>#menu>h2:first-child{margin-top:0}
+}
