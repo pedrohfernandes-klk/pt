@@ -143,5 +143,15 @@
     "Começa em «Pensa» e identifica o que a pergunta pede. Em «Prova», escolhe um indício do texto. Passa a «Responde» para escrever e acaba por rever uma frase. Se já tens um rascunho, entra na etapa que te vai ajudar a melhorá-lo."
    ]
   ]
+ ],
+ "scripts/provas/dados/seccao.json": [
+  "Escolhe uma fase e o grupo que queres trabalhar. No Grupo I, interpreta a obra. No Grupo II, lê o texto e resolve os itens de leitura e gramática. No Grupo III, escreve uma composição. Em cada grupo, responde primeiro no papel e abre os critérios só depois.",
+  [
+   [
+    856,
+    "Os exames nacionais de Português, grupo a grupo. Lês o texto da prova com a numeração da prova e, a seguir a cada parte, fazes os cartões: o que pede o verbo, que linhas provam, o plano da resposta. A resposta completa escreve-se no caderno, com a grelha oficial à vista, e só depois a comparas com exemplos e com os critérios. Nos itens de escolha, tentas primeiro por ti e depois vês porquê.",
+    "Escolhe uma fase e o grupo que queres trabalhar. No Grupo I, interpreta a obra. No Grupo II, lê o texto e resolve os itens de leitura e gramática. No Grupo III, escreve uma composição. Em cada grupo, responde primeiro no papel e abre os critérios só depois."
+   ]
+  ]
  ]
 }

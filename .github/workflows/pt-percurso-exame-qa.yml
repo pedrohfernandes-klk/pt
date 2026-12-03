@@ -1,0 +1,28 @@
+name: Português — percurso do exame
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'exame/**'
+      - 'assets/exame/**'
+      - 'tests/browser_exame_ligacao_treinos.py'
+      - '.github/workflows/pt-percurso-exame-qa.yml'
+  pull_request:
+    paths:
+      - 'exame/**'
+      - 'assets/exame/**'
+      - 'tests/browser_exame_ligacao_treinos.py'
+      - '.github/workflows/pt-percurso-exame-qa.yml'
+permissions:
+  contents: read
+jobs:
+  percurso:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_exame_ligacao_treinos.py
