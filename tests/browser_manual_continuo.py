@@ -37,6 +37,15 @@ def verificar_visuais(page, legenda_quadro, legenda_diagrama):
             expect(linha.locator('th[scope="row"]')).to_have_count(1)
             expect(linha.locator("td")).to_have_count(colunas - 1)
         verificar_conteudo(tabela, "caption, tbody th, tbody td")
+        if page.evaluate("matchMedia('screen and (max-width: 390px)').matches"):
+            titulo = linhas[0].locator("th").bounding_box()["width"]
+            largura = tabela.bounding_box()["width"]
+            if colunas == 3:
+                # O episódio ocupa a faixa superior, as duas interpretações ficam abaixo.
+                assert titulo >= largura * .95, page.url
+                expect(linhas[0].locator(".rotulo-coluna").first).to_be_visible()
+            else:
+                assert titulo >= largura * .30, page.url
 
     if legenda_diagrama:
         diagrama = page.locator("main figure.diagrama-leitura").filter(

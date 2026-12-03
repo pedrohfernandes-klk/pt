@@ -76,6 +76,7 @@ figure.diagrama-leitura li strong:first-child { display: block; }
 @media (max-width: 32rem) {
   div.quadro-leitura { font-size: .9375rem; }
   div.quadro-leitura :is(td, th) { padding: .5rem .35rem; hyphens: auto; }
+  div.quadro-leitura table:not(.quadro-comparativo) thead th:first-child { width: 35%; }
 }
 /* A linha conserva as duas leituras lado a lado. O indício identifica o par. */
 @media screen and (max-width: 27rem) {
