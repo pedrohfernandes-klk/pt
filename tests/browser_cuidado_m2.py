@@ -35,7 +35,7 @@ CAPTURAS = {('m2/licao-m2-f02/index.html', 0): 'f02-recursos', ('m2/licao-m2-f09
 N, J = '\xa0', '⁠'
 # Referências nas páginas (tal como estão no HTML: só se procuram no texto que se vê).
 PAGINAS = {
-    'm2/index.html': ['1.º' + N + 'ano', '90' + N + 'minutos', '90' + N + 'min', '10' + N + 'min', '30' + N + '%', '10' + N + '%'],
+    'm2/index.html': ['10.º' + N + 'ano', '90' + N + 'minutos', '90' + N + 'min', '10' + N + 'min', '30' + N + '%', '10' + N + '%'],
     'm2/guia-da-tarefa-m2/index.html': ['1.º' + N + 'ano', '90' + N + 'minutos', '90' + N + 'min', '15' + N + 'min', '60' + N + 'min'],
     'm2/mapa-do-modulo-m2/index.html': ['1.º' + N + 'ano', 'c.' + N + '1465–' + J + 'c.' + N + '1536', 'M2-' + J + 'F01',
                                         'D.' + N + 'João' + N + 'III', '45' + N + 'minutos', '30' + N + '%', '90' + N + 'min'],
