@@ -119,6 +119,11 @@
           "tipo": "leitura",
           "rota": "vieira-ouvir-o-argumento",
           "titulo": "Quando é que o ouvinte entra no argumento?"
+        },
+        {
+          "tipo": "leitura",
+          "rota": "vieira-a-remora-e-os-pegadores",
+          "titulo": "Quem segura quem no sermão de Vieira?"
         }
       ],
       [
@@ -126,6 +131,11 @@
           "tipo": "leitura",
           "rota": "garrett-o-silencio-de-manuel",
           "titulo": "Como pode Maria ficar «órfã» com os pais vivos?"
+        },
+        {
+          "tipo": "leitura",
+          "rota": "garrett-da-janela-a-capela",
+          "titulo": "Da tribuna ao altar, quem vê quem?"
         }
       ],
       [
