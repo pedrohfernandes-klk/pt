@@ -6,16 +6,6 @@
   const resources = main.querySelector('.cz-recursos');
   if (!resources) return;
   const moduleRoute = window.location.pathname.match(/\/(m[1-9])(?:\/(?:index\.html)?)?$/);
-  if (moduleRoute && moduleRoute[1] === 'm4') {
-    const entry = main.querySelector('.module-entry');
-    if (entry && !entry.querySelector('a[href="./revisao/"]')) {
-      const revision = document.createElement('a');
-      revision.className = 'caderno-sumario-link';
-      revision.href = './revisao/';
-      revision.textContent = 'Estudar Vieira e Garrett · Apagão e escrita';
-      entry.appendChild(revision);
-    }
-  }
   const gameResources = [
     ['../apoios/apagao/', 'APAGÃO · Rever conceitos'],
     ['../apoios/sala-de-corte/', 'Sala de Corte · Experimentar no texto']
