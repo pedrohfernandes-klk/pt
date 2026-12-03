@@ -78,6 +78,11 @@ def labels(text, number, reverse=False):
          f'<div class="marca">Caderno do módulo {number} · {year + 9}.º\xa0ano</div>'),
         (f'<p class="lead mod-ambito">{old_scope}</p>', f'<p class="lead mod-ambito">{SCOPE}</p>'),
     ]
+    if number == 8:
+        # Conservar a redação de cada época ao reconstruir os índices arquivados.
+        for old in ('conto de 400 a 500 palavras em que as três façam falta',
+                    '400 a 500 palavras; 120 a 150 é a resposta de desenvolvimento'):
+            pairs.append((old, old.replace('500', '600', 1)))
     for before, after in pairs:
         old, new = (after, before) if reverse else (before, after)
         if text.count(old) != 1:
@@ -139,6 +144,11 @@ def undo(text, numero):
 
 
 def undo_for_path(rel, text):
+    if str(rel) == 'm8/guia-da-tarefa-m8/index.html':
+        for current in ('Um conto de 400 a 600 palavras, com título',
+                        '400 a 600 palavras, sem erros, sem explicar o fim'):
+            text = text.replace(current, current.replace('600', '500', 1))
+        return text
     if str(rel).endswith('-ramos/index.html'):
         from ramos_historicos import reverter_ramos
         return reverter_ramos(str(rel), text)
