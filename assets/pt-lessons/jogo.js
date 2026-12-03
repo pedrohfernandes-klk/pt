@@ -387,3 +387,27 @@ function montar(cfg){
   else if(ev.key==="r"||ev.key==="R"){var m=$("[data-mostrar]",R);if(m&&!m.disabled){ev.preventDefault();m.click()}}});
  return {reiniciar:reiniciar,casca:C}}
 return {montar:montar,ler:ler,baralhar:baralhar,tocar:tocar,som:function(v){if(window.EPICasca)return EPICasca.som(v);if(v!==undefined){SOM=!!v;gravar("epi-som",SOM)}return SOM},reduz:reduz}})();
+
+/* Liga o menu de cada lição à matéria da unidade e à sua pergunta de leitura. */
+(function ligarMateriaDaUnidade() {
+  function montarLigacao() {
+    var unit = document.body && document.body.dataset && document.body.dataset.unitNumber;
+    if (!unit) return;
+    var menu = document.querySelector('[data-c-painel] nav');
+    var lesson = location.pathname.match(/\/licao-(m[1-9]-f\d+)\/(?:index\.html)?$/);
+    if (!menu || !lesson || menu.querySelector('[data-estudo-unidade]')) return;
+    var link = document.createElement('a');
+    link.dataset.estudoUnidade = unit;
+    link.href = '../estudo/?licao=' + lesson[1] + '#u' + unit;
+    link.textContent = 'Estudar a matéria desta lição';
+    var trail = menu.querySelector('.c-migalhas');
+    if (trail) trail.after(link);
+    else menu.prepend(link);
+  }
+  if (typeof document === 'undefined') return;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', montarLigacao, {once:true});
+  } else {
+    montarLigacao();
+  }
+}());

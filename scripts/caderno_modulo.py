@@ -34,7 +34,7 @@ def guided(unit, resources):
         for r in resources
     )
     return (f'<nav class="leitura-complementar" aria-label="Aprofundar a unidade {unit}">'
-            f'<p>Aprofundar</p><ul>{links}</ul></nav>')
+            f'<p>Aprofundar</p><ul><li><a href="./estudo/#u{unit}">Estudar a matéria e fazer o Apagão</a></li>{links}</ul></nav>')
 
 
 def exam(number):
@@ -106,6 +106,13 @@ def apply(text, numero):
     if count != len(data['unidades']) or text.count(CLOSE) != count:
         raise ValueError(f'M{numero}: a estrutura das unidades mudou')
     text = text[:group.start()] + START + index + END + space + tools + TOOLS_END + text[group.end():]
+    headers = iter(range(1, count + 1))
+    def add_study(match):
+        unit = next(headers)
+        links = (f'<p class="estudo-unidade"><a href="./estudo/#u{unit}">Estudar esta unidade</a> · '
+                 f'<a href="./estudo/PT-M{numero}-estudo.pdf" download>Descarregar o PDF do módulo</a></p>')
+        return match[1] + links + '</header>'
+    text = re.sub(r'(<header class="grupo-topo">.*?)</header>', add_study, text, flags=re.S)
     text = text.replace(CLOSE, BACK + CLOSE)
     text, count = re.subn(r'(<figure class="doc">.*?</figure>)', lambda m: m[0] + exam(numero),
                           text, count=1, flags=re.S)
@@ -118,6 +125,7 @@ def undo(text, numero):
     if f' data-caderno-modulo="{numero}"' not in text:
         return text
     text = re.sub(r'<!--fecho-do-caderno-->.*?<!--fim-do-fecho-->', '', text, count=1, flags=re.S)
+    text = re.sub(r'<p class="estudo-unidade">.*?</p>', '', text, flags=re.S)
     text = text.replace(BACK + CLOSE, CLOSE).replace(SHORTCUT, '')
     group = re.search(rf'{START}(.*?){END}(\s*)({TOOLS}){TOOLS_END}', text, re.S)
     if not group:
