@@ -87,7 +87,9 @@
       const today = dateIn(0);
       const later = !misses.length && previous.last && previous.last < today;
       const days = later ? 7 : 1;
-      const saved = saveProgress(unit, {last:today, due:dateIn(days), misses, rounds:(Number(previous.rounds) || 0) + 1});
+      const repeatToday = !misses.length && previous.last === today && previous.due > today;
+      const due = repeatToday ? previous.due : dateIn(days);
+      const saved = saveProgress(unit, {last:today, due, misses, rounds:(Number(previous.rounds) || 0) + 1});
       feedback.textContent = misses.length ? 'Relê as palavras que assinalaste: ' + misses.map(i => cards[i].querySelector('b').textContent).join(', ') + '.' :
         'Recordaste as três palavras. Experimenta agora a proposta de escrita.';
       state.textContent = saved ? '' : (days === 1 ? 'Retoma amanhã.' : 'Retoma daqui a uma semana.');
