@@ -40,7 +40,7 @@ for pid, num, tit, o, liga, n in CARTOES:
 CORPO = (
     '<main id="conteudo" tabindex="-1"><p class="sobre">Preparação de exame</p>'
     '<h1>' + CAPITAL + ' treinos de exame</h1>'
-    '<p class="lede">' + CAPITAL + ' treinos curtos para a preparação da prova 639. Cada um parte de um item oficial de 2026, mantém o texto ao lado da pergunta, dá duas pistas antes da explicação e acaba numa resposta escrita por ti, que revês com os critérios.</p>'
+    '<p class="lede">Escolhe um treino pela dificuldade que encontraste. Se tens uma ideia mas te falta prova, começa pela interpretação. Se hesitas entre duas análises da frase, escolhe gramática. Se sabes o que queres dizer mas o texto se dispersa, começa pela escrita.</p>'
     '<div class="cartoes">' + cart + '</div>'
     '<h2>Como funciona cada treino</h2>'
     '<ul class="top">'

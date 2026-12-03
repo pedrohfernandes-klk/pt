@@ -146,7 +146,26 @@ def undo(text, numero):
     return labels(text, numero, reverse=True)
 
 
+def reverter_percurso_exame(rel, text):
+    """Recupera os cinco ficheiros de entrada tal como figuram nos lotes anteriores."""
+    edicoes = json.loads((ROOT / 'scripts/percurso_exame_edicoes.json').read_text(encoding='utf-8'))
+    if rel not in edicoes:
+        return text
+    marcador, trocas = edicoes[rel]
+    if marcador not in text:
+        return text
+    text = text.replace('\r\n', '\n')
+    for pos, anterior, atual in reversed(trocas):
+        if not text.startswith(atual, pos):
+            raise ValueError(f'{rel}: edição inesperada na posição {pos}')
+        text = text[:pos] + anterior + text[pos + len(atual):]
+    return text
+
+
 def undo_for_path(rel, text):
+    if str(rel) in ('assets/exame/app.js', 'exame/index.html', 'exame/provas/index.html',
+                    'exame/treinos/index.html', 'exame/laboratorio/index.html'):
+        return reverter_percurso_exame(str(rel), text)
     if str(rel) == 'assets/cartaz-indice-comum.js':
         from percurso_essencial import transformar
         return transformar(rel, text, reverter=True)

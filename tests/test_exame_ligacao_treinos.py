@@ -58,7 +58,9 @@ MODELOS = ('exame/provas/index.html', 'exame/laboratorio/index.html')
 
 
 def ler(rel):
-    return (ROOT / rel).read_bytes().decode('utf-8')
+    from caderno_modulo import reverter_percurso_exame
+    texto = (ROOT / rel).read_bytes().decode('utf-8')
+    return reverter_percurso_exame(rel, texto) if rel.startswith(('exame/', 'assets/exame/')) else texto
 
 
 def sha_lf(texto):

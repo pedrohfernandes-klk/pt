@@ -119,6 +119,7 @@ def topo(exame, treinos, atual, migalha):
     def para(h):
         return (treinos + h) if treinos != './' else (h or './')
     nav = ''.join('<a href="%s"%s>%s</a>' % (para(h), ' aria-current="page"' if h == atual else '', t) for h, t in NAV)
+    subnav = '<nav class="tr-nav" aria-label="%s">%s</nav>' % (OS_TREINOS, nav) if migalha else ''
     if migalha:
         fim = '<li><a href="%s">Treinos</a></li><li><span aria-current="page">%s</span></li>' % (treinos, migalha)
     else:
@@ -128,8 +129,8 @@ def topo(exame, treinos, atual, migalha):
             '<div class="envolve"><header class="site-head"><a class="wordmark" href="%s">Português<span>.</span><small>Preparação de exame</small></a>'
             '<nav aria-label="Navegação da preparação"><a href="%s">Sessões</a><a href="%slaboratorio/">Laboratório de respostas</a>'
             '<a href="%sprovas/">Provas em cartões</a><a href="%s"%s>Treinos</a></nav></header>'
-            '<nav class="tr-nav" aria-label="%s">%s</nav>\n') % (
-        exame, exame, fim, exame, exame, exame, exame, treinos, '' if migalha else ' aria-current="page"', OS_TREINOS, nav)
+            '%s\n') % (
+        exame, exame, fim, exame, exame if migalha else exame + '#sessoes', exame, exame, treinos, '' if migalha else ' aria-current="page"', subnav)
 
 
 def rodape(exame, treinos, raiz, dentro):
