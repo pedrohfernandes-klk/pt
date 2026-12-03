@@ -72,6 +72,22 @@ def verificar(page, origin):
                 assert regresso.count(caderno) == 1, (licao, caderno, regresso)
                 ligacoes.add((licao, caderno))
 
+    # Estas lições abrem uma passagem precisa de uma leitura que começa noutra lição.
+    for codigo, leitura, secao in (
+        ("m4-f04", "vieira-ouvir-o-argumento", "cidade"),
+        ("m4-f26", "garrett-o-silencio-de-manuel", "espera"),
+    ):
+        licao = f"{origin}/pt/m4/licao-{codigo}/"
+        page.goto(licao)
+        page.get_by_role("button", name="Menu", exact=True).click()
+        page.locator(f'[data-c-painel] a[data-caderno="{leitura}"]').click()
+        assert page.url == f"{origin}/pt/m4/{leitura}/#{secao}"
+        passagem = page.locator(f"section#{secao}")
+        passagem.locator("summary").first.click()
+        assert passagem.locator("details").first.evaluate("d => d.open")
+        passagem.locator(f'a[href="../licao-{codigo}/"]').click()
+        assert page.url == licao
+
     sessoes = set()
     for modulo in range(1, 10):
         page.goto(f"{origin}/pt/m{modulo}/")

@@ -64,7 +64,7 @@ try:
    assert final.is_visible() and final.inner_text()=='Abrir aquecimento'
    final.click()
    page.wait_for_url('**/tarefas/m2-u2/aquecimento/')
-   page.get_by_role('link',name=re.compile(r'^Aula de tarefa(?:\s*→)?$')).click()
+   page.get_by_role('link',name='Voltar à aula de tarefa da unidade 2 do módulo 2',exact=True).click()
    page.wait_for_url('**/tarefas/m2-u2/')
    page.goto(host+'/pt/m2/#desafio-unidade-2');at_task_2(page)
    # The whole revised F07 bank, including readings and every exercise mechanic.

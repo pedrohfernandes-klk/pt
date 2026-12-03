@@ -96,7 +96,7 @@ try:
    assert seguinte.get_attribute('href').endswith('/tarefas/m4-u1/aquecimento/')
    seguinte.click()
    page.wait_for_url('**/tarefas/m4-u1/aquecimento/')
-   tarefa=page.get_by_role('link',name=re.compile(r'^Aula de tarefa(?:\s*→)?$'))
+   tarefa=page.get_by_role('link',name='Voltar à aula de tarefa da unidade 1 do módulo 4',exact=True)
    assert tarefa.evaluate('a => new URL(a.href).pathname')=='/pt/tarefas/m4-u1/'
    page.goto(host+'/m4/painel-m4-f28/',wait_until='networkidle')
    assert '20–35 min' in page.locator('main').inner_text()

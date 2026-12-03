@@ -20,16 +20,20 @@ function forma(f){return '<svg class="forma" viewBox="0 0 12 12" aria-hidden="tr
 // 16/10/2026 (decisão do docente: «feedback que ensina»): fe = a explicação da opção errada escolhida (lista alinhada com as opções, ou texto no verdadeiro ou falso); liga = destinos noutros blocos, no cartão a que dizem respeito
 function fb(x,j,ok){var f=it(x.f||"");var r=(x.t==="escolha"||x.t==="pistas"||x.t==="mapa")?x.o[x.c]:null;if(r){var rr=it(String(r));if(rr&&f.indexOf(rr)>=0&&f.indexOf("<b>")<0)f=f.split(rr).join("<b>"+rr+"</b>")}var fe=ok||!x.fe?null:typeof x.fe==="string"?x.fe:(j!=null?x.fe[j]:null);if(fe)f='<span class="fe">'+it(fe)+'</span>'+f;if(x.liga&&x.liga.length)f+='<span class="liga">'+x.liga.map(function(l){return '<a href="'+esc(l.href)+'" target="_blank" rel="noopener">'+it(l.t)+'</a>'}).join("")+'</span>';return f}
 var cadernosPorLicao = {
-  "licao-m1-f19": [["quando-o-amor-vira-troca", "Quando o amor vira troça"]],
-  "licao-m1-f02": [["da-danca-a-espera", "Da dança à espera"]],
-  "licao-m1-f07": [["sem-rijamente", "O que muda sem «rijamente»?"], ["ouvir-nao-basta", "Ouvir não basta"]],
-  "licao-m1-f06": [["ouvir-nao-basta", "Ouvir não basta"]],
+  "licao-m1-f19": [["quando-o-amor-vira-troca", "Que verso transforma um lamento de amor em troça?"]],
+  "licao-m1-f02": [["da-danca-a-espera", "Como se ouve a diferença entre dançar já e esperar pelo amado?"]],
+  "licao-m1-f07": [["sem-rijamente", "O que muda sem «rijamente»?"], ["ouvir-nao-basta", "Porque pede a multidão para ver o Mestre à janela?"]],
+  "licao-m1-f06": [["ouvir-nao-basta", "Porque pede a multidão para ver o Mestre à janela?"]],
   "licao-m2-f10": [["quem-ouve-ines", "Quem ouve Inês?"]],
-  "licao-m2-f11": [["o-que-nao-se-compra", "O que não se compra"]],
+  "licao-m2-f11": [["o-que-nao-se-compra", "Que vê Roma no espelho quando tenta comprar a paz?"]],
   "licao-m3-f19": [["o-presente-muda-o-passado", "O presente muda o passado?"]],
   "licao-m3-f13": [["quem-merece-ser-cantado", "Quem merece ser cantado?"]],
   "licao-m3-f17": [["quem-merece-ser-cantado", "Quem merece ser cantado?"]],
   "licao-m4-f02": [["vieira-ouvir-o-argumento", "Quando é que o ouvinte entra no argumento?"]],
+  "licao-m4-f04": [["vieira-ouvir-o-argumento", "Porque manda Vieira os peixes olhar para a cidade?", "cidade"]],
+  "licao-m4-f25": [["vieira-a-remora-e-os-pegadores", "Quem segura quem no sermão de Vieira?"]],
+  "licao-m4-f28": [["garrett-da-janela-a-capela", "Da tribuna ao altar, quem vê quem?"]],
+  "licao-m4-f26": [["garrett-o-silencio-de-manuel", "Porque conta Madalena os anos de ausência?", "espera"]],
   "licao-m4-f09": [["garrett-o-silencio-de-manuel", "Como pode Maria ficar «órfã» com os pais vivos?"]],
   "licao-m5-f02": [["camilo-antes-do-primeiro-capitulo", "Para que serve contar o fim antes do primeiro capítulo?"]],
   "licao-m5-f08": [["garrett-ceu-de-papel", "Quanto vale um céu de papel?"]],
@@ -53,14 +57,14 @@ function montarCadernos(cfg) {
     menu.querySelector(':scope > a[href*="#"] + a'));
   var finalDaLicao = document.createElement("nav");
   finalDaLicao.className = "prox";
-  finalDaLicao.setAttribute("aria-label", "Cadernos de leitura");
+  finalDaLicao.setAttribute("aria-label", "Leituras de aprofundamento");
 
   leituras.forEach(function (leitura) {
     var slug = leitura[0];
     var link = document.createElement("a");
-    link.href = "../" + slug + "/";
+    link.href = "../" + slug + "/" + (leitura[2] ? "#" + leitura[2] : "");
     link.dataset.caderno = slug;
-    link.textContent = "Caderno · " + leitura[1];
+    link.textContent = "Aprofundar · " + leitura[1];
     finalDaLicao.appendChild(link);
     if (menu && !menu.querySelector('[data-caderno="' + slug + '"]')) {
       menu.insertBefore(link.cloneNode(true), inserirAntes);
