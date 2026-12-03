@@ -7,7 +7,7 @@ button,select,textarea{font:inherit}button,select{min-height:44px;border:1px sol
 .mission{border-left:4px solid var(--coral);padding:.6rem .9rem;margin:1rem 0;background:#302720;font-weight:650}.mission>span{display:block;font:700 .72rem/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);margin-bottom:.2rem}.frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:.35rem;overflow:hidden}.frame{min-width:0;background:var(--plate);padding:clamp(.85rem,2vw,1.4rem)}.frame .kicker{margin:0;color:var(--fog)}.variant .kicker{color:var(--gold)}.extract{font:clamp(1.09rem,2.5vw,1.32rem)/1.52 Georgia,Cambria,serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:.55rem 0 0}.cut,.splice{color:inherit;background:transparent}.cut{background:#53352d;text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:.18em}.splice{background:#4b4128;text-decoration:underline;text-decoration-style:double;text-decoration-color:var(--gold);text-underline-offset:.18em}.variant.join .extract{animation:splicing .25s ease-out}@keyframes splicing{from{transform:translateX(.32rem);opacity:.5}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}.control{margin:1rem 0;border:1px solid var(--rule);border-radius:.35rem;padding:.8rem 1rem}.control h3,.control h2{margin:.2rem 0 .5rem}.choices{display:grid;gap:.45rem}.choices button{width:100%}.response{margin:.6rem 0;padding:.65rem .8rem;border-left:3px solid var(--coral);background:#322a24}.response.ok{border-color:var(--gold)}.response:empty{display:none}.summary{padding:.8rem 1rem;border:1px solid var(--rule);margin:1rem 0}.summary summary{font-weight:700;min-height:2.1rem;padding:.3rem 0}.hint{margin:.5rem 0}.steps{display:flex;gap:.3rem;list-style:none;padding:0;margin:.45rem 0}.steps li{height:.38rem;width:2rem;background:#635e52}.steps li.current{background:var(--coral)}.steps li.done{background:var(--gold)}.inline .studio{padding:clamp(.6rem,2.2vw,1.2rem)}.inline header{padding:.6rem 0}.inline h1{font-size:clamp(2.25rem,8vw,3.8rem)}.inline .intro{font-size:.96rem}.take-title{margin:.55rem 0}.small{font-size:.91rem}#draftStatus{color:var(--fog);font-size:.87rem}.modelText{border-left:2px solid var(--gold);padding-left:.8rem}.endCards{display:grid;gap:.5rem}.endCards .summary{margin:0}.micro{color:var(--fog);font-size:.83rem}#hints p{margin:.55rem 0}.take-name{font-weight:700}.wordfield{width:min(100%,45rem)}
 @media(max-width:640px){.frames{grid-template-columns:1fr}.frame{padding:.8rem}.studio section{margin-top:1rem}.control{padding:.7rem}.bar{gap:.15rem}.tools>*{max-width:100%}}
 </style><link rel="stylesheet" href="../../assets/appearance.css?v=20261025-universal-1">
-<link rel="stylesheet" href="../../assets/apoios-leitura.css">
+<link rel="stylesheet" href="../../assets/apoios-leitura.css?v=20261203-oficinas">
 <script src="../../assets/appearance.js?v=20261025-universal-1"></script>
 <script>
 if (window.self !== window.top && new URLSearchParams(location.search).get('embutido') === '1') {
@@ -26,7 +26,7 @@ if (window.self !== window.top && new URLSearchParams(location.search).get('embu
 <div class="tools" id="finish" hidden><button id="advance" class="primary"></button></div></section>
 <section id="transfer" hidden><p class="kicker">Montagem final · Transferência</p><h2 id="transferTitle" tabindex="-1">Experimenta noutro texto</h2><p class="source">Microtexto original para esta oficina.</p><div class="frames"><article class="frame"><p class="kicker">Original</p><p id="transferFrom" class="extract"></p></article><article class="frame variant"><p class="kicker">Nova versão</p><p id="transferTo" class="extract"></p></article></div><h3 id="transferQ"></h3><div class="choices" id="transferOptions"></div><p class="response" id="transferFeedback" role="status"></p><div class="tools"><button id="finishTransfer" hidden class="primary">Ver a montagem completa</button></div></section>
 <section id="end" hidden><p class="kicker">Montagem completa</p><h2 id="endTitle" tabindex="-1">O que mudou com os teus cortes?</h2><p id="endText"></p><div id="endCards" class="endCards"></div><div class="tools"><button id="repeat" class="primary">Nova montagem</button><button id="redo" hidden>Repetir um corte que revi</button><button id="toMenu">Voltar à entrada</button></div></section>
-<noscript><p>Ativa o JavaScript para experimentar os cortes nas duas versões.</p></noscript><nav class="pt-continuar" aria-label="Continuar o estudo"><a href="../apagao/">APAGÃO</a><a href="../../exame/resposta-restrita/">Treinar a resposta restrita</a></nav></main>
+<noscript><p>Ativa o JavaScript para experimentar os cortes nas duas versões.</p></noscript><nav class="pt-continuar" aria-label="Continuar o estudo"><a href="../cinco-letras/">Cinco letras · Desafio do dia</a><a href="../apagao/">APAGÃO</a><a href="../../exame/resposta-restrita/">Treinar a resposta restrita</a></nav></main>
 <script type=application/json id=casos>[
  {
   "id": "danca-pessoa",
@@ -951,6 +951,286 @@ if (window.self !== window.top && new URLSearchParams(location.search).get('embu
   ],
   "certa": 2,
   "modelo": "A construção «tão triste […] que» faz depender a avaliação do passado da tristeza presente. Ao trocar «estou julgando» por «fui alegre», a reescrita apresenta como facto aquilo que o sujeito poético apenas infere."
+ },
+ {
+  "id": "herculano-montagem-pt",
+  "ficha": "herculano",
+  "area": "pt",
+  "titulo": "A previsão do mestre",
+  "fonte": "Alexandre Herculano, «A Abóbada». Manual, pp. 138–145. Só a primeira versão reproduz a fala da obra.",
+  "contexto": "O mestre acaba de ver a pedra resistir. Resta saber quanto vale esse instante como promessa de futuro.",
+  "original": "A abóbada não caiu… a abóbada não cairá!",
+  "missao": "Mantém o que os olhos podem confirmar. Faz ouvir uma reserva quanto ao futuro.",
+  "edicoes": [
+   {
+    "rotulo": "Introduzir uma reserva",
+    "versao": "A abóbada não caiu… talvez não caia!",
+    "retorno": "«Talvez» transforma a previsão categórica numa possibilidade."
+   },
+   {
+    "rotulo": "Reforçar a exclamação",
+    "versao": "A abóbada não caiu! A abóbada não cairá!",
+    "retorno": "O ponto de exclamação reforça a voz. A certeza acerca do futuro mantém-se."
+   }
+  ],
+  "alvo": 0,
+  "leituras": [
+   {
+    "texto": "O mestre continua a atestar o que viu, mas já hesita sobre o que virá.",
+    "retorno": "O «talvez» atinge a segunda oração. O passado mantém-se observável."
+   },
+   {
+    "texto": "O mestre passa a duvidar de que a abóbada tenha resistido.",
+    "retorno": "A primeira oração conserva precisamente esse facto."
+   }
+  ],
+  "certa": 0,
+  "modelo": "«Não caiu» continua a relatar uma prova já dada. «Talvez não caia» deixa em aberto o futuro que a repetição de «não» parecia garantir."
+ },
+ {
+  "id": "herculano-montagem-exame",
+  "ficha": "herculano",
+  "area": "exame",
+  "titulo": "A previsão do mestre",
+  "fonte": "Alexandre Herculano, «A Abóbada». Manual, pp. 138–145. Só a primeira versão reproduz a fala da obra.",
+  "contexto": "O mestre acaba de ver a pedra resistir. Resta saber quanto vale esse instante como promessa de futuro.",
+  "original": "A abóbada não caiu… a abóbada não cairá!",
+  "missao": "Mantém o que os olhos podem confirmar. Faz ouvir uma reserva quanto ao futuro.",
+  "edicoes": [
+   {
+    "rotulo": "Introduzir uma reserva",
+    "versao": "A abóbada não caiu… talvez não caia!",
+    "retorno": "«Talvez» transforma a previsão categórica numa possibilidade."
+   },
+   {
+    "rotulo": "Reforçar a exclamação",
+    "versao": "A abóbada não caiu! A abóbada não cairá!",
+    "retorno": "O ponto de exclamação reforça a voz. A certeza acerca do futuro mantém-se."
+   }
+  ],
+  "alvo": 0,
+  "leituras": [
+   {
+    "texto": "O mestre continua a atestar o que viu, mas já hesita sobre o que virá.",
+    "retorno": "O «talvez» atinge a segunda oração. O passado mantém-se observável."
+   },
+   {
+    "texto": "O mestre passa a duvidar de que a abóbada tenha resistido.",
+    "retorno": "A primeira oração conserva precisamente esse facto."
+   }
+  ],
+  "certa": 0,
+  "modelo": "«Não caiu» continua a relatar uma prova já dada. «Talvez não caia» deixa em aberto o futuro que a repetição de «não» parecia garantir."
+ },
+ {
+  "id": "garrett-montagem-pt",
+  "ficha": "garrett",
+  "area": "pt",
+  "titulo": "Quem entra na conversa?",
+  "fonte": "Almeida Garrett, Viagens na Minha Terra. Manual, pp. 154–155. A versão em teste é uma experiência de reescrita.",
+  "contexto": "O viajante parece ouvir uma objeção antes de continuar o seu relato.",
+  "original": "Que lhe hei de eu fazer?",
+  "missao": "Conserva a ideia de impotência e apaga a pergunta que parece pedir uma resposta ao leitor.",
+  "edicoes": [
+   {
+    "rotulo": "Transformar em afirmação",
+    "versao": "Pouco posso fazer a esse respeito.",
+    "retorno": "O narrador declara um limite sem abrir um lugar para uma réplica."
+   },
+   {
+    "rotulo": "Reformular a pergunta",
+    "versao": "Que posso eu fazer a esse respeito?",
+    "retorno": "A construção fica mais corrente, mas ainda se dirige a um interlocutor possível."
+   }
+  ],
+  "alvo": 0,
+  "leituras": [
+   {
+    "texto": "A afirmação fecha o espaço que a pergunta deixava a uma resposta imaginária.",
+    "retorno": "O sentido aproxima-se. O modo de envolver quem lê muda."
+   },
+   {
+    "texto": "A afirmação muda o assunto da viagem.",
+    "retorno": "O exercício muda a relação com o destinatário. Nenhuma das versões identifica um destino novo."
+   }
+  ],
+  "certa": 0,
+  "modelo": "«Que lhe hei de eu fazer?» encena uma réplica e convida quem lê a entrar na conversa. A afirmação conserva a impotência do viajante e retira-lhe esse gesto de interlocução."
+ },
+ {
+  "id": "garrett-montagem-exame",
+  "ficha": "garrett",
+  "area": "exame",
+  "titulo": "Quem entra na conversa?",
+  "fonte": "Almeida Garrett, Viagens na Minha Terra. Manual, pp. 154–155. A versão em teste é uma experiência de reescrita.",
+  "contexto": "O viajante parece ouvir uma objeção antes de continuar o seu relato.",
+  "original": "Que lhe hei de eu fazer?",
+  "missao": "Conserva a ideia de impotência e apaga a pergunta que parece pedir uma resposta ao leitor.",
+  "edicoes": [
+   {
+    "rotulo": "Transformar em afirmação",
+    "versao": "Pouco posso fazer a esse respeito.",
+    "retorno": "O narrador declara um limite sem abrir um lugar para uma réplica."
+   },
+   {
+    "rotulo": "Reformular a pergunta",
+    "versao": "Que posso eu fazer a esse respeito?",
+    "retorno": "A construção fica mais corrente, mas ainda se dirige a um interlocutor possível."
+   }
+  ],
+  "alvo": 0,
+  "leituras": [
+   {
+    "texto": "A afirmação fecha o espaço que a pergunta deixava a uma resposta imaginária.",
+    "retorno": "O sentido aproxima-se. O modo de envolver quem lê muda."
+   },
+   {
+    "texto": "A afirmação muda o assunto da viagem.",
+    "retorno": "O exercício muda a relação com o destinatário. Nenhuma das versões identifica um destino novo."
+   }
+  ],
+  "certa": 0,
+  "modelo": "«Que lhe hei de eu fazer?» encena uma réplica e convida quem lê a entrar na conversa. A afirmação conserva a impotência do viajante e retira-lhe esse gesto de interlocução."
+ },
+ {
+  "id": "eca-montagem-pt",
+  "ficha": "eca",
+  "area": "pt",
+  "titulo": "Uma pergunta de Carlos",
+  "fonte": "Eça de Queirós, Os Maias, cap. XVIII. Manual, pp. 194–199. As reescritas são experiências de leitura.",
+  "contexto": "Carlos considera Ega com espanto. A narração deixa ouvir a avaliação de Carlos acerca de um regresso a Lisboa.",
+  "original": "Para quê? Para arrastar os passos tristes desde o Grémio até à Casa Havanesa?",
+  "missao": "Torna explícito que o juízo pertence a Carlos e conserva a ideia de um passeio sem propósito.",
+  "edicoes": [
+   {
+    "rotulo": "Nomear quem pensa",
+    "versao": "Carlos perguntou a si mesmo para que voltaria, se fosse só para arrastar os passos tristes desde o Grémio até à Casa Havanesa.",
+    "retorno": "A expressão «perguntou a si mesmo» atribui o pensamento à personagem."
+   },
+   {
+    "rotulo": "Mudar o tom do passeio",
+    "versao": "Para quê? Para percorrer alegremente o caminho desde o Grémio até à Casa Havanesa?",
+    "retorno": "«Alegremente» altera o juízo e a pergunta continua sem indicação expressa de quem a formula."
+   }
+  ],
+  "alvo": 0,
+  "leituras": [
+   {
+    "texto": "A atribuição fica mais clara, mas perde-se a entrada súbita da pergunta na narração.",
+    "retorno": "O verbo introdutor explica o que o leitor do original tem de inferir do contexto."
+   },
+   {
+    "texto": "Ega passa a ouvir a pergunta de Carlos.",
+    "retorno": "Perguntar a si mesmo conserva a pergunta no plano do pensamento."
+   }
+  ],
+  "certa": 0,
+  "modelo": "O original faz irromper a pergunta curta no relato. A reescrita nomeia Carlos e explicita o ato de pensar. Ganha-se clareza na atribuição e perde-se parte da brusquidão do juízo."
+ },
+ {
+  "id": "eca-montagem-exame",
+  "ficha": "eca",
+  "area": "exame",
+  "titulo": "Uma pergunta de Carlos",
+  "fonte": "Eça de Queirós, Os Maias, cap. XVIII. Manual, pp. 194–199. As reescritas são experiências de leitura.",
+  "contexto": "Carlos considera Ega com espanto. A narração deixa ouvir a avaliação de Carlos acerca de um regresso a Lisboa.",
+  "original": "Para quê? Para arrastar os passos tristes desde o Grémio até à Casa Havanesa?",
+  "missao": "Torna explícito que o juízo pertence a Carlos e conserva a ideia de um passeio sem propósito.",
+  "edicoes": [
+   {
+    "rotulo": "Nomear quem pensa",
+    "versao": "Carlos perguntou a si mesmo para que voltaria, se fosse só para arrastar os passos tristes desde o Grémio até à Casa Havanesa.",
+    "retorno": "A expressão «perguntou a si mesmo» atribui o pensamento à personagem."
+   },
+   {
+    "rotulo": "Mudar o tom do passeio",
+    "versao": "Para quê? Para percorrer alegremente o caminho desde o Grémio até à Casa Havanesa?",
+    "retorno": "«Alegremente» altera o juízo e a pergunta continua sem indicação expressa de quem a formula."
+   }
+  ],
+  "alvo": 0,
+  "leituras": [
+   {
+    "texto": "A atribuição fica mais clara, mas perde-se a entrada súbita da pergunta na narração.",
+    "retorno": "O verbo introdutor explica o que o leitor do original tem de inferir do contexto."
+   },
+   {
+    "texto": "Ega passa a ouvir a pergunta de Carlos.",
+    "retorno": "Perguntar a si mesmo conserva a pergunta no plano do pensamento."
+   }
+  ],
+  "certa": 0,
+  "modelo": "O original faz irromper a pergunta curta no relato. A reescrita nomeia Carlos e explicita o ato de pensar. Ganha-se clareza na atribuição e perde-se parte da brusquidão do juízo."
+ },
+ {
+  "id": "pessoa-montagem-pt",
+  "ficha": "pessoa",
+  "area": "pt",
+  "titulo": "Quando chega a hora?",
+  "fonte": "Fernando Pessoa, Mensagem, «Nevoeiro». Manual, pp. 280–281. Só a exclamação inicial pertence ao poema.",
+  "contexto": "No fim de um poema intitulado «Nevoeiro», uma voz anuncia o instante de agir.",
+  "original": "É a Hora!",
+  "missao": "Conserva o presente. Faz a voz passar da convocação à dúvida.",
+  "edicoes": [
+   {
+    "rotulo": "Trocar o sinal final",
+    "versao": "É a Hora?",
+    "retorno": "O presente mantém-se. A interrogação suspende a certeza do chamamento."
+   },
+   {
+    "rotulo": "Mudar o tempo do verbo",
+    "versao": "Era a Hora!",
+    "retorno": "O pretérito desloca o momento. A exclamação conserva a força afirmativa."
+   }
+  ],
+  "alvo": 0,
+  "leituras": [
+   {
+    "texto": "A pontuação basta para pôr em causa a certeza de que o momento chegou.",
+    "retorno": "A pergunta convida a decidir se já é o momento que a exclamação proclamava."
+   },
+   {
+    "texto": "A pergunta prova que o momento já passou.",
+    "retorno": "O verbo «é» está no presente nas duas versões."
+   }
+  ],
+  "certa": 0,
+  "modelo": "A exclamação consegue convocar quem lê apesar do nevoeiro. Com o ponto de interrogação, as mesmas palavras já pedem confirmação antes de se avançar."
+ },
+ {
+  "id": "pessoa-montagem-exame",
+  "ficha": "pessoa",
+  "area": "exame",
+  "titulo": "Quando chega a hora?",
+  "fonte": "Fernando Pessoa, Mensagem, «Nevoeiro». Manual, pp. 280–281. Só a exclamação inicial pertence ao poema.",
+  "contexto": "No fim de um poema intitulado «Nevoeiro», uma voz anuncia o instante de agir.",
+  "original": "É a Hora!",
+  "missao": "Conserva o presente. Faz a voz passar da convocação à dúvida.",
+  "edicoes": [
+   {
+    "rotulo": "Trocar o sinal final",
+    "versao": "É a Hora?",
+    "retorno": "O presente mantém-se. A interrogação suspende a certeza do chamamento."
+   },
+   {
+    "rotulo": "Mudar o tempo do verbo",
+    "versao": "Era a Hora!",
+    "retorno": "O pretérito desloca o momento. A exclamação conserva a força afirmativa."
+   }
+  ],
+  "alvo": 0,
+  "leituras": [
+   {
+    "texto": "A pontuação basta para pôr em causa a certeza de que o momento chegou.",
+    "retorno": "A pergunta convida a decidir se já é o momento que a exclamação proclamava."
+   },
+   {
+    "texto": "A pergunta prova que o momento já passou.",
+    "retorno": "O verbo «é» está no presente nas duas versões."
+   }
+  ],
+  "certa": 0,
+  "modelo": "A exclamação consegue convocar quem lê apesar do nevoeiro. Com o ponto de interrogação, as mesmas palavras já pedem confirmação antes de se avançar."
  }
 ]</script>
 <script>
@@ -959,7 +1239,7 @@ if (window.self !== window.top && new URLSearchParams(location.search).get('embu
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
 const requested=query.get('ficha'), topic=query.get('tema'), area=topic==='exame'?'exame':'pt', inline=query.get('embutido')==='1';
-const groups={cantigas:['Cantigas',['danca','troca']],cronica:['Fernão Lopes',['sino','rumor']],teatro:['Gil Vicente',['ines','feira']],poesia:['Camões',['camoes']]};
+const groups={oficinas:['Herculano, Garrett, Eça e Pessoa',['herculano','garrett','eca','pessoa']],cantigas:['Cantigas',['danca','troca']],cronica:['Fernão Lopes',['sino','rumor']],teatro:['Gil Vicente',['ines','feira']],poesia:['Camões',['camoes']]};
 if(inline)document.body.classList.add('inline');
 if(area==='exame')$('channel').textContent='Apoio ao exame · Oficina de resposta';
 function valid(item){
@@ -1061,10 +1341,13 @@ function below(){
 function draftStatus(){const t=state();text('draftStatus',t.fixed?(canStore?'Versão revista guardada neste navegador.':'Versão revista fixada nesta sessão.'):t.draft?(canStore?'Rascunho guardado neste navegador.':'Rascunho disponível nesta sessão.'):'Podes escrever ao teu ritmo.');}
 function saveDraft(fixed=false){const t=state();t.draft=$('draft').value;t.fixed=fixed;write(draftKey(card().id),{text:t.draft,fixed});save();draftStatus();}
 function showTake(){
- nav('stage');const t=state(),c=card();session.screen='stage';stamp();text('count','Take '+(session.at+1)+' de '+session.ids.length);text('takeTitle',c.titulo);text('context',c.contexto);text('source',c.fonte);text('mission',c.missao);
+ nav('stage');const t=state(),c=card();session.screen='stage';stamp();text('count','Take '+(session.at+1)+' de '+session.ids.length);text('takeTitle',c.titulo);text('context',c.contexto);text('source',c.fonte);
+ const origens={herculano:'m5/herculano-a-abobada/#u2',garrett:'m5/garrett-conversa-com-o-leitor/#u1',eca:'m5/eca-vozes-e-projetos/#u2',pessoa:'m7/mensagem-mar-e-porvir/#u2'};
+ if(Object.hasOwn(origens,c.ficha)){const a=document.createElement('a');a.href='../../'+origens[c.ficha];a.textContent='Reler a passagem na oficina';a.style.color='inherit';$('source').append(' ',a);}text('mission',c.missao);
  edits();below();$('takeTitle').focus();
 }
 const pontes={
+"herculano": ["A ponte resistiu à cheia. Resistirá à próxima.", "A ponte resistiu à cheia. Talvez resista à próxima.", "Que parte do testemunho continua segura?", "O que já aconteceu à ponte.", "A capacidade de resistir à cheia seguinte.", "O passado fica intacto. A reserva recai apenas sobre a previsão."], "garrett": ["E que podia eu dizer-vos?", "Pouco podia dizer-vos.", "O destinatário desaparece por completo?", "Não. «Vos» mantém-no, embora a frase deixe de lhe propor uma pergunta.", "Sim. Só as perguntas podem ter destinatário.", "O pronome mantém a presença do destinatário. O que desaparece é o movimento de pergunta."], "eca": ["Lia olhou para a sala vazia. Valia a pena esperar?", "Lia perguntou a si mesma se valia a pena esperar.", "O que a segunda versão torna explícito?", "A origem da pergunta.", "A razão por que a sala ficou vazia.", "A construção identifica quem pensa. Nenhuma das frases explica a ausência das outras pessoas."], "pessoa": ["Agora!", "Agora?", "Que mudança pode ouvir um ator sem trocar uma única palavra?", "Uma ordem urgente dá lugar a um pedido de confirmação.", "O momento da ação passa de hoje para ontem.", "A mudança de entoação altera o ato de fala e conserva a referência temporal."],
  danca:['Vem dançar.\nA maré está a subir.\nVem dançar.','Vem dançar.\nA maré está a subir.','O que perde o convite quando se corta o último verso?','O regresso das mesmas palavras, que fazia o convite insistir no ouvido.','A indicação do que acontece à maré.','A maré continua a subir nas duas versões. O corte atinge a insistência criada pelo regresso de «Vem dançar».'],
  troca:['O trovador morreu de saudade. No domingo, veio contar-nos o funeral.','O trovador morreu de saudade.','Que efeito produz o corte da segunda frase?','Desaparece o desmentido cómico que punha em causa a morte proclamada.','O narrador passa a identificar quem matou o trovador.','Na primeira versão, o regresso do trovador desmente a alegação de morte. Na segunda, essa alegação fica sem réplica.'],
  sino:['Ao sinal, os moradores subiram apressadamente à torre.','Ao sinal, os moradores subiram à torre.','Qual é a consequência do corte de «apressadamente»?','O percurso mantém-se, mas perde-se a indicação explícita da maneira de subir.','Os moradores deixam de reagir ao sinal.','A ação e o seu motivo mantêm-se. É a pressa da reação que fica menos visível.'],

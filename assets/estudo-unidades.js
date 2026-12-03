@@ -43,6 +43,25 @@
     const state = quiz.querySelector('[data-state]');
     const unit = section.id;
     let order = [], cursor = 0, misses = [];
+    const track = document.createElement('div');
+    track.className = 'rasto';
+    track.setAttribute('aria-hidden', 'true');
+    step.after(track);
+    function drawTrack() {
+      track.replaceChildren();
+      order.forEach((cardIndex, pos) => {
+        const part = document.createElement('span');
+        if (pos < cursor) {
+          const missed = misses.includes(cardIndex);
+          part.className = missed ? 'rever' : 'sim';
+          part.textContent = missed ? '↻' : '✓';
+        } else {
+          part.className = pos === cursor ? 'atual' : '';
+          part.textContent = String(pos + 1);
+        }
+        track.append(part);
+      });
+    }
     function status() {
       const entry = readProgress()[unit];
       if (!entry || !entry.due) return;
@@ -52,8 +71,13 @@
     }
     function showCard() {
       const item = cards[order[cursor]].cloneNode(true);
-      item.querySelector('b').textContent = '_____';
-      prompt.textContent = item.textContent;
+      const gap = document.createElement('span');
+      gap.className = 'lacuna';
+      gap.setAttribute('role','img');
+      gap.setAttribute('aria-label','palavra em falta');
+      item.querySelector('b').replaceWith(gap);
+      prompt.replaceChildren(...item.childNodes);
+      drawTrack();
       step.textContent = 'Palavra ' + (cursor + 1) + ' de ' + order.length;
       feedback.textContent = '';
       ratings.hidden = true;

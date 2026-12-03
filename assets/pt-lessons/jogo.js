@@ -403,6 +403,23 @@ return {montar:montar,ler:ler,baralhar:baralhar,tocar:tocar,som:function(v){if(w
     var trail = menu.querySelector('.c-migalhas');
     if (trail) trail.after(link);
     else menu.prepend(link);
+    var oficinas = {
+      'm4-f06': ['m5/herculano-a-abobada', 1, 'Afonso e o rei'],
+      'm5-f08': ['m5/garrett-conversa-com-o-leitor', 1, 'A conversa do viajante'],
+      'm5-f16': ['m5/eca-vozes-e-projetos', 1, 'Os Maias'],
+      'm5-f12': ['m5/eca-vozes-e-projetos', 2, 'Os Maias'],
+      'm5-f13': ['m5/eca-vozes-e-projetos', 3, 'Os Maias'],
+      'm7-f08': ['m7/mensagem-mar-e-porvir', 1, 'Mensagem'],
+      'm7-f09': ['m7/mensagem-mar-e-porvir', 2, 'Mensagem'],
+      'm7-f10': ['m7/mensagem-mar-e-porvir', 1, 'Mensagem']
+    };
+    var oficina = oficinas[lesson[1]];
+    if (oficina) {
+      var pratica = document.createElement('a');
+      pratica.href = '../../' + oficina[0] + '/?licao=' + lesson[1] + '#u' + oficina[1];
+      pratica.textContent = 'Oficina de leitura · ' + oficina[2];
+      link.after(pratica);
+    }
   }
   if (typeof document === 'undefined') return;
   if (document.readyState === 'loading') {
