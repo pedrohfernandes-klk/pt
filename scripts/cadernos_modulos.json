@@ -173,6 +173,16 @@
           "tipo": "leitura",
           "rota": "garrett-ceu-de-papel",
           "titulo": "Quanto vale um céu de papel?"
+        },
+        {
+          "tipo": "apoio",
+          "rota": "herculano-a-abobada",
+          "titulo": "«A Abóbada» · Como responde o mestre ao rei?"
+        },
+        {
+          "tipo": "apoio",
+          "rota": "garrett-conversa-com-o-leitor",
+          "titulo": "Viagens na Minha Terra · Como conversa o narrador com o leitor?"
         }
       ],
       [
@@ -190,6 +200,11 @@
           "tipo": "leitura",
           "rota": "eca-indicios-e-revelacao",
           "titulo": "Quando é que um indício se torna uma certeza?"
+        },
+        {
+          "tipo": "apoio",
+          "rota": "eca-vozes-e-projetos",
+          "titulo": "Os Maias · Quem fala e o que ficou por fazer?"
         }
       ]
     ],
@@ -266,6 +281,11 @@
           "tipo": "leitura",
           "rota": "mensagem-a-espada-e-a-bencao",
           "titulo": "Porque pede o poema uma espada e uma bênção?"
+        },
+        {
+          "tipo": "apoio",
+          "rota": "mensagem-mar-e-porvir",
+          "titulo": "Mensagem · O que falta cumprir?"
         }
       ]
     ],
