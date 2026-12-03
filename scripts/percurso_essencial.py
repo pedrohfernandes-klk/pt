@@ -18,6 +18,9 @@ def transformar(rel, texto, *, reverter=False):
     presente = registo['marca'] in texto
     if presente != reverter:
         return texto
+    # O leitor de lotes abre os bytes diretamente. As posições do manifesto,
+    # tal como os hashes históricos, usam quebras de linha LF.
+    texto = texto.replace('\r\n', '\n')
     partes = []
     fim = desvio = 0
     for posicao, antigo, novo in registo['edicoes']:
