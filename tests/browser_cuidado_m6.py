@@ -40,7 +40,7 @@ N, J = '\xa0', '⁠'
 RUA = 'm6/gram-oracoes-rua/index.html'
 # Referências nas páginas (tal como estão no HTML: só se procuram no texto que se vê).
 PAGINAS = {
-    'm6/index.html': ['2.º' + N + 'ano', '90' + N + 'minutos', '90' + N + 'min', '22' + N + 'min', '30' + N + '%', '10' + N + '%',
+    'm6/index.html': ['11.º' + N + 'ano', '90' + N + 'minutos', '90' + N + 'min', '22' + N + 'min', '30' + N + '%', '10' + N + '%',
                       'grelha' + N + '/20', 'Grelha' + N + '/20'],
     # 13/11/2026: no guia, «Seguem-se 5 minutos de leitura» passou a «Seguem-se 10 minutos de leitura» (camada
     # tarefas_faceis_m6_20261113): a agulha «5 minutos» sai, e «10 minutos» confere-se nas duas vezes em que aparece.

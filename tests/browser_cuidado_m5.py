@@ -43,7 +43,7 @@ ROTULOS = {'m5/index.html': 'Pesos na avaliação:', 'm5/guia-da-tarefa-m5/index
            'tarefas/m5-u1/index.html': 'No início da aula de tarefa:', 'tarefas/m5-u2/index.html': 'No início da aula de tarefa:'}
 # Referências nas páginas (tal como estão no HTML: só se procuram no texto que se vê).
 PAGINAS = {
-    'm5/index.html': ['2.º' + N + 'ano', '90' + N + 'minutos', '90' + N + 'min', '10' + N + 'min', '25' + N + 'min', '30' + N + '%',
+    'm5/index.html': ['11.º' + N + 'ano', '90' + N + 'minutos', '90' + N + 'min', '10' + N + 'min', '25' + N + 'min', '30' + N + '%',
                       'século' + N + 'XIX', 'capítulo' + N + 'IV'],
     # 13/11/2026: no guia, «Seguem-se 5 minutos de leitura» passou a «Seguem-se 10 minutos de leitura» (camada
     # tarefas_faceis_m5_20261113): a agulha «5 minutos» sai, e «10 minutos» confere-se nas duas vezes em que aparece.

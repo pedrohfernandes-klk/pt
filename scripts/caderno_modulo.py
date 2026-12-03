@@ -66,7 +66,7 @@ def labels(text, number, reverse=False):
     separator = ' ' if number == 6 else '\xa0'
     year_link = f'<a href="https://pedrohfernandes-klk.github.io/pt/{year}/">'
     pairs = [
-        (f'{year_link}{year}.º{separator}ano</a>', f'{year_link}{year + 9}.º ano</a>'),
+        (f'{year_link}{year}.º{separator}ano</a>', f'{year_link}{year + 9}.º\xa0ano</a>'),
         (f'<span>{old_note}</span>',
          '<span>' + old_note.removeprefix('As lições mantêm a ordem. ') +
          ' As propostas de aprofundamento e o treino de exame são opcionais.</span>'),
@@ -75,7 +75,7 @@ def labels(text, number, reverse=False):
         ('<title>Percurso do módulo ', '<title>Caderno do módulo '),
         ('data-cz-indice="20261106">', f'data-cz-indice="20261106" data-caderno-modulo="{number}">'),
         (f'<div class="marca">Português, {year}.º\xa0ano, percurso do módulo</div>',
-         f'<div class="marca">Caderno do módulo {number} · {year + 9}.º ano</div>'),
+         f'<div class="marca">Caderno do módulo {number} · {year + 9}.º\xa0ano</div>'),
         (f'<p class="lead mod-ambito">{old_scope}</p>', f'<p class="lead mod-ambito">{SCOPE}</p>'),
     ]
     for before, after in pairs:
@@ -131,7 +131,7 @@ def undo(text, numero):
 
 
 def undo_for_path(rel, text):
-    if str(rel) in ('m8/opiniao-ramos/index.html', 'm9/passarola-ramos/index.html'):
+    if str(rel).endswith('-ramos/index.html'):
         from ramos_historicos import reverter_ramos
         return reverter_ramos(str(rel), text)
     match = re.fullmatch(r'm([1-9])/index\.html', str(rel))

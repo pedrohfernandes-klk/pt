@@ -46,7 +46,7 @@ def r(*agulhas):
 # Referências nas páginas (tal como estão no HTML: só se procuram no texto que se vê). Nas datas, a proposta prende o dia ao «de» e
 # o ano ao «de»: cada metade fica inteira («22 de», «de 1730»); nas listas de capítulos, o nome fica preso ao primeiro e o «e» ao último.
 PAGINAS = {
-    INDICE: r('3.º{N}ano', '90{N}minutos', '90{N}min', '22{N}min', '10{N}min', '30{N}%', '10{N}%', 'capítulo{N}XXI'),
+    INDICE: r('12.º{N}ano', '90{N}minutos', '90{N}min', '22{N}min', '10{N}min', '30{N}%', '10{N}%', 'capítulo{N}XXI'),
     # 14/11/2026: as duas tarefas do M9 no molde «mais fácil de fazer» (camada tarefas_faceis_m9_20261114): no guia, a leitura passou de
     # 5 a 10 minutos (decisão do docente: 10, 10, 55 e 15). «5{N}minutos» já não existe na página; «10{N}minutos» continua a
     # conferir-se, agora no aquecimento e na leitura.

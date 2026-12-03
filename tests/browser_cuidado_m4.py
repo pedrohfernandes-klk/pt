@@ -40,7 +40,7 @@ N, J = '\xa0', '⁠'
 PAGINA = {'m4/recursos/tpc-entrada.js': 'm4/licao-m4-f28/index.html'}
 # Referências nas páginas (tal como estão no HTML: só se procuram no texto que se vê).
 PAGINAS = {
-    'm4/index.html': ['2.º' + N + 'ano', '90' + N + 'minutos', '90' + N + 'min', '25' + N + '%', '10' + N + '%', '15' + N + '%'],
+    'm4/index.html': ['11.º' + N + 'ano', '90' + N + 'minutos', '90' + N + 'min', '25' + N + '%', '10' + N + '%', '15' + N + '%'],
     'm4/guia-da-tarefa-m4/index.html': ['2.º' + N + 'ano', '90' + N + 'min', 'aulas' + N + '1', 'a' + N + '18', '150' + N + 'a' + N + '200' + N + 'palavras',
                                         '220' + N + 'a' + N + '280' + N + 'palavras', '180' + N + 'a' + N + '240' + N + 'palavras', 'ato' + N + 'I',
                                         'capítulo' + N + 'V', '3' + N + 'minutos'],

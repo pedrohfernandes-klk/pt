@@ -36,7 +36,7 @@ N, J = '\xa0', '⁠'
 FORA = ['m3/gram-modalidade/index.html', 'm3/index.html', 'm3/guia-da-tarefa-m3/index.html', 'm3/mapa-do-modulo-m3/index.html']
 # Referências nas páginas (tal como estão no HTML: só se procuram no texto que se vê).
 PAGINAS = {
-    'm3/index.html': ['1.º' + N + 'ano', '90' + N + 'minutos', '90' + N + 'min', '10' + N + 'min', '20' + N + 'min', '30' + N + '%',
+    'm3/index.html': ['10.º' + N + 'ano', '90' + N + 'minutos', '90' + N + 'min', '10' + N + 'min', '20' + N + 'min', '30' + N + '%',
                       'I,' + N + '106', 'VIII,' + N + '96' + N + 'a' + N + '99', 'X,' + N + '145'],
     # 12/11/2026: no guia, a produção passa a 55 minutos (decisão do docente, camada tarefas_faceis_m3_20261112): a mesma referência,
     # com o número novo, continua sem se partir.

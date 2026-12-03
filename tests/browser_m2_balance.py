@@ -20,7 +20,7 @@ def local(route):
  else:route.fulfill(status=404,body='Not found')
 
 def at_task_2(page):
- # 28/10/2026: a ligação #desafio-unidade-2 da F09 (congelada) acaba na aula de tarefa da unidade 2, visível e assinalada.
+ # A ligação antiga #desafio-unidade-2 continua a mostrar a aula de tarefa da unidade 2.
  page.wait_for_url(re.compile(r'/pt/m2/#(desafio|tarefa)-unidade-2$'));page.wait_for_function('location.hash==="#tarefa-unidade-2"')
  task=page.locator('#tarefa-unidade-2');assert task.is_visible() and task.evaluate('e=>e.classList.contains("aqui")')
  assert task.locator('a').first.get_attribute('href').endswith('tarefas/m2-u2/')
@@ -41,16 +41,32 @@ try:
     capture=page.evaluate('''n=>{let captured;const original=EPIJogo.montar;EPIJogo.montar=cfg=>{captured=cfg.itens.map(c=>c._l)};document.querySelector('[data-desafio="'+n+'"]').click();EPIJogo.montar=original;return captured;}''',n)
     assert len(capture)==8 and set(capture)==set(expected),(n,capture)
    page.locator('[data-unidade="2"]').screenshot(path=str(OUT/f'unidade-2-{width}.png'))
-   # Follow the menu links, so order and destinations are tested as rendered.
+   # A última lição de cada unidade encaminha primeiro para o respetivo aquecimento.
    page.goto(host+'/pt/m2/licao-m2-f06/',wait_until='networkidle')
-   # 01/11/2026: os dois moldes mantêm o mesmo rótulo de navegação.
-   for target in ['11','15','10','08','09']:
-    page.locator('[data-c-menu]').first.click();link=page.locator('[data-c-painel] a').filter(has_text=re.compile('^Lição seguinte$')).first;assert link.count()==1;link.click();page.wait_for_url(f'**/licao-m2-f{target}/')
-   # 28/10/2026 (revisão do PR #124): antes conferia-se só o URL (**/m2/#desafio-unidade-2), mas esse desafio
-   # está no arquivo escondido. O índice leva à aula de tarefa da unidade 2, à vista, pelo menu e pelo botão final.
-   page.locator('[data-c-menu]').first.click();page.locator('[data-c-painel] a').filter(has_text=re.compile('^Desafio da unidade 2$')).click();at_task_2(page)
+   page.get_by_role('button',name='Menu',exact=True).click()
+   page.get_by_role('link',name=re.compile(r'^A seguir · Aquecer para a aula de tarefa da Unidade 1(?:\s*→)?$')).click()
+   page.wait_for_url('**/tarefas/m2-u1/aquecimento/')
+   page.goto(host+'/pt/m2/#unidade-pedagogica-2',wait_until='networkidle')
+   page.locator('#m2-f11').get_by_role('link').click()
+   page.wait_for_url('**/licao-m2-f11/')
+   for target,titulo in [('15','Uma língua, várias formas'),('10','Da página ao palco'),
+                         ('08','Quem é, afinal, Inês Pereira?'),('09','Asno ou cavalo, hoje')]:
+    page.get_by_role('button',name='Menu',exact=True).click()
+    link=page.get_by_role('link',name=re.compile(r'^A seguir · '+re.escape(titulo)+r'(?:\s*→)?$'))
+    link.click()
+    page.wait_for_url(f'**/licao-m2-f{target}/')
+   aquecer='A seguir · Aquecer para a aula de tarefa da Unidade 2'
+   page.get_by_role('button',name='Menu',exact=True).click()
+   page.get_by_role('link',name=re.compile(r'^'+re.escape(aquecer)+r'(?:\s*→)?$')).click()
+   page.wait_for_url('**/tarefas/m2-u2/aquecimento/')
    page.goto(host+'/pt/m2/licao-m2-f09/',wait_until='networkidle');page.evaluate("localStorage.setItem('licao-m2-f09',JSON.stringify({lida:true,melhor:6,totalMelhor:8,total:8,tentativas:1}))");page.reload(wait_until='networkidle')
-   final=page.locator('[data-c-acoes] a').filter(has_text=re.compile('^Lição seguinte'));assert final.count()==1 and final.get_attribute('href')=='../#desafio-unidade-2';final.click();at_task_2(page)
+   final=page.locator('[data-c-acoes]').get_by_role('link',name=aquecer,exact=True)
+   assert final.is_visible() and final.inner_text()=='Abrir aquecimento'
+   final.click()
+   page.wait_for_url('**/tarefas/m2-u2/aquecimento/')
+   page.get_by_role('link',name=re.compile(r'^Aula de tarefa(?:\s*→)?$')).click()
+   page.wait_for_url('**/tarefas/m2-u2/')
+   page.goto(host+'/pt/m2/#desafio-unidade-2');at_task_2(page)
    # The whole revised F07 bank, including readings and every exercise mechanic.
    page.goto(host+'/pt/m2/licao-m2-f07/',wait_until='networkidle')
    cards=json.JSONDecoder().raw_decode((ROOT/'m2/licao-m2-f07/index.html').read_text('utf-8').split('CARTOES=',1)[1].lstrip())[0]

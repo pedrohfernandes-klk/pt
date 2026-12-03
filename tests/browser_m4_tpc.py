@@ -91,7 +91,13 @@ try:
    assert 'passo 10 de 18' in page.locator('[data-c-painel]').inner_text().lower()
    page.goto(host+'/m4/licao-m4-f10/',wait_until='networkidle')
    page.get_by_role('button',name='Menu',exact=True).click()
-   assert page.get_by_role('link',name=re.compile(r'^Lição seguinte')).get_attribute('href').endswith('/licao-m4-f28/')
+   # F10 fecha as leituras da unidade 1. O aquecimento e a tarefa antecedem F28, que abre a unidade 2.
+   seguinte=page.get_by_role('link',name=re.compile(r'^A seguir · Aquecer para a aula de tarefa da Unidade 1(?:\s*→)?$'))
+   assert seguinte.get_attribute('href').endswith('/tarefas/m4-u1/aquecimento/')
+   seguinte.click()
+   page.wait_for_url('**/tarefas/m4-u1/aquecimento/')
+   tarefa=page.get_by_role('link',name=re.compile(r'^Aula de tarefa(?:\s*→)?$'))
+   assert tarefa.evaluate('a => new URL(a.href).pathname')=='/pt/tarefas/m4-u1/'
    page.goto(host+'/m4/painel-m4-f28/',wait_until='networkidle')
    assert '20–35 min' in page.locator('main').inner_text()
    assert 'Não classificar a memória' in page.locator('main').inner_text()

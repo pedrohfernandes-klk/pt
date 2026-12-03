@@ -1,6 +1,6 @@
-"""Reconstitui os dois exercícios para as verificações de instantâneos anteriores.
+"""Reconstitui os cinco exercícios para as verificações de instantâneos anteriores.
 
-As árvores de M8 e M9 vêm da última revisão anterior à troca, e7090b88.
+As cinco árvores vêm da última revisão anterior à troca, e7090b88.
 O objeto comum que as substituiu em 31f3e9b4 é necessário para conferir os
 manifestos históricos. Validamos só a árvore para não encobrir outras edições.
 """
@@ -8,7 +8,10 @@ manifestos históricos. Validamos só a árvore para não encobrir outras ediç�
 import hashlib
 import json
 
-ARVORES = {'m8/opiniao-ramos/index.html': 'f6841d53a186120b97326b8d5748110c59b3fe9951645b472abe711ea4628e73',
+ARVORES = {'m3/camoes-restelo-ramos/index.html': '131e7a2a75b4b8497789193858bbfefde1e6dff24e7bc18600e86e8a59b9d4e6',
+ 'm5/camilo-simao-ramos/index.html': 'a9795f015b79633ac013c1f289cb2fd738e4318231f4493f86cf242d041a44c1',
+ 'm7/mostrengo-leme-ramos/index.html': '41a1291019cf4e014c7ff104567169c99ff16d58a10dcf15a5899de39d43d87c',
+ 'm8/opiniao-ramos/index.html': 'f6841d53a186120b97326b8d5748110c59b3fe9951645b472abe711ea4628e73',
  'm9/passarola-ramos/index.html': '4bee34b406b2863eed78fe15120efc3d69d6381f0ed3cc5372ecf1311cc15ea9'}
 
 RAMOS_ANTIGOS = {'a': {'texto': 'Frei Jorge pergunta: «Romeiro, romeiro! quem és tu?» O Romeiro está diante do '
@@ -58,13 +61,23 @@ if (ramoGuardado && ramoGuardado.esc.length && !arvore.nos[arvore.inicio].opcoes
 }
 """
 
-PASSAROLA = [('O narrador diz dos três:', 'De Baltasar e Blimunda, o narrador diz:'),
- ('Os três sobem na passarola, assustados com a própria coragem',
-  'Os três sobem. Baltasar e Blimunda assustam-se com a própria coragem')]
+LEITURA = {'m3/camoes-restelo-ramos/index.html': [('No canto VI, no meio da tempestade, '
+                                         'o poeta diz o que ganham os que '
+                                         'arriscam:',
+                                         'No final do canto VI, depois da '
+                                         'tempestade, o poeta reflete sobre o '
+                                         'que ganham os que enfrentam '
+                                         'perigos:')],
+ 'm9/passarola-ramos/index.html': [('O narrador diz dos três:',
+                                    'De Baltasar e Blimunda, o narrador diz:'),
+                                   ('Os três sobem na passarola, assustados '
+                                    'com a própria coragem',
+                                    'Os três sobem. Baltasar e Blimunda '
+                                    'assustam-se com a própria coragem')]}
 
 
 def reverter_ramos(rel, texto):
-    if MIGRACAO not in texto:
+    if rel not in ARVORES or MIGRACAO not in texto:
         return texto
     dados = texto.index('var E={"pasta"')
     passo = texto.index('"tipo":"ramos"', dados)
@@ -74,10 +87,14 @@ def reverter_ramos(rel, texto):
     if hashlib.sha256(texto[inicio:fim].encode()).hexdigest() != ARVORES[rel]:
         raise ValueError(f'{rel}: a árvore de escolhas diverge do original reposto')
     antigo = json.dumps(RAMOS_ANTIGOS, ensure_ascii=False, separators=(',', ':'))
+    if rel.startswith(('m3/', 'm5/')):
+        antigo = antigo.replace('\u00a0', ' ')
+    elif rel.startswith('m7/'):
+        antigo = antigo.replace('D. João', 'D.\u00a0João')
+        antigo = antigo.replace('«Sou D.\u00a0João', '«Sou D. João')
     texto = texto[:inicio] + antigo + texto[fim:]
-    if rel == 'm9/passarola-ramos/index.html':
-        for anterior, atual in PASSAROLA:
-            if texto.count(atual) != 1:
-                raise ValueError(f'{rel}: a leitura do episódio foi alterada')
-            texto = texto.replace(atual, anterior)
+    for anterior, atual in LEITURA.get(rel, ()):
+        if texto.count(atual) != 1:
+            raise ValueError(f'{rel}: a leitura do episódio foi alterada')
+        texto = texto.replace(atual, anterior)
     return texto.replace(MIGRACAO, '', 1)
