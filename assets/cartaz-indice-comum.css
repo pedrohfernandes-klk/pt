@@ -388,8 +388,8 @@ body.pt-module-layout main.cz-index[data-cz-indice] .exame-fim-ano {
     font: 400 var(--cz-t39, 2.4375rem)/.98 "Cartaz Indice", "Arial Narrow", Arial, sans-serif;
     letter-spacing: -.012em;
     text-wrap: balance;
-    overflow-wrap: anywhere;
-    hyphens: auto;
+    overflow-wrap: normal;
+    hyphens: none;
   }
   body.pt-module-layout main.cz-index[data-caderno-modulo] .cabm .cz-motion-part {
     max-inline-size: 100%;
