@@ -116,7 +116,7 @@ footer p { margin: .4rem 0; }
 [hidden] { display: none !important; }
 .duas { padding-inline-start: 1.2rem; }
 .duas li { margin: .4rem 0; }
-.abrir-quadro, .quadro-leitura button {
+.abrir-quadro, dialog.quadro-leitura button {
   min-height: var(--cz-target, 48px);
   padding: .35rem .85rem;
   border: 1px solid currentColor;
@@ -125,7 +125,7 @@ footer p { margin: .4rem 0; }
   font: 700 1rem/1.35 var(--cz-font-ui, Arial, sans-serif);
   cursor: pointer;
 }
-.quadro-leitura {
+dialog.quadro-leitura {
   width: min(36rem, calc(100% - 2rem));
   max-height: calc(100% - 2rem);
   padding: clamp(1rem, 3vw, 2rem);
@@ -133,9 +133,9 @@ footer p { margin: .4rem 0; }
   color: var(--tinta, #191919);
   background: var(--papel, #fff);
 }
-.quadro-leitura::backdrop { background: rgb(0 0 0 / 65%); }
-.quadro-leitura header { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .5rem; }
-.quadro-leitura h2 { margin: 0; }
+dialog.quadro-leitura::backdrop { background: rgb(0 0 0 / 65%); }
+dialog.quadro-leitura header { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: .5rem; }
+dialog.quadro-leitura h2 { margin: 0; }
 .quadro-ideias ul, .quadro-ideias ol { padding-inline-start: 1.4em; }
 .quadro-ideias li { padding-block: .35em; }
 
@@ -151,7 +151,7 @@ footer p { margin: .4rem 0; }
 @media print {
   body { color: black; background: white; font-size: 10.5pt; }
   .folha { max-width: none; padding: 0; }
-  .atalhos, .migalhas, .quadro-leitura, .treino button, .resposta, footer nav { display: none !important; }
+  .atalhos, .migalhas, dialog.quadro-leitura, .treino button, .resposta, footer nav { display: none !important; }
   h1 { font-size: 26pt; }
   h2 { font-size: 18pt; }
   h2, h3, legend { break-after: avoid; }
