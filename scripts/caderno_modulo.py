@@ -92,8 +92,9 @@ def labels(text, number, reverse=False):
 
 
 def apply(text, numero):
+    from percurso_essencial import transformar
     if f' data-caderno-modulo="{numero}"' in text:
-        return text
+        return transformar(f'm{numero}/index.html', text)
     data = DATA[f'm{numero}']
     text = labels(text, numero)
     text = re.sub(r'(<div class="module-entry">.*?</a>)', r'\g<1>' + SHORTCUT, text, count=1)
@@ -123,12 +124,14 @@ def apply(text, numero):
                           text, count=1, flags=re.S)
     if count != 1:
         raise ValueError(f'M{numero}: fim das unidades em falta')
-    return text
+    return transformar(f'm{numero}/index.html', text)
 
 
 def undo(text, numero):
+    from percurso_essencial import transformar
     if f' data-caderno-modulo="{numero}"' not in text:
         return text
+    text = transformar(f'm{numero}/index.html', text, reverter=True)
     text = re.sub(r'<!--fecho-do-caderno-->.*?<!--fim-do-fecho-->', '', text, count=1, flags=re.S)
     text = re.sub(r'<p class="estudo-unidade">.*?</p>', '', text, flags=re.S)
     text = text.replace(BACK + CLOSE, CLOSE).replace(SHORTCUT, '')
@@ -144,6 +147,9 @@ def undo(text, numero):
 
 
 def undo_for_path(rel, text):
+    if str(rel) == 'assets/cartaz-indice-comum.js':
+        from percurso_essencial import transformar
+        return transformar(rel, text, reverter=True)
     if str(rel) == 'm8/guia-da-tarefa-m8/index.html':
         for current in ('Um conto de 400 a 600 palavras, com título',
                         '400 a 600 palavras, sem erros, sem explicar o fim'):

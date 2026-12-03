@@ -3,6 +3,7 @@
 import json
 from functools import lru_cache
 from pathlib import Path
+from percurso_essencial import transformar
 
 
 @lru_cache(maxsize=1)
@@ -29,12 +30,12 @@ def _transformar(rel, texto, reverter):
 
 
 def aplicar_entrada(rel, texto):
-    if 'id="cadernos-de-modulo"' in texto:
-        return texto
-    return _transformar(rel, texto, False)
+    if 'id="cadernos-de-modulo"' not in texto:
+        texto = _transformar(rel, texto, False)
+    return transformar(rel, texto)
 
 
 def reverter_entrada(rel, texto):
     if 'id="cadernos-de-modulo"' not in texto:
         return texto
-    return _transformar(rel, texto, True)
+    return _transformar(rel, transformar(rel, texto, reverter=True), True)

@@ -6,6 +6,7 @@
   const resources = main.querySelector('.cz-recursos');
   if (!resources) return;
   const moduleRoute = window.location.pathname.match(/\/(m[1-9])(?:\/(?:index\.html)?)?$/);
+  // Recursos complementares disponíveis no menu do módulo.
   const gameResources = [
     ['../apoios/apagao/', 'APAGÃO · Rever conceitos'],
     ['../apoios/sala-de-corte/', 'Sala de Corte · Experimentar no texto']
