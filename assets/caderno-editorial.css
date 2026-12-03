@@ -1,0 +1,135 @@
+/* Os dois formatos de oficina usam a mesma pauta para texto, quadros e percursos. */
+main.folha, .pt-caderno main {
+  --pauta: color-mix(in srgb, currentColor 42%, transparent);
+  --papel-marcado: color-mix(in srgb, currentColor 5%, var(--papel, white));
+}
+
+.folha .versos, .pt-caderno main blockquote {
+  border-inline-start: 2px solid currentColor;
+  padding-inline-start: clamp(.85rem, 3vw, 1.4rem);
+}
+.folha details[data-sintese] {
+  padding-inline: .85rem;
+  border: 1px solid var(--pauta, currentColor);
+}
+.folha details[data-sintese] > ul { padding-inline-start: 1.3rem; }
+
+div.quadro-leitura, figure.diagrama-leitura {
+  margin: 1.1rem 0 1.35rem;
+  max-width: 100%;
+  min-width: 0;
+  font: 1rem/1.5 var(--cz-font-ui, Arial, sans-serif);
+}
+div.quadro-leitura table {
+  width: 100%;
+  border: 1px solid var(--pauta, currentColor);
+  border-collapse: collapse;
+  font: inherit;
+}
+div.quadro-leitura caption, figure.diagrama-leitura figcaption {
+  text-align: start;
+  font: 700 1rem/1.4 var(--cz-font-ui, Arial, sans-serif);
+}
+div.quadro-leitura caption { padding: 0 0 .55rem; }
+div.quadro-leitura :is(td, th) {
+  padding: .65rem .75rem;
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--pauta, currentColor);
+}
+div.quadro-leitura thead, figure.diagrama-leitura figcaption {
+  background-color: var(--papel-marcado);
+}
+div.quadro-leitura th { font-weight: 700; }
+div.quadro-leitura tbody th { max-width: 14rem; }
+.quadro-comparativo .rotulo-coluna { display: none; }
+
+figure.diagrama-leitura {
+  border: 1px solid var(--pauta, currentColor);
+}
+figure.diagrama-leitura figcaption {
+  padding: .65rem .85rem;
+  border-block-end: 1px solid var(--pauta, currentColor);
+}
+figure.diagrama-leitura ol {
+  margin: .85rem 1rem 1rem;
+  padding: 0;
+  list-style: decimal outside;
+}
+figure.diagrama-leitura li {
+  position: relative;
+  margin-inline-start: 1.5rem;
+  padding: 0 0 .9rem .35rem;
+}
+figure.diagrama-leitura li::marker { font-weight: 700; }
+figure.diagrama-leitura li:not(:last-child)::after {
+  position: absolute;
+  inset-inline-start: -1.05rem;
+  inset-block: 1.65rem .15rem;
+  border-inline-start: 1px solid var(--pauta, currentColor);
+  content: "";
+}
+figure.diagrama-leitura li:last-child { padding-bottom: 0; }
+figure.diagrama-leitura li strong:first-child { display: block; }
+
+@media (max-width: 32rem) {
+  div.quadro-leitura { font-size: .9375rem; }
+  div.quadro-leitura :is(td, th) { padding: .5rem .35rem; hyphens: auto; }
+}
+/* A linha conserva as duas leituras lado a lado. O indício identifica o par. */
+@media screen and (max-width: 27rem) {
+  div.quadro-leitura table.quadro-comparativo,
+  .quadro-comparativo caption,
+  .quadro-comparativo tbody { display: block; }
+  div.quadro-leitura table.quadro-comparativo { border: 0; }
+  .quadro-comparativo thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .quadro-comparativo tbody {
+    border: 1px solid var(--pauta, currentColor);
+  }
+  .quadro-comparativo tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  div.quadro-leitura .quadro-comparativo tbody :is(td, th) {
+    min-width: 0;
+    max-width: none;
+    padding: .5rem;
+    border: 0;
+  }
+  div.quadro-leitura .quadro-comparativo tbody th {
+    grid-column: 1 / -1;
+    border-block: 1px solid var(--pauta, currentColor);
+    background: var(--papel-marcado);
+  }
+  div.quadro-leitura .quadro-comparativo tbody tr:first-child th { border-block-start: 0; }
+  div.quadro-leitura .quadro-comparativo td + td { border-inline-start: 1px solid var(--pauta, currentColor); }
+  .quadro-comparativo .rotulo-coluna {
+    display: block;
+    margin-bottom: .35rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  html.epi-projection:is([data-projection-size="medium"], [data-projection-size="large"]) .quadro-comparativo tbody tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html.epi-projection:is([data-projection-size="medium"], [data-projection-size="large"]) .quadro-comparativo td + td {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--pauta, currentColor);
+  }
+}
+@media print {
+  main.folha, .pt-caderno main { --pauta: #777; --papel-marcado: transparent; }
+  div.quadro-leitura, figure.diagrama-leitura { font-size: 10pt; }
+  div.quadro-leitura tr, figure.diagrama-leitura li { break-inside: avoid; }
+  div.quadro-leitura caption, figure.diagrama-leitura figcaption { break-after: avoid; }
+  div.quadro-leitura thead { display: table-header-group; }
+  div.quadro-leitura :is(td, th) { padding: .3rem .45rem; }
+  .quadro-comparativo thead th:first-child { width: 23%; }
+}

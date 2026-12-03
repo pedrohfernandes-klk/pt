@@ -264,9 +264,9 @@ body:has(main[data-cz-indice])>details.route-teacher-tools>summary.teacher-acces
 /* 06/11/2026: decisão 173, revisão de 6/11, abaixo de 360 px (era screen and (max-width:359px)). */
 @media screen{
 @media not all and (min-width:360px){
-/* 06/11/2026: decisão 173, abaixo de 360 px as migalhas apertam os separadores e a margem da direita para caberem, numa
+/* Abaixo de 360 px as migalhas apertam os separadores e as duas margens para caberem, numa
    linha, ao lado do botão de projetar e do modo noturno (a barra continua com 64 px; o texto não muda nem se corta). */
-body:has(main[data-cz-indice]) nav.migalhas:has(>[data-appearance-control]){padding-right:8px;}
+body:has(main[data-cz-indice]) nav.migalhas:has(>[data-appearance-control]){padding-inline:8px;}
 body:has(main[data-cz-indice]) nav.migalhas:has(>[data-appearance-control])>ol{gap:0;}
 body:has(main[data-cz-indice]) nav.migalhas:has(>[data-appearance-control]) li+li::before{padding:0 4px 0 3px;}
 body:has(main[data-cz-indice]) nav.migalhas:has(>[data-appearance-control]) a{gap:4px;}
@@ -463,6 +463,8 @@ body.pt-module-layout main.cz-index[data-cz-indice] .exame-fim-ano {
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
     align-items: start;
     gap: 1.2rem clamp(1rem, 2.5vw, 2rem);
+    padding-block: .2rem .65rem;
+    border-block: 1px solid currentColor;
   }
   body.pt-module-layout main.cz-index[data-caderno-modulo] .unit-index > ol > li { min-width: 0; border: 0; }
   body.pt-module-layout main.cz-index[data-caderno-modulo] .unit-index > ol > li > a {
