@@ -159,7 +159,8 @@ for(const n of [1,2,3,4,5,6,7,8,9])for(const width of [320,390,768,1024,1366])fo
   for(const [k,v] of Object.entries(seed))assert.equal(await p.evaluate(k=>localStorage.getItem(k),k),v,'progresso antigo intacto');
   if(out&&state==='none'&&mode==='normal'&&[390,1366].includes(width))await p.screenshot({path:path.join(out,`m${n}-${width}-${theme}-${variant}.png`),fullPage:true});
   if(variant==='after'){
-   assert(pair.after.next.height>=48,'ação de 48 px');assert(pair.after.next.visible,'ação visível');assert.equal(await p.locator('.module-entry a').count(),2,'lição e sumário');assert.equal(await p.locator('.module-entry a[data-module-next]').count(),1,'uma ação para a lição');assert.equal(await p.locator('.module-entry a[href="#sumario-do-caderno"]').count(),1,'um atalho para o sumário');assert.equal(await p.locator('.cz-next').count(),0,'sem a caixa «A seguir» (decisão 134, 02/11/2026)');
+   assert(pair.after.next.height>=48,'ação de 48 px');assert(pair.after.next.visible,'ação visível');assert.equal(await p.locator('.module-entry a').count(),n===4?3:2,'ligações na abertura do caderno');
+   assert.equal(await p.locator('.module-entry a[href="./revisao/"]').count(),n===4?1:0,'revisão de Vieira e Garrett na abertura do M4');assert.equal(await p.locator('.module-entry a[data-module-next]').count(),1,'uma ação para a lição');assert.equal(await p.locator('.module-entry a[href="#sumario-do-caderno"]').count(),1,'um atalho para o sumário');assert.equal(await p.locator('.cz-next').count(),0,'sem a caixa «A seguir» (decisão 134, 02/11/2026)');
    // 01/11/2026: conserva também o limite UX-06 da primeira ação no telemóvel.
    if(width===320&&mode==='normal'&&state==='none')assert(pair.after.next.y<600,'primeira ação antes de 600 px');
    // 02/11/2026: o molde piloto tem h2 no summary, 31/39 px; mesmas três unidades e escala da raiz.
