@@ -352,6 +352,11 @@ body.pt-module-layout main.cz-index[data-cz-indice] .exame-fim-ano {
 }
 
 /* O número identifica o módulo; a palavra a vermelho dá entrada ao seu tema. */
+@font-face {
+  font-family: "Cartaz Indice Alternativo";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto"), local("Helvetica Neue"), local("DejaVu Sans");
+  size-adjust: 58%;
+}
 @media screen {
   body.pt-module-layout main.cz-index[data-caderno-modulo] .topo {
     padding-block-end: clamp(1.25rem, 3vw, 2.75rem);
@@ -385,7 +390,7 @@ body.pt-module-layout main.cz-index[data-cz-indice] .exame-fim-ano {
   body.pt-module-layout main.cz-index[data-caderno-modulo] .cabm h1 {
     grid-area: 2 / 2;
     max-width: 22ch;
-    font: 400 var(--cz-t39, 2.4375rem)/.98 "Cartaz Indice", "Arial Narrow", Arial, sans-serif;
+    font: 400 var(--cz-t39, 2.4375rem)/.98 "Cartaz Indice", "Cartaz Indice Alternativo", "Arial Narrow", Arial, sans-serif;
     letter-spacing: -.012em;
     text-wrap: balance;
     overflow-wrap: normal;
@@ -575,6 +580,9 @@ body.pt-module-layout main.cz-index[data-cz-indice] .exame-fim-ano {
   body.pt-module-layout main.cz-index[data-caderno-modulo] .cabm {
     gap: .2rem .65rem;
     margin: .55rem 0;
+  }
+  html.em-projecao body.pt-module-layout main.cz-index[data-caderno-modulo] .cabm h1 {
+    font-size: var(--cz-t31, 1.9375rem);
   }
   body.pt-module-layout main.cz-index[data-caderno-modulo] .mod-ambito {
     font-size: .95rem;
