@@ -37,11 +37,11 @@ def verificar(page, host):
     treino.focus()
     assert treino.evaluate('a => a.matches(":focus")')
     page.keyboard.press('Enter')
-    assert page.get_by_role('heading', level=1, name='Oito treinos de exame').is_visible()
+    page.get_by_role('heading', level=1, name='Oito treinos de exame').wait_for()
     assert page.locator('.cartao-p').count() == 8
     page.locator('header.site-head a.wordmark').click()
     page.get_by_role('link', name='Resolver uma prova em cartões').click()
-    assert page.get_by_role('heading', level=1, name='Provas em cartões').is_visible()
+    page.get_by_role('heading', level=1, name='Provas em cartões').wait_for()
     assert not erros, erros
 
 
