@@ -45,10 +45,45 @@
   const skip=body.querySelector(':scope > .skip');
   if(skip) skip.after(bar); else body.prepend(bar);
 
-  const themeToggle = body.querySelector('.top [data-appearance-control], [data-appearance-floating]');
-  if(!projected && themeToggle) {
-    themeToggle.removeAttribute('data-appearance-floating');
-    menuList.append(themeToggle);
+  const tools=make('div','pt-orientacao-ferramentas');
+  context.insertBefore(tools,menu);
+  let themeToggle=body.querySelector('.top [data-appearance-control], [data-appearance-floating]');
+  if(!themeToggle) themeToggle=make('span');
+  themeToggle.removeAttribute('data-appearance-floating');
+  themeToggle.setAttribute('data-appearance-control','');
+  themeToggle.classList.add('pt-modo-noturno');
+  tools.append(themeToggle);
+  const examMain=local==='exame/';
+  const projectionLink=link('Projetar','#');
+  projectionLink.className='pt-orientacao-projetar';
+  projectionLink.hidden=true;
+  projectionLink.setAttribute('data-epi-projection-ready','');
+  if(examMain&&!projected) tools.prepend(projectionLink);
+
+  const sala=make('nav','pt-sala-bar');
+  sala.setAttribute('aria-label','Controlos da projeção');
+  const salaTitle=make('strong','','Em projeção');
+  const exitProjection=link('Sair da projeção','#');
+  exitProjection.className='pt-sala-sair';
+  if(examMain&&projected&&window.self===window.top) {
+    sala.append(salaTitle,themeToggle,exitProjection);
+    bar.after(sala);
+  }
+  window.EPIAppearance?.mount(themeToggle);
+
+  // A ação principal do diagnóstico antecede a explicação do percurso.
+  if(examMain) {
+    const app=document.getElementById('app');
+    const orderGuide=()=>{
+      const guide=app?.querySelector('.pe-guia');
+      const action=guide?.querySelector('.pe-acao');
+      const path=guide?.querySelector('.pe-rota');
+      if(!action||!path||guide.dataset.ptEditorial) return;
+      guide.dataset.ptEditorial='1';
+      path.before(action);
+    };
+    if(app&&'MutationObserver' in window) new MutationObserver(orderGuide).observe(app,{childList:true});
+    orderGuide();
   }
   function extras(entries) {
     for(const [text,href] of entries) menuList.append(link(text,href));
@@ -135,6 +170,20 @@
         : paper ? 'Provas de exame' : local.includes('/laboratorio/')?'Laboratório de respostas'
         : ({'#sessoes':'Escolher sessão','#diagnostico':'Diagnóstico','#dossie':'Dossiê','#cobertura':'Programa e fontes'}[hash]||'Preparação de exame');
       place.textContent=title;
+      if(examMain&&session&&!projected){
+        const destination=new URL(location.href);
+        destination.searchParams.set('projetar','1');
+        projectionLink.href=destination.href;
+        projectionLink.hidden=false;
+      } else {
+        projectionLink.hidden=true;
+      }
+      if(sala.isConnected){
+        const destination=new URL(location.href);
+        destination.searchParams.delete('projetar');
+        exitProjection.href=destination.href;
+        salaTitle.textContent=session?'Em projeção · '+title:'Em projeção';
+      }
       const notebookHref=(from?to(from+'/estudo/#exame'):to('#cadernos-de-modulo'));
       const items=[
         [from?'Caderno':'Cadernos',notebookHref,false],

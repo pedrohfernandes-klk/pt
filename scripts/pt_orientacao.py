@@ -22,8 +22,8 @@ def aplicar(path, html):
     prefix = '../' * len(path.parent.relative_to(ROOT).parts)
     html = sem_orientacao(html)
     block = ('<!-- pt-orientacao:inicio -->'
-             f'<link rel="stylesheet" href="{prefix}assets/pt-orientacao.css?v=1">'
-             f'<script defer src="{prefix}assets/pt-orientacao.js?v=1"></script>'
+             f'<link rel="stylesheet" href="{prefix}assets/pt-orientacao.css?v=2">'
+             f'<script defer src="{prefix}assets/pt-orientacao.js?v=2"></script>'
              '<!-- pt-orientacao:fim -->')
     if '</head>' not in html:
         raise ValueError(f'Sem cabeçalho em {path}')

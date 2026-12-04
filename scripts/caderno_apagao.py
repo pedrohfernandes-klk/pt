@@ -73,7 +73,7 @@ def inject(text, number):
 
     text, count = re.subn(r'<section aria-labelledby="t\d+" class="unit" id="(u\d+)">.*?(?=<section aria-labelledby="t\d+" class="unit"|<section class="answers|<footer)', unit, text, flags=re.S)
     assert count == len(choices), (number, count)
-    text = re.sub(r'estudo-unidades\.js\?v=[^"\s]+', 'estudo-unidades.js?v=20261204-lacuna', text)
+    text = re.sub(r'estudo-unidades\.js\?v=[^"\s]+', 'estudo-unidades.js?v=20261204-sala', text)
     return re.sub(r'caderno-v3\.css\?v=[^"\s]+', 'caderno-v3.css?v=4', text)
 
 
