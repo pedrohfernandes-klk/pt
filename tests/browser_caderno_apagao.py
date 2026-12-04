@@ -37,11 +37,15 @@ def run_unit(page, origin, number, unit, data, try_wrong):
         expect(quiz.locator("[data-step]")).to_have_text(f"Desafio {i} de 5 · {kind}")
         expect(solution).to_be_hidden()
         if kind == "Escrever":
-            field = quiz.get_by_role("textbox")
+            field = quiz.locator("[data-prompt]").get_by_role("textbox", name="Expressão em falta")
+            expect(field).to_be_visible()
+            assert quiz.locator(".apagao-campo input").count() == 0
             if try_wrong and i == 1:
                 field.fill("não é isto")
                 field.press("Enter")
                 expect(hint).to_contain_text("Tenta outra vez.")
+                expect(field).to_be_focused()
+                expect(field).to_have_attribute("aria-invalid", "true")
                 expect(solution).to_be_hidden()
                 expect(next_).to_be_hidden()
             if try_wrong and i == 3:
@@ -51,10 +55,13 @@ def run_unit(page, origin, number, unit, data, try_wrong):
                 expect(solution).to_be_visible()
                 solution.click()
                 expect(quiz.locator("[data-feedback]")).to_contain_text("Solução.")
+                expect(quiz.locator("[data-prompt] mark")).to_have_text(term_list[1])
                 next_.click()
                 continue
             field.fill(term_list[(i-1)//2])
             field.press("Enter")
+            expect(quiz.locator("[data-prompt] mark")).to_have_text(term_list[(i-1)//2])
+            expect(field).to_have_count(0)
         elif kind == "Escolher":
             choices = data["cards"][0]["items"]
             if try_wrong:
@@ -64,6 +71,7 @@ def run_unit(page, origin, number, unit, data, try_wrong):
                 expect(solution).to_be_hidden()
             quiz.get_by_role("radio", name=choices[0], exact=True).check()
             answer.click()
+            expect(quiz.locator(".apagao-opcao-certa")).to_have_text(choices[0])
         else:
             steps = data["cards"][1]["items"]
             expect(answer).to_be_disabled()
@@ -77,6 +85,7 @@ def run_unit(page, origin, number, unit, data, try_wrong):
             for step in steps:
                 quiz.get_by_role("button", name=step, exact=True).click()
             answer.click()
+            assert quiz.locator('.apagao-ordem-certa li').all_text_contents() == steps
         expect(quiz.locator("[data-feedback]")).to_contain_text("Certo")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
         next_.click()
@@ -107,7 +116,12 @@ def main():
                     run_unit(page, origin, 7, "u2", DATA["m7-u2"], True)
                     page.goto(f"{origin}m7/estudo/#u2-apagao")
                     page.get_by_role("button", name="Projetar Apagão").click()
-                    expect(page.get_by_role("dialog").locator("[data-step]")).to_be_visible()
+                    dialog = page.get_by_role("dialog")
+                    expect(dialog.locator("[data-step]")).to_be_visible()
+                    if dialog.locator("[data-prompt] input").count():
+                        dialog.locator("[data-prompt] input").fill("Uma expressão longa para confirmar que a frase não sai do ecrã.")
+                        assert dialog.locator("[data-prompt]").evaluate("el => el.scrollWidth <= el.clientWidth + 1")
+                        expect(dialog.locator("[data-prompt] input")).to_be_in_viewport()
                     page.keyboard.press("Escape")
                     expect(page.get_by_role("dialog")).to_have_count(0)
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")

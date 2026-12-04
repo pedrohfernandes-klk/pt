@@ -87,10 +87,16 @@
     const next = button('Continuar','apagao-confirmar apagao-continuar');
     next.hidden = true;
     actions.append(check,reveal);
-    form.append(hint,field,actions);
+    form.append(prompt,hint,field,actions);
     prompt.id = 'pergunta-apagao-' + unit;
     feedback.id = 'resposta-apagao-' + unit;
-    controls.replaceChildren(step,track,prompt,form);
+    controls.replaceChildren(step,track,form);
+    const heading=quiz.querySelector(':scope > h3');
+    const intro=quiz.querySelector(':scope > p');
+    const header=make('div','','apagao-cabecalho');
+    heading.before(header);
+    header.append(heading);
+    intro.classList.add('apagao-intro');
     feedback.after(next);
     let order=[], cursor=0, review=[], attempts=0, locked=false, solved=0;
     let input=null, selected=[], layout=[];
@@ -157,23 +163,24 @@
       attempts=0; locked=false; selected=[]; input=null;
       field.replaceChildren();
       prompt.replaceChildren();
-      check.disabled=false; reveal.hidden=true; next.hidden=true; form.hidden=false;
+      check.disabled=false; reveal.hidden=true; next.hidden=true;
+      form.hidden=false; actions.hidden=false; field.hidden=card.type==='write';
+      form.dataset.mode=card.type; form.dataset.state='answer';
       feedback.textContent=''; hint.textContent=''; feedback.className='apagao-feedback';
       step.textContent = 'Desafio '+(cursor+1)+' de '+order.length+' · '+types[card.type];
       drawTrack();
       if (card.type === 'write') {
         const item = card.item.cloneNode(true);
-        const gap = make('span','','lacuna');
-        gap.setAttribute('role','img'); gap.setAttribute('aria-label','expressão em falta');
-        item.querySelector('b').replaceWith(gap);
-        prompt.replaceChildren(...item.childNodes);
-        const label = make('label','Escreve a expressão em falta');
-        input = make('input');
+        input = make('input','','apagao-lacuna');
         input.id = 'termo-apagao-'+unit;
-        label.htmlFor=input.id;
-        input.required=true; input.maxLength=100; input.autocomplete='off'; input.spellcheck=false;
+        input.type='text'; input.required=true; input.maxLength=100;
+        input.placeholder='escreve aqui'; input.autocomplete='off'; input.spellcheck=false;
+        input.enterKeyHint='done';
+        input.setAttribute('aria-label','Expressão em falta');
         input.setAttribute('aria-describedby',prompt.id);
-        field.append(label,input);
+        input.addEventListener('input',()=>input.removeAttribute('aria-invalid'));
+        item.querySelector('b').replaceWith(input);
+        prompt.replaceChildren(...item.childNodes);
       } else {
         prompt.textContent=card.prompt;
         layout=shuffled(card.items);
@@ -196,6 +203,7 @@
       // Não abre o teclado do telemóvel sem o aluno pedir.
       step.tabIndex=-1;
       step.focus({preventScroll:true});
+      step.scrollIntoView({block:'nearest'});
     }
     start.addEventListener('click',()=>{
       const entry=readProgress()[unit] || {};
@@ -206,7 +214,7 @@
       if (keyAnswers) { keyAnswers.open=false;keyAnswers.hidden=true; }
       if (games) {games.open=false;games.hidden=true;}
       state.textContent='';
-      start.hidden=true; controls.hidden=false;
+      start.hidden=true; controls.hidden=false; quiz.dataset.apagaoEstado='jogo';
       showCard();
     });
     function settle(correct) {
@@ -215,16 +223,32 @@
       const index=order[cursor],card=cards[index];
       if (correct) solved++;
       if (attempts || !correct) review.push(index);
-      form.hidden=true;
-      const explanation = card.type==='write'
-        ? 'A expressão é «'+card.term+'». '+card.item.textContent.trim()
-        : (card.type==='choice'?'A melhor opção é «'+card.items[0]+'». ':'A sequência é: '+card.items.join(' → ')+'. ')+card.why;
-      const lead=correct?(attempts?'Certo, depois da pista. ':'Certo à primeira. '):'Solução. ';
+      form.dataset.state='result';
+      actions.hidden=true; hint.textContent='';
+      let explanation=card.why || '';
+      if (card.type==='write') {
+        input.replaceWith(make('mark',card.term,'apagao-termo'));
+      } else if (card.type==='choice') {
+        const choices=field.querySelector('fieldset');
+        choices.querySelector('legend').textContent='Resposta certa';
+        for (const radio of choices.querySelectorAll('input')) {
+          radio.checked=radio.value===card.items[0];
+          radio.disabled=true;
+          radio.closest('label').classList.toggle('apagao-opcao-certa',radio.checked);
+        }
+      } else {
+        const solution=make('ol','','apagao-ordem apagao-ordem-certa');
+        solution.setAttribute('aria-label','Ordem certa');
+        for (const item of card.items) solution.append(make('li',item));
+        field.replaceChildren(solution);
+      }
+      const lead=correct?(attempts?'Certo, depois da pista.':'Certo à primeira.'):'Solução.';
       feedback.className='apagao-feedback '+(correct?'apagao-certo':'apagao-pista');
-      feedback.replaceChildren(make('strong',lead),document.createTextNode(explanation));
+      feedback.replaceChildren(make('strong',lead));
+      if (explanation) feedback.append(document.createTextNode(' '+explanation));
       drawTrack();
       next.textContent=cursor+1===order.length?'Ver balanço':'Próximo desafio';
-      next.hidden=false; next.focus({preventScroll:true});
+      next.hidden=false; next.focus({preventScroll:true}); next.scrollIntoView({block:'nearest'});
     }
     form.addEventListener('submit',event=>{
       event.preventDefault();
@@ -241,7 +265,7 @@
       hint.scrollIntoView({block:'nearest'});
       reveal.hidden=attempts<2;
       if (radio) {radio.checked=false;radio.disabled=true;focusField();}
-      else if (input) {input.focus({preventScroll:true});input.select();}
+      else if (input) {input.setAttribute('aria-invalid','true');input.focus({preventScroll:true});input.select();}
       else {
         // Mantém a ordem proposta para o aluno poder corrigi-la.
         field.querySelector('.apagao-ordem button')?.focus({preventScroll:true});
@@ -260,7 +284,7 @@
       feedback.textContent=solved+' de '+order.length+' resolvidos'+(review.length?'. Os desafios em que precisaste de ajuda voltam primeiro na próxima ronda.':'. Agora tenta aplicar a matéria no exercício de escrita.');
       state.textContent=saved?'':(days===1?'Retoma amanhã.':'Retoma daqui a uma semana.');
       if (saved) status();
-      controls.hidden=true;next.hidden=true;start.hidden=false;start.textContent='Repetir Apagão';
+      controls.hidden=true;next.hidden=true;start.hidden=false;start.textContent='Repetir Apagão';quiz.dataset.apagaoEstado='fim';
       if (games) games.hidden=false;
       start.focus({preventScroll:true});
     });
@@ -268,9 +292,10 @@
     if (typeof window.HTMLDialogElement?.prototype.showModal === 'function') {
       const project = document.createElement('button');
       project.type = 'button';
-      project.textContent = 'Projetar Apagão';
+      project.textContent = 'Projetar';
+      project.setAttribute('aria-label', 'Projetar Apagão');
       project.setAttribute('aria-haspopup', 'dialog');
-      start.after(project);
+      header.append(project);
       project.addEventListener('click', () => {
         const dialog = document.createElement('dialog');
         dialog.className = 'projection';

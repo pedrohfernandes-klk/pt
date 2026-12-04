@@ -60,7 +60,8 @@ def inject(text, number):
 
     text, count = re.subn(r'<section aria-labelledby="t\d+" class="unit" id="(u\d+)">.*?(?=<section aria-labelledby="t\d+" class="unit"|<section class="answers|<footer)', unit, text, flags=re.S)
     assert count == len(choices), (number, count)
-    return text.replace('estudo-unidades.js?v=20261203-oficinas','estudo-unidades.js?v=20261204-apagao').replace('caderno-v3.css?v=2','caderno-v3.css?v=3')
+    text = re.sub(r'estudo-unidades\.js\?v=[^"\s]+', 'estudo-unidades.js?v=20261204-lacuna', text)
+    return re.sub(r'caderno-v3\.css\?v=[^"\s]+', 'caderno-v3.css?v=4', text)
 
 
 if __name__ == '__main__':
