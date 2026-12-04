@@ -39,6 +39,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from aplicar_trocas import processar, TrocaFalhou  # noqa: E402
+from caderno_modulo import reverter_percurso_exame  # noqa: E402
 
 CAMADA = ROOT / 'scripts/exame_ligacao_treinos_20261112.json'
 MANIFESTO = ROOT / 'tests/fixtures/exame-ligacao-treinos-edits-20261112.json'
@@ -60,7 +61,7 @@ ACHADO = ('12/11/2026: os treinos do Exame (exame/treinos/, de 11/11/2026) já e
 def base(rel):
     """O texto do ficheiro sem esta camada (desfeita pelo manifesto, da última troca para a primeira, com contagem estrita). Se a
     camada estiver por aplicar (o novo não está lá e o antigo está, as vezes que o manifesto diz), o ficheiro já é a base."""
-    texto = (ROOT / rel).read_bytes().decode('utf-8')
+    texto = reverter_percurso_exame(rel, (ROOT / rel).read_bytes().decode('utf-8'))
     if MANIFESTO.is_file():
         for e in reversed(json.loads(MANIFESTO.read_text('utf-8'))['files'].get(rel, {}).get('edits', [])):
             if texto.count(e['new']) == 0 and texto.count(e['old']) == e['occurrences']:
@@ -75,7 +76,7 @@ def construir():
     """Devolve (trocas, base, depois). Confere o rótulo e a ordem com os cabeçalhos que já têm a ligação, e a troca como o
     aplicar_trocas.py a vai conferir: a partir da base, e com tudo já aplicado."""
     for rel in MODELOS:
-        modelo = (ROOT / rel).read_bytes().decode('utf-8')
+        modelo = reverter_percurso_exame(rel, (ROOT / rel).read_bytes().decode('utf-8'))
         if modelo.count(f'Provas em cartões</a><a href="../treinos/">{ROTULO}</a>') != 1:
             raise SystemExit(f'{rel}: o cabeçalho já não tem a ligação «{ROTULO}» a seguir a «Provas em cartões»')
     if not (ROOT / 'exame/treinos/index.html').is_file():
