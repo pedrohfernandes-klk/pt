@@ -78,8 +78,14 @@ function apoioDGE(id) {
  const percurso = window.PTExamePercurso;
  const fonte = percurso.fontes[percurso.sessoes[id]];
  if (!fonte) return '';
+ const oficina = percurso.oficinas && percurso.oficinas[id];
  const modulo = /^M([1-9])$/.exec(session.module);
- const caderno = modulo ? '<li><a href="../m'+modulo[1]+'/estudo/">Reler o caderno do módulo '+modulo[1]+'</a></li>' : '';
+ let caderno = '';
+ if (oficina) {
+   caderno = '<li><a href="'+e(oficina[0])+'">'+e(oficina[1])+'</a> · exercício comentado no caderno</li>';
+ } else if (modulo) {
+   caderno = '<li><a href="../m'+modulo[1]+'/estudo/">Reler o caderno do módulo '+modulo[1]+'</a></li>';
+ }
  return '<details class="pe-apoio"><summary>Preciso de reler antes de responder</summary><ul>'+caderno+'<li><a href="https://estudoautonomo.dge.mec.pt/'+e(fonte[1])+'">DGE · '+e(fonte[0])+'</a></li></ul></details>';
 }
 function abrirGuia(diagnostico){

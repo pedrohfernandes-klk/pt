@@ -118,6 +118,100 @@ const apoioPorSessao = {
 };
 
 window.PTExamePercurso = {
+  oficinas: {
+  "s01": [
+    "../m1/estudo/#u1-dge",
+    "O que se perde se leres só o refrão?"
+  ],
+  "s02": [
+    "../m1/estudo/#u2-dge",
+    "Quem ouve a última frase do cerco?"
+  ],
+  "s03": [
+    "../m2/estudo/#u2-dge",
+    "A cadeira continua a ter graça sem som?"
+  ],
+  "s04": [
+    "../m3/estudo/#u1-dge",
+    "Se foi castigado, onde está a injustiça?"
+  ],
+  "s05": [
+    "../m3/estudo/#u2-livro",
+    "Quem merece uma palavra épica?"
+  ],
+  "s06": [
+    "../m4/estudo/#u1-livro",
+    "Porque começa o pregador por louvar?"
+  ],
+  "s07": [
+    "../m4/estudo/#u2-livro",
+    "A notícia que Telmo já não deseja"
+  ],
+  "s08": [
+    "../m5/estudo/#u1-dge",
+    "Teresa pode ser firme quando outra pessoa decide onde ela vive?"
+  ],
+  "s09": [
+    "../m5/estudo/#u2-dge",
+    "Quem está a chamar sábio a Eusebiozinho?"
+  ],
+  "s10": [
+    "../m6/estudo/#u1-livro",
+    "Que resposta recebe quem chama?"
+  ],
+  "s11": [
+    "../m6/estudo/#u2-livro",
+    "A cor que ficou de uma tarde"
+  ],
+  "s12": [
+    "../m7/estudo/#u1-livro",
+    "Onde entra o leitor na «Autopsicografia»?"
+  ],
+  "s13": [
+    "../m7/estudo/#u2-livro",
+    "Quanto trabalho dá aprender a ver?"
+  ],
+  "s14": [
+    "../m7/estudo/#u2-dge",
+    "Quanto pesa uma pedra no poema de Reis?"
+  ],
+  "s15": [
+    "../m7/estudo/#estudar-u2",
+    "Comparar as poéticas de Caeiro, Reis e Campos"
+  ],
+  "s16": [
+    "../m7/estudo/#u3-dge",
+    "Um homem pode tremer e continuar ao leme?"
+  ],
+  "s17": [
+    "../m8/estudo/#u1-livro",
+    "Uma manhã inteira para uma sílaba"
+  ],
+  "s18": [
+    "../m8/estudo/#u2-dge",
+    "Que futuro cabe num diminutivo?"
+  ],
+  "s19": [
+    "../m9/estudo/#u2-livro",
+    "Um nome em cada letra"
+  ],
+  "s21": [
+    "../m3/estudo/#u2-dge",
+    "O rei elogia ou é elogiado?"
+  ],
+  "s22": [
+    "../m4/estudo/#u3-lingua",
+    "Uma regra e a sua exceção"
+  ],
+  "s24": [
+    "../m4/estudo/#u3-dge",
+    "Doze assinaturas chegam para provar que uma regra é justa?"
+  ],
+  "s26": [
+    "../m1/estudo/#u1-dge",
+    "O que se perde se leres só o refrão?"
+  ]
+},
   fontes: dgeFontes,
   sessoes: apoioPorSessao,
   inicio: "<section class=\"pe-guia\" aria-labelledby=\"pe-titulo\"><p class=\"eyebrow\">Preparação de exame · Português</p><h1 id=\"pe-titulo\">Por onde começo?</h1><p class=\"pe-abre\">Começa com três perguntas sobre a mesma cena. As tuas respostas vão ajudar-te a escolher o que vale a pena estudar hoje.</p><div class=\"pe-rota\"><div><strong>1 · Experimenta</strong><span>Lê e responde no papel.</span></div><div><strong>2 · Treina</strong><span>Trabalha a dificuldade que encontraste.</span></div><div><strong>3 · Põe à prova</strong><span>Resolve um item e confere os critérios.</span></div></div><p class=\"pe-acao\"><a class=\"button primary\" href=\"#diagnostico\">Começar pelas três perguntas</a></p></section>\n<section class=\"pe-alternativas\"><h2>Já sabes o que precisas de estudar?</h2><div class=\"pe-escolhas\"><a href=\"#sessoes\">Estudar uma obra ou competência</a><a href=\"treinos/\">Fazer um treino específico</a><a href=\"provas/\">Resolver uma prova em cartões</a></div></section>\n<details class=\"pe-fonte\"><summary>Estudar com o caderno da DGE</summary><p>Escolhe o domínio em que tiveste dificuldade. Volta depois ao teu texto e melhora uma frase à luz do que aprendeste.</p><ul><li><a href=\"https://estudoautonomo.dge.mec.pt/index.php/recurso/prepara-te-como-responder-perguntas-sobre-um-texto\">Leitura e escrita · construir uma resposta</a></li><li><a href=\"https://estudoautonomo.dge.mec.pt/index.php/recurso/prepara-te-poesia-trovadoresca-cantigas\">Educação literária · da cantiga ao item de exame</a></li><li><a href=\"https://estudoautonomo.dge.mec.pt/recurso/prepara-te-desafios-de-gramatica\">Gramática · resolver desafios e ler a explicação</a></li></ul><a href=\"https://estudoautonomo.dge.mec.pt/cadernostematicos/caderno-prepara-te-para-o-exame-de-portugues\">Consultar o caderno completo da DGE</a><p><a href=\"#cobertura\">Consultar o programa e as fontes da preparação</a></p></details>",
