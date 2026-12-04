@@ -59,3 +59,11 @@
  .linhas-oficina{height:31pt;background:repeating-linear-gradient(white 0 14pt,#bbb 14pt 14.5pt);print-color-adjust:exact}
  .oficinas-papel .conferir{break-inside:avoid}
 }
+/* 04/12/2026 · manual contínuo: do caderno ao treino de resposta restrita. */
+.treino-restrita{border:1px solid var(--leitura-linha);border-left:4px solid var(--escrita);padding:.7rem 1rem;margin:.75rem 0;background:var(--paper)}
+.treino-restrita p{margin:0;max-width:68ch}
+.treino-restrita b{display:block;margin-bottom:.2rem;color:var(--ink)}
+.treino-restrita ul{margin:.5rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+.treino-restrita a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.treino-restrita a::after{content:"\2192";margin-left:.4em}
+@media print{.treino-restrita{display:none}}

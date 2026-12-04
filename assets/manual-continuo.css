@@ -1,0 +1,7 @@
+/* 04/12/2026 · manual contínuo: as duas portas do caderno do módulo e as ligações de cada unidade. */
+body.pt-module-layout .module-entry>a.cz-button.estudar-materia{margin-top:8px;border:2px solid currentColor;background:transparent;color:inherit}
+body.pt-module-layout .module-entry>a.cz-button.estudar-materia:hover{text-decoration:underline;text-underline-offset:.2em}
+.estudo-unidade{display:flex;flex-wrap:wrap;gap:4px 20px;margin:12px 0}
+.estudo-unidade a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+.estudo-unidade a:focus-visible,body.pt-module-layout .module-entry>a.cz-button.estudar-materia:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media print{.estudo-unidade{display:none}}
