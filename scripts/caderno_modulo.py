@@ -165,6 +165,8 @@ def reverter_percurso_exame(rel, text):
 
 
 def undo_for_path(rel, text):
+    from pt_frente import sem_frente
+    text = sem_frente(text)
     from pt_orientacao import sem_orientacao
     text = sem_orientacao(text)
     if str(rel) in ('assets/exame/app.js', 'exame/index.html', 'exame/provas/index.html',

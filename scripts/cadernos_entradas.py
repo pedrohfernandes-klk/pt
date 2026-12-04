@@ -4,6 +4,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 from percurso_essencial import transformar
+from pt_frente import sem_frente
 
 
 @lru_cache(maxsize=1)
@@ -36,6 +37,7 @@ def aplicar_entrada(rel, texto):
 
 
 def reverter_entrada(rel, texto):
+    texto = sem_frente(texto)
     if 'id="cadernos-de-modulo"' not in texto:
         return texto
     return _transformar(rel, transformar(rel, texto, reverter=True), True)
