@@ -47,3 +47,50 @@
  .chaves-novas{break-before:page}.chaves-novas section{break-inside:avoid;margin:10pt 0 0;border-top:1px solid #aaa}
  .chaves-novas h4{font:bold 10.5pt/1.25 Arial,sans-serif;margin:7pt 0 2pt}.chaves-novas p{font:10.3pt/1.38 Arial,sans-serif;margin:3pt 0}
 }
+
+/* A justificação é para a prosa do caderno. Versos, rótulos e controlos
+   mantêm o início de linha e os espaçamentos que orientam a leitura. */
+[data-caderno-leitura] main :is(
+ .panorama-intro,.partes-panorama p,.pergunta-panorama p,.comentario-texto,
+ .materia p:not(.cartao-leitura-tipo),.exemplo-lido p:not(.pergunta-resolvida),
+ .caderno-exemplo-extra p:not(.meta),.aplicar-lingua p,.treino-autonomo p,
+ .oficina-origem p:not(.origem),.unit .work p,.unit .pista p
+){
+ text-align:justify;text-align-last:start;text-justify:inter-word;
+ hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word
+}
+.cartao-leitura{
+ --cartao-acento:var(--leitura);--cartao-fundo:var(--paper);
+ margin:1rem 0;padding:clamp(.65rem,2.4vw,1.15rem) clamp(.72rem,2.65vw,1.25rem);
+ max-width:67ch;min-width:0;background:var(--cartao-fundo);color:var(--ink);
+ border:1px solid var(--leitura-linha);border-inline-start:4px solid var(--cartao-acento)
+}
+.cartao-leitura--ideia{--cartao-fundo:var(--leitura-fundo)}
+.cartao-leitura .cartao-leitura-tipo{
+ font:700 .77rem/1.35 Arial,sans-serif;letter-spacing:.065em;text-transform:uppercase;
+ color:var(--cartao-acento);margin:0 0 .22rem;text-align:start
+}
+.cartao-leitura h4{
+ font:600 clamp(1.19rem,2.8vw,1.55rem)/1.16 Georgia,serif;
+ margin:0 0 .52rem;color:var(--ink);letter-spacing:-.014em;text-wrap:balance
+}
+.cartao-leitura>p:not(.cartao-leitura-tipo){margin:0;line-height:1.6}
+.materia .cartao-leitura+p{margin-top:1rem}
+@media screen{
+ .exemplo-lido>ol{display:grid;gap:.45rem;margin:1rem 0;padding-inline-start:1.55rem;max-width:67ch}
+ .exemplo-lido>ol>li{
+   margin:0;padding:.58rem .75rem;min-height:2.5rem;
+   background:var(--paper);border:1px solid var(--leitura-linha)
+ }
+ .exemplo-lido>ol>li::marker{color:var(--leitura);font:700 .9rem/1.55 Arial,sans-serif}
+ .exemplo-lido .resposta-modelo{max-width:67ch}
+}
+@media print{
+ .cartao-leitura{
+   margin:6pt 0;padding:5pt 7pt;max-width:none;break-inside:avoid-page;
+   background:transparent;border:0;border-inline-start:1.5pt solid #45655e
+ }
+ .cartao-leitura .cartao-leitura-tipo{font-size:8pt;color:#34534c}
+ .cartao-leitura h4{font:bold 11pt/1.2 Georgia,serif;margin:2pt 0 4pt}
+ .cartao-leitura>p:not(.cartao-leitura-tipo){font:10.4pt/1.4 Arial,sans-serif}
+}
