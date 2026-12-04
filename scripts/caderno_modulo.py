@@ -163,6 +163,9 @@ def reverter_percurso_exame(rel, text):
 
 
 def undo_for_path(rel, text):
+    # 04/12/2026: a camada do manual contínuo é a mais recente; desfaz-se antes de todas as outras.
+    from manual_continuo_20261204 import reverter as reverter_manual_continuo
+    text = reverter_manual_continuo(str(rel), text)
     if str(rel) in ('assets/exame/app.js', 'exame/index.html', 'exame/provas/index.html',
                     'exame/treinos/index.html', 'exame/laboratorio/index.html', 'scripts/provas/dados/seccao.json'):
         return reverter_percurso_exame(str(rel), text)
@@ -197,12 +200,15 @@ if __name__ == '__main__':
     else:
         for i in range(1, 10):
             path = ROOT / f'm{i}/index.html'
-            source = path.read_text(encoding='utf-8')
+            from manual_continuo_20261204 import reverter as reverter_manual_continuo
+            source = reverter_manual_continuo(f'm{i}/index.html', path.read_text(encoding='utf-8'))
             historical = undo(source, i)
             result = apply(historical, i)
             if undo(result, i) != historical:
                 raise ValueError(f'M{i}: diferença na reconstituição do índice')
             if args.aplicar:
+                # Reescreve sem a camada do manual contínuo: repor depois com
+                # python3 scripts/manual_continuo_20261204.py --aplicar
                 path.write_text(result, encoding='utf-8')
             elif result != source:
                 raise SystemExit(f'M{i}: executar novamente com --aplicar')
