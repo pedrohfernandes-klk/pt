@@ -148,6 +148,8 @@ def undo(text, numero):
 
 def reverter_percurso_exame(rel, text):
     """Recupera os ficheiros de preparação de exame tal como figuram nos lotes anteriores."""
+    from pt_orientacao import sem_orientacao
+    text = sem_orientacao(text)
     edicoes = json.loads((ROOT / 'scripts/percurso_exame_edicoes.json').read_text(encoding='utf-8'))
     if rel not in edicoes:
         return text
@@ -163,6 +165,8 @@ def reverter_percurso_exame(rel, text):
 
 
 def undo_for_path(rel, text):
+    from pt_orientacao import sem_orientacao
+    text = sem_orientacao(text)
     if str(rel) in ('assets/exame/app.js', 'exame/index.html', 'exame/provas/index.html',
                     'exame/treinos/index.html', 'exame/laboratorio/index.html', 'scripts/provas/dados/seccao.json'):
         return reverter_percurso_exame(str(rel), text)

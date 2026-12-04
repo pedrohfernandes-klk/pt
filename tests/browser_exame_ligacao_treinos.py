@@ -32,14 +32,14 @@ def verificar(page, host):
     assert page.locator('.session-card').count() == 27
     page.locator('#search').fill('Cesário')
     assert page.locator('.session-card').count() == 1
-    page.locator('header.site-head a[href="#inicio"]').first.click()
+    page.locator('.pt-orientacao').get_by_role('link', name='Percurso', exact=True).click()
     treino = page.get_by_role('link', name='Fazer um treino específico')
     treino.focus()
     assert treino.evaluate('a => a.matches(":focus")')
     page.keyboard.press('Enter')
     page.get_by_role('heading', level=1, name='Oito treinos de exame').wait_for()
     assert page.locator('.cartao-p').count() == 8
-    page.locator('header.site-head a.wordmark').click()
+    page.locator('.pt-orientacao').get_by_role('link', name='Percurso', exact=True).click()
     page.get_by_role('link', name='Resolver uma prova em cartões').click()
     page.get_by_role('heading', level=1, name='Provas em cartões').wait_for()
     assert not erros, erros
