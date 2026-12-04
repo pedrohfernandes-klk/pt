@@ -12,12 +12,19 @@ Os ramos `codex/pt-manual-continuo` e `codex/pt-cadernos-percurso` já entraram 
 | --- | --- | --- |
 | Capa do módulo (m1–m9) | «Começar: 1.ª lição» · Ver o sumário · PDF | «Começar: 1.ª lição» · **Estudar a matéria** (`./estudo/`) · Ver o sumário · PDF |
 | Topo de cada unidade (20) | Estudar esta unidade | Estudar esta unidade · **Ver a tarefa** |
-| Tarefa (21 páginas, incluindo as do Teams) | Português › Mn · Unidade k | Português › Mn · Unidade k › **Estudar a matéria** (`mn/estudo/#uk`) |
-| Treino de resposta restrita (7) | «Rever a matéria no PT» abria uma lição | «Rever a matéria no caderno» abre `mn/estudo/#uk`; «Voltar à lição» mantém-se |
+| Tarefa (21 páginas, incluindo as do Teams) | Português › Mn · Unidade k | por baixo da barra, numa linha própria: **Rever a matéria no caderno →** (`mn/estudo/#uk`) |
+| Treino de resposta restrita (7) | «Rever a matéria no PT» abria uma lição | «Rever a matéria no caderno» abre `mn/estudo/#uk`; a lição fica como «Abrir a lição» |
 | Caderno M1–M3, «Treinar para o exame» | sem treino de resposta restrita | ligação ao treino exato (4 unidades, 7 treinos) |
 | Mapa | «N lições» por módulo | sem contagem |
 
 Contagens: a entrada mostrava 13/11/13/16/13/13/17/14/13 (calculadas no navegador a partir do registo de progresso) e o mapa 12/10/12/16/11/11/17/10/10 (texto fixo). Nenhuma das duas séries coincide com as lições numeradas nas capas. Por isso saíram do mapa. A entrada mantém as suas, porque são o denominador do progresso.
+
+## Desenho
+
+- Capa: «Estudar a matéria» com o mesmo peso de botão que «Começar» (contorno, sem o filete vermelho herdado); `assets/manual-continuo.css`.
+- Unidade: «Estudar esta unidade» e «Ver a tarefa» deixam o azul do navegador e ganham a cor, o sublinhado e o alvo de toque de 44 px da capa.
+- Tarefa: a ligação ao caderno não se confunde com a migalha de pão; fica numa linha própria dentro do primeiro cartão do leitor (a ligação da unidade continua a ser a que o leitor usa para «voltar»).
+- Caderno: o treino de resposta restrita é um cartão como as oficinas do livro e da DGE, com setas nas ligações; não se imprime.
 
 ## Percursos do relatório
 

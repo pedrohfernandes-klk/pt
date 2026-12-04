@@ -7,6 +7,9 @@ Só ligações e escolhas; não há matéria nova. O que muda:
 - tarefas (as 21 páginas, incluindo os endereços já distribuídos no Teams): a barra «Onde estás» ganha
   «Estudar a matéria», que abre a secção da unidade no caderno. As páginas das tarefas são geradas e
   congeladas pelos testes, por isso a ligação entra por assets/task-90.js (que todas carregam), não por aqui;
+- desenho: assets/manual-continuo.css (ligado nas capas) dá às duas portas o mesmo peso de botão e às ligações
+  de cada unidade a cor e o alvo de toque do resto da capa (antes saíam com o azul do navegador); no caderno, o
+  treino de resposta restrita é um cartão como as oficinas (assets/caderno-v3.css);
 - treinos de resposta restrita: «Rever a matéria no PT» abria uma lição; passa a abrir a secção do caderno
   (mN/estudo/#uK) e a lição fica como «Voltar à lição». Caminho inverso: cada unidade do caderno de M1–M3
   com treino correspondente ganha, em «Treinar para o exame», a ligação ao treino exato;
@@ -45,7 +48,9 @@ def _capa(n, texto):
     m = re.search(r'(<div class="module-entry"><a class="cz-button primary"[^>]*>.*?</a>)', texto, re.S)
     if not m:
         raise ValueError(f'M{n}: entrada do módulo em falta')
-    ed.append((m.end(), '', '<a class="cz-button" style="margin-top:8px" href="./estudo/">Estudar a matéria</a>'))
+    ed.append((m.end(), '', '<a class="cz-button estudar-materia" href="./estudo/">Estudar a matéria</a>'))
+    head = texto.index('</head>')
+    ed.append((head, '', '<link rel="stylesheet" href="../assets/manual-continuo.css?v=20261204">'))
     seccoes = [s.start() for s in re.finditer(r'<h2[^>]*id="unidade-pedagogica-\d"', texto)]
     for k, inicio in enumerate(seccoes, 1):
         fim = seccoes[k] if k < len(seccoes) else len(texto)
@@ -54,7 +59,7 @@ def _capa(n, texto):
         t = re.search(r'href="(\.\./tarefas/m\d-u\d[^"/]*/)"', bloco)
         if not p or not t:
             raise ValueError(f'M{n}: unidade {k} sem estudo ou sem tarefa')
-        ed.append((inicio + p.end(), '', f' · <a href="{t[1]}">Ver a tarefa</a>'))
+        ed.append((inicio + p.end(), '', f'<a href="{t[1]}">Ver a tarefa</a>'))
     return ed
 
 
@@ -93,7 +98,7 @@ def _restrita(texto):
     for _id, _t, modulo, unidade, pos, antigo in treinos(texto):
         licao = re.search(r'href="([^"]+)"', antigo)[1]
         novo = (f'<a href="../../{modulo}/estudo/#u{unidade}">Rever a matéria no caderno</a>'
-                + ('' if licao.endswith(f'/{modulo}/') else f' · <a href="{licao}">Voltar à lição</a>'))
+                + ('' if licao.endswith(f'/{modulo}/') else f' · <a href="{licao}">Abrir a lição</a>'))
         ed.append((pos, antigo, novo))
     return ed
 
@@ -104,10 +109,11 @@ def _estudo(modulo, texto, lista):
         unidade = re.search(rf'<section[^>]*class="unit" id="u{k}"', texto)
         sec = texto.find('<section class="oficinas-origem">', unidade.end())
         fim = texto.find('</section>', sec)
-        links = ' · '.join(f'<a href="../../exame/resposta-restrita/#{i}">{t}</a>'
-                           for i, t, m, u, *_ in lista if m == modulo and u == k)
-        ed.append((fim, '', f'<p class="treino-restrita"><b>Resposta restrita.</b> Escreve sobre um texto novo e '
-                            f'revê com a grelha: {links}</p>'))
+        links = ''.join(f'<li><a href="../../exame/resposta-restrita/#{i}">{t}</a></li>'
+                        for i, t, m, u, *_ in lista if m == modulo and u == k)
+        ed.append((fim, '', '<aside class="treino-restrita" aria-label="Treino de resposta restrita">'
+                            '<p><b>Resposta restrita</b> Aplica o que estudaste a um texto novo. Escreve, '
+                            f'depois revê a resposta com a grelha.</p><ul>{links}</ul></aside>'))
     return ed
 
 

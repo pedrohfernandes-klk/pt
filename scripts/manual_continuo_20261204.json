@@ -3,24 +3,29 @@
   "data-manual-continuo=\"\"",
   [
    [
-    69924,
+    69912,
+    "",
+    "<link rel=\"stylesheet\" href=\"../assets/manual-continuo.css?v=20261204\">"
+   ],
+   [
+    69995,
     "",
     " data-manual-continuo=\"\""
    ],
    [
-    71124,
+    71195,
     "",
-    "<a class=\"cz-button\" style=\"margin-top:8px\" href=\"./estudo/\">Estudar a matéria</a>"
+    "<a class=\"cz-button estudar-materia\" href=\"./estudo/\">Estudar a matéria</a>"
    ],
    [
-    74150,
+    74214,
     "",
-    " · <a href=\"../tarefas/m1-u1/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m1-u1/\">Ver a tarefa</a>"
    ],
    [
-    79342,
+    79403,
     "",
-    " · <a href=\"../tarefas/m1-u2/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m1-u2/\">Ver a tarefa</a>"
    ]
   ]
  ],
@@ -28,24 +33,29 @@
   "data-manual-continuo=\"\"",
   [
    [
-    69805,
+    69793,
+    "",
+    "<link rel=\"stylesheet\" href=\"../assets/manual-continuo.css?v=20261204\">"
+   ],
+   [
+    69876,
     "",
     " data-manual-continuo=\"\""
    ],
    [
-    71011,
+    71082,
     "",
-    "<a class=\"cz-button\" style=\"margin-top:8px\" href=\"./estudo/\">Estudar a matéria</a>"
+    "<a class=\"cz-button estudar-materia\" href=\"./estudo/\">Estudar a matéria</a>"
    ],
    [
-    73507,
+    73571,
     "",
-    " · <a href=\"../tarefas/m2-u1/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m2-u1/\">Ver a tarefa</a>"
    ],
    [
-    79795,
+    79856,
     "",
-    " · <a href=\"../tarefas/m2-u2/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m2-u2/\">Ver a tarefa</a>"
    ]
   ]
  ],
@@ -53,24 +63,29 @@
   "data-manual-continuo=\"\"",
   [
    [
-    69811,
+    69799,
+    "",
+    "<link rel=\"stylesheet\" href=\"../assets/manual-continuo.css?v=20261204\">"
+   ],
+   [
+    69882,
     "",
     " data-manual-continuo=\"\""
    ],
    [
-    71023,
+    71094,
     "",
-    "<a class=\"cz-button\" style=\"margin-top:8px\" href=\"./estudo/\">Estudar a matéria</a>"
+    "<a class=\"cz-button estudar-materia\" href=\"./estudo/\">Estudar a matéria</a>"
    ],
    [
-    74288,
+    74352,
     "",
-    " · <a href=\"../tarefas/m3-u1/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m3-u1/\">Ver a tarefa</a>"
    ],
    [
-    80781,
+    80842,
     "",
-    " · <a href=\"../tarefas/m3-u2/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m3-u2/\">Ver a tarefa</a>"
    ]
   ]
  ],
@@ -78,29 +93,34 @@
   "data-manual-continuo=\"\"",
   [
    [
-    69852,
+    69840,
+    "",
+    "<link rel=\"stylesheet\" href=\"../assets/manual-continuo.css?v=20261204\">"
+   ],
+   [
+    69923,
     "",
     " data-manual-continuo=\"\""
    ],
    [
-    71133,
+    71204,
     "",
-    "<a class=\"cz-button\" style=\"margin-top:8px\" href=\"./estudo/\">Estudar a matéria</a>"
+    "<a class=\"cz-button estudar-materia\" href=\"./estudo/\">Estudar a matéria</a>"
    ],
    [
-    73670,
+    73734,
     "",
-    " · <a href=\"../tarefas/m4-u1/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m4-u1/\">Ver a tarefa</a>"
    ],
    [
-    79235,
+    79296,
     "",
-    " · <a href=\"../tarefas/m4-u2/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m4-u2/\">Ver a tarefa</a>"
    ],
    [
-    84584,
+    84642,
     "",
-    " · <a href=\"../tarefas/m4-u3-discurso/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m4-u3-discurso/\">Ver a tarefa</a>"
    ]
   ]
  ],
@@ -108,24 +128,29 @@
   "data-manual-continuo=\"\"",
   [
    [
-    69809,
+    69797,
+    "",
+    "<link rel=\"stylesheet\" href=\"../assets/manual-continuo.css?v=20261204\">"
+   ],
+   [
+    69880,
     "",
     " data-manual-continuo=\"\""
    ],
    [
-    71032,
+    71103,
     "",
-    "<a class=\"cz-button\" style=\"margin-top:8px\" href=\"./estudo/\">Estudar a matéria</a>"
+    "<a class=\"cz-button estudar-materia\" href=\"./estudo/\">Estudar a matéria</a>"
    ],
    [
-    74215,
+    74279,
     "",
-    " · <a href=\"../tarefas/m5-u1/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m5-u1/\">Ver a tarefa</a>"
    ],
    [
-    80880,
+    80941,
     "",
-    " · <a href=\"../tarefas/m5-u2/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m5-u2/\">Ver a tarefa</a>"
    ]
   ]
  ],
@@ -133,24 +158,29 @@
   "data-manual-continuo=\"\"",
   [
    [
-    69718,
+    69706,
+    "",
+    "<link rel=\"stylesheet\" href=\"../assets/manual-continuo.css?v=20261204\">"
+   ],
+   [
+    69789,
     "",
     " data-manual-continuo=\"\""
    ],
    [
-    70955,
+    71026,
     "",
-    "<a class=\"cz-button\" style=\"margin-top:8px\" href=\"./estudo/\">Estudar a matéria</a>"
+    "<a class=\"cz-button estudar-materia\" href=\"./estudo/\">Estudar a matéria</a>"
    ],
    [
-    73475,
+    73539,
     "",
-    " · <a href=\"../tarefas/m6-u1/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m6-u1/\">Ver a tarefa</a>"
    ],
    [
-    80084,
+    80145,
     "",
-    " · <a href=\"../tarefas/m6-u2/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m6-u2/\">Ver a tarefa</a>"
    ]
   ]
  ],
@@ -158,29 +188,34 @@
   "data-manual-continuo=\"\"",
   [
    [
-    69801,
+    69789,
+    "",
+    "<link rel=\"stylesheet\" href=\"../assets/manual-continuo.css?v=20261204\">"
+   ],
+   [
+    69872,
     "",
     " data-manual-continuo=\"\""
    ],
    [
-    70976,
+    71047,
     "",
-    "<a class=\"cz-button\" style=\"margin-top:8px\" href=\"./estudo/\">Estudar a matéria</a>"
+    "<a class=\"cz-button estudar-materia\" href=\"./estudo/\">Estudar a matéria</a>"
    ],
    [
-    74569,
+    74633,
     "",
-    " · <a href=\"../tarefas/m7-u1/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m7-u1/\">Ver a tarefa</a>"
    ],
    [
-    80751,
+    80812,
     "",
-    " · <a href=\"../tarefas/m7-u2/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m7-u2/\">Ver a tarefa</a>"
    ],
    [
-    87618,
+    87676,
     "",
-    " · <a href=\"../tarefas/m7-u3/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m7-u3/\">Ver a tarefa</a>"
    ]
   ]
  ],
@@ -188,24 +223,29 @@
   "data-manual-continuo=\"\"",
   [
    [
-    69813,
+    69801,
+    "",
+    "<link rel=\"stylesheet\" href=\"../assets/manual-continuo.css?v=20261204\">"
+   ],
+   [
+    69884,
     "",
     " data-manual-continuo=\"\""
    ],
    [
-    71042,
+    71113,
     "",
-    "<a class=\"cz-button\" style=\"margin-top:8px\" href=\"./estudo/\">Estudar a matéria</a>"
+    "<a class=\"cz-button estudar-materia\" href=\"./estudo/\">Estudar a matéria</a>"
    ],
    [
-    74225,
+    74289,
     "",
-    " · <a href=\"../tarefas/m8-u1/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m8-u1/\">Ver a tarefa</a>"
    ],
    [
-    81862,
+    81923,
     "",
-    " · <a href=\"../tarefas/m8-u2/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m8-u2/\">Ver a tarefa</a>"
    ]
   ]
  ],
@@ -213,24 +253,29 @@
   "data-manual-continuo=\"\"",
   [
    [
-    69806,
+    69794,
+    "",
+    "<link rel=\"stylesheet\" href=\"../assets/manual-continuo.css?v=20261204\">"
+   ],
+   [
+    69877,
     "",
     " data-manual-continuo=\"\""
    ],
    [
-    71050,
+    71121,
     "",
-    "<a class=\"cz-button\" style=\"margin-top:8px\" href=\"./estudo/\">Estudar a matéria</a>"
+    "<a class=\"cz-button estudar-materia\" href=\"./estudo/\">Estudar a matéria</a>"
    ],
    [
-    74242,
+    74306,
     "",
-    " · <a href=\"../tarefas/m9-u1/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m9-u1/\">Ver a tarefa</a>"
    ],
    [
-    80902,
+    80963,
     "",
-    " · <a href=\"../tarefas/m9-u2/\">Ver a tarefa</a>"
+    "<a href=\"../tarefas/m9-u2/\">Ver a tarefa</a>"
    ]
   ]
  ],
@@ -245,37 +290,37 @@
    [
     14749,
     "<a href=\"../../m1/licao-m1-f19/\">Rever a matéria no PT</a>",
-    "<a href=\"../../m1/estudo/#u1\">Rever a matéria no caderno</a> · <a href=\"../../m1/licao-m1-f19/\">Voltar à lição</a>"
+    "<a href=\"../../m1/estudo/#u1\">Rever a matéria no caderno</a> · <a href=\"../../m1/licao-m1-f19/\">Abrir a lição</a>"
    ],
    [
-    20347,
+    20346,
     "<a href=\"../../m1/licao-m1-f02/\">Rever a matéria no PT</a>",
-    "<a href=\"../../m1/estudo/#u1\">Rever a matéria no caderno</a> · <a href=\"../../m1/licao-m1-f02/\">Voltar à lição</a>"
+    "<a href=\"../../m1/estudo/#u1\">Rever a matéria no caderno</a> · <a href=\"../../m1/licao-m1-f02/\">Abrir a lição</a>"
    ],
    [
-    25808,
+    25806,
     "<a href=\"../../m1/licao-m1-f07/\">Rever a matéria no PT</a>",
-    "<a href=\"../../m1/estudo/#u2\">Rever a matéria no caderno</a> · <a href=\"../../m1/licao-m1-f07/\">Voltar à lição</a>"
+    "<a href=\"../../m1/estudo/#u2\">Rever a matéria no caderno</a> · <a href=\"../../m1/licao-m1-f07/\">Abrir a lição</a>"
    ],
    [
-    31522,
+    31519,
     "<a href=\"../../m1/licao-m1-f07/\">Rever a matéria no PT</a>",
-    "<a href=\"../../m1/estudo/#u2\">Rever a matéria no caderno</a> · <a href=\"../../m1/licao-m1-f07/\">Voltar à lição</a>"
+    "<a href=\"../../m1/estudo/#u2\">Rever a matéria no caderno</a> · <a href=\"../../m1/licao-m1-f07/\">Abrir a lição</a>"
    ],
    [
-    37137,
+    37133,
     "<a href=\"../../m2/licao-m2-f10/\">Rever a matéria no PT</a>",
-    "<a href=\"../../m2/estudo/#u2\">Rever a matéria no caderno</a> · <a href=\"../../m2/licao-m2-f10/\">Voltar à lição</a>"
+    "<a href=\"../../m2/estudo/#u2\">Rever a matéria no caderno</a> · <a href=\"../../m2/licao-m2-f10/\">Abrir a lição</a>"
    ],
    [
-    42626,
+    42621,
     "<a href=\"../../m2/\">Rever a matéria no PT</a>",
     "<a href=\"../../m2/estudo/#u2\">Rever a matéria no caderno</a>"
    ],
    [
-    48484,
+    48479,
     "<a href=\"../../m3/licao-m3-f19/\">Rever a matéria no PT</a>",
-    "<a href=\"../../m3/estudo/#u1\">Rever a matéria no caderno</a> · <a href=\"../../m3/licao-m3-f19/\">Voltar à lição</a>"
+    "<a href=\"../../m3/estudo/#u1\">Rever a matéria no caderno</a> · <a href=\"../../m3/licao-m3-f19/\">Abrir a lição</a>"
    ]
   ]
  ],
@@ -290,12 +335,12 @@
    [
     14870,
     "",
-    "<p class=\"treino-restrita\"><b>Resposta restrita.</b> Escreve sobre um texto novo e revê com a grelha: <a href=\"../../exame/resposta-restrita/#canto-e-troca\">Da coita à troça</a> · <a href=\"../../exame/resposta-restrita/#danca-e-espera\">Do convite à espera</a></p>"
+    "<aside class=\"treino-restrita\" aria-label=\"Treino de resposta restrita\"><p><b>Resposta restrita</b> Aplica o que estudaste a um texto novo. Escreve, depois revê a resposta com a grelha.</p><ul><li><a href=\"../../exame/resposta-restrita/#canto-e-troca\">Da coita à troça</a></li><li><a href=\"../../exame/resposta-restrita/#danca-e-espera\">Do convite à espera</a></li></ul></aside>"
    ],
    [
-    32128,
+    32243,
     "",
-    "<p class=\"treino-restrita\"><b>Resposta restrita.</b> Escreve sobre um texto novo e revê com a grelha: <a href=\"../../exame/resposta-restrita/#lisboa-ao-sino\">Lisboa ao som do sino</a> · <a href=\"../../exame/resposta-restrita/#ouvir-e-confirmar\">Do rumor à confirmação</a></p>"
+    "<aside class=\"treino-restrita\" aria-label=\"Treino de resposta restrita\"><p><b>Resposta restrita</b> Aplica o que estudaste a um texto novo. Escreve, depois revê a resposta com a grelha.</p><ul><li><a href=\"../../exame/resposta-restrita/#lisboa-ao-sino\">Lisboa ao som do sino</a></li><li><a href=\"../../exame/resposta-restrita/#ouvir-e-confirmar\">Do rumor à confirmação</a></li></ul></aside>"
    ]
   ]
  ],
@@ -310,7 +355,7 @@
    [
     32680,
     "",
-    "<p class=\"treino-restrita\"><b>Resposta restrita.</b> Escreve sobre um texto novo e revê com a grelha: <a href=\"../../exame/resposta-restrita/#aparte-de-ines\">O aparte de Inês</a> · <a href=\"../../exame/resposta-restrita/#a-paz-e-o-espelho\">A paz e o espelho</a></p>"
+    "<aside class=\"treino-restrita\" aria-label=\"Treino de resposta restrita\"><p><b>Resposta restrita</b> Aplica o que estudaste a um texto novo. Escreve, depois revê a resposta com a grelha.</p><ul><li><a href=\"../../exame/resposta-restrita/#aparte-de-ines\">O aparte de Inês</a></li><li><a href=\"../../exame/resposta-restrita/#a-paz-e-o-espelho\">A paz e o espelho</a></li></ul></aside>"
    ]
   ]
  ],
@@ -325,7 +370,7 @@
    [
     15726,
     "",
-    "<p class=\"treino-restrita\"><b>Resposta restrita.</b> Escreve sobre um texto novo e revê com a grelha: <a href=\"../../exame/resposta-restrita/#o-passado-em-julgamento\">O passado em julgamento</a></p>"
+    "<aside class=\"treino-restrita\" aria-label=\"Treino de resposta restrita\"><p><b>Resposta restrita</b> Aplica o que estudaste a um texto novo. Escreve, depois revê a resposta com a grelha.</p><ul><li><a href=\"../../exame/resposta-restrita/#o-passado-em-julgamento\">O passado em julgamento</a></li></ul></aside>"
    ]
   ]
  ],
