@@ -120,13 +120,33 @@
  .caderno-exemplo-extra h3{margin:.35rem 0 .65rem;font:500 clamp(1.3rem,3vw,1.8rem)/1.17 Georgia,serif}
  .caderno-exemplo-extra p+p{margin-top:.65rem}
  .caderno-exemplo-extra .meta{color:var(--leitura)}
- .quiz .apagao-responder{display:grid;gap:.7rem;margin:1rem 0 0}
+ .quiz .apagao-cabecalho{
+   display:flex;align-items:center;justify-content:space-between;gap:.7rem;
+   padding-bottom:.65rem;border-bottom:1px solid #6b9187;margin-bottom:.75rem
+ }
+ .quiz .apagao-cabecalho h3{margin:0;font:700 clamp(1.45rem,3vw,2.1rem)/1.08 Georgia,serif}
+ .quiz .apagao-cabecalho button{padding:.35rem .7rem;font-size:.88rem}
+ .projection .quiz .apagao-cabecalho{display:none}
+ .quiz[data-apagao-estado] .apagao-intro,.quiz[data-apagao-estado="jogo"] > .buttons{display:none}
+ .quiz .apagao-responder{display:grid;gap:.8rem;margin:.75rem 0 0;min-width:0}
  .quiz [hidden]{display:none!important}
  .quiz .apagao-campo{display:grid;gap:.5rem;min-width:0}
- .quiz .apagao-campo input:not([type=radio]){
-   min-height:46px;width:min(100%,36ch);padding:.55rem .68rem;border:1px solid #aac3b8;
-   background:#0b2926;color:#f4f4e9;border-radius:0;font:inherit
+ .quiz .apagao-responder .card-text{margin:0;line-height:1.55}
+ .quiz .apagao-lacuna{
+   appearance:none;field-sizing:content;width:11ch;min-width:8.5ch;max-width:min(100%,28ch);
+   min-height:44px;margin-inline:.07em;padding:.1em .33em;vertical-align:baseline;
+   border:0;border-bottom:2px solid #ffd074;border-radius:0;color:#fff4d6;background:#285248;
+   font:inherit;line-height:1.2;caret-color:#ffd074
  }
+ @supports (field-sizing:content){.quiz .apagao-lacuna{width:auto}}
+ .quiz .apagao-lacuna::placeholder{color:#d7e8df;opacity:1;font-size:.77em;font-style:italic}
+ .quiz .apagao-lacuna:focus{background:#0b2926;outline-offset:-2px}
+ .quiz .apagao-lacuna[aria-invalid="true"]{border-bottom-style:dashed}
+ .quiz .apagao-termo{
+   padding:.04em .25em;background:#b6dfc7;color:#143a36;
+   box-decoration-break:clone;-webkit-box-decoration-break:clone
+ }
+ .quiz [data-state="result"] .apagao-lacuna{display:none}
  .quiz .apagao-opcoes{display:grid;gap:.42rem;padding:0;margin:0;border:0;min-width:0}
  .quiz .apagao-opcoes legend{margin:0 0 .4rem}
  .quiz .apagao-opcoes label,.quiz .apagao-opcoes>button,.quiz .apagao-ordem button{
@@ -135,7 +155,10 @@
  }
  .quiz .apagao-opcoes label{cursor:pointer}
  .quiz .apagao-opcoes label:has(input:checked){background:#285b50;border-color:#ffd074}
- .quiz .apagao-opcoes label:has(input:disabled){opacity:.7;cursor:default}
+ .quiz .apagao-opcoes label:has(input:disabled){opacity:.72;cursor:default}
+ .quiz .apagao-opcoes label.apagao-opcao-certa{opacity:1;background:#285b50;border-color:#b6dfc7}
+ .quiz .apagao-ordem-certa{margin:0;color:#e3f3eb}
+ .quiz .apagao-ordem-certa li{padding:.3rem .18rem}
  .quiz .apagao-opcoes input{accent-color:#ffd074;margin:0;width:1.15rem;height:1.15rem;flex:none}
  .quiz .apagao-ordem{padding-inline-start:1.35rem}
  .quiz .apagao-ordem button{width:100%;margin-bottom:.35rem}
