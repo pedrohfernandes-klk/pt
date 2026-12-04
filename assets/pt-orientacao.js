@@ -1,11 +1,15 @@
 (() => {
   'use strict';
   const base = new URL('../',document.currentScript.src);
-  const local = location.pathname.slice(base.pathname.length);
+  const local = location.pathname.slice(base.pathname.length).replace(/index\.html$/,'');
   const notebook = /^m([1-9])\/estudo\/$/.exec(local);
   const exam = /^exame(?:\/|$)/.test(local);
   const game = local.startsWith('apoios/apagao/');
-  if (!notebook && !exam && !game) return;
+  const homePage=local==='';
+  const yearPage=/^([1-3])\/$/.exec(local);
+  const modulePage=/^m([1-9])\/$/.exec(local);
+  const front=homePage||yearPage||modulePage;
+  if (!notebook && !exam && !game && !front) return;
 
   const doc = document.documentElement;
   const body = document.body;
@@ -71,6 +75,16 @@
   }
   window.EPIAppearance?.mount(themeToggle);
 
+  if(modulePage) {
+    // O índice antigo ainda arruma o tema nas migalhas quando o ecrã encolhe.
+    const retainTheme=()=>{
+      themeToggle.removeAttribute('data-appearance-floating');
+      if(!tools.contains(themeToggle)) tools.append(themeToggle);
+    };
+    document.addEventListener('DOMContentLoaded',retainTheme,{once:true});
+    window.matchMedia('(min-width: 640px)').addEventListener('change',()=>requestAnimationFrame(retainTheme));
+  }
+
   // A ação principal do diagnóstico antecede a explicação do percurso.
   if(examMain) {
     const app=document.getElementById('app');
@@ -113,6 +127,28 @@
     extras([['Preparação geral de exame',to('exame/#inicio')]]);
   } else if(exam) {
     extras(examinationExtras);
+  } else if(front) {
+    extras([['Mapa de Português',to('mapa/')],['Obras',to('obras/')]]);
+    if(window.self===window.top) {
+      const room = new URL('projetar/',base);
+      room.searchParams.set('pagina',location.pathname+location.hash);
+      const project=link('Projetar esta página',room.href);
+      menuList.append(project);
+      window.addEventListener('hashchange',()=>{
+        room.searchParams.set('pagina',location.pathname+location.hash);
+        project.href=room.href;
+      });
+    }
+
+    if(homePage) extras([['Guardar ou repor progresso','#progresso']]);
+    if(modulePage) {
+      const pdf=document.querySelector('.module-entry a[download]');
+      if(pdf) {
+        const download=link('Descarregar o PDF',pdf.href);
+        download.download='';
+        menuList.append(download);
+      }
+    }
   } else {
     extras([['Forca literária',to('apoios/forca/')],['Cinco letras',to('apoios/cinco-letras/')]]);
   }
@@ -207,6 +243,17 @@
       }
       if(warmup) navLinks[1]=link('Sessão',primaryExam+'#'+warmup[1]+'/aquecer');
       actions.replaceChildren(...navLinks);
+    } else if(front) {
+      if(modulePage) {
+        const c=to('m'+modulePage[1]+'/estudo/');
+        place.textContent='M'+modulePage[1]+' · Aulas e tarefas';
+        actions.replaceChildren(link('Estudar',c),link('Aulas','#sumario-do-caderno',true),
+          link('Praticar',c+'#pratica'),link('Exame',c+'#exame'));
+      } else {
+        place.textContent=yearPage?(9+Number(yearPage[1]))+'.º ano · Português':'Português · EPI';
+        actions.replaceChildren(link('Cadernos','#cadernos-de-modulo',true),link('Obras',to('obras/')),
+          link('Preparar exame',to('exame/#inicio')));
+      }
     } else {
       place.textContent='Apagão · Conceitos-chave';
       actions.replaceChildren(link('Cadernos',to('#cadernos-de-modulo')),link('Apagão',to('apoios/apagao/'),true),link('Preparar exame',to('exame/#inicio')));
@@ -214,7 +261,7 @@
   }
   // Só substitui a navegação antiga depois de instalar a equivalente.
   refresh();
-  body.dataset.ptOrientacao=notebook?'caderno':exam?'exame':'jogo';
+  body.dataset.ptOrientacao=notebook?'caderno':exam?'exame':front?'entrada':'jogo';
   if(exam&&projected) bar.hidden=true;
   doc.classList.add('pt-nav-ativa');
   window.addEventListener('hashchange',refresh);
