@@ -81,10 +81,17 @@ function apoioDGE(id) {
  const oficina = percurso.oficinas && percurso.oficinas[id];
  const modulo = /^M([1-9])$/.exec(session.module);
  let caderno = '';
+ const regresso = id + '/' + phaseKeys[phase];
+ const destinoCaderno = href => {
+   const destino = new URL(href, location.href);
+   destino.searchParams.set('sessao', regresso);
+   if (projected) destino.searchParams.set('projetar', '1');
+   return destino.href;
+ };
  if (oficina) {
-   caderno = '<li><a href="'+e(oficina[0])+'">'+e(oficina[1])+'</a> · exercício comentado no caderno</li>';
+   caderno = '<li><a href="'+e(destinoCaderno(oficina[0]))+'">'+e(oficina[1])+'</a> · exercício comentado no caderno</li>';
  } else if (modulo) {
-   caderno = '<li><a href="../m'+modulo[1]+'/estudo/">Reler o caderno do módulo '+modulo[1]+'</a></li>';
+   caderno = '<li><a href="'+e(destinoCaderno('../m'+modulo[1]+'/estudo/'))+'">Reler o caderno do módulo '+modulo[1]+'</a></li>';
  }
  return '<details class="pe-apoio"><summary>Preciso de reler antes de responder</summary><ul>'+caderno+'<li><a href="https://estudoautonomo.dge.mec.pt/'+e(fonte[1])+'">DGE · '+e(fonte[0])+'</a></li></ul></details>';
 }
