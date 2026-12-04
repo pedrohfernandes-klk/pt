@@ -1,0 +1,49 @@
+.panorama,.materia,.exemplo-lido,.aplicar-lingua,.treino-autonomo{scroll-margin-block-start:1rem}
+.panorama{border:1px solid var(--rule);border-top:4px solid var(--leitura);background:var(--paper);padding:clamp(1rem,3.8vw,2.4rem);margin-block:1.25rem}
+.panorama h2{margin:.5rem 0 1rem}
+.panorama-intro,.materia>p{max-width:66ch;line-height:1.64}
+.partes-panorama{margin:1rem 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem 1.6rem}
+.partes-panorama>div{border-top:2px solid var(--leitura-linha);padding-top:.7rem}
+.partes-panorama h3,.pergunta-panorama h3,.exemplo-lido h3,.aplicar-lingua h3,.treino-autonomo h3{margin:0 0 .45rem}
+.partes-panorama h3{color:var(--leitura)}
+.pergunta-panorama,.treino-autonomo,.aplicar-lingua{border-left:3px solid var(--escrita);background:var(--escrita-fundo);padding:1rem 1.1rem;margin:1.2rem 0}
+.materia{margin:1.65rem 0;padding-top:.9rem;border-top:2px solid var(--leitura)}
+.materia h3{font:500 clamp(1.35rem,3.5vw,2rem)/1.18 Georgia,serif;color:var(--leitura);margin:.15rem 0 1rem}
+.materia>p+p{margin-top:.75rem}
+.quadro-materia th,.quadro-materia td{hyphens:auto;overflow-wrap:break-word;vertical-align:top}
+.exemplo-lido{margin:1.3rem 0;border-block:1px solid var(--leitura-linha);padding:1.1rem 0}
+.pergunta-resolvida{font-weight:bold;max-width:66ch}
+.exemplo-lido ol{padding-left:1.7rem;margin:.75rem 0}.exemplo-lido li{padding-left:.2rem;margin:.4rem 0}.exemplo-lido li::marker{font-weight:bold;color:var(--leitura)}
+.resposta-modelo{border-left:3px solid var(--leitura);background:var(--leitura-fundo);padding:.8rem 1.1rem}
+.resposta-modelo h4,.chaves-novas h4{margin:0 0 .25rem;font:bold 1rem/1.35 Arial,sans-serif}
+.aplicar-lingua{background:transparent;border:1px solid var(--leitura-linha)}
+.comentario-pratica{margin:.6rem 0 0;border:0;border-top:1px solid var(--rule);padding:.1rem 0 0;border-radius:0}
+.comentario-pratica summary{padding:.5rem 0;cursor:pointer;font-weight:bold}
+.comentario-pratica p+p{margin-top:.4rem}
+.coluna-estreita{display:none}
+@media screen and (max-width:39rem){
+ .quadro-materia,.quadro-materia tbody,.quadro-materia tr{display:block;width:100%}
+ .quadro-materia thead{position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden}
+ .quadro-materia tbody tr{border-top:2px solid var(--leitura);margin:.7rem 0}
+ .quadro-materia tbody :is(th,td){display:block;width:100%;max-width:none;padding:.45rem .65rem;overflow-wrap:anywhere}
+ .quadro-materia .coluna-estreita{display:block;color:var(--leitura);font:700 .8rem/1.35 Arial,sans-serif;margin:0 0 .16rem}
+}
+@media(max-width:39rem){.partes-panorama{grid-template-columns:1fr;gap:.8rem}.quadro-materia th,.quadro-materia td{padding:.4rem .3rem}.exemplo-lido ol{padding-left:1.35rem}}
+@media print{
+ @page{size:A4;margin:11mm 16mm}
+ .unit .work .lines{height:27pt}.unit .work{padding:4pt 7pt}.unit .print-link,.unit .note{font:9pt/1.26 Arial,sans-serif;margin:3pt 0}
+ .unit .print-only ol{margin:2pt 0}.unit .print-only li{margin:2pt 0}
+ .panorama{border:0;margin:0;padding:0}.panorama h2,.chaves-novas h2{font:500 24pt/1.12 Georgia,serif;margin:5pt 0 10pt}
+ .panorama .meta{color:#333}.panorama h3,.chaves-novas h3{font:bold 12pt/1.2 Arial,sans-serif;margin:9pt 0 4pt}
+ .partes-panorama{display:block;margin:4pt 0}.partes-panorama>div{break-inside:avoid;border-top:1px solid #bbb;padding:0;margin-top:8pt}
+ .panorama-intro,.panorama p,.materia>p,.exemplo-lido p,.exemplo-lido li,.treino-autonomo p,.aplicar-lingua p{font:10.4pt/1.4 Arial,sans-serif;max-width:none;widows:2;orphans:2}
+ .panorama .comentario-pratica,.unit .comentario-pratica{display:none!important}
+ .unit[id]{break-before:page}.materia,.exemplo-lido,.treino-autonomo,.aplicar-lingua,.resposta-modelo,.pergunta-panorama{margin:6pt 0;padding:5pt 7pt}
+ .materia{padding:5pt 0 0}.unit .materia h3,.unit .exemplo-lido h3{font:500 15pt/1.1 Georgia,serif;margin:4pt 0 6pt}
+ .materia>p+p{margin-top:5pt}.quadro-materia{margin:6pt 0;break-inside:avoid}.quadro-materia th,.quadro-materia td{font-size:9.5pt;line-height:1.25;padding:3pt 5pt}
+ .exemplo-lido{padding:4pt 0 6pt}.exemplo-lido h3,.pergunta-resolvida,.materia h3{break-after:avoid}.exemplo-lido ol{margin:5pt 0;padding-left:13pt}.exemplo-lido li{margin:4pt 0;break-inside:avoid}
+ .resposta-modelo,.aplicar-lingua,.treino-autonomo,.pergunta-panorama{break-inside:avoid}
+ .unit .aplicar-lingua h3,.unit .treino-autonomo h3,.pergunta-panorama h3,.resposta-modelo h4{margin:0 0 4pt;font:bold 11pt/1.22 Arial,sans-serif}
+ .chaves-novas{break-before:page}.chaves-novas section{break-inside:avoid;margin:10pt 0 0;border-top:1px solid #aaa}
+ .chaves-novas h4{font:bold 10.5pt/1.25 Arial,sans-serif;margin:7pt 0 2pt}.chaves-novas p{font:10.3pt/1.38 Arial,sans-serif;margin:3pt 0}
+}
