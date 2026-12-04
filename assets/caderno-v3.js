@@ -2,11 +2,29 @@
   'use strict';
   const units = [...document.querySelectorAll('section.unit[id]')];
   if (!units.length) return;
-  const contents = document.querySelector('#sumario');
   const overview = document.querySelector('.panorama details');
   const resume = document.querySelector('[data-retomar-estudo]');
   const key = 'pt-caderno-etapa-' + document.body.dataset.module;
   const labels = {ler: 'Ler', exemplo: 'Ver um exemplo', praticar: 'Praticar'};
+
+  function addExamReturn() {
+    const params = new URLSearchParams(location.search);
+    const session = params.get('sessao');
+    if (!session || !/^s[0-9]{2,3}\/(?:aquecer|ler|escrever|corrigir|fechar)$/.test(session)) return;
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch {}
+    const target = id && document.getElementById(id);
+    const block = target?.closest('.oficina-origem,.materia,.aplicar-lingua');
+    const link = document.createElement('a');
+    link.className = 'caderno-regresso-exame';
+    const destination = new URL('../../exame/', location.href);
+    if (params.get('projetar') === '1') destination.searchParams.set('projetar','1');
+    destination.hash = session;
+    link.href = destination.href;
+    link.textContent = 'Voltar à sessão de exame';
+    if (block) block.append(link);
+    else document.querySelector('.entrada-caderno .cover').append(link);
+  }
 
   function remember(panel) {
     try { localStorage.setItem(key, panel.id); } catch {}
@@ -46,7 +64,7 @@
     if (target?.closest('.unit')) remember(currentPanel);
     showResume();
     if (scroll && target) {
-      const destination = target === currentPanel ? unit.querySelector('.etapas-nav') : target;
+      const destination = target === currentPanel ? unit : target;
       destination.scrollIntoView({block:'start'});
       const focus = target === currentPanel ? unit.querySelector('.etapas-nav [aria-current]') : target;
       if (!focus.hasAttribute('tabindex') && !focus.matches('a,button,summary,input,select')) focus.tabIndex = -1;
@@ -63,5 +81,6 @@
     }
   });
   document.documentElement.classList.add('caderno-interativo');
+  addExamReturn();
   route(Boolean(location.hash));
 })();
