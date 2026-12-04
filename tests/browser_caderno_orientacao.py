@@ -26,7 +26,7 @@ def main():
                     for number in range(1, 10):
                         url = f"{origin}m{number}/estudo/"
                         page.goto(url, wait_until="domcontentloaded")
-                        links = page.locator('#sumario a[href^="#u"]')
+                        links = page.locator('#sumario > ul a[href^="#u"]')
                         assert links.count() == (3 if number in (4, 7) else 2), url
                         for link in links.all():
                             unit = link.get_attribute("href")

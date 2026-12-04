@@ -1,0 +1,682 @@
+{
+  "m1-u1": {
+    "title": "Quem fala não é o mesmo que quem escreve",
+    "idea": "Numa cantiga de amigo, um trovador pode compor uma voz que chama as amigas ou pergunta pelo amado. O nome na edição identifica o autor. Para saber quem fala no poema e com quem fala, procura os pronomes, os verbos e os chamamentos.",
+    "example": "Em «bailemos», a voz inclui-se no convite. Em «ai amigas», identifica as destinatárias. Nenhuma destas marcas, por si só, identifica o autor.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "Em «ai amigas», o que podes afirmar com segurança?",
+        "items": [
+          "A voz dirige-se às amigas.",
+          "As amigas compuseram a cantiga.",
+          "O amado respondeu ao convite."
+        ],
+        "hint": "Procura quem é chamado diretamente, sem confundir a voz com o autor.",
+        "why": "«Amigas» identifica as destinatárias do chamamento, não a autoria do texto."
+      },
+      {
+        "type": "order",
+        "prompt": "Reconstrói os passos para identificar quem fala e a quem.",
+        "items": [
+          "Localizar um pronome ou chamamento",
+          "Distinguir a voz de quem é chamado",
+          "Formular uma conclusão apoiada na marca do texto"
+        ],
+        "hint": "Começa pelo que podes apontar no verso.",
+        "why": "A interpretação parte de uma marca concreta e só depois formula a conclusão."
+      }
+    ],
+    "write_hints": [
+      "É um recurso expressivo: a voz interrompe o discurso para se dirigir a alguém.",
+      "Ao ouvir a cantiga, é a parte cujo regresso consegues antecipar.",
+      "Quem fala convida as outras e inclui-se no mesmo «nós»."
+    ]
+  },
+  "m1-u2": {
+    "title": "A passagem de um rumor à ação",
+    "idea": "Numa cena coletiva, a notícia pode chegar antes da sua confirmação. Em vez de tomares cada fala por verdade, separa o que uma personagem diz, o que a multidão faz e o que o narrador chega a confirmar.",
+    "example": "Uma notícia urgente explica a corrida de quem a ouve. A corrida não prova que a notícia seja verdadeira. Esta diferença permite mostrar como se constrói a tensão na crónica.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "O povo corre depois de ouvir uma notícia. O que prova a corrida?",
+        "items": [
+          "A notícia desencadeou uma reação.",
+          "A notícia ficou confirmada.",
+          "O narrador inventou a notícia."
+        ],
+        "hint": "Distingue um efeito sobre quem ouve de uma prova sobre o que aconteceu.",
+        "why": "A ação da multidão prova o efeito da notícia, não a sua veracidade."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena a cadeia causal desta situação.",
+        "items": [
+          "Ouve-se um grito de alarme",
+          "A notícia passa entre as pessoas",
+          "A multidão junta-se e corre"
+        ],
+        "hint": "Procura o que desencadeia a reação coletiva.",
+        "why": "Do grito à circulação da notícia e da notícia à ação, a cena ganha movimento."
+      }
+    ],
+    "write_hints": [
+      "Pensa num advérbio com o sentido de «imediatamente».",
+      "Procura um advérbio de modo com o sentido de «com força».",
+      "É uma palavra que não deixa nenhum defensor de fora."
+    ]
+  },
+  "m2-u1": {
+    "title": "Comparar promessas com consequências",
+    "idea": "Em vez de resumires os dois casamentos de Inês separadamente, escolhe um critério para os confrontar. A liberdade de sair de casa, por exemplo, permite perguntar o que se anuncia antes de cada escolha e o que acontece depois.",
+    "example": "A cortesia do Escudeiro não garante liberdade a Inês. Comparar a promessa de trato com a conduta depois do casamento dá um argumento sobre a distância entre aparência e experiência.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "Qual é o melhor critério para comparar as duas escolhas de Inês?",
+        "items": [
+          "O que cada casamento promete e o que permite fazer.",
+          "O número de falas de cada noivo, sem analisar o seu sentido.",
+          "A ordem alfabética dos nomes das personagens."
+        ],
+        "hint": "O critério deve poder aplicar-se às duas escolhas e esclarecer uma consequência.",
+        "why": "O contraste entre promessa e consequência explica por que muda o critério de escolha de Inês."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena uma comparação fundamentada.",
+        "items": [
+          "Identificar uma expectativa de Inês",
+          "Ver o que muda depois do casamento",
+          "Explicar como a consequência altera a escolha seguinte"
+        ],
+        "hint": "Antes de comparar resultados, identifica o que se esperava.",
+        "why": "A consequência ganha sentido quando é confrontada com a expectativa anterior."
+      }
+    ],
+    "write_hints": [
+      "O nome próprio é Brás. Completa-o com o apelido pelo qual é apresentado.",
+      "Não é a porta: permite ver a rua sem sair da casa.",
+      "Procura a forma de «querer» que concorda com o tratamento por «vós»."
+    ]
+  },
+  "m2-u2": {
+    "title": "Dois públicos na mesma cena",
+    "idea": "No teatro, uma fala é ouvida pelo público, mas nem sempre chega a todas as personagens. Um aparte pode criar cumplicidade com quem assiste ao dar-lhe informação que outra personagem não tem.",
+    "example": "Se uma personagem elogia um noivo e, num aparte, confessa que desconfia dele, o público ouve as duas versões. O elogio deixa de parecer sincero para quem assiste, embora possa continuar a enganar o noivo.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "O que muda quando só o público ouve a confissão num aparte?",
+        "items": [
+          "O público percebe uma diferença que o noivo pode ignorar.",
+          "O noivo fica necessariamente informado.",
+          "A confissão deixa de fazer parte da cena."
+        ],
+        "hint": "Separa quem ouve no palco de quem assiste na sala.",
+        "why": "A desigualdade de informação cria cumplicidade e pode produzir ironia."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena a leitura deste exemplo de ironia em cena.",
+        "items": [
+          "Ouvir o elogio que o noivo recebe",
+          "Ouvir a reserva que só o público conhece",
+          "Explicar por que só o público deteta a contradição"
+        ],
+        "hint": "O contraste só existe depois de ouvires as duas versões.",
+        "why": "A ironia nasce da diferença entre a informação da personagem e a do público."
+      }
+    ],
+    "write_hints": [
+      "Parece uma confidência feita à plateia sem dar toda a informação às outras personagens.",
+      "A indicação orienta o elenco, mas não é dita como fala da personagem.",
+      "É um nome que aqui significa acanhamento ou vergonha."
+    ]
+  },
+  "m3-u1": {
+    "title": "Distinguir o vivido da voz que o recorda",
+    "idea": "Um sujeito poético pode lembrar uma experiência e julgá-la de outro modo no presente. A leitura ganha precisão quando identifica as marcas temporais e a palavra que avalia o passado.",
+    "example": "Num exemplo inventado, «Ontem chamei-lhe alegria, hoje não sei», ontem e hoje separam os tempos. É «não sei» que mostra como o juízo se tornou incerto.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "Em «Ontem chamei-lhe alegria, hoje não sei», que expressão mostra a mudança de juízo?",
+        "items": [
+          "«não sei»",
+          "«ontem»",
+          "«alegria»"
+        ],
+        "hint": "Uma palavra situa o tempo. Outra traduz a atitude perante a lembrança.",
+        "why": "«Não sei» exprime a incerteza presente sobre aquilo que antes era chamado alegria."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena o raciocínio para analisar os dois tempos.",
+        "items": [
+          "Assinalar as marcas de passado e presente",
+          "Comparar a atitude da voz em cada tempo",
+          "Explicar o efeito do contraste na leitura da recordação"
+        ],
+        "hint": "Começa por localizar o antes e o agora.",
+        "why": "A avaliação só pode ser comparada depois de distinguires os tempos."
+      }
+    ],
+    "write_hints": [
+      "É o contrário de «então» quando recordas o passado e voltas ao presente.",
+      "É um tempo simples e apresenta o canto como ação concluída.",
+      "A forma termina em «-ndo» e mostra a ação a decorrer."
+    ]
+  },
+  "m3-u2": {
+    "title": "Celebrar uma viagem e criticar uma ambição",
+    "idea": "Em Os Lusíadas, narrar a viagem e refletir sobre os seus valores não são a mesma operação. Uma passagem pode admirar uma ação sem transformar toda a procura de glória em exemplo a seguir.",
+    "example": "Numa resposta, identifica quem toma a palavra, o que está a acontecer e o motivo do juízo. «É uma crítica» é vago. Explicar o que está a ser posto em causa mostra que leste a intervenção como parte da epopeia.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "O que precisas de identificar para justificar uma crítica na epopeia?",
+        "items": [
+          "A voz que avalia, o alvo e as palavras que o mostram.",
+          "Só o canto em que aparece.",
+          "Só a fama da personagem criticada."
+        ],
+        "hint": "O nome do canto localiza a passagem, mas não basta para interpretar o juízo.",
+        "why": "A resposta tem de mostrar quem avalia o quê e em que se apoia."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena a análise de uma intervenção crítica.",
+        "items": [
+          "Localizar a fala e a voz que a profere",
+          "Isolar a ação ou ambição que a fala põe em causa",
+          "Explicar como o juízo complica o elogio épico"
+        ],
+        "hint": "Começa por perguntar quem toma a palavra.",
+        "why": "A crítica nota-se na relação entre a voz, o alvo e o que se está a celebrar."
+      }
+    ],
+    "write_hints": [
+      "Pensa nas figuras mitológicas a quem se pede que vejam e ouçam.",
+      "O sentido pretendido distancia-se do que as palavras parecem dizer.",
+      "Soma cinco e dois e exprime o resultado como ordinal."
+    ]
+  },
+  "m4-u1": {
+    "title": "A alegoria não acaba nos peixes",
+    "idea": "Nomear a alegoria é só o primeiro passo. Para a explicar, identifica o comportamento animal descrito, estabelece a correspondência humana e diz o que se torna mais difícil de ignorar quando a relação é feita.",
+    "example": "Os grandes comem os pequenos. No plano humano, a imagem permite falar do abuso de quem tem poder sobre os mais fracos. A escolha de «comer» torna a exploração concreta e visível.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "Qual é a interpretação que completa a leitura de «os grandes comem os pequenos»?",
+        "items": [
+          "A imagem denuncia o abuso dos fortes sobre os mais fracos.",
+          "A passagem apresenta uma lista de espécies marinhas.",
+          "Vieira limita-se a ensinar como os peixes se alimentam."
+        ],
+        "hint": "Procura o comportamento humano que a imagem ajuda a reconhecer.",
+        "why": "Passar do comportamento animal ao vício humano completa a leitura alegórica."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena a explicação da alegoria.",
+        "items": [
+          "Identificar o gesto dos peixes",
+          "Relacioná-lo com uma conduta humana",
+          "Explicar o efeito dessa imagem no ouvinte"
+        ],
+        "hint": "A correspondência vem depois de reconheceres a imagem literal.",
+        "why": "A resposta sobe do que se vê à crítica e termina no efeito."
+      }
+    ],
+    "write_hints": [
+      "É a parte em que o pregador procura preparar os ouvintes para o que vai defender.",
+      "Na comparação inicial, é aquilo que devia conservar a terra da corrupção.",
+      "É uma palavra de duas letras que propõe uma alternativa."
+    ]
+  },
+  "m4-u2": {
+    "title": "Uma pausa também dá informação",
+    "idea": "Uma didascália indica ao leitor ou ao elenco algo que não pertence à fala. Uma pausa pode adiar uma revelação, mudar a intenção percebida ou fazer o público reparar no silêncio entre duas personagens.",
+    "example": "Num exemplo inventado, «Ele voltou. (Pausa.) Mas não como esperavas.» A pausa atrasa a restrição e deixa que a primeira frase produza uma expectativa que a segunda desfaz.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "Neste exemplo, o que se perde se for retirada a pausa?",
+        "items": [
+          "O intervalo em que a primeira expectativa se mantém.",
+          "A informação explícita de que ele voltou.",
+          "A palavra «mas», que deixa de estar na fala."
+        ],
+        "hint": "As palavras ficam. Muda o modo como o público as recebe no tempo.",
+        "why": "A pausa dá tempo à expectativa antes de a fala a contrariar."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena a leitura do efeito cénico.",
+        "items": [
+          "Ouvir a primeira informação",
+          "Sentir a suspensão criada pela pausa",
+          "Reinterpretar a primeira frase depois da ressalva"
+        ],
+        "hint": "A pausa só suspende uma expectativa se alguma já tiver sido criada.",
+        "why": "O sentido constrói-se no tempo da cena, não apenas no conjunto das palavras."
+      }
+    ],
+    "write_hints": [
+      "A indicação não manda falar: introduz um breve silêncio.",
+      "É a personagem jovem que sofre as consequências da revelação sobre o primeiro casamento da mãe.",
+      "É aquilo que dizemos quando nos pedem como nos chamamos."
+    ]
+  },
+  "m4-u3": {
+    "title": "Responder a uma objeção pode melhorar a regra",
+    "idea": "Uma objeção põe à prova uma proposta. Repetir a tese não a responde. É preciso dizer que parte da dificuldade se aceita e mostrar se ela pede uma exceção, uma garantia ou uma proposta diferente.",
+    "example": "«Todos fazem a vigia» encontra uma dificuldade se alguém estiver doente. Prever uma substituição temporária preserva a partilha da tarefa e responde ao risco, sem abandonar a regra.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "Qual das respostas enfrenta a objeção sobre a doença?",
+        "items": [
+          "«Quem estiver doente troca de turno e retoma quando recuperar.»",
+          "«A regra vale porque todos têm de cumprir a regra.»",
+          "«A vigia continua a chamar-se vigia.»"
+        ],
+        "hint": "Procura uma resposta que resolva a dificuldade sem fugir ao assunto.",
+        "why": "A substituição responde à situação particular e conserva o princípio de partilha."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena a revisão da regra.",
+        "items": [
+          "Apresentar a regra inicial",
+          "Identificar o caso que a regra não resolve",
+          "Acrescentar uma exceção justificada"
+        ],
+        "hint": "A exceção vale porque responde a um caso difícil já identificado.",
+        "why": "Uma proposta revista melhora quando consegues explicar por que mudaste um ponto."
+      }
+    ],
+    "write_hints": [
+      "É a posição que podes formular numa frase e que o resto do texto procura sustentar.",
+      "Responde à pergunta «por que razão hei de aceitar a tese?».",
+      "É o que um interlocutor apresenta para pôr à prova a proposta."
+    ]
+  },
+  "m5-u1": {
+    "title": "Um desabafo não é uma descrição neutra",
+    "idea": "As cartas em Amor de Perdição são falas escritas de personagens numa situação concreta. Uma exclamação pode revelar urgência ou desespero sem provar que o mundo é tal como a personagem o descreve.",
+    "example": "Se uma personagem escrevesse «Tudo se perdeu!», a frase mostraria como ela interpreta o momento. Para afirmar que perdeu mesmo tudo, seria preciso confrontar a carta com os acontecimentos.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "O que podes concluir da exclamação «Tudo se perdeu!» sem outra prova?",
+        "items": [
+          "Quem escreve sente a situação como uma perda extrema.",
+          "A narração confirma literalmente a perda de tudo.",
+          "Todos os destinatários partilham esse juízo."
+        ],
+        "hint": "Distingue o estado de quem escreve da situação descrita.",
+        "why": "A exclamação dá acesso à intensidade da voz, não a uma confirmação externa."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena a análise de uma passagem de carta.",
+        "items": [
+          "Identificar quem escreve e em que situação",
+          "Escolher uma marca da intensidade da voz",
+          "Explicar o que a marca revela sem generalizar"
+        ],
+        "hint": "Antes de interpretares a exclamação, situa a voz que a profere.",
+        "why": "O efeito expressivo depende de quem fala e das circunstâncias."
+      }
+    ],
+    "write_hints": [
+      "O nome próprio é Simão. Completa-o com o apelido da sua família.",
+      "A punição implica afastamento forçado, não apenas prisão.",
+      "É o sinal «!». Escreve a designação completa."
+    ]
+  },
+  "m5-u2": {
+    "title": "O romance não tem de contar pela ordem dos acontecimentos",
+    "idea": "A ordem da história é a sequência em que as coisas acontecem. A ordem do relato é a sequência em que o leitor as conhece. No Ramalhete, a atenção a uma casa em momentos diferentes permite comparar expectativas e resultados.",
+    "example": "Se um livro abre com uma casa fechada e depois recua à época em que enchia de convidados, o fecho vem por último na história, mas primeiro na leitura. Esse recuo chama-se analepse.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "Que operação faz um narrador ao voltar da casa fechada para a época em que ela estava cheia?",
+        "items": [
+          "Uma analepse.",
+          "Uma antecipação de um acontecimento futuro.",
+          "Uma descrição sem mudança de tempo."
+        ],
+        "hint": "Compara a direção temporal do movimento do narrador com o ponto de partida.",
+        "why": "A narração recua para recuperar um momento anterior."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena os passos para explicar a função do recuo.",
+        "items": [
+          "Situar o momento em que o relato se encontra",
+          "Localizar o momento anterior recuperado",
+          "Explicar o contraste que o recuo permite construir"
+        ],
+        "hint": "O ponto de partida da narração não é necessariamente o começo da história.",
+        "why": "Depois de distinguires os momentos, podes explicar por que foram postos nessa ordem."
+      }
+    ],
+    "write_hints": [
+      "É o movimento inverso de uma antecipação.",
+      "O nome da casa lembra um ramo de flores.",
+      "É o pai de Pedro, não o pai de Carlos."
+    ]
+  },
+  "m6-u1": {
+    "title": "O contraste entre a procura e o encontro",
+    "idea": "Num soneto, uma mudança depois das quadras pode alterar o sentido das imagens anteriores. Em «O Palácio da Ventura», o ideal procurado pelo cavaleiro e o que encontra não têm a mesma consistência.",
+    "example": "A porta promete acesso ao lugar desejado. Quando a abertura não traz a plenitude esperada, o obstáculo decisivo deixa de ser entrar. Passa a ser descobrir o que havia, afinal, para encontrar.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "Por que razão é pouco dizer apenas «o cavaleiro chegou»?",
+        "items": [
+          "Porque importa contrastar o que esperava com o que encontrou.",
+          "Porque o poema não contém nenhuma procura.",
+          "Porque chegar e esperar significam a mesma coisa."
+        ],
+        "hint": "O momento decisivo está na relação entre a promessa e o desfecho.",
+        "why": "A chegada desencadeia a desilusão. Não equivale ao cumprimento do ideal."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena a leitura da viragem no soneto.",
+        "items": [
+          "Identificar o ideal que move a procura",
+          "Observar o que surge quando a porta se abre",
+          "Explicar a diferença entre a promessa e o encontro"
+        ],
+        "hint": "Separa aquilo que faz avançar o cavaleiro do que põe a procura em causa.",
+        "why": "A viragem torna-se legível ao comparar expectativa e desfecho."
+      }
+    ],
+    "write_hints": [
+      "A forma verbal exprime uma ordem ou um pedido direto.",
+      "Pensa num nome que significa estrondo ou grande ruído.",
+      "A ausência de som contrasta com o ruído da abertura."
+    ]
+  },
+  "m6-u2": {
+    "title": "Que pormenor transforma uma vista da cidade?",
+    "idea": "Ao ler Cesário, repara em quem vê, de onde vê e no pormenor que altera o quadro. Uma janela pode ligar rua e interior, aproximar ocupações diferentes ou fazer surgir uma imagem imprevista.",
+    "example": "Num exercício inventado, quem passa na rua vê uma mão a coser atrás do vidro e um trabalhador a carregar caixas no passeio. A janela não é só cenário. Marca duas posições a partir das quais observamos o trabalho.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "Qual é a melhor forma de explicar a função da janela neste caso?",
+        "items": [
+          "Mostra, em simultâneo, trabalho no interior e no exterior.",
+          "Diz apenas que o edifício tinha vidro.",
+          "Prova que as duas pessoas têm a mesma ocupação."
+        ],
+        "hint": "Procura a relação que o mesmo olhar cria entre dois lugares.",
+        "why": "A janela articula espaços e torna comparáveis dois trabalhos diferentes."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena uma leitura do olhar citadino.",
+        "items": [
+          "Localizar quem observa e o ponto de vista",
+          "Distinguir os pormenores de dentro e de fora",
+          "Explicar o que o olhar aproxima"
+        ],
+        "hint": "Primeiro situa o observador, não as figuras observadas.",
+        "why": "O espaço interessa pelo que permite ver e pôr em relação."
+      }
+    ],
+    "write_hints": [
+      "Não é o que os olhos captam. É o sentido pelo qual o som chega ao sujeito.",
+      "O adjetivo significa lamentoso.",
+      "A mulher trata a roupa alheia e alisa-a com o ferro."
+    ]
+  },
+  "m7-u1": {
+    "title": "Separar o canto de quem o ouve",
+    "idea": "Em «Ela canta, pobre ceifeira», o leitor recebe o canto pela voz que o escuta. Convém separar o que o poema mostra sobre a ceifeira daquilo que o sujeito deseja ou projeta nela.",
+    "example": "O paradoxo de desejar a inconsciência e, ao mesmo tempo, ter consciência dela exprime um conflito do sujeito. Não autoriza a concluir que conhecemos o que a ceifeira pensa.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "De quem é o desejo contraditório de ter consciência da inconsciência?",
+        "items": [
+          "Do sujeito que ouve a ceifeira.",
+          "Da ceifeira, sem necessidade de prova.",
+          "Dos dois em igual medida."
+        ],
+        "hint": "Localiza quem faz do canto uma questão sobre a sua própria consciência.",
+        "why": "É o sujeito que formula o desejo e se ouve a pensar."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena a passagem da observação à interpretação.",
+        "items": [
+          "Separar quem canta de quem ouve",
+          "Localizar a contradição enunciada por quem ouve",
+          "Explicar o que ela revela sobre o sujeito"
+        ],
+        "hint": "A contradição pertence a uma voz. Identifica-a antes de a interpretar.",
+        "why": "Assim não atribuis à ceifeira a experiência mental de quem a escuta."
+      }
+    ],
+    "write_hints": [
+      "É um advérbio de dúvida com sentido próximo de «possivelmente».",
+      "O nome da sua ocupação vem de «ceifar».",
+      "É a parte depois do hífen."
+    ]
+  },
+  "m7-u2": {
+    "title": "Comparar operações de leitura, não rótulos",
+    "idea": "Dizer «Caeiro é simples» e «Campos é intenso» deixa por explicar o que os textos fazem. Escolhe um eixo comum, como a relação com o que se vê, e traz um pormenor de cada passagem.",
+    "example": "Podes perguntar se a voz fica junto do objeto observado ou se o transforma num ponto de partida para pensar em si. Em vez de adivinhar o nome pela impressão geral, mostra onde o texto sustenta a diferença.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "Qual destas respostas já começa a comparar duas vozes?",
+        "items": [
+          "«Uma detém-se no objeto, a outra usa-o para pensar em si.»",
+          "«Os textos são ambos poemas e têm um autor.»",
+          "«São diferentes porque pertencem a heterónimos diferentes.»"
+        ],
+        "hint": "As duas observações devem responder à mesma pergunta.",
+        "why": "Há um eixo comum e duas operações contrastantes. Faltaria ainda citar ou indicar os pormenores de cada texto."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena a construção da comparação.",
+        "items": [
+          "Escolher uma pergunta comum para as duas passagens",
+          "Recolher um pormenor pertinente em cada passagem",
+          "Formular a diferença que os dois pormenores sustentam"
+        ],
+        "hint": "Não juntes provas antes de saber o que vais comparar.",
+        "why": "A comparação ganha força quando as provas trabalham para o mesmo eixo."
+      }
+    ],
+    "write_hints": [
+      "É a voz que procura ver o objeto sem o trocar por uma ideia sobre ele. Basta o apelido.",
+      "É a voz que prefere deixar passar o rio e a vida com contenção. Escreve o nome e o apelido.",
+      "É a voz que confronta o excesso de sonho com o quotidiano da rua. Escreve o nome completo."
+    ]
+  },
+  "m7-u3": {
+    "title": "Quando o passado é invocado para agir no presente",
+    "idea": "Em Mensagem, uma figura histórica pode reaparecer como exemplo, símbolo ou destinatária de um pedido. Pergunta primeiro o que pertence à memória do passado e depois o que a voz pede no presente.",
+    "example": "Num poema que chama um fundador e usa «hoje», a evocação não é só biográfica. O advérbio coloca a expectativa no tempo de quem fala e abre uma pergunta sobre a ação agora necessária.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "Que palavra sustenta mais diretamente a leitura de um apelo situado no presente?",
+        "items": [
+          "«hoje»",
+          "O nome próprio do fundador.",
+          "O título do livro, sem olhar o verso."
+        ],
+        "hint": "Procura a marca que situa no tempo o pedido de quem fala.",
+        "why": "«Hoje» liga a memória mobilizada ao presente do enunciado."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena a passagem da História ao apelo.",
+        "items": [
+          "Reconhecer a figura evocada do passado",
+          "Identificar um pedido feito no presente",
+          "Explicar como a figura dá força ao pedido"
+        ],
+        "hint": "Distingue a figura lembrada do momento em que se fala com ela.",
+        "why": "A evocação adquire função quando se percebe o que o presente lhe pede."
+      }
+    ],
+    "write_hints": [
+      "Faz o leitor regressar ao dia em que a voz fala.",
+      "Concorda com «vigília» e inclui quem fala num «nós».",
+      "É uma forma breve do verbo «dar», numa interpelação direta."
+    ]
+  },
+  "m8-u1": {
+    "title": "Explicar o trabalho de uma imagem",
+    "idea": "Identificar uma imagem não basta. Repara no objeto concreto, no verbo ou adjetivo que o transforma e no efeito que essa combinação produz. O objeto pode ganhar relevo sem deixar de pertencer ao quotidiano.",
+    "example": "Num verso inventado, «a tigela guarda a tarde», guardar liga um recipiente doméstico à passagem do tempo. O objeto torna visível a tentativa de reter um momento.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "O que liga a tigela à ideia de memória no exemplo?",
+        "items": [
+          "O verbo «guardar» aplicado a «a tarde».",
+          "A presença obrigatória de uma rima.",
+          "Uma indicação de que a tigela é de cristal."
+        ],
+        "hint": "Procura uma palavra que mude o que um objeto comum parece fazer.",
+        "why": "Guardar uma tarde não é literal. A ligação faz da tigela uma imagem de retenção do tempo."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena a interpretação da imagem.",
+        "items": [
+          "Identificar o objeto comum",
+          "Observar a ação inesperada que lhe é atribuída",
+          "Explicar o sentido que nasce da associação"
+        ],
+        "hint": "Começa pelo que existe no plano concreto.",
+        "why": "O efeito nasce da relação entre o objeto e aquilo que não poderia guardar literalmente."
+      }
+    ],
+    "write_hints": [
+      "É um recipiente aberto e fundo, usado à mesa.",
+      "É uma parte separada de um todo que já não está intacto.",
+      "A construção com «se» não afirma que a situação aconteceu. Imagina uma possibilidade."
+    ]
+  },
+  "m8-u2": {
+    "title": "Saber quando fala cada idade",
+    "idea": "Em «George», fazer uma linha temporal ajuda, mas não resolve tudo. Interessa ver como a mulher no presente cruza figuras de outras idades, e o que esse encontro permite interrogar sobre a sua identidade.",
+    "example": "Em vez de tratar cada voz como testemunha neutra, pergunta que expectativas uma idade projeta sobre outra. A montagem permite pôr em confronto versões da mesma vida.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "O que acrescenta cruzar as idades em vez de as contar em sequência?",
+        "items": [
+          "Põe em confronto maneiras de imaginar e avaliar a mesma vida.",
+          "Elimina as diferenças entre as idades.",
+          "Prova que todas as versões são igualmente fiáveis."
+        ],
+        "hint": "O cruzamento aproxima pontos de vista que estariam separados numa cronologia.",
+        "why": "As idades podem interrogar-se mutuamente. O confronto é parte do sentido."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena a leitura de uma mudança de perspetiva.",
+        "items": [
+          "Localizar a figura ou idade a partir de quem se vê",
+          "Notar a passagem para outra perspetiva",
+          "Explicar o que o confronto altera na leitura da identidade"
+        ],
+        "hint": "Para notar a mudança, identifica primeiro o ponto de vista inicial.",
+        "why": "Sem distinguir as posições, a interpretação reduz-se a enumerar idades."
+      }
+    ],
+    "write_hints": [
+      "É o nome mais curto das figuras que o conto põe em confronto.",
+      "É um prolongamento do nome «George».",
+      "Não é um dado que o texto declare. É uma conclusão apoiada em pistas."
+    ]
+  },
+  "m9-u1": {
+    "title": "Quem manda não é quem torna a obra possível",
+    "idea": "Comparar o convento e a passarola permite perguntar quem decide, quem executa e quem fica visível em cada projeto. Não são duas listas de personagens. São duas formas de organizar o trabalho e atribuir-lhe valor.",
+    "example": "No convento, a promessa régia dá início à empresa, mas não substitui o esforço dos trabalhadores. Na passarola, a cooperação de quem contribui com saberes diferentes é indispensável ao voo.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "Que comparação mostra uma diferença de organização do trabalho?",
+        "items": [
+          "Contrastar a decisão régia com a colaboração necessária à passarola.",
+          "Contar apenas quantas vezes aparecem as duas obras.",
+          "Dizer que ambas existem na mesma época, sem explicar o trabalho."
+        ],
+        "hint": "Procura em cada projeto quem decide e como os outros participam.",
+        "why": "A relação entre decisão e execução é o eixo que torna a comparação interpretativa."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena uma comparação entre as duas construções.",
+        "items": [
+          "Definir um eixo sobre a organização do trabalho",
+          "Identificar uma contribuição concreta em cada obra",
+          "Explicar o que a diferença revela sobre o poder de decidir"
+        ],
+        "hint": "O eixo vem antes das provas para que ambas respondam à mesma pergunta.",
+        "why": "A partir de contribuições concretas podes explicar a distribuição do poder e do trabalho."
+      }
+    ],
+    "write_hints": [
+      "O topónimo tem cinco letras, começa por «Ma» e termina em «a».",
+      "É a companheira de Baltasar, capaz de ver o que os outros não veem.",
+      "O nome da máquina faz pensar num pássaro."
+    ]
+  },
+  "m9-u2": {
+    "title": "Onde demora o narrador, muda o que importa",
+    "idea": "Uma narração pode resumir vários dias e abrandar num instante. Esta diferença de ritmo orienta a atenção do leitor. Em Memorial do Convento, não basta saber que a pedra chegou. Importa perceber por que o relato se detém no custo humano.",
+    "example": "A informação de que houve um acidente cabe numa linha. Deter-se em Francisco Marques e nos companheiros impede que a morte se torne um simples número no balanço da obra.",
+    "cards": [
+      {
+        "type": "choice",
+        "prompt": "Qual é o efeito de nomear Francisco Marques e abrandar o relato?",
+        "items": [
+          "Dar peso a uma perda individual dentro de um esforço coletivo.",
+          "Aumentar o tempo que o transporte demorou na história.",
+          "Apagar a responsabilidade humana pela construção."
+        ],
+        "hint": "Distingue o tempo do acontecimento do espaço que o relato lhe dedica.",
+        "why": "O acontecimento não demora mais por ser narrado com pormenor. É a atenção do leitor que muda."
+      },
+      {
+        "type": "order",
+        "prompt": "Ordena a análise do ritmo do episódio.",
+        "items": [
+          "Distinguir o trajeto longo do instante do acidente",
+          "Comparar o espaço narrativo dado a cada momento",
+          "Explicar como o abrandamento dá peso à perda"
+        ],
+        "hint": "Primeiro separa os dois momentos da história.",
+        "why": "A comparação entre duração e relevo mostra o que o narrador escolhe pôr em primeiro plano."
+      }
+    ],
+    "write_hints": [
+      "O nome próprio é Francisco. Completa-o com o apelido que o narrador preserva.",
+      "O procedimento começa por apresentar um nome, depois outro e outro ainda.",
+      "É a voz que conta o romance. Não a confundas com a pessoa que o escreveu."
+    ]
+  }
+}

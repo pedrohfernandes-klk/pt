@@ -97,3 +97,60 @@
  .linhas-oficina{height:31pt;background:repeating-linear-gradient(white 0 14pt,#bbb 14pt 14.5pt);print-color-adjust:exact}
  .oficinas-papel .conferir{break-inside:avoid}
 }
+
+/* A ação aparece antes da descrição. O Apagão mantém o contraste do quadro. */
+.caderno-intencoes,.caderno-escolha-pratica{display:none}
+@media screen{
+ .caderno-intencoes{
+   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;
+   background:var(--leitura-linha);border:1px solid var(--leitura-linha);margin:1rem 0 1.15rem
+ }
+ .caderno-intencoes a{display:grid;align-content:center;gap:.22rem;min-height:68px;padding:.55rem .65rem;background:var(--paper);color:var(--leitura);line-height:1.24;text-decoration:none}
+ .caderno-intencoes a:first-child{background:var(--leitura-fundo)}
+ .caderno-intencoes a:hover,.caderno-intencoes a:focus-visible{background:var(--leitura-fundo);text-decoration:underline}
+ .caderno-intencoes a:focus-visible{outline-offset:-3px}
+ .caderno-intencoes strong{font-size:.98rem}
+ .caderno-intencoes span{font-size:.82rem;color:var(--muted)}
+ .caderno-escolha-pratica{display:block;margin:0;padding:0 .9rem;border:0;border-top:1px solid var(--leitura-linha);border-radius:0}
+ .caderno-escolha-pratica summary{min-height:44px;padding:.65rem 0;color:var(--leitura);font-weight:700;cursor:pointer}
+ .caderno-escolha-pratica p{font-size:.94rem;color:var(--muted)}
+ .caderno-escolha-pratica li{border:0}
+ .caderno-escolha-pratica li>a{display:flex;align-items:center;min-height:44px;padding:.45rem 0;text-decoration:underline}
+ .caderno-exemplo-extra{border-top:1px solid var(--leitura-linha);padding:1rem 0;margin-top:1.35rem}
+ .caderno-exemplo-extra h3{margin:.35rem 0 .65rem;font:500 clamp(1.3rem,3vw,1.8rem)/1.17 Georgia,serif}
+ .caderno-exemplo-extra p+p{margin-top:.65rem}
+ .caderno-exemplo-extra .meta{color:var(--leitura)}
+ .quiz .apagao-responder{display:grid;gap:.7rem;margin:1rem 0 0}
+ .quiz [hidden]{display:none!important}
+ .quiz .apagao-campo{display:grid;gap:.5rem;min-width:0}
+ .quiz .apagao-campo input:not([type=radio]){
+   min-height:46px;width:min(100%,36ch);padding:.55rem .68rem;border:1px solid #aac3b8;
+   background:#0b2926;color:#f4f4e9;border-radius:0;font:inherit
+ }
+ .quiz .apagao-opcoes{display:grid;gap:.42rem;padding:0;margin:0;border:0;min-width:0}
+ .quiz .apagao-opcoes legend{margin:0 0 .4rem}
+ .quiz .apagao-opcoes label,.quiz .apagao-opcoes>button,.quiz .apagao-ordem button{
+   display:flex;gap:.65rem;align-items:center;min-height:44px;padding:.5rem .7rem;
+   border:1px solid #aac3b8;overflow-wrap:anywhere;line-height:1.35;text-align:start
+ }
+ .quiz .apagao-opcoes label{cursor:pointer}
+ .quiz .apagao-opcoes label:has(input:checked){background:#285b50;border-color:#ffd074}
+ .quiz .apagao-opcoes label:has(input:disabled){opacity:.7;cursor:default}
+ .quiz .apagao-opcoes input{accent-color:#ffd074;margin:0;width:1.15rem;height:1.15rem;flex:none}
+ .quiz .apagao-ordem{padding-inline-start:1.35rem}
+ .quiz .apagao-ordem button{width:100%;margin-bottom:.35rem}
+ .quiz .apagao-responder button:disabled{opacity:.62;cursor:default}
+ .quiz .apagao-confirmar{background:#ffd074;color:#33270e;border-color:#ffd074;padding-inline:.85rem}
+ .quiz .apagao-confirmar:not(:disabled):hover{background:#f4f4e9;color:#143a36;border-color:#f4f4e9}
+ .quiz .apagao-feedback:not(:empty),.quiz .apagao-ajuda:not(:empty){border-inline-start:3px solid #ffd074;margin:.7rem 0;padding:.6rem .7rem;background:#0b2926}
+ .quiz .apagao-feedback.apagao-certo:not(:empty){border-color:#b6dfc7}
+ .quiz .apagao-ajuda:empty{display:none}
+ .quiz .apagao-continuar{margin-top:.35rem}
+}
+@media screen and (max-width:23rem){
+ .caderno-intencoes a{padding:.5rem .38rem}.caderno-intencoes strong{font-size:.9rem}.caderno-intencoes span{font-size:.79rem}
+}
+@media print{
+ .caderno-exemplo-extra{margin:7pt 0;border-top:1pt solid #45655e;padding:5pt 0;break-inside:avoid}
+ .caderno-exemplo-extra p{font:10.4pt/1.35 Arial,sans-serif}
+}
