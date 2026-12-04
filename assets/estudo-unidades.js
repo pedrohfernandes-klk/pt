@@ -307,14 +307,22 @@
         close.type = 'button';
         close.textContent = 'Sair da projeção';
         const marker = document.createComment('Apagão');
+        const panel = make('div','','apagao-sala-topo');
+        const salaLabel = make('span','Em projeção · Apagão','apagao-sala-label');
+        const salaTheme = make('span');
+        salaTheme.setAttribute('data-appearance-control','');
+        const previousTheme = document.querySelector('.pt-orientacao [data-appearance-control], .top [data-appearance-control]');
+        panel.append(salaLabel,salaTheme,close);
         quiz.before(marker);
-        dialog.append(close, title, quiz);
+        dialog.append(panel,title,quiz);
         document.body.append(dialog);
+        if(previousTheme) window.EPIAppearance?.mount(salaTheme);
         project.hidden = true;
         close.addEventListener('click', () => dialog.close());
         dialog.addEventListener('close', () => {
           marker.replaceWith(quiz);
           project.hidden = false;
+          if(previousTheme) window.EPIAppearance?.mount(previousTheme);
           dialog.remove();
           project.focus({preventScroll:true});
         }, {once:true});
