@@ -46,6 +46,19 @@ const origin = 'http://portugues.test/pt/';
             }
             if (phase==='quadro') assert(await panel.locator('tbody tr').count()>0);
             if (phase==='leitura') {
+              const comment = panel.locator('.comentario-aula');
+              assert.equal(await comment.evaluate(el => getComputedStyle(el).textAlign), 'justify');
+              assert.equal(await comment.locator('strong').count(), 1);
+              const note = panel.locator('.nota-aula').first();
+              await note.locator('summary').first().click();
+              const link = note.locator('a.ligacao-leitura');
+              assert(await link.isVisible());
+              assert.equal(await note.locator('p').first().evaluate(el => getComputedStyle(el).textAlign), 'justify');
+              if (m === 1 && n === 1) {
+                assert.equal(await comment.locator('em').allTextContents().then(words => words.join(', ')), 'bailai, bailemos');
+                assert.equal(await link.textContent(), 'paralelismo');
+                assert.equal(await link.evaluate(el => el.href), origin + 'm1/licao-m1-f19/');
+              }
               const activity=panel.locator('.atividade-aula');
               assert.equal(await activity.getAttribute('open'),null);
               await activity.locator(':scope > summary').click();

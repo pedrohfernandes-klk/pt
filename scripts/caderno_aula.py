@@ -5,6 +5,7 @@ import re
 from html import escape
 from pathlib import Path
 
+from caderno_cartoes import citar
 from unidades_em_foco import FOCOS, atalhos_foco, escrever, lado_a_lado, oficina, rever
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,17 +27,25 @@ def encontrar(expressao, texto):
 def esquema(dados):
     tag = 'ol' if dados['forma'] == 'sequencia' else 'ul'
     partes = ''.join(
-        f'<li><strong>{escape(titulo)}</strong><p>{escape(frase)}</p></li>'
+        f'<li><strong>{escape(titulo)}</strong><p>{citar(escape(frase))}</p></li>'
         for titulo, frase in dados['partes']
     )
     return f'<{tag} class="esquema-aula {dados["forma"]}">{partes}</{tag}>'
 
 
+def comentar(dados):
+    texto = escape(dados['comentario'])
+    destaque = escape(dados['destaque'])
+    if texto.count(destaque) != 1:
+        raise ValueError(f'Destaque ambíguo ou em falta: {destaque}')
+    return citar(texto.replace(destaque, f'<strong>{destaque}</strong>', 1))
+
+
 def desenvolver(dados, aprofundar):
-    return (f'<p class="comentario-aula">{escape(dados["comentario"])}</p>'
+    return (f'<p class="comentario-aula">{comentar(dados)}</p>'
             f'{aprofundar}<details class="atividade-aula"><summary>Discutir com a turma</summary>'
-            f'<p>{escape(dados["pergunta"])}</p><details><summary>Ver uma leitura possível</summary>'
-            f'<p>{escape(dados["resposta"])}</p></details></details>')
+            f'<p>{citar(escape(dados["pergunta"]))}</p><details><summary>Ver uma leitura possível</summary>'
+            f'<p>{citar(escape(dados["resposta"]))}</p></details></details>')
 
 
 OFICINAS = json.loads((ROOT / 'scripts/oficinas_de_leitura.json').read_text(encoding='utf-8'))
@@ -56,7 +65,7 @@ def construir(numero, original, dados):
     simbolo = ['Aa', '“ ”', '≠'][ano - 10]
     texto = MARK.sub('', original)
     titulo = encontrar(r'<h1>(.*?)</h1>', texto)
-    estilo = '<link rel="stylesheet" href="../../assets/aula-caderno.css?v=1">'
+    estilo = '<link rel="stylesheet" href="../../assets/aula-caderno.css?v=2">'
     focos = {uid: foco for chave, foco in FOCOS.items()
              for mod, uid in [chave.split('-')] if mod == modulo}
     if focos:
@@ -86,6 +95,9 @@ def construir(numero, original, dados):
         cartoes = re.findall(r'<!-- cartao-leitura:inicio -->.*?<h4[^>]*>(.*?)</h4>(<p>.*?</p>)</div><!-- cartao-leitura:fim -->', unidade, re.S)
         if not cartoes:
             raise ValueError(f'Falta a leitura de aprofundamento em {modulo}-{uid}')
+        # A aula projetada fica um nível abaixo da página do caderno.
+        cartoes = [(nome, p.replace('class="ligacao-leitura" href="', 'class="ligacao-leitura" href="../'))
+                   for nome, p in cartoes]
         aprofundar = ''.join(f'<details class="nota-aula"><summary>Aprofundar · {nome}</summary>{p}</details>'
                              for nome, p in cartoes)
         quadro = esquema(d)
@@ -93,7 +105,7 @@ def construir(numero, original, dados):
         acesso += (f'<a class="aula-unidade" href="../../obras/ler/#{modulo}-{uid}">Ler as obras desta unidade</a>')
         unidade = unidade.replace(f'<h2 id="t{i}">{pergunta}</h2>', f'<h2 id="t{i}">{pergunta}</h2>' + inserir(acesso), 1)
         normal = (f'<section class="quadro-da-aula" id="{uid}-quadro-aula"><h3>{escape(d["titulo"])}</h3>{quadro}'
-                  f'<details><summary>{escape(d["conclusao"])}</summary><p>{escape(d["comentario"])}</p></details>'
+                  f'<details><summary>{escape(d["conclusao"])}</summary><p>{comentar(d)}</p></details>'
                   f'<a class="aula-unidade" href="aula/#{uid}-esquema">Projetar este esquema</a></section>')
         unidade = unidade.replace('<section aria-labelledby="estudar-', inserir(normal) + '<section aria-labelledby="estudar-', 1)
         escrita = f'data-etapa="exemplo" id="{uid}-exemplo">'
@@ -141,7 +153,7 @@ def construir(numero, original, dados):
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{titulo} · Aula projetada · M{numero}</title>
 <link rel="stylesheet" href="../../../assets/appearance.css">
-<link rel="stylesheet" href="../../../assets/aula-caderno.css?v=1">{estilo_foco}
+<link rel="stylesheet" href="../../../assets/aula-caderno.css?v=2">{estilo_foco}
 <script defer src="../../../assets/appearance.js?v=20261025-universal-1"></script>
 <script defer src="../../../assets/leitura-unidade.js?v=1"></script>
 <script defer src="../../../assets/aula-caderno.js?v={2 if focos else 1}"></script></head>
