@@ -3,6 +3,7 @@
   const base = new URL('../', document.currentScript.src);
   const local = location.pathname.slice(base.pathname.length).replace(/index\.html$/, '');
   if (self !== top || local.startsWith('projetar/') || new URLSearchParams(location.search).get('projetar') === '1') return;
+  const classView = /^(?:aula|exame\/aula|m[1-9]\/estudo\/aula)(?:\/|$)/.test(local);
   const url = path => new URL(path, base).href;
   const make = (tag, cls, value) => {
     const n = document.createElement(tag);
@@ -107,7 +108,7 @@
     const nav = make('nav', 'pt-indice-atalhos');
     nav.setAttribute('aria-label','Acessos diretos');
     try {
-      const [to,from,label]=JSON.parse(sessionStorage.getItem(returnKey)||'[]');
+      const [to,from,label]=classView ? [] : JSON.parse(sessionStorage.getItem(returnKey)||'[]');
       if (to===location.pathname && from && document.referrer) {
         const previous=new URL(from), ref=new URL(document.referrer);
         if (previous.origin===base.origin && previous.pathname.startsWith(base.pathname) &&

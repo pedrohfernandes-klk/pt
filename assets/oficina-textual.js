@@ -1,5 +1,9 @@
 // O rascunho pertence à unidade. Em projeção não existe campo de escrita.
-for (const painel of window.self === window.top ? document.querySelectorAll('details[data-rascunho]') : []) {
+const oficinaPessoal = window.self === window.top &&
+  new URLSearchParams(location.search).get('projetar') !== '1' &&
+  !document.body.classList.contains('projected') &&
+  !document.body.classList.contains('aula-projetada');
+for (const painel of oficinaPessoal ? document.querySelectorAll('details[data-rascunho]') : []) {
   const campo = painel.querySelector('textarea');
   const estado = painel.querySelector('small');
   const chave = 'pt-oficina-textual-' + painel.dataset.rascunho;

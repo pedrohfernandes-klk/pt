@@ -133,6 +133,15 @@ function apoioDGE(id) {
 function abrirGuia(diagnostico){
  document.title=(diagnostico?'Primeira leitura':'Percurso de preparação')+' · Exame de Português';
  app.innerHTML=diagnostico?window.PTExamePercurso.diagnostico:window.PTExamePercurso.inicio;
+ if (!diagnostico) {
+   const caderno = new URLSearchParams(location.search).get('caderno');
+   app.querySelectorAll('.pe-rota a:not([href^="#"])').forEach(ligacao => {
+     const destino = new URL(ligacao.href);
+     if (projected) destino.searchParams.set('projetar', '1');
+     if (/^m[1-9]$/.test(caderno)) destino.searchParams.set('caderno', caderno);
+     if (destino.search) ligacao.href = destino.href;
+   });
+ }
  if(!diagnostico&&!projected){
    let ultimo='';
    try{ultimo=localStorage.getItem('pt-exame-retomar')||'';}catch{}
