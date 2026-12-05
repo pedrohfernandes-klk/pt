@@ -43,7 +43,7 @@ def pagina_comparada(pdf, comparison, label, href):
     y=par(pdf,M,y,question,LARGURA,19,'Times-Bold',entrelinha=22)-14
     for heading,body in [('Primeira versão',first),('Segunda versão',revised),('Comentário',reason)]:
         y=par(pdf,M,y,heading,LARGURA,10,'Helvetica-Bold','#145a50')-5
-        y=par(pdf,M,y,body,LARGURA,12,'Times-Roman')-12
+        y=par(pdf,M,y,body,LARGURA,12,'Times-Roman',prosa=True)-12
     pautar(pdf,y,23*mm,'Como escreveria a minha resposta?')
     par(pdf,M,18*mm,'Reencontrar esta comparação na aula',LARGURA,9,'Helvetica-Bold','#145a50')
     pdf.linkURL(href,(M,13*mm,M+220,20*mm),relative=0)
@@ -57,7 +57,7 @@ def pagina_docente(pdf, entry, label, base):
     y=par(pdf,M,y,question,LARGURA,20,'Times-Bold',entrelinha=24)-16
     for heading,body in [('Ler a passagem',reading),('Uma resposta possível',writing)]:
         y=par(pdf,M,y,heading,LARGURA,11,'Helvetica-Bold','#145a50')-5
-        y=par(pdf,M,y,body,LARGURA,13,'Times-Roman',entrelinha=17)-14
+        y=par(pdf,M,y,body,LARGURA,13,'Times-Roman',entrelinha=17,prosa=True)-14
     pautar(pdf,y,23*mm,'Que palavra ou expressão do texto sustenta a minha resposta?')
     par(pdf,M,18*mm,'Reencontrar esta passagem e o quadro na aula',LARGURA,9,'Helvetica-Bold','#145a50')
     pdf.linkURL(base.split('#')[0]+f'#passo-{step}',(M,13*mm,M+220,20*mm),relative=0)
@@ -75,8 +75,8 @@ def gerar(path,title,label,parts,base,finish,comparison=None,comparison_link=Non
         top=y
         y=par(pdf,M,y,small,LARGURA,9,'Helvetica-Bold','#145a50')-4
         pdf.linkURL(href,(M,y,M+LARGURA,top),relative=0)
-        y=par(pdf,M,y,question,LARGURA,12,'Helvetica-Bold')-5
-        y=par(pdf,M,y,reading,LARGURA,12,'Times-Roman')-12
+        y=par(pdf,M,y,question,LARGURA,12,'Helvetica-Bold',prosa=True)-5
+        y=par(pdf,M,y,reading,LARGURA,12,'Times-Roman',prosa=True)-12
         linha(pdf,M,y,LARGURA);y-=12
     pautar(pdf,y,23*mm,finish)
     par(pdf,M,18*mm,'Reabrir a aula e os textos de origem',LARGURA,9,'Helvetica-Bold','#145a50')
@@ -113,14 +113,14 @@ def gerar_arquivo():
             y=par(pdf,M,y,title,LARGURA,20,'Times-Bold',entrelinha=24)-14
             for heading,body in sections:
                 y=par(pdf,M,y,heading,LARGURA,10,'Helvetica-Bold','#145a50')-4
-                y=par(pdf,M,y,body,LARGURA,12,'Times-Roman',entrelinha=15)-10
+                y=par(pdf,M,y,body,LARGURA,12,'Times-Roman',entrelinha=15,prosa=True)-10
             if step == 1 and item.get('quadro'):
                 y=par(pdf,M,y,'Quadro de leitura',LARGURA,11,'Helvetica-Bold','#145a50')-5
                 division=LARGURA*.39
                 for index,(left,right) in enumerate(item['quadro']):
                     font='Helvetica-Bold' if index==0 else 'Helvetica'
                     left_y=par(pdf,M+4,y,left,division-10,9,font,entrelinha=12)
-                    right_y=par(pdf,M+division+4,y,right,LARGURA-division-10,9,font,entrelinha=12)
+                    right_y=par(pdf,M+division+4,y,right,LARGURA-division-10,9,font,entrelinha=12,prosa=index>0)
                     y=min(left_y,right_y)-4
                     linha(pdf,M,y,LARGURA,'#a1aca4')
                     y-=7

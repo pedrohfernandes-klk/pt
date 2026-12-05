@@ -1,0 +1,34 @@
+name: Compor as sínteses de Português
+on:
+  push:
+    branches: [work/composicao-sinteses-20261205]
+    paths: ['scripts/**', 'exame/aula/quadros-treinos.json', '.github/workflows/compor-sinteses.yml']
+permissions:
+  contents: write
+jobs:
+  compor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install reportlab beautifulsoup4 pymupdf
+      - run: |
+          python scripts/sinteses_das_aulas.py
+          python scripts/sinteses_unidades_foco.py
+          node scripts/quadros_treinos.mjs
+      - name: Conferir as fichas compostas
+        run: |
+          python - <<'PY'
+          import fitz, pathlib
+          files=list(pathlib.Path('aula/sinteses').glob('*.pdf'))+list(pathlib.Path('exame/aula/sinteses').glob('*.pdf'))+list(pathlib.Path('.').glob('m*/estudo/sintese-*.pdf'))
+          assert len(files)==187, len(files)
+          for f in files:
+              with fitz.open(f) as doc:
+                  assert all(len(p.get_text().strip())>12 for p in doc),f
+          print(len(files),'fichas verificadas')
+          PY
+      - name: Registar as fichas neste ramo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- 'aula/sinteses/*.pdf' 'exame/aula/sinteses/*.pdf' 'm*/estudo/sintese-*.pdf'
+          if ! git diff --cached --quiet; then git commit -m "Recompõe as sínteses com prosa justificada"; git push; fi
