@@ -192,6 +192,9 @@ def portas_sala_leitura():
 
 
 def undo_for_path(rel, text):
+    if str(rel) == 'mapa/index.html':
+        from indice_portugues import mapa_anterior
+        return mapa_anterior(text)
     # Repor a redação contemporânea de cada lote antes de conferir os seus SHA.
     if str(rel) == 'm3/licao-m3-f02/index.html':
         text = text.replace('Quem canta: o Poeta. Quem é celebrado: os «barões assinalados» e os reis',

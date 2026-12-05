@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
-from bs4 import BeautifulSoup
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://pedrohfernandes-klk.github.io/pt/'
@@ -24,11 +24,27 @@ AUTORES = {
 
 
 def pagina(path):
+    from bs4 import BeautifulSoup
     return BeautifulSoup((ROOT / path).read_bytes(), 'html.parser', from_encoding='utf-8')
 
 
 def texto(node):
     return ' '.join(node.stripped_strings) if node else ''
+
+
+def mapa_anterior(text):
+    """Recupera o mapa anterior ao índice para conferir as edições de novembro."""
+    if '<!-- indice-unidades -->' not in text:
+        return text
+    text = re.sub(r'<!-- indice-unidades -->.*?<!-- /indice-unidades -->', '', text, flags=re.S)
+    text = text.replace('<section data-pesquisa-indice aria-label="Pesquisar no PT"></section>', '')
+    text = text.replace('Abre o teu ano e escolhe a unidade para chegar à matéria, às lições e às tarefas.',
+                        'Escolhe uma área e abre os seus conjuntos. Cada ligação leva a um percurso ou recurso.')
+    for ano in range(10, 13):
+        text = text.replace(f'>{ano}.º\xa0ano</a>', f'>{ano-9}.º\xa0ano</a>')
+    contagens = [12,10,12,16,11,11,17,10,10]
+    return re.sub(r'(M([1-9]):[^<]+<small class="map-count">)\d+ lições',
+                  lambda m: f'{m[1]}{contagens[int(m[2])-1]} lições', text)
 
 
 def construir():
