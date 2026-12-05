@@ -1,27 +1,16 @@
 (() => {
   'use strict';
   const base = new URL('../',document.currentScript.src);
-  // Apenas prosa de estudo. Os textos literários, os enunciados interativos e as
-  // anotações já feitas pelo editor conservam a marcação que lhes foi dada.
-  const prose = [
-    '.materia > p', '.panorama-intro', '.panorama li p', '.cover > p:not([class])',
-    '.jogo .ler .abre-gancho', '.jogo p.aula-linha', '.task-reader .tf-p', '.task-reader .tf-nota',
-    '.comentario-texto', '.comentada p', '.indicio-foco p', '.rascunho-foco p',
-    '.passos-escrita p', '.oficina-leitura p', '.ob-comp > p', 'main.ob > p',
-    '.grupo-topo .prova-esperada', '.p-cab .p-lead', '.task-model p', '.task-consultation',
-    '.task-example > p', '.map-header > p:not(.map-kicker)', '.vista-aula .nota-aula p',
-    '.quadro-da-aula details p', '.task-theme > p', '.pagina-livro > p:not([class])',
-    '#app p.context', '#app p.note', '#app p.callout', '#laboratorio .of-entrada',
-    '.jogo .ler p:not([class])', '.ob-ficha p:not([class])', '.cartao-leitura > p:not([class])'
-  ].join(',');
-  const excluded = 'blockquote, figure, .excerto, .passagem figure, .estrofe, .verso, .fonte, .poema, .pass-prosa, .quiz, .opcoes, [contenteditable], button, nav, [role="dialog"]';
   const lessons = {
     'martim codax':'obras/ler/medieval/codax-ondas-vigo.html', 'fernão lopes':'obras/ler/cronica/primeira-parte.html',
     'luís de camões':'m3/', 'almeida garrett':'obras/ler/garrett/garrett-frei-luis-sousa.html',
     'fernando pessoa':'obras/ler/pessoa/', 'camilo castelo branco':'m5/estudo/#u1-ler',
     'eça de queirós':'obras/ler/maias/', 'cesário verde':'obras/ler/cesario/',
     'josé saramago':'m9/estudo/#u1-ler', 'padre antónio vieira':'m4/estudo/#u1-ler',
-    'cantiga de amigo':'m1/licao-m1-f01/', 'paralelismo':'m1/licao-m1-f19/', 'refrão':'m1/licao-m1-f19/',
+    'ricardo reis':'m7/licao-m7-f05/', 'alberto caeiro':'m7/licao-m7-f04/',
+    'álvaro de campos':'m7/licao-m7-f36/', 'gil vicente':'m2/estudo/#u1-ler',
+    'antero de quental':'m6/estudo/#u1-ler', 'maria judite de carvalho':'m8/estudo/#u2-ler',
+    'ana luísa amaral':'m8/licao-m8-f14/', 'cantiga de amigo':'m1/licao-m1-f01/', 'paralelismo':'m1/licao-m1-f19/', 'refrão':'m1/licao-m1-f19/',
     'leixa-pren':'m1/licao-m1-f02/', 'personagem coletiva':'m1/licao-m1-f20/',
     'aparte':'m2/licao-m2-f10/', 'ironia dramática':'m4/licao-m4-f26/',
     'conceito predicável':'m4/licao-m4-f02/', 'alegoria':'m4/licao-m4-f01/',
@@ -34,17 +23,48 @@
     'O Sentimento dum Ocidental','O Guardador de Rebanhos','Tabacaria'];
   const quotedOrTerm = new RegExp('«[^«»\\n]{1,140}»|(?<![\\p{L}\\p{N}])(?:'+
     [...titles,...Object.keys(lessons)].sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}\\p{N}])','giu');
+  // A unidade de leitura é o parágrafo, incluindo as páginas sem classes editoriais.
+  const blocks = 'p, dd, li, div.model, div.feedback, div.exp, div.regra, div.callout, div.prosa';
+  const skip = [
+    'nav, footer, form, button, label, summary, table thead, [contenteditable]:not([contenteditable="false"])',
+    'pre, code, figure, figcaption, blockquote, cite, .texto-obra, .versos-fonte, .pass-prosa, .pass-verso',
+    '.v, .vl, .ln, .dupla-v, .verso-q, .frase-toda, .prova-l, .resp-proj, .fonte-x, .rodape, .c-veredito, .gl, .cita',
+    '.poema, .estrofe, .verso, .pr, .excerto, .fonte, .dramatico, .edicao-exterior',
+    '.quiz, .opcoes, .cc-ops, .answers, .esquema-aula, .esquema-leitura, .links-obra',
+    '[role="dialog"]:not(.leitor-unidade), dialog:not(.leitor-unidade), [aria-live], [role="status"], [role="alert"]',
+    '.pt-indice-painel, [data-pesquisa-indice], .respostas-opcoes, .pass-credito, .info-i, .etiqueta, .meta, .rubrica, .kicker',
+    '.cartao-leitura-tipo, .c-menu-extra, .origem-aula, .grupo-etq, .from, .state, .num, .pag-rotulo',
+    '.c-num, .p-etiqueta, .task-kicker, .map-kicker, [data-pt-leitura]'
+  ].join(',');
+  const interactive = 'input,select,textarea,button,output,[role="button"],[role="option"],[role="textbox"]';
+  const inlineOnly = 'p,li,ol,ul,div,section,figure,table,dl,details,nav,h1,h2,h3,h4';
+  function eligible(el) {
+    if (el.closest(skip) || el.querySelector(interactive) || el.querySelector('br')) return false;
+    if (el.matches('li,dd,div') && el.querySelector(inlineOnly)) return false;
+    // Um item inteiramente clicável, uma assinatura ou uma legenda funciona como rótulo.
+    const words=el.textContent.trim();
+    if (!words || (el.children.length===1 && el.firstElementChild.matches('a,button,small') &&
+        el.firstElementChild.textContent.trim()===words)) return false;
+    return !el.matches('li, dd') || /[.!?…»]/u.test(words);
+  }
+
   function annotate(p) {
-    if (p.tagName!=='P' || p.closest(excluded) || p.querySelector('br, input, select, button') || p.textContent.trim().length<55) return;
+    if (!eligible(p)) return;
     p.classList.add('pt-prosa');
-    if (p.querySelector('.ligacao-leitura, .citacao-leitura, .conceito-leitura, [data-pt-leitura]')) return;
-    const seen = new Set();
-    let concepts = 0, linked = Boolean(p.querySelector('a'));
-    const group = p.closest('section, article, .ler, main') || p;
-    const nodes = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
-    const candidates = [];
+    const details=p.parentElement?.closest('details');
+    if (details && details.querySelector(':scope > summary') &&
+        !details.closest('nav, .quiz, .casca-menu, .info-i') &&
+        !details.querySelector(':scope > summary :is(h2,h3), :scope > section.unit')) {
+      details.classList.add('pt-nota-editorial');
+    }
+    const seen=new Set([...p.querySelectorAll('a[data-pt-leitura],strong[data-pt-leitura]')].map(e=>e.dataset.ptLeitura));
+    let concepts=seen.size, linked=Boolean(p.querySelector('a'));
+    const group=p.closest('section, article, .ler, main') || p;
+    const nodes=document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    const candidates=[];
     while (nodes.nextNode()) {
-      if (!nodes.currentNode.parentElement.closest('a, em, i, cite, strong, b, code, mark, sup, sub, [hidden]')) candidates.push(nodes.currentNode);
+      if (!nodes.currentNode.parentElement.closest('a,em,i,cite,strong,b,code,mark,sup,sub,[data-pt-leitura],.sr-only,.so-leitor,.vh'))
+        candidates.push(nodes.currentNode);
     }
     for (const n of candidates) {
       const original=n.nodeValue;
@@ -71,17 +91,49 @@
       if (end) {out.append(original.slice(end)); n.replaceWith(out);}
     }
   }
+
   function visit(root) {
-    if (root.nodeType!==1 || root.closest('nav, footer, [data-pt-leitura], .pt-indice-painel, [data-pesquisa-indice]')) return;
-    if (root.matches(prose)) annotate(root);
-    for(const p of root.querySelectorAll(prose)) annotate(p);
+    if (!root.isConnected || root.closest(skip)) return;
+    if (root.matches(blocks)) annotate(root);
+    for(const p of root.querySelectorAll(blocks)) annotate(p);
   }
+
+  function compose() {
+    const local=location.pathname.slice(base.pathname.length);
+    const mod=/^(?:tarefas\/)?m([1-9])(?:\/|-u)/.exec(local) ||
+      /(?:^|\/)m([1-9])\/estudo\//.exec(document.querySelector('.sala .barra a[href*="/estudo/"]')?.href || '');
+    const year=/^([123])\//.exec(local);
+    if(mod || year) document.body.dataset.ptAno=String(mod?10+Math.floor((Number(mod[1])-1)/3):9+Number(year[1]));
+
+    for(const lead of document.querySelectorAll('.vista-aula > .comentario-aula')) {
+      const panel=lead.parentElement;
+      const notes=[...panel.children].filter(el=>el.tagName==='DETAILS');
+      if(!notes.length || panel.querySelector('.pt-oficinas-aula')) continue;
+      const group=document.createElement('div');
+      group.className='pt-oficinas-aula';
+      notes[0].before(group);
+      group.append(...notes);
+    }
+  }
+
   function start() {
+    compose();
     visit(document.body);
+    const options={childList:true, characterData:true, subtree:true};
     const observer=new MutationObserver(changes=>{
-      for (const change of changes) for (const node of change.addedNodes) if (node.nodeType===1) visit(node);
+      const roots=new Set();
+      for(const change of changes) {
+        const parent=change.target.nodeType===1?change.target:change.target.parentElement;
+        const paragraph=parent?.closest(blocks);
+        if(paragraph) roots.add(paragraph);
+        for(const node of change.addedNodes) if(node.nodeType===1) roots.add(node);
+      }
+      observer.disconnect();
+      try {
+        for(const root of roots) if (!root.parentElement?.closest('[data-pt-leitura]')) visit(root);
+      } finally {observer.observe(document.body,options);}
     });
-    observer.observe(document.body,{childList:true,subtree:true});
+    observer.observe(document.body,options);
   }
   if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true});
   else start();

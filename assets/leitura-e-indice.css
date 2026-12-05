@@ -7,17 +7,17 @@ html[data-appearance-site="pt"][data-theme="dark"] {
   --pt-indice-folha:#22231f; --pt-indice-letra:#f3f0e7; --pt-indice-sec:#c7c3b9;
   --pt-indice-filete:#6b6b60; --pt-indice-relevo:#30322c; --pt-indice-acento:#ead19c;
 }
-html[data-appearance-site="pt"] body p.pt-prosa {
+html[data-appearance-site="pt"] body .pt-prosa {
   text-align:justify; text-align-last:start; hyphens:auto; -webkit-hyphens:auto;
   hyphenate-limit-chars:6 3 3; overflow-wrap:break-word; word-spacing:normal;
 }
-p.pt-prosa em[data-pt-leitura] {font-style:italic}
-p.pt-prosa :is(a,strong)[data-pt-leitura] {font-weight:700}
-html[data-appearance-site="pt"] p.pt-prosa a[data-pt-leitura] {
+.pt-prosa em[data-pt-leitura] {font-style:italic}
+.pt-prosa :is(a,strong)[data-pt-leitura] {font-weight:700}
+html[data-appearance-site="pt"] .pt-prosa a[data-pt-leitura] {
   color:inherit; text-decoration:underline; text-decoration-thickness:.07em;
   text-underline-offset:.18em; text-decoration-skip-ink:auto;
 }
-p.pt-prosa a[data-pt-leitura]:focus-visible {outline:2px solid currentColor;outline-offset:2px}
+.pt-prosa a[data-pt-leitura]:focus-visible {outline:2px solid currentColor;outline-offset:2px}
 html[data-appearance-site="pt"] :is(.vista-aula,.quadro-da-aula) details.nota-aula[open] {
   border-inline-start:3px solid var(--ano-cor,currentColor);
   padding-inline-start:clamp(.65rem,1.8vw,1.25rem);
@@ -121,3 +121,148 @@ html[data-appearance-site="pt"][data-appearance-family="cards"] [data-appearance
 .site-map .map-branch-body > .map-branch {margin-inline-start:.55rem;border-inline-start:1px solid var(--map-line);padding-inline-start:1rem}
 .site-map .map-branch-body > .map-branch > summary::after {content:"+";font:500 1.3rem/1 Arial,sans-serif}
 .site-map .map-branch-body > .map-branch[open] > summary::after {content:"−"}
+
+/* A calçada e a tipografia de cada cartaz continuam a identificar o percurso.
+   A mesma margem, o mesmo filete e a mesma hierarquia organizam o que se lê. */
+html[data-appearance-site="pt"] {
+  --epi-texto-corrido:justify;
+  --pt-margem:clamp(1rem, 2.4vw, 2rem);
+  --pt-marca:var(--pt-indice-acento); --pt-papel-nota:var(--pt-indice-relevo);
+}
+body[data-pt-ano="10"] {--pt-marca:#98442e;--pt-papel-nota:#f2ece1}
+body[data-pt-ano="11"] {--pt-marca:#365f70;--pt-papel-nota:#e8efef}
+body[data-pt-ano="12"] {--pt-marca:#816018;--pt-papel-nota:#f3efdf}
+[data-theme="dark"] body[data-pt-ano="10"] {--pt-marca:#e7a38c;--pt-papel-nota:#302824}
+[data-theme="dark"] body[data-pt-ano="11"] {--pt-marca:#a4cbd7;--pt-papel-nota:#242f32}
+[data-theme="dark"] body[data-pt-ano="12"] {--pt-marca:#e2c36d;--pt-papel-nota:#302e23}
+
+html[data-appearance-site="pt"] :where(main,article) :is(h1,h2,h3) {text-wrap:balance}
+html[data-appearance-site="pt"] .pt-prosa {hyphenate-limit-chars:6 3 3}
+html[data-appearance-site="pt"] .pt-prosa :is(a,em,strong) {overflow-wrap:inherit}
+html[data-appearance-site="pt"] .pt-prosa a:not([class]),html[data-appearance-site="pt"] .pt-prosa a[data-pt-leitura] {
+  text-decoration-line:underline;text-decoration-thickness:.07em;text-underline-offset:.18em;
+}
+html[data-appearance-site="pt"] .pt-prosa a:is(:hover,:focus-visible) {text-decoration-thickness:.13em}
+html[data-appearance-site="pt"] .texto-obra :is(p.prosa-integral,p[id^="p"]):not(.estrofe,.verso):not(:has(br)),
+html[data-appearance-site="pt"] blockquote.prosa {
+  text-align:justify;text-align-last:start;-webkit-hyphens:auto;hyphens:auto;
+}
+
+@media screen {
+  /* Entradas e ações adjacentes do mesmo percurso. */
+  html[data-appearance-site="pt"] :is(.leituras-inicio,.navega-livro) {
+    display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;
+    margin-block:1rem 1.3rem;padding:0;
+  }
+  html[data-appearance-site="pt"] :is(.leituras-inicio,.navega-livro) > a {
+    display:inline-flex;align-items:center;min-height:44px;padding:.45rem .85rem;
+    background:var(--pt-indice-folha);color:var(--pt-indice-letra);border:1px solid var(--pt-indice-filete);
+    font:650 .94rem/1.3 Arial,Helvetica,sans-serif;text-decoration:none;
+  }
+  html[data-appearance-site="pt"] :is(.leituras-inicio,.navega-livro) > a:is(:hover,:focus-visible) {
+    border-color:currentColor;text-decoration:underline;text-underline-offset:.2em;
+  }
+  html[data-appearance-site="pt"] .leituras-inicio a:first-child,
+  html[data-appearance-site="pt"] .navega-livro a[rel="next"] {
+    background:var(--pt-indice-letra);color:var(--pt-indice-folha);border-color:transparent;
+  }
+  html[data-appearance-site="pt"] .navega-livro a[rel="next"] {margin-inline-start:auto}
+  html[data-appearance-site="pt"] .navega-livro a[rel="prev"]::before {content:"←";margin-inline-end:.5em}
+  html[data-appearance-site="pt"] .navega-livro a[rel="next"]::after {content:"→";margin-inline-start:.5em}
+
+  /* A informação de apoio forma um cartão de leitura; o sumário é sempre acionável. */
+  html[data-appearance-site="pt"] .pt-nota-editorial:not(.info-i) {
+    background:var(--pt-indice-folha);color:var(--pt-indice-letra);
+    border:1px solid var(--pt-indice-filete);border-inline-start:3px solid var(--pt-marca);
+    margin-block:.6rem;padding:.1rem clamp(.75rem,1.7vw,1.3rem);
+  }
+  html[data-appearance-site="pt"] .pt-nota-editorial > summary {
+    display:flex;align-items:center;justify-content:space-between;gap:.8em;width:100%;box-sizing:border-box;
+    min-height:44px;padding:.68em 0;list-style:none;cursor:pointer;font-weight:700;
+  }
+  html[data-appearance-site="pt"] .pt-nota-editorial > summary::-webkit-details-marker {display:none}
+  html[data-appearance-site="pt"] .pt-nota-editorial > summary::after {
+    content:"";width:.55em;height:.55em;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+    transform:rotate(45deg);margin-inline-end:.22em;
+  }
+  html[data-appearance-site="pt"] .pt-nota-editorial[open] > summary {border-bottom:1px solid var(--pt-indice-filete)}
+  html[data-appearance-site="pt"] .pt-nota-editorial[open] > summary::after {transform:rotate(225deg)}
+  html[data-appearance-site="pt"] .pt-nota-editorial > .pt-prosa {margin-block:.75em 1em;line-height:1.55}
+  html[data-appearance-site="pt"] .pt-nota-editorial .pt-nota-editorial {
+    background:transparent;border:0;border-top:1px solid var(--pt-indice-filete);padding:0;
+  }
+
+  /* O mesmo papel colorido assinala passagens comentadas, exemplos e respostas. */
+  html[data-appearance-site="pt"] :is(.cartao-leitura,.rascunho-foco,.exemplo-lido,.task-model,.comentada) {
+    box-sizing:border-box;background:var(--pt-papel-nota);color:var(--pt-indice-letra);
+    border:1px solid var(--pt-indice-filete);border-block-start:3px solid var(--pt-marca);
+    padding:var(--pt-margem);min-width:0;
+  }
+  html[data-appearance-site="pt"] :is(.cartao-leitura,.rascunho-foco,.exemplo-lido,.task-model,.comentada) > :first-child {margin-block-start:0}
+  html[data-appearance-site="pt"] :is(.cartao-leitura,.rascunho-foco,.exemplo-lido,.task-model,.comentada) > :last-child {margin-block-end:0}
+  html[data-appearance-site="pt"] :is(.materia,.pagina-livro,.oficina-foco,.cartao-p) .pt-prosa {
+    max-inline-size:74ch;line-height:1.55;
+  }
+  html[data-appearance-site="pt"] .materia > :is(h3,p,.cartao-leitura) {margin-inline:auto}
+  html[data-appearance-site="pt"] .materia > h3 {max-width:37ch;margin-block-end:.8em}
+  html[data-appearance-site="pt"] .materia > .cartao-leitura {max-width:78ch;margin-block:1.4em}
+  html[data-appearance-site="pt"] .jogo .cartao:not(.escuro) {border-block-start:3px solid var(--pt-marca)}
+  html[data-appearance-site="pt"] .jogo .cartao .abre-gancho {line-height:1.55}
+  html[data-appearance-site="pt"] .jogo .cartao .abre-pergunta {border-color:var(--pt-marca)}
+  html[data-appearance-site="pt"] .cartoes > .cartao-p {
+    border:1px solid var(--pt-indice-filete);border-top:3px solid var(--pt-marca);
+    padding:var(--pt-margem);background:var(--pt-indice-folha);color:var(--pt-indice-letra);
+  }
+  html[data-appearance-site="pt"] .cartao-p > .num {color:var(--pt-marca);font-weight:700}
+  html[data-appearance-site="pt"] .pagina-livro > .colecao {
+    border-top:2px solid currentColor;padding-block-start:.9rem;margin-block:2rem;
+  }
+  html[data-appearance-site="pt"] .colecao > section[id] {
+    min-width:0;border:1px solid var(--pt-indice-filete);padding:var(--pt-margem);
+    background:var(--pt-indice-folha);color:var(--pt-indice-letra);
+  }
+  html[data-appearance-site="pt"] .colecao .links-obra {list-style:none;padding-inline-start:0;margin-block:.6rem}
+  html[data-appearance-site="pt"] .colecao .links-obra li {
+    padding-block:.42rem;border-block-end:1px solid var(--pt-indice-filete);line-height:1.5;
+  }
+  html[data-appearance-site="pt"] .colecao .links-obra a {text-underline-offset:.18em}
+  html[data-appearance-site="pt"] .texto-obra:not(.versos-fonte,.dramatico) > p:is(.prosa-integral,[id^="p"]) {
+    max-inline-size:70ch;margin:0 auto .95em;line-height:1.65;
+  }
+  html[data-appearance-site="pt"] .vista-aula:has(>.pt-oficinas-aula) {border-top:3px solid var(--pt-marca)}
+  html[data-appearance-site="pt"] .vista-aula > .pt-oficinas-aula {min-width:0}
+  html[data-appearance-site="pt"] .pt-oficinas-aula > details {margin-block:0 .55rem}
+  html[data-appearance-site="pt"] .vista-aula > .comentario-aula {
+    box-sizing:border-box;background:var(--pt-papel-nota);color:var(--pt-indice-letra);
+    border-inline-start:3px solid var(--pt-marca);padding:clamp(.85rem,2vw,1.55rem);
+    margin-block:.6rem 1rem;line-height:1.45;
+  }
+}
+@media screen and (min-width:58rem) {
+  html[data-appearance-site="pt"] .pagina-livro > .colecao {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;
+  }
+  html[data-appearance-site="pt"] .colecao > h2 {grid-column:1/-1;margin-block:0 .25rem}
+  html[data-appearance-site="pt"] .colecao > section[id] {margin:0}
+}
+@media screen and (min-width:90rem) {
+  html[data-appearance-site="pt"].aula-ativa .vista-aula:has(>.pt-oficinas-aula):not([hidden]) {
+    display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+    gap:0 clamp(1.25rem,2.4vw,2rem);align-items:start;
+  }
+  html[data-appearance-site="pt"] .vista-aula:has(>.pt-oficinas-aula) > :is(h2,.origem-aula) {grid-column:1/-1}
+  html[data-appearance-site="pt"] .vista-aula:has(>.pt-oficinas-aula) > h2 {max-width:100%;margin-bottom:.55em}
+  html[data-appearance-site="pt"] .vista-aula:has(>.pt-oficinas-aula) > .comentario-aula {margin:0}
+}
+@media print {
+  html[data-appearance-site="pt"] .pt-oficinas-aula {display:contents}
+}
+
+.pt-indice-local {margin-block-start:.8rem;border-block:1px solid var(--pt-indice-filete)}
+.pt-indice-local > summary {cursor:pointer;min-height:44px;box-sizing:border-box;padding:.75rem .25rem;font:700 1rem/1.35 Arial,sans-serif}
+.pt-indice-local > ul {list-style:none;padding:0;margin:0 0 .4rem}
+.pt-indice-local li {list-style:none;padding:0;margin:0}
+.pt-indice-local button {display:block;width:100%;min-height:44px;padding:.55rem .35rem;border:0;border-top:1px solid var(--pt-indice-filete);background:transparent;color:inherit;text-align:start;cursor:pointer;font:600 1rem/1.4 Georgia,serif}
+.pt-indice-local .pt-indice-subseccao button {padding-inline-start:1.35rem;font-weight:400}
+html[data-appearance-site="pt"] :is(h2,h3)[tabindex="-1"] {scroll-margin-block-start:5.5rem}
+.pt-indice-voltar {display:block;min-height:44px;margin:.65rem 0;padding:.5rem .65rem;background:var(--pt-indice-relevo);color:inherit;border:1px solid var(--pt-indice-filete);font:600 .94rem/1.35 Arial,sans-serif;cursor:pointer}

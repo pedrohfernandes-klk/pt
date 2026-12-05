@@ -55,6 +55,37 @@ def main():
                 expect(dialog).not_to_be_visible()
                 expect(trigger).to_be_focused()
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), (path,width)
+            page.goto(BASE+'m1/')
+            page.get_by_role('link', name='Abrir o índice de Português').click()
+            dialog = page.get_by_role('dialog', name='Índice de Português')
+            dialog.get_by_text('Nesta página', exact=True).click()
+            origin = page.evaluate('window.scrollY')
+            dialog.get_by_role('button', name='Praticar para o exame').click()
+            expect(dialog).not_to_be_visible()
+            expect(page.locator('#exame-modulo-titulo')).to_be_focused()
+            expect(page).to_have_url(BASE+'m1/')
+            page.get_by_role('link', name='Abrir o índice de Português').click()
+            dialog.get_by_role('button', name='Voltar ao ponto anterior nesta página').click()
+            expect(dialog).not_to_be_visible()
+            assert abs(page.evaluate('window.scrollY') - origin) < 2
+
+            page.goto(BASE+'m1/estudo/aula/#u1-leitura')
+            card = page.locator('#u1-leitura .pt-oficinas-aula details').first
+            card.locator('summary').click()
+            expect(card.locator('p').first).to_have_css('text-align','justify')
+            assert card.locator('p em, p i').count()
+            assert card.locator('p a').count()
+            page.evaluate("""() => {
+                const note=document.createElement('p');
+                note.id='nota-teste';
+                document.querySelector('#u1-leitura').append(note);
+                note.textContent='Observa o refrão.';
+            }""")
+            dynamic = page.locator('#nota-teste')
+            expect(dynamic).to_have_css('text-align','justify')
+            expect(dynamic.locator('[data-pt-leitura="refrão"]')).to_have_count(1)
+            dynamic.evaluate("el=>el.textContent='Lê «bailemos».'")
+            expect(dynamic.locator('em')).to_have_text('«bailemos»')
             page.goto(BASE+'mapa/')
             search = page.get_by_role('searchbox')
             search.fill('heteronimos')

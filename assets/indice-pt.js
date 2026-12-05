@@ -51,10 +51,49 @@
     try {sessionStorage.setItem(returnKey,JSON.stringify([dest.pathname,back.href,label]));} catch {}
   }, true);
 
-  function shortcuts(host) {
+  let lastPosition;
+  function pageOutline(jump) {
+    const main=document.querySelector('main') || document.body;
+    const hash=location.hash.slice(1);
+    const units=[...main.querySelectorAll('section.unit[id]')];
+    const current=units.find(unit=>{
+      const rect=unit.getBoundingClientRect();
+      return rect.top<=innerHeight/2 && rect.bottom>innerHeight/2;
+    }) || document.getElementById(hash)?.closest('section.unit');
+    const visible=node=>{
+      if(node.closest('nav,dialog,footer,[hidden],[aria-hidden="true"],[data-pesquisa-indice]')) return false;
+      for(let d=node.closest('details:not([open])');d;d=d.parentElement.closest('details:not([open])')) {
+        if(!d.querySelector(':scope > summary')?.contains(node)) return false;
+      }
+      return node.getClientRects().length && getComputedStyle(node).visibility==='visible';
+    };
+    const headings=[...main.querySelectorAll('h2,h3')].filter(node=>
+      visible(node) && (node.tagName==='H2' || !units.length || current?.contains(node)));
+    if(headings.length<2) return null;
+    const details=make('details','pt-indice-local');
+    details.append(make('summary','','Nesta página'));
+    const list=make('ul');
+    for(const node of headings) {
+      const title=node.textContent.trim().replace(/\s+/g,' ');
+      if(!title) continue;
+      const item=make('li'), button=make('button','',title);
+      if(node.tagName==='H3') item.className='pt-indice-subseccao';
+      button.type='button';
+      button.addEventListener('click',()=>jump(node));
+      item.append(button); list.append(item);
+    }
+    details.append(list);
+    return details;
+  }
+
+  function shortcuts(host,jump,restore) {
     const code = /^(?:tarefas\/)?m([1-9])(?:\/|-u)/.exec(local);
-    const unit = document.body.dataset.unitNumber || /^#u(\d+)/.exec(location.hash)?.[1] ||
-      /^tarefas\/m\d-u(\d+)/.exec(local)?.[1];
+    const inView=[...document.querySelectorAll('section.unit[id]')].find(section=>{
+      const r=section.getBoundingClientRect();
+      return r.top<=innerHeight/2 && r.bottom>innerHeight/2;
+    });
+    const unit = document.body.dataset.unitNumber || /^u(\d+)$/.exec(inView?.id || '')?.[1] ||
+      /(?:^#|-)u(\d+)(?:-|$)/.exec(location.hash)?.[1] || /^tarefas\/m\d-u(\d+)/.exec(local)?.[1];
     const nav = make('nav', 'pt-indice-atalhos');
     nav.setAttribute('aria-label','Acessos diretos');
     try {
@@ -75,9 +114,17 @@
     }
     nav.append(link('Obras','obras/ler/'),link('Exame','exame/'),link('Jogos de palavras','apoios/apagao/'));
     host.replaceChildren(nav);
+    if(jump) {
+      const outline=pageOutline(jump);
+      if(lastPosition?.url===location.href) {
+        const back=make('button','pt-indice-voltar','Voltar ao ponto anterior nesta página');
+        back.type='button'; back.addEventListener('click',restore); host.append(back);
+      }
+      if(outline) host.append(outline);
+    }
   }
 
-  function panel(container, modal) {
+  function panel(container, modal, jump, restore) {
     const head = make('header','pt-indice-topo');
     const heading = make('h2','',modal?'Índice de Português':'Pesquisar no PT');
     heading.id = 'pt-indice-titulo';
@@ -146,8 +193,11 @@
     }
     input.addEventListener('input',search);
     more.addEventListener('click',display);
-    shortcuts(short);
-    return () => {shortcuts(short); input.focus({preventScroll:true});};
+    if(!modal) shortcuts(short);
+    return () => {
+      input.value=''; search(); shortcuts(short,jump,restore);
+      input.focus({preventScroll:true});
+    };
   }
 
   function init() {
@@ -168,14 +218,21 @@
     document.addEventListener('pt:controlo-aparencia',mount);
     if (typeof HTMLDialogElement==='undefined' || !HTMLDialogElement.prototype.showModal) return;
     trigger.setAttribute('aria-haspopup','dialog');
-    let dialog,focusSearch;
+    let dialog,focusSearch,destination,returning;
     trigger.addEventListener('click',event=>{
       if (event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.button!==0) return;
       event.preventDefault();
       if (!dialog) {
         dialog=make('dialog','pt-indice-painel');
         dialog.setAttribute('aria-labelledby','pt-indice-titulo');
-        focusSearch=panel(dialog,true);
+        focusSearch=panel(dialog,true,node=>{
+          const offsets=[];
+          for(let el=node.parentElement;el && el!==document.documentElement;el=el.parentElement) {
+            if(el.scrollHeight>el.clientHeight || el.scrollWidth>el.clientWidth) offsets.push([el,el.scrollLeft,el.scrollTop]);
+          }
+          lastPosition={url:location.href,x:scrollX,y:scrollY,offsets};
+          destination=node; dialog.close();
+        },()=>{returning=true; dialog.close();});
         dialog.addEventListener('keydown',e=>{
           e.stopPropagation();
           if (e.key==='Escape') { e.preventDefault(); dialog.close(); }
@@ -187,7 +244,25 @@
             if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom) dialog.close();
           }
         });
-        dialog.addEventListener('close',()=>trigger.focus({preventScroll:true}));
+        dialog.addEventListener('close',()=>{
+          if(returning && lastPosition) {
+            const saved=lastPosition;
+            returning=false; lastPosition=null;
+            trigger.focus({preventScroll:true});
+            for(const [el,x,y] of saved.offsets) if(el.isConnected) el.scrollTo({left:x,top:y,behavior:'instant'});
+            window.scrollTo({left:saved.x,top:saved.y,behavior:'instant'});
+            return;
+          }
+          const node=destination;
+          destination=null;
+          if(!node?.isConnected) {trigger.focus({preventScroll:true}); return;}
+          if(!node.hasAttribute('tabindex')) {
+            node.tabIndex=-1;
+            node.addEventListener('blur',()=>node.removeAttribute('tabindex'),{once:true});
+          }
+          node.focus({preventScroll:true});
+          node.scrollIntoView({block:'start',behavior:'instant'});
+        });
       }
       (document.fullscreenElement||document.body).append(dialog);
       dialog.showModal(); focusSearch();
