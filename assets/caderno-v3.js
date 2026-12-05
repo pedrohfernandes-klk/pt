@@ -7,6 +7,120 @@
   const key = 'pt-caderno-etapa-' + document.body.dataset.module;
   const labels = {ler: 'Ler', exemplo: 'Ver um exemplo', praticar: 'Praticar'};
 
+  // Cada linha acompanha os três exercícios já escritos para esta unidade.
+  const percursos = {
+    m1: [
+      ['Ouvir o «já»', 'Ver a roda alargar-se', 'Comparar dois pedidos'],
+      ['Contar quem acorre', 'Seguir a multidão', 'Rever um resumo']
+    ],
+    m2: [
+      ['Ouvir a promessa de Pêro', 'Interpretar o desfecho', 'Experimentar outro final'],
+      ['Escutar o aparte', 'Encenar duas vozes', 'Mudar quem ouve']
+    ],
+    m3: [
+      ['Marcar a pausa', 'Reler a imagem dos ferros', 'Defender uma leitura'],
+      ['Escolher um tom', 'Ligar glória e memória', 'Justificar a leitura em voz alta']
+    ],
+    m4: [
+      ['Distinguir as hipóteses', 'Seguir o argumento', 'Interpelar um ouvinte'],
+      ['Ouvir a pausa de Manuel', 'Interpretar o gesto', 'Escrever para o público'],
+      ['Testar a regra', 'Responder à objeção', 'Redigir uma emenda']
+    ],
+    m5: [
+      ['Ouvir a exclamação', 'Do registo ao romance', 'Escrever duas legendas'],
+      ['Situar o Ramalhete', 'Ler os sinais da fachada', 'Enquadrar o primeiro plano']
+    ],
+    m6: [
+      ['Identificar o interlocutor', 'Interpretar a descoberta', 'Corrigir uma ilustração'],
+      ['Escutar a canção', 'Seguir o olhar do poeta', 'Ler uma fotografia']
+    ],
+    m7: [
+      ['Experimentar o fim do verso', 'Distinguir duas emoções', 'Rever uma afirmação'],
+      ['Observar a mudança de luz', 'Ler com Caeiro', 'Contrapor Reis e Caeiro'],
+      ['Identificar quem fica de vigília', 'Do cavaleiro ao grupo', 'Relacionar dois poemas']
+    ],
+    m8: [
+      ['Seguir o destino da tigela', 'Descobrir a ironia', 'Comparar Amaral e Sena'],
+      ['Ordenar três idades', 'Interpretar os encontros', 'Encenar as três figuras']
+    ],
+    m9: [
+      ['Procurar quem trabalhou', 'Ligar as ações de Baltasar', 'Apresentar a passarola'],
+      ['Trocar o nome próprio', 'Interpretar a morte de Francisco', 'Fundamentar a crítica']
+    ]
+  };
+
+  function prepararPercurso(unit) {
+    const etapas=percursos[document.body.dataset.module]?.[Number(unit.id.slice(1))-1];
+    if (!etapas) return;
+    const ler=unit.querySelector('[data-etapa="ler"]');
+    const exemplo=unit.querySelector('[data-etapa="exemplo"]');
+    const pratica=unit.querySelector('[data-etapa="praticar"]');
+    const pista=ler?.querySelector(':scope > .passagem');
+    const comentario=ler?.querySelector(':scope > .comentario-texto');
+    const modelo=exemplo?.querySelector(':scope > .exemplo-lido');
+    const escrita=pratica?.querySelector(':scope > .treino-autonomo');
+    if (!pista || !comentario || !modelo || !escrita) return;
+    const tabs=[...unit.querySelectorAll('.etapas-nav > a')];
+    if (tabs.length!==etapas.length) return;
+    for (const [i,link] of tabs.entries()) {
+      const tipo=document.createElement('span');
+      tipo.className='percurso-tipo';
+      tipo.textContent=['Ler','Exemplo','Praticar'][i];
+      const acao=document.createElement('strong');
+      acao.textContent=etapas[i];
+      link.replaceChildren(tipo,acao);
+    }
+    unit.classList.add('percurso-leitura');
+    const acessos=[...unit.querySelectorAll(':scope > a.aula-unidade')];
+    if(acessos.length) {
+      const nav=document.createElement('nav');
+      nav.className='percurso-acessos';
+      nav.setAttribute('aria-label','Obras e projeção da unidade');
+      acessos[0].before(nav);
+      for(const a of acessos) {
+        a.setAttribute('aria-label',a.textContent);
+        if(a.getAttribute('href').startsWith('aula/')) a.textContent='Projetar';
+        else if(a.href.includes('/obras/ler/')) a.textContent='Ler as obras';
+        nav.append(a);
+      }
+    }
+    // Mostra a pergunta antes da explicação e a nova situação antes dos treinos opcionais.
+    const confronto=document.createElement('details');
+    confronto.className='percurso-confronto';
+    const resumo=document.createElement('summary');
+    resumo.textContent='Conferir a leitura';
+    confronto.append(resumo,comentario);
+    ler.prepend(pista,confronto);
+    exemplo.prepend(modelo);
+    const modos=pratica.querySelector(':scope > .caderno-pratica-acoes');
+    if (modos) modos.after(escrita);
+    else pratica.prepend(escrita);
+    const etapasAtuais=[ler,exemplo,pratica];
+    const atividade=[confronto,modelo,escrita];
+    for (const [i,panel] of etapasAtuais.entries()) {
+      const nav=panel.querySelector(':scope > .avancar-etapa');
+      const link=nav?.querySelector('a');
+      if (!link) continue;
+      if (i<2) link.textContent=etapas[i+1]+' →';
+      else {
+        const proxima=document.getElementById(link.hash.slice(1));
+        const pergunta=proxima?.matches('section.unit') && proxima.querySelector(':scope > h2');
+        if (pergunta) link.textContent='Unidade '+proxima.id.slice(1)+' · '+pergunta.textContent;
+      }
+      atividade[i].after(nav);
+      const secundario=i===0 ? ler.querySelector('.materia [id]') :
+        i===1 ? pista : pratica.querySelector('.aplicar-lingua[id]');
+      if (secundario) {
+        if (!secundario.id) secundario.id=unit.id+'-passagem';
+        const voltar=document.createElement('a');
+        voltar.className='percurso-consulta';
+        voltar.href='#'+secundario.id;
+        voltar.textContent=['Consultar a matéria','Reler o excerto','Explorar a língua'][i];
+        nav.append(voltar);
+      }
+    }
+  }
+
   function addExamReturn() {
     const params = new URLSearchParams(location.search);
     const session = params.get('sessao');
@@ -81,6 +195,17 @@
     }
   });
   document.documentElement.classList.add('caderno-interativo');
+  units.forEach(prepararPercurso);
+  let notasImpressas=[];
+  window.addEventListener('beforeprint',()=>{
+    for (const note of document.querySelectorAll('.percurso-confronto:not([open])')) {
+      notasImpressas.push(note); note.open=true;
+    }
+  });
+  window.addEventListener('afterprint',()=>{
+    for(const note of notasImpressas) note.open=false;
+    notasImpressas=[];
+  });
   addExamReturn();
   route(Boolean(location.hash));
 })();

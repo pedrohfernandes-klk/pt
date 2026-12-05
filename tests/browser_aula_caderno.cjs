@@ -26,6 +26,29 @@ const origin = 'http://portugues.test/pt/';
         assert.equal(await page.locator('[id$="-oficina-de-leitura"]').count(),await cards.count());
         const units = await cards.count();
         assert.equal(units, [4,7].includes(m) ? 3 : 2);
+        const percursos = page.locator('.percurso-leitura');
+        assert.equal(await percursos.count(),units);
+        for (let n=1;n<=units;n++) {
+          const uid='u'+n;
+          await page.goto(notebook+'#'+uid+'-ler');
+          const percurso=page.locator('#'+uid);
+          assert.equal(await percurso.locator('.etapas-nav strong').count(),3);
+          const etapa=page.locator('#'+uid+'-ler');
+          assert(await etapa.locator(':scope > .passagem:first-child').isVisible());
+          const confronto=etapa.locator('.percurso-confronto');
+          assert(!(await confronto.locator('p').isVisible()));
+          await confronto.locator('summary').click();
+          assert(await confronto.locator('p').isVisible());
+          await etapa.locator('.avancar-etapa a').first().click();
+          await page.locator('#'+uid+'-exemplo > .exemplo-lido:first-child').waitFor({state:'visible'});
+          await page.locator('#'+uid+'-exemplo .avancar-etapa a').first().click();
+          const pratica=page.locator('#'+uid+'-praticar');
+          await pratica.locator('.caderno-pratica-acoes + .treino-autonomo').waitFor({state:'visible'});
+          const final=pratica.locator('.avancar-etapa a').first();
+          assert.equal(await final.getAttribute('href'),n<units?'#u'+(n+1):'#exame');
+          assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+        }
+        await page.goto(notebook);
         if (process.env.AULA_CAPTURE && [1,4,7].includes(m)) {
           await page.screenshot({path:path.join(process.env.AULA_CAPTURE,'caderno-'+m+'-'+width+'.png')});
         }
@@ -46,6 +69,8 @@ const origin = 'http://portugues.test/pt/';
             }
             if (phase==='quadro') assert(await panel.locator('tbody tr').count()>0);
             if (phase==='leitura') {
+              const write=panel.getByRole('link',{name:'Experimentar a escrita'});
+              assert.equal(await write.evaluate(el=>el.href),notebook+'#'+uid+'-escrita');
               const comment = panel.locator('.comentario-aula');
               assert.equal(await comment.evaluate(el => getComputedStyle(el).textAlign), 'justify');
               assert.equal(await comment.locator('strong').count(), 1);

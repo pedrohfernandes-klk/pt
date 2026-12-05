@@ -105,6 +105,34 @@
     const year=/^([123])\//.exec(local);
     if(mod || year) document.body.dataset.ptAno=String(mod?10+Math.floor((Number(mod[1])-1)/3):9+Number(year[1]));
 
+    // O sumário da página inicial também dá entrada direta na leitura de cada unidade.
+    for(const entry of document.querySelectorAll('.anos-g li[data-m]')) {
+      const book=entry.querySelector('.abrir-caderno');
+      if(!book) continue;
+      for(const heading of entry.querySelectorAll('.licoes-modulo > p')) {
+        const match=/^Unidade\s+(\d+)\b/.exec(heading.textContent.trim());
+        if(!match || heading.querySelector('a')) continue;
+        const link=document.createElement('a');
+        link.href=new URL('#u'+match[1]+'-ler',book.href).href;
+        link.textContent=heading.textContent;
+        heading.replaceChildren(link);
+      }
+    }
+    for(const section of document.querySelectorAll('.unidade-pedagogica[data-unidade]')) {
+      const study=section.querySelector('.estudo-unidade a');
+      if(!study || !/^\d+$/.test(section.dataset.unidade)) continue;
+      const write=document.createElement('a');
+      write.href=new URL('#u'+section.dataset.unidade+'-escrita',study.href).href;
+      write.textContent='Experimentar a escrita';
+      study.parentElement.append(write);
+    }
+    for(const panel of document.querySelectorAll('.vista-aula[id$="-leitura"][data-unidade]')) {
+      const next=document.createElement('a');
+      next.className='pt-aula-escrita'; next.href='../#'+panel.dataset.unidade+'-escrita';
+      next.textContent='Experimentar a escrita';
+      panel.append(next);
+    }
+
     for(const lead of document.querySelectorAll('.vista-aula > .comentario-aula')) {
       const panel=lead.parentElement;
       const notes=[...panel.children].filter(el=>el.tagName==='DETAILS');
