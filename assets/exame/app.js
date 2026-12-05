@@ -148,7 +148,7 @@ function abrirGuia(diagnostico){
    }
  }
  window.scrollTo({top:0,behavior:'auto'});
- app.focus({preventScroll:true});
+ if (viewToken > 1 || location.hash) app.focus({preventScroll:true});
 }
 function continuarDepois(s){
  const literatura=s.order<=19,gramatica=s.id==='s21'||s.id==='s22'||s.id==='s20';

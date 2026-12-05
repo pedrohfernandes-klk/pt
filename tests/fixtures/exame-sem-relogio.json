@@ -14,5 +14,9 @@
   [
     "flush();if(token!==viewToken)return;delete document.body.dataset.fase;re",
     "flush();if(token!==viewToken)return;leaveClock();delete document.body.dataset.fase;re"
+  ],
+  [
+    "\n if (viewToken > 1 || location.hash) app.focus({preventScroll:true});\n",
+    "\n app.focus({preventScroll:true});\n"
   ]
 ]
