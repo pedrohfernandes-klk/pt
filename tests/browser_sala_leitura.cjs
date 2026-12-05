@@ -153,6 +153,17 @@ const origin = 'http://portugues.test/pt/';
     await page.emulateMedia({media:'print'});
     assert.equal(await page.getByRole('button',{name:'Imprimir a gravura em A4'}).isVisible(),false);
     await page.emulateMedia({media:'screen'});
+    const library=JSON.parse(await fs.readFile(path.join(root,'obras/ler/unidades.json'),'utf8'));
+    for(const entry of new Set(Object.values(library).flatMap(unit=>unit.leituras.map(row=>row[1].split('#')[0])))){
+      const file=entry.endsWith('/')?entry+'index.html':entry;
+      const source=await fs.readFile(path.join(root,file),'utf8');
+      assert.doesNotMatch(source,/<meta[^>]*http-equiv=["']refresh/i,'Ligação da biblioteca redirecionada: '+entry);
+    }
+    await page.goto(origin+'obras/ler/garrett/garrett-frei-luis-sousa.html#sec-30');
+    assert.equal(await page.locator('.dramatico h2').count(),43);
+    assert.ok((await page.locator('#sec-30 + p').innerText()).includes('ROMEIRO'));
+    await page.goto(origin+'obras/ler/medieval/codax-ondas-vigo.html');
+    assert.equal(await page.locator('.estrofe').count(),4);
     await page.goto(origin+'obras/ler/mensagem/parte-3.html');
     assert.ok(await page.locator('[id^="poema-"]').count()>5);
     console.log(cases.length+' aulas verificadas; navegação, sínteses, ligação de regresso e composição responsiva.');

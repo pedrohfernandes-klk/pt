@@ -8,49 +8,49 @@
       ],
       [
         "Ondas do mar de Vigo",
-        "revisao-m147/obras/codax-ondas-vigo.html",
+        "obras/ler/medieval/codax-ondas-vigo.html",
         "Cantiga integral",
         "Que informação pede a voz às ondas?",
         "Lê o vocativo e as perguntas. Dirigir-se ao mar permite formular a espera em voz alta, embora as ondas não tragam uma resposta verbal."
       ],
       [
         "Sedia-m’eu na ermida de Sam Simion",
-        "revisao-m147/obras/mendinho-sedia-meu.html",
+        "obras/ler/medieval/mendinho-sedia-meu.html",
         "Cantiga integral",
         "Que muda à medida que a água sobe?",
         "Segue a posição do corpo na ermida. A falta do amigo passa a sentir-se também como falta de socorro num espaço que se vai fechando."
       ],
       [
         "Ai flores, ai flores do verde pino",
-        "revisao-m147/obras/dinis-ai-flores.html",
+        "obras/ler/medieval/dinis-ai-flores.html",
         "Cantiga integral",
         "Em que momento as flores passam a responder?",
         "Distribui as estrofes pelas duas vozes. A mudança de interlocutor altera aquilo que a jovem e quem lê podem saber."
       ],
       [
         "Quer’eu em maneira de proençal",
-        "revisao-m147/obras/dinis-quereu-proencal.html",
+        "obras/ler/medieval/dinis-quereu-proencal.html",
         "Cantiga integral",
         "O louvor dirige-se a quem ou a quê?",
         "Para além da dama, a abertura traz à cantiga uma maneira de compor. A voz apresenta-se como alguém que escolhe uma tradição e procura mostrar o que nela consegue fazer."
       ],
       [
         "Ai dona fea, fostes-vos queixar",
-        "revisao-m147/obras/guilhade-ai-dona-fea.html",
+        "obras/ler/medieval/guilhade-ai-dona-fea.html",
         "Cantiga integral",
         "Como pode um louvor funcionar como agressão?",
         "Confronta o desejo de ser cantada com os qualificativos que a voz efetivamente oferece. A expectativa criada pelo género do louvor faz parte da sátira."
       ],
       [
         "Lourenço jograr, hás mui gram sabor",
-        "revisao-m147/obras/guilhade-lourenco-tencao.html",
+        "obras/ler/medieval/guilhade-lourenco-tencao.html",
         "Cantiga integral",
         "Que se disputa para além da última palavra?",
         "Atribui cada intervenção ao seu autor. O confronto verbal põe em causa a autoridade para julgar o ofício de cantar."
       ],
       [
         "Levad’, amigo, que dormides as manhãas frias",
-        "revisao-m147/obras/torneol-levad-amigo.html",
+        "obras/ler/medieval/torneol-levad-amigo.html",
         "Cantiga integral",
         "A que momento do dia regressa o refrão?",
         "O despertar das aves e o movimento pedido ao amigo organizam a cena. Observa o que muda quando a evocação do passado se sobrepõe à alegria do cenário."
@@ -66,10 +66,10 @@
     "pergunta": "Como distingues a relação com o mar em Codax e em Mendinho?",
     "nota": "Em Codax, pergunta quem poderia responder à jovem. Em Mendinho, identifica quem pode sair do lugar em que se encontra. Começa por essas duas situações antes de nomeares o sentimento comum.",
     "selecao": {
-      "m1-f01": "revisao-m147/obras/codax-ondas-vigo.html",
-      "m1-f02": "revisao-m147/obras/mendinho-sedia-meu.html",
-      "m1-f04": "revisao-m147/obras/guilhade-ai-dona-fea.html",
-      "s01": "revisao-m147/obras/codax-ondas-vigo.html"
+      "m1-f01": "obras/ler/medieval/codax-ondas-vigo.html",
+      "m1-f02": "obras/ler/medieval/mendinho-sedia-meu.html",
+      "m1-f04": "obras/ler/medieval/guilhade-ai-dona-fea.html",
+      "s01": "obras/ler/medieval/codax-ondas-vigo.html"
     }
   },
   "m1-u2": {
@@ -419,8 +419,29 @@
     "leituras": [
       [
         "Frei Luís de Sousa",
-        "revisao-m147/obras/garrett-frei-luis-sousa.html",
+        "obras/ler/garrett/garrett-frei-luis-sousa.html",
         "Peça integral · três atos"
+      ],
+      [
+        "O retrato e a casa de D. João de Portugal",
+        "obras/ler/garrett/garrett-frei-luis-sousa.html#sec-15",
+        "Ato II · espaço cénico",
+        "O que pode um cenário dizer antes da primeira fala?",
+        "Compara a descrição da sala no início do segundo ato com o retrato que já conheces do início da peça."
+      ],
+      [
+        "A resposta do Romeiro",
+        "obras/ler/garrett/garrett-frei-luis-sousa.html#sec-30",
+        "Ato II · última cena",
+        "Como cabe uma revelação numa só palavra?",
+        "Lê as falas e o gesto indicado na didascália. A resposta ganha outro alcance quando se vê para onde o Romeiro aponta."
+      ],
+      [
+        "O desfecho",
+        "obras/ler/garrett/garrett-frei-luis-sousa.html#sec-31",
+        "Ato III",
+        "O que muda quando a ação passa para o espaço religioso?",
+        "Acompanha o que pode ser dito em público e o que cada personagem ainda procura preservar."
       ]
     ],
     "pergunta": "Como se torna visível, em cena, um segredo que Telmo procura guardar?",
@@ -430,8 +451,15 @@
     "leituras": [
       [
         "Frei Luís de Sousa",
-        "revisao-m147/obras/garrett-frei-luis-sousa.html",
+        "obras/ler/garrett/garrett-frei-luis-sousa.html",
         "Leitura para relacionar com a oficina"
+      ],
+      [
+        "A resposta do Romeiro",
+        "obras/ler/garrett/garrett-frei-luis-sousa.html#sec-30",
+        "Ato II · última cena",
+        "Como cabe uma revelação numa só palavra?",
+        "Lê as falas e o gesto indicado na didascália. A resposta ganha outro alcance quando se vê para onde o Romeiro aponta."
       ]
     ],
     "pergunta": "Num guião sobre uma decisão difícil, como pode o público perceber que alguém mudou de posição?",
@@ -693,7 +721,7 @@
       ],
       [
         "O Guardador de Rebanhos, XX",
-        "revisao-m147/obras/caeiro-guardador-xx.html",
+        "obras/ler/pessoa/caeiro-guardador-xx.html",
         "Poema integral",
         "De que depende a grandeza de um rio?",
         "Distingue os dados públicos sobre o Tejo da relação com o rio da aldeia. O poema muda a medida de comparação ao mesmo tempo que parece comparar duas paisagens."
@@ -783,9 +811,9 @@
       "m7-f05": "obras/ler/pessoa/lidia.html",
       "m7-f06": "obras/ler/pessoa/ode-triunfal.html",
       "m7-f23": "obras/ler/pessoa/odes-livro-primeiro.html#poema-2",
-      "m7-f35": "revisao-m147/obras/caeiro-guardador-xx.html",
+      "m7-f35": "obras/ler/pessoa/caeiro-guardador-xx.html",
       "m7-f36": "obras/ler/pessoa/tabacaria.html",
-      "s13": "revisao-m147/obras/caeiro-guardador-xx.html",
+      "s13": "obras/ler/pessoa/caeiro-guardador-xx.html",
       "s14": "obras/ler/pessoa/odes-livro-primeiro.html#poema-2",
       "s15": "obras/ler/pessoa/tabacaria.html"
     }

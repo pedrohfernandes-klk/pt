@@ -39,3 +39,5 @@ body.sala{margin:0;background:var(--fundo);color:var(--letra);font:1.04rem/1.53 
 .edicao-exterior summary{min-height:44px}.edicao-exterior .abrir-edicao{display:inline-block;margin:.6rem 0}
 
 .gravura-treino{display:block;width:100%;height:auto;max-height:54vh;object-fit:contain;object-position:center;background:#f1eee5;margin-bottom:1rem}
+
+.versos-fonte .estrofe{margin:0 0 1.15em}.versos-fonte .verso{display:block;text-align:start}.dramatico h2{scroll-margin-top:5rem}.dramatico h2:not(:first-child){margin-top:2rem}
