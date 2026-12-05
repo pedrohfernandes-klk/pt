@@ -1,0 +1,116 @@
+/* As duas entradas pertencem ao cartaz do respetivo ano. */
+.raiz .escolhas-modulo {
+  display: flow-root;
+  padding: 0 0 .65rem;
+  color: var(--entry-ink);
+}
+.raiz .ano-c ul li .abrir-caderno,
+.raiz .escolhas-modulo summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .35rem .7rem;
+  border: 1px solid currentColor;
+  color: inherit;
+  font: 700 .86rem/1.2 Arial, Helvetica, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+}
+.raiz .ano-c ul li .abrir-caderno {
+  float: left;
+  gap: .55rem;
+  margin-inline-end: .5rem;
+  border-color: var(--entry-ink);
+  background: var(--entry-ink);
+  color: var(--entry-paper);
+}
+.raiz .abrir-caderno::after {
+  content: "";
+  width: .68rem;
+  height: .62rem;
+  background: currentColor;
+  clip-path: polygon(0 42%, 71% 42%, 42% 12%, 54% 0, 100% 50%, 54% 100%, 42% 88%, 71% 58%, 0 58%);
+}
+.raiz .escolhas-modulo summary { border-color: var(--c-cinza); }
+.raiz .escolhas-modulo summary { gap: .55rem; }
+.raiz .escolhas-modulo summary::-webkit-details-marker { display: none; }
+.raiz .escolhas-modulo summary::after {
+  content: "";
+  width: .43rem;
+  height: .43rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-.1rem) rotate(45deg);
+}
+.raiz .escolhas-modulo details[open] > summary::after {
+  transform: translateY(.1rem) rotate(225deg);
+}
+.raiz .escolhas-modulo :is(a, summary):is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.raiz .escolhas-modulo summary:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+.raiz .licoes-modulo { clear: both; padding-top: .5rem; }
+.raiz .licoes-modulo p {
+  margin: .65rem 0 .2rem;
+  font: 700 .75rem/1.4 Arial, Helvetica, sans-serif;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.raiz .licoes-modulo ol { margin: 0; padding-inline-start: 1.8rem; list-style: decimal; }
+.raiz .ano-c .licoes-modulo li { padding: 0; border-top: 1px solid var(--c-cinza); }
+.raiz .ano-c ul .licoes-modulo li a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .35rem .1rem;
+  font: 400 .94rem/1.4 Arial, Helvetica, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.raiz .guia-escolha {
+  max-width: 66ch;
+  margin: -.25rem 0 1.25rem;
+  color: var(--tinta);
+  font: 400 1rem/1.5 Georgia, "Times New Roman", serif;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .raiz .escolhas-modulo :is(.abrir-caderno, summary)::after {
+    transition: transform 160ms ease-out;
+  }
+  .raiz .abrir-caderno:is(:hover, :focus-visible)::after { transform: translateX(3px); }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    .raiz .escolhas-modulo details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: block-size 200ms ease-out, opacity 160ms ease-out, content-visibility 200ms allow-discrete;
+    }
+    .raiz .escolhas-modulo details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+  }
+}
+
+.raiz .licoes-modulo a small {
+  display: block;
+  font: normal .8rem/1.35 Arial, Helvetica, sans-serif;
+}
+.raiz .anos-g { align-items: start; }
+@media (min-width: 900px) {
+  .raiz .ano-c .ano-tit { min-height: 10.25rem; }
+}
+@media (max-width: 360px) {
+  .raiz .ano-c ul li .abrir-caderno, .raiz .escolhas-modulo summary {
+    padding-inline: .45rem;
+    gap: .35rem;
+  }
+  .raiz .escolhas-modulo .abrir-caderno { margin-inline-end: .35rem; }
+}
