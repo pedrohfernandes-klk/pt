@@ -30,3 +30,10 @@ body.sala{margin:0;background:var(--fundo);color:var(--letra);font:1.04rem/1.53 
 .recursos a:focus-visible,.navega-livro a:focus-visible{outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){.comandos button,.navega-livro a{transition:background-color .16s ease,border-color .16s ease}}
 @media(max-width:450px){.prosa-integral p{text-align:start}}
+
+.quadro-exame{border-collapse:collapse;table-layout:fixed;width:100%;margin:1rem 0;font:clamp(.99rem,1.3vw,1.18rem)/1.42 Arial,Helvetica,sans-serif}
+.quadro-exame caption{caption-side:top;text-align:left;padding:.3rem 0 .45rem;font-weight:700;color:var(--tinta)}
+.quadro-exame td,.quadro-exame th{text-align:left;vertical-align:top;padding:.55rem .65rem;border:1px solid var(--traco);overflow-wrap:anywhere}
+.quadro-exame thead{background:var(--claro);color:var(--letra)}.quadro-exame tbody th{font-weight:600}
+.edicao-exterior iframe{display:block;width:100%;min-height:62vh;border:1px solid var(--traco);background:var(--folha)}
+.edicao-exterior summary{min-height:44px}.edicao-exterior .abrir-edicao{display:inline-block;margin:.6rem 0}

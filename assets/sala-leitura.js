@@ -174,6 +174,16 @@
     const comment=bundle(el('h3',question),note('Abrir o comentário',block(reason)));
     return {title:'Comparar duas respostas',matter,comment};
   }
+  function readingTable(rows){
+    const table=el('table',null,'quadro-exame'),head=el('thead'),body=el('tbody');
+    table.append(el('caption','Quadro de leitura'),head,body);
+    rows.forEach((row,i)=>{
+      const tr=el('tr');
+      row.forEach((text,j)=>{const cell=el(i===0||j===0?'th':'td',text);if(i===0)cell.scope='col';else if(j===0)cell.scope='row';tr.append(cell);});
+      (i===0?head:body).append(tr);
+    });
+    return table;
+  }
   function sourcePage(href,label,pageNo) {
     const target=href+'#page='+pageNo;
     const external=link(label+' · p. '+pageNo+' (PDF)',target);
@@ -205,7 +215,7 @@
       const readText=link('Ler o texto de partida · p. '+passagePage+' (PDF)',docs.enunciado+'#page='+passagePage);readText.target='_blank';readText.rel='noopener';entry.append(readText);
     }
     entry.append(pages);
-    const moments=[{title:item.title,matter:entry,comment:bundle(el('h3',item.q),block(item.guide))}];
+    const moments=[{title:item.title,matter:entry,comment:bundle(el('h3',item.q),block(item.guide),readingTable(item.quadro))}];
     moments.push(comparison([item.q,item.first,item.revised,item.why]));
     const feedback=bundle(el('h3','Confrontar com os critérios'),note('Abrir a orientação de correção',block(item.check)));
     feedback.append(link('Critérios de classificação · p. '+item.criteriaPage+' (PDF)',docs.criterios+'#page='+item.criteriaPage));

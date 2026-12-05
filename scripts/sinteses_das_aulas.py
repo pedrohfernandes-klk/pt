@@ -114,6 +114,16 @@ def gerar_arquivo():
             for heading,body in sections:
                 y=par(pdf,M,y,heading,LARGURA,10,'Helvetica-Bold','#145a50')-4
                 y=par(pdf,M,y,body,LARGURA,12,'Times-Roman',entrelinha=15)-10
+            if step == 1 and item.get('quadro'):
+                y=par(pdf,M,y,'Quadro de leitura',LARGURA,11,'Helvetica-Bold','#145a50')-5
+                division=LARGURA*.39
+                for index,(left,right) in enumerate(item['quadro']):
+                    font='Helvetica-Bold' if index==0 else 'Helvetica'
+                    left_y=par(pdf,M+4,y,left,division-10,9,font,entrelinha=12)
+                    right_y=par(pdf,M+division+4,y,right,LARGURA-division-10,9,font,entrelinha=12)
+                    y=min(left_y,right_y)-4
+                    linha(pdf,M,y,LARGURA,'#a1aca4')
+                    y-=7
             pautar(pdf,y,23*mm,prompt)
             par(pdf,M,18*mm,'Reencontrar esta passagem e o quadro na aula',LARGURA,9,'Helvetica-Bold','#145a50')
             pdf.linkURL(href+f'#passo-{step}',(M,13*mm,M+220,20*mm),relative=0)

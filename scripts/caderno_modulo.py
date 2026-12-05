@@ -180,7 +180,7 @@ def undo_for_path(rel, text):
         text = text.replace('Quem surge visto de fora: a «gente remota»',
                             'Quem cala: as «terras viciosas», a «gente remota»', 1)
     if str(rel) == 'exame/provas/index.html' and '<!--arquivo-aulas:inicio-->' in text:
-        before = (ROOT / 'scripts/provas/aviso_arquivo_2025.html').read_text(encoding='utf-8').rstrip('\n')
+        before = (ROOT / 'scripts/provas/aviso_arquivo_2025.txt').read_text(encoding='utf-8').rstrip('\n')
         text = re.sub(r'<!--arquivo-aulas:inicio-->.*?<!--arquivo-aulas:fim-->', lambda _: before, text, count=1, flags=re.S)
         text = re.sub(r'<!--arquivo-anos:inicio-->.*?<!--arquivo-anos:fim-->', '', text, count=1, flags=re.S)
     # Reconstitui apenas as entradas da aula e do leitor acrescentadas a páginas históricas.

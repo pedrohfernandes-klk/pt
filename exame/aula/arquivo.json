@@ -58,8 +58,26 @@
       "revised": "Marcenda deixa a mão pousada e precisa que lhe preparem os alimentos. Baltasar procura meios de continuar a construir a passarola: adapta as ferramentas à sua condição e reserva a ajuda de Blimunda para gestos de maior precisão.",
       "why": "A primeira versão reconhece a situação comum. A segunda põe as atitudes em relação e dá à autonomia de Baltasar um alcance preciso. Pede à turma que encontre a passagem que sustenta cada verbo.",
       "check": "Confronta a comparação com os dois eixos do item. A resposta precisa de aproximar as duas personagens em cada eixo e de respeitar o que cada excerto mostra.",
-      "obra": "obras/ler/contemporaneos/memorial.html",
-      "rotuloObra": "Aprofundar a leitura de Memorial do Convento"
+      "obra": "obras/ler/contemporaneos/ano-ricardo-reis.html#marcenda",
+      "rotuloObra": "Ler e comparar os dois romances",
+      "quadro": [
+        [
+          "Gesto observado",
+          "Leitura que o gesto permite"
+        ],
+        [
+          "Marcenda pousa e ampara a mão",
+          "A narração põe em evidência o cuidado e a imobilidade."
+        ],
+        [
+          "Baltasar usa instrumentos adaptados",
+          "O trabalho na passarola mostra como contorna algumas dificuldades."
+        ],
+        [
+          "Blimunda ajuda nos gestos delicados",
+          "A autonomia de Baltasar tem um alcance que se pode precisar."
+        ]
+      ]
     },
     "2023-2f-i": {
       "group": "I",
@@ -75,7 +93,25 @@
       "why": "O verbo «perdeu» muda a causa da ação. A versão desenvolvida identifica quem decide abdicar e distingue a entrega dos objetos do destino a que o rei aspira.",
       "check": "Acompanha duas etapas da atitude do rei. Uma resposta que enumere os objetos precisa ainda de explicar o alcance da renúncia e o desejo final de apagamento.",
       "trecho": "Que voluntariamente abandonei / O meu trono de sonhos e cansaços.",
-      "obra": "obras/ler/pessoa/abdicacao.html"
+      "obra": "obras/ler/pessoa/abdicacao.html",
+      "quadro": [
+        [
+          "Pormenor do poema",
+          "Efeito na leitura"
+        ],
+        [
+          "O rei declara que escolheu abdicar",
+          "A iniciativa da renúncia pertence ao sujeito."
+        ],
+        [
+          "Espada, cetro e coroa saem das suas mãos",
+          "Desfaz-se progressivamente da identidade régia."
+        ],
+        [
+          "A noite abre e fecha o poema",
+          "A renúncia conduz ao desejo de se apagar."
+        ]
+      ]
     },
     "2024-1f-i": {
       "group": "I",
@@ -90,7 +126,27 @@
       "revised": "A personagem procura esconder a saúde do rosto para parecer abatida. Ao compor cuidadosamente o cabelo desalinhado, quer também que os outros reconheçam nela a inquietação própria de um génio romântico.",
       "why": "«Impressionar» indica uma intenção vaga. A segunda versão identifica duas componentes da imagem construída e mostra a contradição entre o efeito espontâneo e o trabalho de o produzir.",
       "check": "Verifica se a resposta identifica a aparência física desejada e a impressão psicológica ou intelectual que o protagonista quer causar. A ligação entre ambas dá precisão à explicação.",
-      "trecho": "A anarquia dos meus cabelos custava-me dinheiro e muito trabalho."
+      "trecho": "A anarquia dos meus cabelos custava-me dinheiro e muito trabalho.",
+      "quadro": [
+        [
+          "O que a personagem faz",
+          "O que quer que os outros vejam"
+        ],
+        [
+          "Cuida do cabelo para lhe dar desalinho",
+          "A aparência de um espírito inquieto."
+        ],
+        [
+          "Procura apagar do rosto os sinais de saúde",
+          "Um sofrimento interior que pareça fisicamente visível."
+        ],
+        [
+          "Relata o custo dessa preparação",
+          "A própria descrição deixa ver o artifício."
+        ]
+      ],
+      "obra": "obras/ler/documentos/coracao.html#retrato",
+      "rotuloObra": "Ler a cena no romance"
     },
     "2024-2f-i": {
       "group": "I",
@@ -106,7 +162,25 @@
       "why": "Na primeira versão quase tudo volta à riqueza. A segunda distribui os pormenores por características distintas e explica por que motivo cada pormenor interessa.",
       "check": "Os critérios admitem diferentes pares de características pertinentes. Confirma que as duas escolhidas têm apoio no excerto e que ambas dizem respeito ao modo de vida observado.",
       "trecho": "toda de cristal (por causa dos micróbios)",
-      "obra": "obras/ler/cidade/cap-3.html#escovas"
+      "obra": "obras/ler/cidade/cap-3.html#escovas",
+      "quadro": [
+        [
+          "O que o narrador observa",
+          "Característica que pode inferir"
+        ],
+        [
+          "A mesa e os materiais dos utensílios",
+          "Opulência doméstica."
+        ],
+        [
+          "A variedade de escovas e o tempo de escovagem",
+          "Uma higiene levada ao extremo."
+        ],
+        [
+          "Os mecanismos da sala de banho",
+          "Atração pela técnica aplicada ao quotidiano."
+        ]
+      ]
     },
     "2025-1f-i": {
       "group": "I",
@@ -122,7 +196,25 @@
       "why": "A primeira frase transforma infortúnio em culpa política. A segunda identifica a interpretação do narrador e mostra o movimento entre a experiência comum e aquele caso histórico.",
       "check": "Confere dois aspetos pertinentes da estância. Atribuir culpa ao rei exigiria uma acusação que a passagem não faz.",
       "obra": "obras/ler/lusiadas/canto-4.html#e51",
-      "trecho": "Quem viu sempre um estado deleitoso?"
+      "trecho": "Quem viu sempre um estado deleitoso?",
+      "quadro": [
+        [
+          "Escala da reflexão",
+          "Indício a procurar"
+        ],
+        [
+          "Experiência humana",
+          "A alternância entre momentos felizes e adversos."
+        ],
+        [
+          "A Fortuna",
+          "As perguntas que põem em causa a estabilidade da sorte."
+        ],
+        [
+          "O rei e o reino",
+          "A aplicação dessa instabilidade ao tempo de D. Duarte."
+        ]
+      ]
     },
     "2025-2f-i": {
       "group": "I",
@@ -138,7 +230,25 @@
       "why": "O gosto pela natureza é demasiado geral para explicar este riso. A segunda leitura relaciona as perguntas, a posição dos outros homens e a confiança de Caeiro na perceção.",
       "check": "Explica tanto o que as perguntas põem em causa como a diferença entre a atitude do sujeito e a dos homens que procuram significados escondidos.",
       "obra": "obras/ler/pessoa/guardador.html#poema-15",
-      "trecho": "Que sabe o rio disso e que sabe a árvore?"
+      "trecho": "Que sabe o rio disso e que sabe a árvore?",
+      "quadro": [
+        [
+          "O que se escuta no poema",
+          "O que isso põe em causa"
+        ],
+        [
+          "Uma pergunta sobre onde está o mistério",
+          "Quem postula um segredo precisa de explicar em que se apoia."
+        ],
+        [
+          "O rio e a árvore entram na pergunta",
+          "O sujeito põe-se ao nível dos elementos naturais."
+        ],
+        [
+          "O riso do sujeito",
+          "O contraste entre observar as coisas e acrescentar-lhes sentidos ocultos."
+        ]
+      ]
     },
     "2023-1f-ii": {
       "group": "II",
@@ -153,7 +263,25 @@
       "revised": "«Nos» remete para o grupo que inclui quem fala, «hoje» ancora a afirmação no momento da enunciação e «aqui» situa os participantes no espaço a partir do qual falam.",
       "why": "O teste é perguntar o que muda quando muda a situação de enunciação. Uma data fixa ou um lugar nomeado podem manter a mesma referência para qualquer falante.",
       "check": "Na versão 1, a chave indica A para o item 7. A explicação escrita é um exercício da aula. Na prova de escolha múltipla, regista-se a opção pedida.",
-      "trecho": "nos · hoje · aqui"
+      "trecho": "nos · hoje · aqui",
+      "quadro": [
+        [
+          "Expressão",
+          "O que é preciso saber"
+        ],
+        [
+          "«nos»",
+          "Quem se inclui no grupo que fala."
+        ],
+        [
+          "«hoje»",
+          "Em que dia se fala."
+        ],
+        [
+          "«aqui»",
+          "A partir de que lugar se fala."
+        ]
+      ]
     },
     "2023-2f-ii": {
       "group": "II",
@@ -168,7 +296,25 @@
       "revised": "O visitante existe dentro da hipótese construída pelo autor. As ações expressas no condicional mostram como ele julgaria os nossos hábitos de leitura nessa situação imaginada.",
       "why": "A terminação verbal só dá parte da resposta. O enquadramento do parágrafo é decisivo para distinguir uma previsão de uma visita que o autor inventa para desenvolver o argumento.",
       "check": "Na versão 1, a chave dá D para o item 5. Na aula, pede aos alunos que localizem a condição da qual dependem os verbos.",
-      "trecho": "Se um visitante do passado chegasse hoje às nossas cidades civilizadas"
+      "trecho": "Se um visitante do passado chegasse hoje às nossas cidades civilizadas",
+      "quadro": [
+        [
+          "Etapa do raciocínio",
+          "Função no parágrafo"
+        ],
+        [
+          "Admitir a visita de alguém de outra época",
+          "Cria uma situação imaginária."
+        ],
+        [
+          "Acompanhar o que esse visitante veria",
+          "As ações dependem da hipótese inicial."
+        ],
+        [
+          "Perguntar que juízo faria da sociedade",
+          "O olhar inventado permite discutir os hábitos reais."
+        ]
+      ]
     },
     "2024-1f-ii": {
       "group": "II",
@@ -183,7 +329,25 @@
       "revised": "As interrogações levam o leitor a examinar as consequências de tratar o gosto como uma preferência puramente pessoal. Assim, preparam o problema que a argumentação desenvolve a seguir.",
       "why": "Uma frase interrogativa pode servir vários propósitos. Aqui, a ligação entre parágrafos ajuda a identificar o convite à reflexão, que um simples pedido de informação não explicaria.",
       "check": "No item 2 da versão 1, a opção é B. Confirma o valor argumentativo no contexto e distingue-o do sinal de pontuação que ajudou a detetá-lo.",
-      "trecho": "como pode o gosto de uma pessoa servir de critério para aferir o de outra?"
+      "trecho": "como pode o gosto de uma pessoa servir de critério para aferir o de outra?",
+      "quadro": [
+        [
+          "Pergunta de leitura",
+          "Indício na argumentação"
+        ],
+        [
+          "Sobre que se interroga o autor?",
+          "Sobre as relações entre beleza, gosto e juízo."
+        ],
+        [
+          "Que tarefa fica para quem lê?",
+          "Examinar as consequências de aceitar uma posição."
+        ],
+        [
+          "Como responde o parágrafo seguinte?",
+          "Aprofunda a discussão que as perguntas prepararam."
+        ]
+      ]
     },
     "2024-2f-ii": {
       "group": "II",
@@ -198,7 +362,25 @@
       "revised": "Neste contexto, «devemos» apresenta uma exigência sobre como usar o tempo. A paráfrase «temos de» conserva esse valor deôntico de obrigação.",
       "why": "Uma forma como «deve estar em casa» poderia exprimir probabilidade. A frase da prova pertence a um contexto que apresenta uma norma de comportamento.",
       "check": "No item 5 da versão 1, a chave assinala C. Na correção oral, identifica a palavra relevante, a paráfrase e o efeito que se mantém.",
-      "trecho": "devemos esticar e levar ao limite"
+      "trecho": "devemos esticar e levar ao limite",
+      "quadro": [
+        [
+          "Paráfrase de «dever»",
+          "Valor que se está a testar"
+        ],
+        [
+          "«Temos de aproveitar cada minuto.»",
+          "Obrigação."
+        ],
+        [
+          "«Talvez estejamos a aproveitar o tempo.»",
+          "Probabilidade."
+        ],
+        [
+          "«É-nos permitido fazer uma pausa.»",
+          "Permissão. Qual das três paráfrases mantém a pressão presente no texto?"
+        ]
+      ]
     },
     "2025-1f-ii": {
       "group": "II",
@@ -213,7 +395,25 @@
       "revised": "A comparação atribui à poesia uma capacidade de orientação apresentada como válida para além de uma ocasião particular. Por isso, a situação é genérica.",
       "why": "Contar repetições pressuporia ocasiões distintas. Aqui, a voz do discurso formula uma propriedade da poesia e deixa em aberto o momento em que ela se manifesta.",
       "check": "No item 7 da versão 1, a chave dá D. Na justificação oral, explica por que motivo o valor geral se conserva quando muda o momento da leitura.",
-      "trecho": "A poesia é um guia náutico perpétuo"
+      "trecho": "A poesia é um guia náutico perpétuo",
+      "quadro": [
+        [
+          "Frase de comparação",
+          "Como se apresenta a situação"
+        ],
+        [
+          "«Abriu o mapa.»",
+          "Um acontecimento delimitado."
+        ],
+        [
+          "«Abre o mapa todas as manhãs.»",
+          "Um hábito composto por várias ocorrências."
+        ],
+        [
+          "«Um mapa orienta quem viaja.»",
+          "Uma propriedade apresentada com valor geral."
+        ]
+      ]
     },
     "2025-2f-ii": {
       "group": "II",
@@ -228,7 +428,25 @@
       "revised": "O imperfeito deixa por delimitar o fim de cada ação. A descrição das deslocações e dos refúgios de Camões sugere ainda um comportamento habitual durante aquele período.",
       "why": "Tempo passado não equivale automaticamente a valor perfetivo. A segunda explicação descreve a maneira de mostrar a ação e a repetição que o contexto permite inferir.",
       "check": "No item 5 da versão 1, a opção correta é C. Para conduzir a discussão, usa uma pergunta para cada um dos dois valores.",
-      "trecho": "deambulava por aquelas bandas e se refugiava"
+      "trecho": "deambulava por aquelas bandas e se refugiava",
+      "quadro": [
+        [
+          "Pergunta para testar o valor",
+          "Indício a examinar"
+        ],
+        [
+          "A ação tem limites marcados?",
+          "O imperfeito deixa em aberto o fim das ações."
+        ],
+        [
+          "Trata-se de uma única ocasião?",
+          "Na descrição, deambular e procurar refúgio aparecem como práticas."
+        ],
+        [
+          "Os valores podem coexistir?",
+          "Um hábito pode ser mostrado sem delimitar cada ocorrência."
+        ]
+      ]
     },
     "2023-1f-iii": {
       "group": "III",
@@ -262,6 +480,24 @@
         [
           "Para rever a conclusão",
           "A pergunta final desloca o critério do número de contactos para a qualidade da escuta. Procura no início a ideia que permite esta chegada."
+        ]
+      ],
+      "quadro": [
+        [
+          "Exemplo de situação",
+          "Pergunta que o argumento resolve"
+        ],
+        [
+          "A videochamada com o avô",
+          "Que relação se tornou possível apesar da distância?"
+        ],
+        [
+          "A conversa interrompida por notificações",
+          "O que deixa de se perceber quando falta atenção?"
+        ],
+        [
+          "O regresso à mesma mesa",
+          "Que critério permite avaliar as duas situações?"
         ]
       ]
     },
@@ -298,6 +534,24 @@
           "Experimentar outra avaliação",
           "Seria possível achar a associação entre ler e viajar demasiado previsível. Para defender essa leitura, seria preciso explicar por que motivo as escolhas visuais não chegam a renová-la."
         ]
+      ],
+      "quadro": [
+        [
+          "Elemento da imagem",
+          "Efeito que se pode discutir"
+        ],
+        [
+          "Livro no centro do tronco",
+          "Uma superfície fechada parece ganhar uma passagem."
+        ],
+        [
+          "Azul entre os castanhos e os verdes",
+          "O contraste conduz o olhar até ao horizonte."
+        ],
+        [
+          "Pequena embarcação",
+          "A diferença de escala dá ao livro a dimensão de uma viagem."
+        ]
       ]
     },
     "2024-1f-iii": {
@@ -332,6 +586,24 @@
         [
           "Como termina o argumento?",
           "A conclusão distingue a verificação de uma afirmação da exposição total de quem a fez. Esse critério vale para os dois exemplos."
+        ]
+      ],
+      "quadro": [
+        [
+          "Situação",
+          "Critério de avaliação"
+        ],
+        [
+          "Um portefólio assume que é uma seleção",
+          "A escolha do que se mostra pode ser honesta."
+        ],
+        [
+          "Alguém reivindica uma fotografia alheia",
+          "A declaração de autoria induz em erro."
+        ],
+        [
+          "Um trabalhador denuncia anonimamente um perigo",
+          "A reserva pode proteger quem fala, mantendo verificáveis os factos."
         ]
       ]
     },
@@ -368,6 +640,24 @@
           "Uma revisão possível",
           "Assinala o ponto em que o texto explica a utilidade de uma compra. A conclusão recupera esse critério para avaliar as duas situações."
         ]
+      ],
+      "quadro": [
+        [
+          "Ponto de partida",
+          "Efeito a demonstrar"
+        ],
+        [
+          "Poder morar mais perto do trabalho",
+          "A segurança material pode restituir tempo."
+        ],
+        [
+          "Comprar para ultrapassar um colega",
+          "A satisfação fica dependente da próxima comparação."
+        ],
+        [
+          "Pôr os dois exemplos em relação",
+          "O valor de um bem depende do que muda na vida de quem o adquire."
+        ]
       ]
     },
     "2025-1f-iii": {
@@ -403,6 +693,24 @@
           "O alcance da conclusão",
           "As duas perguntas finais permitem aplicar a posição a outros casos. Conservam tanto o papel da primeira iniciativa como o da ação coletiva."
         ]
+      ],
+      "quadro": [
+        [
+          "Sentido da influência",
+          "O que mostrar no exemplo"
+        ],
+        [
+          "Da instituição para a pessoa",
+          "O acesso à oficina torna possível uma escolha."
+        ],
+        [
+          "Da pessoa para a comunidade",
+          "Uma iniciativa isolada torna-se uma proposta partilhada."
+        ],
+        [
+          "Nas duas direções",
+          "Identificar primeiro quem age e só depois generalizar."
+        ]
       ]
     },
     "2025-2f-iii": {
@@ -437,6 +745,24 @@
         [
           "Que nuance acrescenta o fim?",
           "A conclusão admite que o gesto possa ser generoso e pergunta pelo seu efeito. A crítica recai sobre a distância entre intenção e transformação."
+        ]
+      ],
+      "quadro": [
+        [
+          "Elemento da composição",
+          "Leitura possível"
+        ],
+        [
+          "Chapéu e ramo estendido",
+          "A árvore ocupa o lugar de quem pede esmola."
+        ],
+        [
+          "As folhas verdes na rua cinzenta",
+          "O olhar concentra-se na dádiva e na sua insuficiência."
+        ],
+        [
+          "A palavra «Reflorestação»",
+          "O título promete uma intervenção muito maior do que o gesto representado."
         ]
       ]
     }

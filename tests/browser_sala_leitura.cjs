@@ -55,6 +55,9 @@ const origin = 'http://portugues.test/pt/';
         if(archive.aulas[id]){
           const item=archive.aulas[id];
           await page.locator('.comandos select').selectOption('0');
+          const table=page.locator('.momento:visible table.quadro-exame');
+          assert.equal(await table.locator('tr').count(),item.quadro.length,id);
+          assert.equal(await table.locator('tbody tr:first-child th').innerText(),item.quadro[1][0],id);
           const source=page.locator('.momento:visible').getByRole('link',{name:'Abrir o enunciado',exact:false});
           assert.ok((await source.getAttribute('href')).endsWith('#page='+item.page));
           await page.locator('.comandos select').selectOption('2');
