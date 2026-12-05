@@ -1,0 +1,442 @@
+{
+  "m1-u1": {
+    "forma": "roda",
+    "titulo": "Quem cabe no «nós»?",
+    "partes": [
+      [
+        "A voz que canta",
+        "Em «bailemos», quem fala toma a iniciativa e inclui-se na dança."
+      ],
+      [
+        "As duas amigas",
+        "O chamamento «ai amigas» identifica as companheiras a quem se dirige."
+      ],
+      [
+        "As três na roda",
+        "«Todas três» reúne a jovem que fala e as duas que a ouvem."
+      ]
+    ],
+    "conclusao": "Uma voz põe a roda em movimento",
+    "comentario": "Se a jovem dissesse «bailai», poderia ficar de fora a ver as outras dançar. Com «bailemos», compromete-se com o gesto que propõe. O refrão leva esse convite mais longe: a cada regresso, outra voz pode juntar-se ao canto.",
+    "pergunta": "Lê o verso uma vez como um convite e outra como uma ordem. Que palavra resiste à segunda leitura?",
+    "resposta": "«Bailemos» inclui quem fala na ação. A voz pode ser firme, mas continua a propor uma dança em que também participa."
+  },
+  "m1-u2": {
+    "forma": "sequencia",
+    "titulo": "Como chega um aviso aos muros de Lisboa?",
+    "partes": [
+      [
+        "Um sino toca",
+        "Cada setor da defesa tem um sinal reconhecível."
+      ],
+      [
+        "A cidade interpreta",
+        "Ao ouvir o toque, os moradores identificam o setor em perigo."
+      ],
+      [
+        "O grupo acorre",
+        "«Logo» liga o aviso à corrida. «Rijamente» dá força ao movimento."
+      ]
+    ],
+    "conclusao": "O sujeito de «corriam» ganha corpo",
+    "comentario": "O sino só consegue mobilizar Lisboa porque já existe uma organização da defesa. Se começarmos a leitura na corrida, vemos gente apressada. Se recuarmos até à distribuição dos sinais, passamos a ver uma cidade capaz de agir em conjunto.",
+    "pergunta": "Que parte da cena se perderia se o cronista escrevesse apenas «a cidade defendeu-se»?",
+    "resposta": "Perder-se-ia a passagem do som à ação. O toque reconhecido e a corrida para o setor mostram como várias pessoas conseguem agir como uma força coletiva."
+  },
+  "m2-u1": {
+    "forma": "sequencia",
+    "titulo": "Como muda a medida de um bom casamento?",
+    "partes": [
+      [
+        "À janela",
+        "Inês deseja poder sair e escolher a sua companhia."
+      ],
+      [
+        "Com o Escudeiro",
+        "A figura elegante que a atraiu passa a vigiar as suas saídas."
+      ],
+      [
+        "Com Pêro",
+        "A liberdade de se mover passa a pesar mais do que o prestígio do marido."
+      ]
+    ],
+    "conclusao": "O provérbio lê-se pelos verbos",
+    "comentario": "«Levar» e «derrubar» descrevem o que acontece a Inês depois de escolher. A travessia final permite ao público ver no palco uma nova medida de valor: quem parecia a escolha menos distinta é precisamente quem a leva onde ela quer ir.",
+    "pergunta": "Se a peça terminasse logo após o primeiro casamento, que juízo de Inês ficaria por experimentar?",
+    "resposta": "A expectativa de que casar com um homem distinto lhe daria liberdade. É a vida com o Escudeiro que expõe a distância entre essa promessa e a experiência."
+  },
+  "m2-u2": {
+    "forma": "comparacao",
+    "titulo": "Quem ouve o comentário de Inês?",
+    "partes": [
+      [
+        "Inês",
+        "Diz o que pensa do casamento no próprio momento da cerimónia."
+      ],
+      [
+        "Pêro",
+        "Está presente, mas a convenção do aparte pode excluí-lo da confidência."
+      ],
+      [
+        "O público",
+        "Ouve a reserva que altera o sentido da cena pública."
+      ]
+    ],
+    "conclusao": "Um segredo dito em voz alta",
+    "comentario": "A distância entre Pêro e os espectadores pode ser mínima, mas o teatro distribui o que cada um sabe. Um olhar para a plateia transforma o comentário numa confidência. Um olhar recolhido aproxima-o de um pensamento que escapou à personagem.",
+    "pergunta": "Encena a mesma frase primeiro a olhar para Pêro e depois para a plateia. O que muda?",
+    "resposta": "Dirigida a Pêro, a frase pode provocar uma resposta e alterar a cerimónia. Dirigida à plateia como aparte, cria cumplicidade e deixa Pêro prosseguir sem reagir."
+  },
+  "m3-u1": {
+    "forma": "comparacao",
+    "titulo": "Dois tempos, um juízo em aberto",
+    "partes": [
+      [
+        "O que aconteceu",
+        "«Cantei» situa o canto no passado."
+      ],
+      [
+        "De onde se recorda",
+        "«Agora vou chorando» apresenta o presente de quem fala."
+      ],
+      [
+        "O que se pode concluir",
+        "«Parece» deixa em aberto se o canto era sinal de felicidade."
+      ]
+    ],
+    "conclusao": "Quem recorda também interpreta",
+    "comentario": "O contraste entre cantar e chorar convida a dividir a vida em dois períodos. Mas só ouvimos uma voz, num momento preciso: o presente da recordação. É dessa posição que o sujeito tenta perceber o que sentia quando cantava.",
+    "pergunta": "Que certeza introduziríamos ao trocar «parece» por «sei»?",
+    "resposta": "O sujeito passaria a apresentar como conhecimento aquilo que o poema conserva como hipótese. Mudaria o grau de confiança no juízo sobre o passado."
+  },
+  "m3-u2": {
+    "forma": "sequencia",
+    "titulo": "Porque chega o elogio aos «exemplos» em tom de censura?",
+    "partes": [
+      [
+        "Os feitos",
+        "A ação dos navegadores oferece matéria à epopeia."
+      ],
+      [
+        "O canto",
+        "Ao narrá-los, o Poeta prolonga a memória desses feitos."
+      ],
+      [
+        "A recompensa",
+        "O tratamento que recebe desencoraja quem poderia continuar a escrever."
+      ]
+    ],
+    "conclusao": "A palavra «exemplos» muda com o contexto",
+    "comentario": "Isolada, a palavra serviria para louvar um comportamento digno de imitação. Depois da referência ao sofrimento do Poeta, ganha um segundo alcance: que futuro escritor desejaria seguir um caminho tão mal recompensado? A ironia depende da ordem em que o leitor recebe a informação.",
+    "pergunta": "A quem pertencem os «exemplos» e quem poderá aprender com eles?",
+    "resposta": "A conduta dos poderosos fornece o exemplo. Os futuros escritores podem aprender com ela quanto custa celebrar os feitos de quem não reconhece o trabalho do canto."
+  },
+  "m4-u1": {
+    "forma": "alternativa",
+    "titulo": "Se há sal, porque persiste a corrupção?",
+    "partes": [
+      [
+        "A imagem",
+        "O sal deveria conservar. O sermão parte da função conhecida para pensar a pregação."
+      ],
+      [
+        "Primeira hipótese",
+        "Quem prega pode desmentir, pelos atos, o que ensina."
+      ],
+      [
+        "Segunda hipótese",
+        "Quem ouve pode recusar a mudança de costumes."
+      ]
+    ],
+    "conclusao": "A alternativa também expõe quem fala",
+    "comentario": "A repetição de «ou» obriga o auditório a acompanhar duas explicações. A primeira atinge os próprios pregadores. Quando chega a vez de interrogar a conduta dos ouvintes, Vieira já sujeitou o seu ofício à mesma exigência de coerência.",
+    "pergunta": "Lê a frase começando apenas em «a terra». Quem desaparece do exame de consciência?",
+    "resposta": "Desaparecem os pregadores. Ficaria apenas a resistência dos ouvintes e perder-se-ia a hipótese de a própria pregação ter falhado."
+  },
+  "m4-u2": {
+    "forma": "sequencia",
+    "titulo": "O que divide a pausa de Manuel?",
+    "partes": [
+      [
+        "Antes da pausa",
+        "O pai e a mãe designam vínculos pessoais de Maria."
+      ],
+      [
+        "O silêncio",
+        "O ator sustém a enumeração. O público espera pelo que falta dizer."
+      ],
+      [
+        "Depois da pausa",
+        "A família e o nome alargam a perda ao lugar social de Maria."
+      ]
+    ],
+    "conclusao": "O silêncio também organiza a frase",
+    "comentario": "Na página, a didascália ocupa pouco espaço. No palco, a sua duração fica a cargo dos intérpretes. Se o ator demorar a pronunciar «nome», o público tem tempo de perceber o peso de uma convenção social sobre uma filha que nada escolheu.",
+    "pergunta": "Experimenta duas leituras da enumeração, uma contínua e outra com a pausa. Em qual se percebe melhor a mudança de escala?",
+    "resposta": "Uma pausa audível pode separar os afetos familiares do problema do nome e do reconhecimento público. A leitura contínua pode acentuar, em contrapartida, a acumulação das perdas."
+  },
+  "m4-u3": {
+    "forma": "sequencia",
+    "titulo": "Como testar uma regra do abrigo?",
+    "partes": [
+      [
+        "A regra",
+        "Apagar a luz comum à meia-noite protege o repouso."
+      ],
+      [
+        "O caso difícil",
+        "Alguém precisa de atravessar a sala durante a noite."
+      ],
+      [
+        "A reformulação",
+        "Uma luz baixa junto à passagem permite circular e limita a perturbação."
+      ]
+    ],
+    "conclusao": "Uma exceção pode tornar a regra mais precisa",
+    "comentario": "A objeção introduz uma pessoa, um lugar e uma necessidade. A resposta ganha força quando altera as condições de aplicação da regra e permite verificar, numa situação concreta, se o repouso e a circulação continuam protegidos.",
+    "pergunta": "«A luz pode ficar acesa quando for preciso.» Que informação falta para a assembleia decidir?",
+    "resposta": "Falta precisar qual a luz, em que zona e para que uso. Uma luz baixa na passagem é uma condição que a assembleia consegue observar e discutir."
+  },
+  "m5-u1": {
+    "forma": "comparacao",
+    "titulo": "Quem dá valor aos dezoito anos de Simão?",
+    "partes": [
+      [
+        "O registo",
+        "A idade ajuda a identificar o preso, a par do nome e dos sinais físicos."
+      ],
+      [
+        "O narrador",
+        "Isola a idade e exclama. A informação administrativa torna-se motivo de espanto."
+      ],
+      [
+        "O leitor",
+        "É convidado a imaginar o que o degredo significa numa vida tão jovem."
+      ]
+    ],
+    "conclusao": "A pontuação muda a posição do leitor",
+    "comentario": "O número mantém o seu valor factual. O que muda é o tempo que lhe dedicamos. Ao destacar as duas palavras numa exclamação, o narrador suspende a enumeração e orienta a nossa atenção antes de reconstituir o percurso de Simão.",
+    "pergunta": "Lê «dezoito anos» dentro de uma lista e depois como frase autónoma. Que voz se torna audível?",
+    "resposta": "Na lista ouvimos sobretudo o registo. Na frase autónoma torna-se audível a reação do narrador, que destaca a juventude de Simão."
+  },
+  "m5-u2": {
+    "forma": "comparacao",
+    "titulo": "Quando começa a história dos Maias?",
+    "partes": [
+      [
+        "Primeiro no relato",
+        "Em 1875, Afonso e o neto instalam-se no Ramalhete."
+      ],
+      [
+        "Antes, na história",
+        "Para explicar como chegaram ali, o narrador recua à geração anterior."
+      ],
+      [
+        "Efeito da ordem",
+        "O leitor já conhece o ponto de chegada quando descobre as suas causas."
+      ]
+    ],
+    "conclusao": "O Ramalhete abre uma pergunta sobre a família",
+    "comentario": "A data dá ao leitor um presente de referência. Quando o relato recua, esse presente continua a orientar a leitura. A história de Pedro interessa também por explicar uma ausência na casa em que encontrámos o avô e o neto.",
+    "pergunta": "Se contássemos tudo desde a juventude de Afonso, que pergunta deixaria de organizar o princípio?",
+    "resposta": "Deixaríamos de partir da pergunta sobre como avô e neto chegaram juntos ao Ramalhete. A cronologia daria primeiro as causas que o romance prefere revelar depois."
+  },
+  "m6-u1": {
+    "forma": "sequencia",
+    "titulo": "Até onde chega o cavaleiro de Antero?",
+    "partes": [
+      [
+        "O sonho",
+        "A procura da felicidade ganha a forma de uma viagem até a um palácio."
+      ],
+      [
+        "O apelo",
+        "«Abri-vos» trata as portas como alguém capaz de ouvir e responder."
+      ],
+      [
+        "O interior",
+        "As portas abrem-se. O vazio encontrado põe em causa a promessa da chegada."
+      ]
+    ],
+    "conclusao": "Chegar e encontrar são dois acontecimentos diferentes",
+    "comentario": "O palácio tem portas que se podem abrir, o que dá ao desejo um obstáculo concreto. Vencido esse obstáculo, o cavaleiro descobre uma dificuldade mais funda: nenhuma vitória no caminho garante que a felicidade o espere no destino.",
+    "pergunta": "Que expectativa desapareceria se as portas permanecessem fechadas?",
+    "resposta": "Continuaria a ser possível imaginar a felicidade lá dentro. A abertura das portas permite confrontar essa esperança com o que efetivamente aparece no sonho."
+  },
+  "m6-u2": {
+    "forma": "relacao",
+    "titulo": "Que distância separa ouvir de conhecer?",
+    "partes": [
+      [
+        "A janela da vizinha",
+        "A mulher trabalha e cantarola."
+      ],
+      [
+        "A janela do sujeito",
+        "O som atravessa a distância entre os dois espaços."
+      ],
+      [
+        "A palavra do poema",
+        "«Plangente» regista a impressão que o canto causa em quem escuta."
+      ]
+    ],
+    "conclusao": "A cidade aproxima duas solidões",
+    "comentario": "O sujeito vê e ouve o suficiente para pensar na vida da vizinha. Fica, contudo, do lado de cá da janela. A escolha de «plangente» dá espessura à sua escuta e deixa em aberto o que a mulher diria sobre a própria canção.",
+    "pergunta": "Compara «a mulher está triste» com «o canto soa triste a quem o escuta». Qual consegues apoiar apenas neste verso?",
+    "resposta": "A segunda formulação respeita o ponto de escuta marcado por «oiço». A primeira precisaria de mais indícios sobre o estado de espírito da mulher."
+  },
+  "m7-u1": {
+    "forma": "sequencia",
+    "titulo": "Como passa a ceifeira de «ela» a «tu»?",
+    "partes": [
+      [
+        "Observação",
+        "O sujeito ouve a ceifeira e descreve-a na terceira pessoa."
+      ],
+      [
+        "Dúvida",
+        "«Talvez» marca a incerteza de quem tenta ler felicidade no canto."
+      ],
+      [
+        "Apelo",
+        "Ao dirigir-se à ceifeira, o sujeito revela o que desejaria para si."
+      ]
+    ],
+    "conclusao": "O canto passa a dizer-nos mais sobre quem escuta",
+    "comentario": "O leitor tem acesso à dúvida do sujeito e ao desejo que ele formula. Da ceifeira, recebe sobretudo o canto. A mudança para a segunda pessoa aproxima as duas figuras na linguagem e, ao mesmo tempo, torna mais sensível a distância entre as suas experiências.",
+    "pergunta": "Quem poderia dizer «talvez» neste verso? O que aconteceria se o retirássemos?",
+    "resposta": "A reserva pertence à voz que observa. Sem o advérbio, a felicidade atribuída à ceifeira pareceria mais certa do que a observação permite."
+  },
+  "m7-u2": {
+    "forma": "comparacao",
+    "titulo": "Três maneiras de olhar",
+    "partes": [
+      [
+        "Caeiro · as flores",
+        "O olhar detém-se naquilo que as flores dão a ver."
+      ],
+      [
+        "Reis · o rio",
+        "O curso da água conduz a uma reflexão sobre o tempo e a uma proposta dirigida a Lídia."
+      ],
+      [
+        "Campos · a tabacaria",
+        "A loja em frente faz a voz oscilar entre a rua concreta e as vidas que imagina."
+      ]
+    ],
+    "conclusao": "Reconhecer uma voz pelo que faz",
+    "comentario": "Um objeto natural poderia aparecer nas três poéticas. O que permite distinguir estas passagens é o movimento do pensamento: demorar-se na presença das coisas, colher dela uma regra de vida ou deixar que o visível entre em conflito com o que se sonhou.",
+    "pergunta": "Se escondesses os nomes dos autores, bastaria encontrar uma flor para identificar Caeiro?",
+    "resposta": "Seria preciso mostrar o que a voz faz com a flor. A atenção à coisa que se vê é um indício mais forte do que a simples presença de um elemento natural."
+  },
+  "m7-u3": {
+    "forma": "comparacao",
+    "titulo": "De quem é a vigília em cada tempo?",
+    "partes": [
+      [
+        "«Foste»",
+        "A voz recorda o fundador como cavaleiro de um tempo passado."
+      ],
+      [
+        "«Hoje»",
+        "O poema fixa o momento a partir do qual se dirige a ele."
+      ],
+      [
+        "«Nossa»",
+        "O encargo da vigília passa para a comunidade que fala."
+      ]
+    ],
+    "conclusao": "Invocar o passado compromete o presente",
+    "comentario": "O pedido de proteção parece, a princípio, entregar ao fundador a tarefa de agir. O possessivo «nossa» complica essa leitura. A voz pede força e orientação a quem a precedeu, mas assume a vigília que pertence ao seu próprio tempo.",
+    "pergunta": "Quem ficaria responsável pela vigília se substituíssemos «nossa» por «tua»?",
+    "resposta": "O encargo voltaria a recair sobre o destinatário. Perder-se-ia a passagem da gesta do fundador à responsabilidade de quem fala no presente."
+  },
+  "m8-u1": {
+    "forma": "sequencia",
+    "titulo": "Que percurso faz um caco de louça?",
+    "partes": [
+      [
+        "Na cozinha",
+        "Uma tigela parte-se e exige que alguém a varra."
+      ],
+      [
+        "Na imaginação",
+        "O fragmento é visto como um possível vestígio para um observador futuro."
+      ],
+      [
+        "No poema",
+        "O incidente que interrompia a escrita acaba por fornecer matéria para escrever."
+      ]
+    ],
+    "conclusao": "Mudar a escala muda o valor do objeto",
+    "comentario": "Entre uma vassoura e uma escavação cabe uma mudança de perspetiva. O leitor vê ao mesmo tempo o incómodo de hoje e a importância que alguém poderia atribuir amanhã ao mesmo fragmento. O humor precisa das duas escalas.",
+    "pergunta": "Que se perderia se a tigela fosse uma peça de museu desde o primeiro verso?",
+    "resposta": "A peça já teria um valor reconhecido. A surpresa nasce de vermos um objeto banal adquirir valor possível através da imaginação de quem escreve."
+  },
+  "m8-u2": {
+    "forma": "comparacao",
+    "titulo": "Três nomes numa viagem de regresso",
+    "partes": [
+      [
+        "Gi",
+        "A figura jovem aproxima George da vida que deixou na vila."
+      ],
+      [
+        "George",
+        "A pintora adulta regressa, trata da casa e volta a partir."
+      ],
+      [
+        "Georgina",
+        "A figura idosa dá presença a uma possibilidade futura."
+      ]
+    ],
+    "conclusao": "O encontro dá uma voz a cada idade",
+    "comentario": "Uma recordação poderia resumir o que a pintora foi. O encontro permite que a adulta tenha diante de si uma figura jovem com quem se mede. O episódio de Georgina prolonga esse processo para um tempo que a personagem ainda não viveu.",
+    "pergunta": "Que diferença há entre ler Georgina como previsão certa e lê-la como possibilidade?",
+    "resposta": "Como previsão, o futuro de George pareceria decidido. Como possibilidade, o encontro revela os receios e as perguntas que esse futuro já suscita na adulta."
+  },
+  "m9-u1": {
+    "forma": "comparacao",
+    "titulo": "Que trabalhos tornam possível cada obra?",
+    "partes": [
+      [
+        "O convento",
+        "A promessa régia mobiliza pedra, dinheiro e o esforço de numerosos trabalhadores."
+      ],
+      [
+        "A passarola",
+        "O projeto do padre articula o trabalho manual de Baltasar e o dom de Blimunda."
+      ],
+      [
+        "A pergunta comum",
+        "A quem é atribuído o feito e quem realiza as tarefas que o tornam possível?"
+      ]
+    ],
+    "conclusao": "O verbo «mandar» deixa muita gente fora da frase",
+    "comentario": "Dizer que o rei mandou construir o convento identifica a origem da ordem. Seguir uma pedra até Mafra obriga a nomear outros sujeitos para os verbos extrair, carregar e transportar. A mudança gramatical ajuda a perceber a escolha narrativa de Saramago.",
+    "pergunta": "Escreve duas frases sobre a mesma pedra, uma com o rei como sujeito e outra com os trabalhadores. O que fica visível em cada uma?",
+    "resposta": "«O rei ordenou a construção» identifica a decisão. «Os trabalhadores transportaram a pedra» identifica o trabalho e abre a pergunta sobre o seu custo."
+  },
+  "m9-u2": {
+    "forma": "comparacao",
+    "titulo": "Quanto tempo ocupa uma morte no relato?",
+    "partes": [
+      [
+        "Tempo da ação",
+        "O transporte demora dias. O acidente acontece num instante."
+      ],
+      [
+        "Tempo do relato",
+        "O narrador pode abreviar a marcha e demorar-se no homem que morre."
+      ],
+      [
+        "Efeito da escolha",
+        "Francisco Marques adquire um nome e uma história dentro do esforço coletivo."
+      ]
+    ],
+    "conclusao": "A escala do relato distribui a atenção",
+    "comentario": "Uma cronologia do transporte permitiria medir a distância percorrida em cada dia. A demora narrativa junto de Francisco Marques pede outra medida: a do custo de levar a pedra ao destino. O ritmo participa, assim, na maneira como o romance recorda a obra.",
+    "pergunta": "Que imagem da construção ficaria numa versão que desse a data da partida e a da chegada, mas omitisse o acidente?",
+    "resposta": "Ficaria registada a eficácia do transporte. Desapareceria o episódio que obriga o leitor a pesar esse êxito contra a perda de uma vida."
+  }
+}

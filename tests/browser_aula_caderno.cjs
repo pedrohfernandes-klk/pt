@@ -1,0 +1,101 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const root = path.resolve(__dirname, '..');
+const origin = 'http://portugues.test/pt/';
+
+(async () => {
+  const b = await chromium.launch({executablePath: process.env.CHROME_PATH, headless: true});
+  try {
+    for (const [width, height, theme] of [[1280,720,'light'],[320,780,'dark']]) {
+      const page = await b.newPage({viewport:{width,height},colorScheme:theme,reducedMotion:'reduce'});
+      const errors = [];
+      page.on('pageerror', e => errors.push(e.message));
+      await page.route('**/*', async route => {
+        if (!route.request().url().startsWith(origin)) return route.abort();
+        const local = new URL(route.request().url()).pathname.slice(4);
+        const file = path.join(root, local.endsWith('/') ? local + 'index.html' : local);
+        try { await fs.access(file); } catch { return route.abort(); }
+        await route.fulfill({path:file});
+      });
+      for (let m=1; m<=9; m++) {
+        const notebook = origin + 'm' + m + '/estudo/';
+        await page.goto(notebook);
+        const cards = page.locator('.quadro-da-aula');
+        const units = await cards.count();
+        assert.equal(units, [4,7].includes(m) ? 3 : 2);
+        if (process.env.AULA_CAPTURE && [1,4,7].includes(m)) {
+          await page.screenshot({path:path.join(process.env.AULA_CAPTURE,'caderno-'+m+'-'+width+'.png')});
+        }
+        await page.getByRole('link',{name:'Projetar aula',exact:true}).click();
+        await page.waitForSelector('html.aula-ativa');
+        for (let n=1; n<=units; n++) {
+          const uid='u'+n;
+          await page.locator('#unidade-aula').selectOption(uid);
+          for (const phase of ['texto','esquema','quadro','leitura']) {
+            await page.locator('[data-fase="'+phase+'"]').click();
+            const panel = page.locator('#'+uid+'-'+phase);
+            await panel.waitFor({state:'visible'});
+            assert.equal(await page.locator('.vista-aula:visible').count(),1);
+            assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+            if (phase==='esquema') {
+              assert.equal(await panel.locator('.esquema-aula>li').count(),3);
+              if(process.env.AULA_CAPTURE && m===1 && n===1) await page.screenshot({path:path.join(process.env.AULA_CAPTURE,'aula-'+width+'.png')});
+            }
+            if (phase==='quadro') assert(await panel.locator('tbody tr').count()>0);
+            if (phase==='leitura') {
+              const activity=panel.locator('.atividade-aula');
+              assert.equal(await activity.getAttribute('open'),null);
+              await activity.locator(':scope > summary').click();
+              await activity.locator('details > summary').last().click();
+              assert(await activity.locator('details p').isVisible());
+            }
+          }
+        }
+        await page.locator('#anterior-aula').click();
+        await page.waitForURL('**/#u'+units+'-quadro');
+        await page.keyboard.press('ArrowLeft');
+        await page.waitForURL('**/#u'+units+'-esquema');
+        await page.reload();
+        await page.waitForSelector('#u'+units+'-esquema:visible');
+        await page.locator('#sair-aula').click();
+        await page.waitForURL(notebook+'#u'+units+'-quadro-aula');
+        assert(await page.locator('#u'+units+'-quadro-aula').isVisible());
+      }
+      if (width === 1280) {
+        const projected = origin + 'projetar/?pagina=' + encodeURIComponent('/pt/m4/estudo/#u2');
+        await page.goto(projected);
+        const slides = page.locator('#projection-slides');
+        await page.getByRole('link',{name:'Projetar aula',exact:true}).waitFor();
+        await slides.click();
+        const frame = page.frameLocator('#lesson-frame');
+        await frame.locator('#u2-texto:visible').waitFor();
+        await frame.locator('[data-fase="esquema"]').click();
+        await page.waitForFunction(() => document.getElementById('student-link').hash === '#u2-quadro-aula');
+        assert.equal(await page.locator('#student-link').getAttribute('href'),
+          'https://pedrohfernandes-klk.github.io/pt/m4/estudo/#u2-quadro-aula');
+        await slides.click();
+        await frame.locator('#u2-quadro-aula:visible').waitFor();
+        await page.goto(origin+'m4/estudo/aula/#u1-leitura');
+        const reading = page.locator('#u1-leitura .nota-aula').first();
+        await reading.locator('summary').click();
+        assert(await reading.locator('p').isVisible());
+        const themeButton=page.getByRole('button',{name:'Modo noturno'});
+        const before=await themeButton.getAttribute('aria-pressed');
+        await themeButton.click();
+        assert.notEqual(await themeButton.getAttribute('aria-pressed'), before);
+        const full=page.locator('#ampliar-aula');
+        if(await full.isVisible()) {
+          await full.click();
+          await page.waitForFunction(()=>!!document.fullscreenElement);
+          await full.click();
+          await page.waitForFunction(()=>!document.fullscreenElement);
+        }
+      }
+      assert.deepEqual(errors,[]);
+      console.log(width+' px · 9 módulos · 20 unidades · 80 vistas');
+      await page.close();
+    }
+  } finally { await b.close(); }
+})().catch(error=>{console.error(error);process.exitCode=1;});
