@@ -107,6 +107,35 @@ const origin = 'http://portugues.test/pt/';
     await page.goto(origin+'exame/aula/?sessao=s06#passo-1');
     await page.getByText('Mostrar QR à turma',{exact:true}).click();
     await page.getByRole('img',{name:'Código QR para abrir esta passagem'}).waitFor();
+    const focos=[
+      ['m1','u1',['«nós» e «todas três»','«quem» e «se»','«verrá bailar»'],['todas três','quem','verrá bailar']],
+      ['m4','u1',['O sal não salga','A terra não se deixa salgar','Ou … ou …'],['o sal não salga','a terra se não deixa salgar','Ou']],
+      ['m7','u2',['Caeiro · reconhecer','Reis · aprender','Campos · dividir-se'],['as mesmas flores','aprendamos','coisa real por dentro']]
+    ];
+    for(const [mod,unit,labels,words] of focos){
+      for(const path of [mod+'/estudo/#'+unit+'-texto-da-aula',mod+'/estudo/aula/#'+unit+'-texto']){
+        await page.goto(origin+path);
+        const area=page.locator('.par-texto-quadro').filter({has:page.getByRole('button',{name:labels[0],exact:true})});
+        const original=await area.locator('blockquote').allTextContents();
+        for(const [i,label] of labels.entries()){
+          const button=area.getByRole('button',{name:label,exact:true});
+          await button.focus();
+          await page.keyboard.press('Enter');
+          assert.equal(await button.getAttribute('aria-pressed'),'true',path);
+          const marked=await area.locator('mark').allTextContents();
+          assert.ok(marked.includes(words[i]),path+' '+label+' '+marked);
+          assert.equal(await area.locator('[aria-pressed=true]').count(),1);
+          await page.keyboard.press('Enter');
+          assert.equal(await area.locator('mark').count(),0);
+          assert.deepEqual(await area.locator('blockquote').allTextContents(),original);
+        }
+      }
+    }
+    await page.goto(origin+'obras/ler/documentos/coracao.html#retrato');
+    const documento=page.locator('#retrato');
+    assert.ok(await documento.evaluate(node=>node.open));
+    assert.ok((await documento.locator('iframe').getAttribute('src')).endsWith('#page=20'));
+    assert.equal(await documento.locator('a').getAttribute('href'),await documento.locator('iframe').getAttribute('src'));
     await page.goto(origin+'obras/ler/mensagem/parte-3.html');
     assert.ok(await page.locator('[id^="poema-"]').count()>5);
     console.log(cases.length+' aulas verificadas; navegação, sínteses, ligação de regresso e composição responsiva.');

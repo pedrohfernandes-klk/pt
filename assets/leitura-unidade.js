@@ -5,6 +5,82 @@
   const root=new URL('../',document.currentScript.src);
   if(!('HTMLDialogElement' in window))return;
   const css=document.createElement('link');css.rel='stylesheet';css.href=new URL('assets/leitura-unidade.css',root);document.head.append(css);
+  function ligarIndicios() {
+    const pistas = new Map([
+      ['«nós» e «todas três»', ['nós', 'todas três']],
+      ['«quem» e «se»', ['quem', 'se']],
+      ['«verrá bailar»', ['verrá bailar']],
+      ['O sal não salga', ['o sal não salga']],
+      ['A terra não se deixa salgar', ['a terra se não deixa salgar']],
+      ['Ou … ou …', ['Ou', 'ou']],
+      ['Caeiro · reconhecer', ['olha bem', 'as mesmas flores']],
+      ['Reis · aprender', ['fitemos', 'aprendamos']],
+      ['Campos · dividir-se', ['coisa real por fora', 'coisa real por dentro']]
+    ]);
+    for (const par of document.querySelectorAll('.par-texto-quadro')) {
+      const excertos = Array.from(par.querySelectorAll('.excerto-foco blockquote'));
+      const linhas = Array.from(par.querySelectorAll('.indicio-foco'));
+      const cabecalhos = linhas.map(linha => linha.querySelector(':scope > strong'));
+      if (!excertos.length || !cabecalhos.length || cabecalhos.some(titulo => !pistas.has(titulo?.textContent))) continue;
+      const instrucoes = document.createElement('p');
+      instrucoes.className = 'instrucao-indicio';
+      instrucoes.textContent = 'Escolhe uma linha do quadro para assinalar as palavras no texto.';
+      par.before(instrucoes);
+      let ativo;
+      function limpar() {
+        for (const marca of par.querySelectorAll('mark.palavra-assinalada')) {
+          const parent = marca.parentNode;
+          marca.replaceWith(document.createTextNode(marca.textContent));
+          parent.normalize();
+        }
+        if (ativo) {
+          ativo.setAttribute('aria-pressed', 'false');
+          ativo.closest('.indicio-foco').classList.remove('indicio-assinalado');
+        }
+        ativo = null;
+      }
+      cabecalhos.forEach((cabecalho, indice) => {
+        const botao = document.createElement('button');
+        const termos = pistas.get(cabecalho.textContent);
+        botao.className = 'escolher-indicio';
+        botao.type = 'button';
+        botao.textContent = cabecalho.textContent;
+        botao.setAttribute('aria-pressed', 'false');
+        cabecalho.replaceWith(botao);
+        botao.addEventListener('click', () => {
+          const repetir = ativo === botao;
+          limpar();
+          if (repetir) return;
+          const excerto = excertos.length === linhas.length ? excertos[indice] : excertos[0];
+          const walker = document.createTreeWalker(excerto, NodeFilter.SHOW_TEXT);
+          const trechos = [];
+          while (walker.nextNode()) trechos.push(walker.currentNode);
+          const palavras = new RegExp('(?<![\\p{L}\\p{N}])(' + termos.join('|') + ')(?![\\p{L}\\p{N}])', 'gu');
+          for (const trecho of trechos) {
+            const frase = trecho.data;
+            const partes = document.createDocumentFragment();
+            let inicio = 0;
+            for (const resultado of frase.matchAll(palavras)) {
+              partes.append(frase.slice(inicio, resultado.index));
+              const marca = document.createElement('mark');
+              marca.className = 'palavra-assinalada';
+              marca.textContent = resultado[0];
+              partes.append(marca);
+              inicio = resultado.index + resultado[0].length;
+            }
+            if (inicio) {
+              partes.append(frase.slice(inicio));
+              trecho.replaceWith(partes);
+            }
+          }
+          ativo = botao;
+          ativo.setAttribute('aria-pressed', 'true');
+          linhas[indice].classList.add('indicio-assinalado');
+        });
+      });
+    }
+  }
+  ligarIndicios();
   let database,dialog,frame,list,question,guide,openPage,source,previousFocus,serial=0;
   const el=(tag,txt)=>{const n=document.createElement(tag);if(txt)n.textContent=txt;return n;};
   function build(){
