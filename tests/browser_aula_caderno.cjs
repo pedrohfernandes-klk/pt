@@ -22,7 +22,8 @@ const origin = 'http://portugues.test/pt/';
       for (let m=1; m<=9; m++) {
         const notebook = origin + 'm' + m + '/estudo/';
         await page.goto(notebook);
-        const cards = page.locator('.quadro-da-aula');
+        const cards = page.locator('[id$="-quadro-aula"].quadro-da-aula');
+        assert.equal(await page.locator('[id$="-oficina-de-leitura"]').count(),await cards.count());
         const units = await cards.count();
         assert.equal(units, [4,7].includes(m) ? 3 : 2);
         if (process.env.AULA_CAPTURE && [1,4,7].includes(m)) {

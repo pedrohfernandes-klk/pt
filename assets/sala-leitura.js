@@ -200,7 +200,7 @@
       entry.append(excerpt);
     }
     if(item.obra)entry.append(link(item.rotuloObra||'Ler a passagem na edição do site',url(item.obra)));
-    const passagePage=item.group==='I'?2:item.group==='II'?(phase==='2023-1f'?7:6):item.page;
+    const passagePage=item.group==='I'?2:item.group==='II'?6:item.page;
     if(passagePage!==item.page){
       const readText=link('Ler o texto de partida · p. '+passagePage+' (PDF)',docs.enunciado+'#page='+passagePage);readText.target='_blank';readText.rel='noopener';entry.append(readText);
     }
