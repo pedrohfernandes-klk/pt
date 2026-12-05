@@ -1,4 +1,5 @@
 @import url("cartaz-components.css?v=20261101-1");
+@import url("leitura-e-indice.css?v=1");
 /* Tokens Cartaz exatos. Carregar após cartaz.css; não modifica esse ficheiro. */
 /* Leitura: o texto nunca ocupa a coluna reservada a um ícone ou separador.
    Estas regras são de composição e aplicam-se nos dois temas. */

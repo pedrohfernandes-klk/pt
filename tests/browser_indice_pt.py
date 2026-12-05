@@ -1,0 +1,85 @@
+"""Verifica o índice e a leitura nos percursos de aluno, nos dois temas."""
+import os
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+SITE = Path(__file__).resolve().parents[1]
+BASE = 'http://portugues.test/pt/'
+
+
+def serve(route):
+    address = route.request.url
+    if not address.startswith(BASE):
+        return route.abort()
+    path = SITE / unquote(urlsplit(address).path[4:])
+    if path.is_dir():
+        path = path / 'index.html'
+    if path.is_file():
+        route.fulfill(path=path)
+    else:
+        route.fulfill(status=404, body='')
+
+
+def main():
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv('CHROME_PATH'))
+        for width, theme in [(320,'dark'), (1280,'light')]:
+            page = browser.new_page(viewport={'width':width,'height':860}, color_scheme=theme)
+            page.route('**/*', serve)
+            for path in ['', '1/', 'm1/', 'm1/estudo/#estudar-u1', 'm1/licao-m1-f19/', 'exame/',
+                         'tarefas/m4-u2/', 'apoios/cinco-letras/', 'obras/ler/', 'm1/estudo/aula/#u1-leitura']:
+                page.goto(BASE+path)
+                trigger = page.get_by_role('link', name='Abrir o índice de Português')
+                expect(trigger).to_be_visible()
+                assert trigger.evaluate("""el => {
+                    const buttons=[el,...el.parentElement.querySelectorAll('button')];
+                    return buttons.every(item=>{
+                        const r=item.getBoundingClientRect();
+                        return r.width && item.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+                    });
+                }"""), (path,width)
+                trigger.click(timeout=4500)
+                dialog = page.get_by_role('dialog', name='Índice de Português')
+                expect(dialog).to_be_visible()
+                search = dialog.get_by_role('searchbox')
+                expect(search).to_be_focused()
+                search.fill('M4-F02')
+                first = dialog.locator('.pt-indice-resultados a').first
+                expect(first).to_have_attribute('href',BASE+'m4/licao-m4-f02/')
+                search.fill('paralelismo')
+                expect(first).to_be_visible()
+                assert dialog.evaluate('e=>e.scrollWidth<=e.clientWidth+1'), path
+                search.press('Escape')
+                expect(dialog).not_to_be_visible()
+                expect(trigger).to_be_focused()
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'), (path,width)
+            page.goto(BASE+'mapa/')
+            search = page.get_by_role('searchbox')
+            search.fill('heteronimos')
+            expect(page.locator('.pt-indice-resultados a').first).to_be_visible()
+            search.fill('xxyyqqkk')
+            expect(page.get_by_role('status').filter(has_text='Sem resultados')).to_be_visible()
+            search.fill('M1-F19')
+            page.locator('.pt-indice-resultados a').first.click()
+            expect(page).to_have_url(BASE+'m1/licao-m1-f19/')
+            page.goto(BASE+'m1/estudo/#estudar-u1')
+            sample = page.locator('#u1 .materia > p.pt-prosa').nth(1)
+            expect(sample).to_have_css('text-align','justify')
+            expect(sample.locator('a[data-pt-leitura="cantiga de amigo"]')).to_have_attribute('href',BASE+'m1/licao-m1-f01/')
+            assert not page.locator('blockquote [data-pt-leitura]').count()
+            page.locator('#u1 .cartao-leitura a.ligacao-leitura').first.click()
+            expect(page).to_have_url(BASE+'m1/licao-m1-f19/')
+            page.get_by_role('link', name='Abrir o índice de Português').click()
+            back = page.get_by_role('link',name='Regressar ao caderno M1 · Unidade 1')
+            expect(back).to_have_attribute('href',BASE+'m1/estudo/#cartao-u1-3')
+            back.click()
+            expect(page).to_have_url(BASE+'m1/estudo/#cartao-u1-3')
+            print(f'Índice, pesquisa, regresso e leitura: {width}px · {theme}',flush=True)
+            page.close()
+        browser.close()
+
+
+if __name__ == '__main__':
+    main()

@@ -94,7 +94,10 @@
       button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 15.1A8.5 8.5 0 0 1 8.9 4 8.5 8.5 0 1 0 20 15.1Z"/></svg>';
       button.addEventListener('click', function () { choose(current() === 'dark' ? 'light' : 'dark'); });
     }
-    if (button.parentNode !== slot) slot.appendChild(button);
+    if (button.parentNode !== slot) {
+      slot.appendChild(button);
+      doc.dispatchEvent(new CustomEvent('pt:controlo-aparencia', {detail:slot}));
+    }
     render();
     return button;
   }
@@ -159,3 +162,14 @@
   module.setAttribute('data-ano', match[1]);
   doc.head.appendChild(module);
 }(document, window.location));
+
+(function (doc) {
+  'use strict';
+  if (!doc.currentScript || doc.documentElement.dataset.appearanceSite !== 'pt') return;
+  var assets = new URL('./', doc.currentScript.src);
+  ['indice-pt.js','leitura-editorial.js'].forEach(function (name) {
+    var script = doc.createElement('script');
+    script.src = new URL(name, assets).href;
+    doc.head.appendChild(script);
+  });
+}(document));

@@ -1,0 +1,92 @@
+"""Reconstrói o índice de pesquisa do PT a partir dos percursos e das obras publicados."""
+import json
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+
+from bs4 import BeautifulSoup
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = 'https://pedrohfernandes-klk.github.io/pt/'
+
+
+AUTORES = {
+    'm1-u1':'Airas Nunes Martim Codax Mendinho D. Dinis cantigas trovadorescas', 'm1-u2':'Fernão Lopes Crónica de D. João I',
+    'm2-u1':'Gil Vicente Farsa de Inês Pereira', 'm2-u2':'Gil Vicente Farsa de Inês Pereira',
+    'm3-u1':'Luís de Camões Rimas lírica', 'm3-u2':'Luís de Camões Os Lusíadas',
+    'm4-u1':'Padre António Vieira Sermão de Santo António aos Peixes', 'm4-u2':'Almeida Garrett Frei Luís de Sousa',
+    'm5-u1':'Camilo Castelo Branco Amor de Perdição', 'm5-u2':'Eça de Queirós Os Maias',
+    'm6-u1':'Antero de Quental sonetos', 'm6-u2':'Cesário Verde poesia',
+    'm7-u1':'Fernando Pessoa ortónimo', 'm7-u2':'Fernando Pessoa Alberto Caeiro Ricardo Reis Álvaro de Campos',
+    'm7-u3':'Fernando Pessoa Mensagem', 'm8-u1':'Jorge de Sena Eugénio de Andrade Ana Luísa Amaral',
+    'm8-u2':'Maria Judite de Carvalho George', 'm9-u1':'José Saramago Memorial do Convento',
+    'm9-u2':'José Saramago Memorial do Convento'
+}
+
+
+def pagina(path):
+    return BeautifulSoup((ROOT / path).read_bytes(), 'html.parser', from_encoding='utf-8')
+
+
+def texto(node):
+    return ' '.join(node.stripped_strings) if node else ''
+
+
+def construir():
+    fichas = {}
+    def entrada(titulo, url, grupo, termos=''):
+        url = url.removeprefix(BASE)
+        if urlsplit(url).netloc or url.startswith('/'):
+            return
+        if url not in fichas:
+            fichas[url] = [titulo, url, grupo, termos]
+        elif termos and termos not in fichas[url][3]:
+            fichas[url][3] += ' ' + termos
+
+    for titulo, url, termos in [
+        ('Preparação de exame', 'exame/', 'exame nacional português diagnóstico'),
+        ('Provas e critérios de classificação', 'exame/provas/', 'IAVE exames nacionais correção'),
+        ('Treinos de exame', 'exame/treinos/', 'escrita gramática leitura'),
+        ('Laboratório de respostas', 'exame/laboratorio/', 'resposta restrita'),
+        ('Apagão', 'apoios/apagao/', 'jogo lacunas conceitos'),
+        ('Cinco letras', 'apoios/cinco-letras/', 'jogo palavra wordle'),
+        ('Forca literária', 'apoios/forca/', 'jogo palavras'),
+        ('Sala de Corte', 'apoios/sala-de-corte/', 'oficina escrita'),
+        ('Ler as obras', 'obras/ler/', 'biblioteca textos integrais autores'),
+        ('Guias das obras', 'obras/', 'literatura interpretação'),
+        ('Aulas de Português', 'aula/', 'projetar'),
+        ('Aulas de exame', 'exame/aula/', 'projetar exame')]:
+        entrada(titulo, url, 'Português', termos)
+
+    for numero in range(1, 10):
+        mod = f'm{numero}'
+        ano = f'{10+(numero-1)//3}.º ano'
+        doc = pagina(f'{mod}/index.html')
+        nome = texto(doc.h1)
+        entrada(nome, f'{mod}/', f'{ano} · M{numero}', 'módulo aulas tarefas')
+        entrada('Caderno de estudo · ' + nome, f'{mod}/estudo/', f'{ano} · M{numero}', 'estudar matéria')
+        for unidade in doc.select('[data-cz-unit]'):
+            uid = unidade['data-cz-unit']
+            rotulo = f'{ano} · M{numero} · U{uid}'
+            tema = texto(unidade.select_one('summary h2'))
+            entrada(tema, f'{mod}/estudo/#u{uid}-ler', rotulo, 'estudar '+nome+' '+AUTORES.get(f'{mod}-u{uid}', ''))
+            for a in unidade.select('a.cz-row, .oficinas-unidade a[data-tipo]'):
+                titulo = texto(a.select_one('.t')) or texto(a)
+                url = urljoin(BASE + mod + '/', a['href'])
+                codigo = a.parent.get('data-passo', '').upper()
+                entrada(titulo, url, rotulo, ' '.join([codigo, tema, texto(a.select_one('.f'))]))
+
+    for u in pagina('obras/ler/index.html').select('.colecao section[id]'):
+        for a in u.select('.links-obra a[href]'):
+            entrada(texto(a), urljoin(BASE+'obras/ler/', a['href']),
+                    'Obras · ' + u['id'].upper().replace('-', ' · '), texto(u.h3))
+
+    sessoes = json.loads((ROOT/'assets/exame/sessoes.json').read_text(encoding='utf-8'))
+    for s in sessoes['sessions']:
+        entrada(s['title'], 'exame/#'+s['id']+'/aquecer', 'Exame · '+s['module'],
+                ' '.join([s['id'], s['focus'], s['source'].get('author',''), *s['tags']]))
+    return list(fichas.values())
+
+
+if __name__ == '__main__':
+    (ROOT/'assets/indice-pt.json').write_text(
+        json.dumps(construir(), ensure_ascii=False, separators=(',', ':'))+'\n', encoding='utf-8')
