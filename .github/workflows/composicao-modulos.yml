@@ -1,0 +1,35 @@
+name: Compor documentos dos módulos
+on:
+  push:
+    branches: [work/composicao-modulos-20261205]
+    paths: ['scripts/composicao_pdfs_modulos.py','.github/workflows/composicao-modulos.yml']
+permissions:
+  contents: write
+jobs:
+  compor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install PyMuPDF pdfminer.six
+      - name: Compor e verificar os 145 documentos
+        shell: python
+        run: |
+          import concurrent.futures, pathlib, subprocess, sys
+          root = pathlib.Path('.')
+          files = sorted({str(p) for pattern in ['m[1-9]/diapositivos/*.pdf','m[14]/aulas/guioes-*.pdf','m[1-9]/infografia-mapa-do-modulo/folha.pdf','m3/Os_Lusiadas_10_ano.pdf','m4/Vieira_e_Garrett_11_ano.pdf'] for p in root.glob(pattern)})
+          assert len(files) == 145, len(files)
+          def compose_file(path):
+              r = subprocess.run([sys.executable,'scripts/composicao_pdfs_modulos.py',path],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+              print(r.stdout,flush=True)
+              return (path,r.returncode)
+          with concurrent.futures.ThreadPoolExecutor(4) as pool:
+              failures = [(p,rc) for p,rc in pool.map(compose_file,files) if rc]
+          pathlib.Path('/tmp/falhas.txt').write_text('\n'.join(p for p,rc in failures))
+          print('Falhas',failures)
+      - name: Guardar composições verificadas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u -- 'm*/**/*.pdf' 'm*/*.pdf'
+          if ! git diff --cached --quiet; then git commit -m "Recompor PDF dos módulos conservando texto e paginação"; git push; fi
+          test ! -s /tmp/falhas.txt
