@@ -51,7 +51,7 @@ HEAD = '''<!doctype html>
 <meta name="description" content="Aula de tarefa com consulta: aquecimento, núcleo comum e um tema à escolha, em papel, durante 90{sep}minutos, com entrega no Teams.">
 <link rel="stylesheet" href="../../assets/pt-lessons/lesson.css?v=20261027-task-reader-1"><link rel="stylesheet" href="../../assets/task-90.css?v=20261027-tarefas-1"><link rel="stylesheet" href="../../assets/docente-access.css?v=20261026.1">
 <script defer src="../../assets/task-90.js?v=20261027-compact-1"></script>
-<link rel="stylesheet" href="../../assets/task-reader.css?v=20261027-task-reader-1"><link rel="stylesheet" href="../../assets/relogio.css?v=20261027-relogio-1"><link rel="stylesheet" href="../../assets/task-choice.css?v={V}"><script defer src="../../assets/relogio.js?v=20261027-relogio-1"></script><script defer src="../../assets/pt-lessons/casca.js?v=20261027-task-reader-1"></script><script defer src="../../assets/task-reader.js?v={V}"></script><link rel="stylesheet" href="../../assets/appearance.css?v=20261025-universal-1"><script src="../../assets/appearance.js?v=20261025-universal-1"></script></head>
+<link rel="stylesheet" href="../../assets/task-reader.css?v=20261027-task-reader-1"><link rel="stylesheet" href="../../assets/task-choice.css?v={V}"><script defer src="../../assets/pt-lessons/casca.js?v=20261027-task-reader-1"></script><script defer src="../../assets/task-reader.js?v={V}"></script><link rel="stylesheet" href="../../assets/appearance.css?v=20261025-universal-1"><script src="../../assets/appearance.js?v=20261025-universal-1"></script></head>
 <body data-site="pt" class="task-lesson"><main class="task-page task-choice-page" data-task-compact data-task-choice>
 <nav class="task-nav" aria-label="Onde estás"><a href="../../">Português</a><a href="../../{mod}/#unidade-pedagogica-{unit}">{MOD} · Unidade {unit}</a></nav>
 '''
@@ -77,7 +77,7 @@ def warmup(slug, instruction, anatomy, claim, qtitle, options):
 <p class="task-warmup-kicker">Antes de escrever · 15 min · em papel, sem consultar</p>
 <h2 id="aquecer-title">Aquecer com duas máquinas do exame</h2>
 <p>Faz cada máquina no papel. Só depois confirmas.</p>
-<div class="task-relogio" data-relogio data-max="15" data-passo="1" data-rotulo="Aquecimento" data-chave="pt-relogio:tarefas/{slug}:aquecimento"></div>
+
 <article class="task-machine" data-task-machine="1" aria-labelledby="maquina-1"><p class="task-machine-tag"><span>01</span> Pensa.</p><h3 id="maquina-1">Descobre o que te pedem</h3>
 <blockquote class="task-instruction">{instruction}</blockquote>
 <p>Copia a instrução. Sublinha os verbos que mandam fazer, rodeia o objeto e põe a condição entre parênteses.</p>
@@ -109,7 +109,7 @@ def warmup_cards(slug, a, sep=' '):
 <h2 id="aquecer-title">Aquecer em cartões</h2>
 {texto}
 <p class="task-aquecer"><a href="{a['cartoes']}">{a['ligacao']}</a></p>
-<div class="task-relogio" data-relogio data-max="{a['minutos']}" data-passo="1" data-rotulo="Aquecimento" data-chave="pt-relogio:tarefas/{slug}:aquecimento"></div>
+
 </section>
 '''
 
@@ -134,7 +134,7 @@ def header(slug, unit, title, lead, core, themes, aquecer=None, sep=' ', clareza
 {produto}<p>{lead}</p>
 {link}<section id="produzir" aria-label="Enunciado">
 {partes}
-</section><div class="task-relogio" data-relogio data-max="60" data-passo="5" data-rotulo="Produção em papel" data-chave="pt-relogio:tarefas/{slug}:producao"></div></header>
+</section></header>
 '''
 
 

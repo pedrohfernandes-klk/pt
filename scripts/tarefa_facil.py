@@ -313,32 +313,23 @@ def exemplos_de(p, d):
     return exs
 
 
-def relogio_producao(texto, minutos, slug, ident=''):
-    return (f'<p class="tf-nota tf-relogio-nota"{ident}>{texto}</p><div class="task-relogio" data-relogio data-max="{minutos}" data-passo="5" '
-            f'data-rotulo="Produção em papel" data-chave="pt-relogio:tarefas/{slug}:producao"></div>\n')
-
-
-def cartao_pedido(p, f, d, textos, relogio=''):
+def cartao_pedido(p, f, d, textos):
     """13/11/2026 (M7): um cartão de pedido com nome próprio («O teu texto», na m7-u3; cada parte de uma tarefa individual)."""
     # 13/11/2026, revisão: no atributo, o nome do cartão leva espaço normal, como nos outros cartões («Pergunta 1», «Tema A ou B»); o
     # espaço que não parte (U+00A0) é para o texto que se vê.
     nome = p["nome"].replace('\xa0', ' ').replace('\u2060', '')
     return (f'<section class="task-section tf-pergunta" id="{p["id"]}" data-task-card-name="{nome}" aria-labelledby="{p["id"]}-titulo">'
-            f'<h2 id="{p["id"]}-titulo">{p["titulo"]}</h2>\n<p class="tf-meta">{p["meta"]}</p>\n{relogio}'
-            + (p.get('relogio_html') or '') + corpo_pedido(p, exemplos_de(p, d), f, textos) + '</section>\n')
+            f'<h2 id="{p["id"]}-titulo">{p["titulo"]}</h2>\n<p class="tf-meta">{p["meta"]}</p>\n'
+            + corpo_pedido(p, exemplos_de(p, d), f, textos) + '</section>\n')
 
 
 def cartao_comecar(f, titulo, slug, a, com_grelha):
     """O primeiro cartão, «Começar»: o que se faz (o passo 1 é o aquecimento e leva a única ligação), o relógio do aquecimento, o que
     se entrega e o quadro. (13/11/2026, M7: o mesmo texto de pagina(), para as tarefas individuais sem temas.)"""
     e = f['entregas']
-    fazer = [f['fazer'][0] + f'<span class="task-aquecer tf-abrir"><a href="{a["cartoes"]}">{a["ligacao"]}</a></span>'] + f['fazer'][1:]
+    fazer = [f['fazer'][0] + f'<span class="task-aquecer tf-abrir" id="aquecer" data-task-warm="cartoes"><a href="{a["cartoes"]}">{a["ligacao"]}</a></span>'] + f['fazer'][1:]
     return (f'<header><p class="task-kicker">{f["kicker"]}</p><h1>{titulo}</h1>\n'
             f'<h2 class="task-part">O que vais fazer</h2>{lista(fazer, "ol", "tf-fazer")}<p class="tf-p">{f["modo"]}</p>\n'
-            f'<section class="task-warmup tf-aquecer" id="aquecer" aria-labelledby="aquecer-title" data-task-warm="cartoes">'
-            f'<h2 class="task-part" id="aquecer-title">{f["aquecer"]["titulo"]}</h2>\n'
-            f'<div class="task-relogio" data-relogio data-max="{a["minutos"]}" data-passo="1" data-rotulo="Aquecimento" data-chave="pt-relogio:tarefas/{slug}:aquecimento"></div>\n'
-            f'</section>\n'
             f'<h2 class="task-part">O que entregas</h2><p class="tf-p">{e["intro"]}</p>{lista(e["itens"], "ul") if e.get("itens") else ""}\n'
             f'<h2 class="task-part">{f["quadro"]["titulo"]}</h2>{quadro(f["quadro"])}\n'
             + ((LIGACAO + (f'<p class="tf-nota tf-grelha-nota">{f["grelha_nota"]}</p>\n' if f.get('grelha_nota') else '')) if com_grelha else '')
@@ -363,8 +354,8 @@ CABECA_INDIVIDUAL = (
     '<title>Aula de tarefa · {titulo_simples} · M{modulo}</title>\n<meta name="description" content="{descricao}">\n'
     '<link rel="stylesheet" href="../../assets/pt-lessons/lesson.css?v=20261027-task-reader-1"><link rel="stylesheet" href="../../assets/task-90.css?v=20261027-tarefas-1">'
     '<link rel="stylesheet" href="../../assets/docente-access.css?v=20261026.1">\n<script defer src="../../assets/task-90.js?v=20261027-compact-1"></script>\n'
-    '<link rel="stylesheet" href="../../assets/task-reader.css?v=20261027-task-reader-1"><link rel="stylesheet" href="../../assets/relogio.css?v=20261027-relogio-1">'
-    '<script defer src="../../assets/relogio.js?v=20261027-relogio-1"></script><script defer src="../../assets/pt-lessons/casca.js?v=20261027-task-reader-1"></script>'
+    '<link rel="stylesheet" href="../../assets/task-reader.css?v=20261027-task-reader-1">'
+    '<script defer src="../../assets/pt-lessons/casca.js?v=20261027-task-reader-1"></script>'
     '<script defer src="../../assets/task-reader.js?v={v_leitor}"></script><link rel="stylesheet" href="../../assets/info-i.css?v=20261105">'
     '<link rel="stylesheet" href="../../assets/task-textos.css?v={folha}"><script defer src="../../assets/info-i.js?v=20261105"></script>'
     '<link rel="stylesheet" href="../../assets/appearance.css?v=20261025-universal-1"><script src="../../assets/appearance.js?v=20261025-universal-1"></script></head>\n'
@@ -386,8 +377,8 @@ def pagina_individual(d):
     cabeca = CABECA_INDIVIDUAL.format(titulo_simples=re.sub(r'<[^>]+>', '', d['titulo']), modulo=d['modulo'], unidade=d['unidade'],
                                       descricao=d['descricao'], v_leitor=V_FACIL, folha=f['folha_versao'])
     partes = ''
-    for k, p in enumerate(f['partes']):
-        partes += cartao_pedido(p, f, d, textos, relogio_producao(p['relogio'], f['producao_minutos'], slug) if k == 0 else '')
+    for p in f['partes']:
+        partes += cartao_pedido(p, f, d, textos)
     ops = d['opcionais']
     perguntas = ''.join(
         f'<article class="task-question" data-task-question="{k}" aria-labelledby="q{k}"><h3 id="q{k}">{k}. {op["pergunta"]}</h3>{opcoes(op["opcoes"])}</article>\n'
@@ -420,13 +411,9 @@ def pagina(d, com_grelha, head, foot, raiz):
     # Cartão 1, «Começar»: o que se faz (o passo 1 é o aquecimento e leva a única ligação), o relógio do aquecimento,
     # o que se entrega e o quadro.
     e = f['entregas']
-    fazer = [f['fazer'][0] + f'<span class="task-aquecer tf-abrir"><a href="{a["cartoes"]}">{a["ligacao"]}</a></span>'] + f['fazer'][1:]
+    fazer = [f['fazer'][0] + f'<span class="task-aquecer tf-abrir" id="aquecer" data-task-warm="cartoes"><a href="{a["cartoes"]}">{a["ligacao"]}</a></span>'] + f['fazer'][1:]
     comecar = (f'<header><p class="task-kicker">{f["kicker"]}</p><h1>{d["titulo"]}</h1>\n'
                f'<h2 class="task-part">O que vais fazer</h2>{lista(fazer, "ol", "tf-fazer")}<p class="tf-p">{f["modo"]}</p>\n'
-               f'<section class="task-warmup tf-aquecer" id="aquecer" aria-labelledby="aquecer-title" data-task-warm="cartoes">'
-               f'<h2 class="task-part" id="aquecer-title">{f["aquecer"]["titulo"]}</h2>\n'
-               f'<div class="task-relogio" data-relogio data-max="{a["minutos"]}" data-passo="1" data-rotulo="Aquecimento" data-chave="pt-relogio:tarefas/{slug}:aquecimento"></div>\n'
-               f'</section>\n'
                f'<h2 class="task-part">O que entregas</h2><p class="tf-p">{e["intro"]}</p>{lista(e["itens"], "ul") if e.get("itens") else ""}\n'
                f'<h2 class="task-part">{f["quadro"]["titulo"]}</h2>{quadro(f["quadro"])}\n'
                + ((LIGACAO + (f'<p class="tf-nota tf-grelha-nota">{f["grelha_nota"]}</p>\n' if f.get('grelha_nota') else '')) if com_grelha else '')
@@ -438,12 +425,10 @@ def pagina(d, com_grelha, head, foot, raiz):
     perguntas = ''
     for k, p in enumerate(f['perguntas'], 1):
         ident = 'produzir' if k == 1 else f'pergunta-{k}'
-        relogio = (f'<p class="tf-nota tf-relogio-nota">{p["relogio"]}</p><div class="task-relogio" data-relogio data-max="{f.get("producao_minutos", 60)}" data-passo="5" '
-                   f'data-rotulo="Produção em papel" data-chave="pt-relogio:tarefas/{slug}:producao"></div>\n') if k == 1 else ''
         exs = exemplos_de(p, d)
         perguntas += (f'<section class="task-section tf-pergunta" id="{ident}" data-task-card-name="Pergunta {k}" aria-labelledby="pergunta-{k}-titulo">'
                       f'<h2 id="pergunta-{k}-titulo"><span class="tf-n">Pergunta\xa0{k}</span> {p["titulo"]}</h2>\n'
-                      f'<p class="tf-meta">{p["meta"]}</p>\n{relogio}'
+                      f'<p class="tf-meta">{p["meta"]}</p>\n'
                       + corpo_pedido(p, exs, f, textos) + '</section>\n')
 
     # Cartão «Tema A ou B»: a fotografia do tema (se houver), as remissões e os passos à vista; logo a seguir, o material
@@ -483,8 +468,8 @@ def pagina(d, com_grelha, head, foot, raiz):
     tema = (f'<section class="task-section tf-tema" id="tema" data-task-card-name="Tema A ou B" aria-labelledby="tema-titulo">'
             f'<h2 id="tema-titulo">{f["temas_titulo"]}</h2><p class="tf-meta">{f["temas_nota"]}</p>'
             + (f'<p class="tf-p tf-topo">{f["temas_topo"]}</p>' if f.get('temas_topo') else '') + '\n'
-            # 13/11/2026 (M7): numa tarefa em que se escolhe primeiro (sem perguntas), o relógio de produção fica no cimo deste cartão.
-            + (relogio_producao(f['temas_relogio'], f.get('producao_minutos', 60), slug, ' id="produzir"') if f.get('temas_relogio') else '') + figuras
+
+            + ('<span id="produzir"></span>' if f.get('temas_relogio') else '') + figuras
             + f'<div class="task-themes">{temas}</div>' + comum + material + '</section>\n')
 
     # Cartão «Fechar e entregar»: duas linhas finais, verificação (uma só lista de perguntas de sim ou não), entrega em passos.

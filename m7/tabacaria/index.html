@@ -71,7 +71,7 @@ figure img[tabindex]:focus-visible{outline:3px solid var(--tinta,#000);outline-o
 @media print{.amp-ov{display:none}}</style><link rel="stylesheet" href="../../assets/appearance.css?v=20261025-universal-1"><script src="../../assets/appearance.js?v=20261025-universal-1"></script></head>
 <body><nav class="migalhas" aria-label="Onde estás"><ol><li><a href="https://pedrohfernandes-klk.github.io/pt/"><svg viewBox="0 0 16 16" aria-hidden="true" class="mg-casa"><path d="M2 8.2 8 2.6l6 5.6M4 7v7h3v-4h2v4h3V7"/></svg>Início</a></li><li><a href="https://pedrohfernandes-klk.github.io/pt/3/">3.º ano</a></li><li><a href="https://pedrohfernandes-klk.github.io/pt/m7/">Módulo 7</a></li><li><span aria-current="page">Ler a fundo</span></li></ol></nav>
 <div class="topo">
-  <div class="linha1"><span class="marca">Ler a fundo · M7</span><span class="tempo" id="tempo" aria-live="off">0:00</span></div>
+  <div class="linha1"><span class="marca">Ler a fundo · M7</span></div>
   <div class="barra" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 </div>
 <main>
@@ -181,8 +181,6 @@ figure img[tabindex]:focus-visible{outline:3px solid var(--tinta,#000);outline-o
   function guardar(){try{localStorage.setItem(CHAVE,JSON.stringify(est))}catch(e){}}
   var $=function(s){return document.querySelector(s)};
   var passos=[].slice.call(document.querySelectorAll(".passo"));
-  var inicio=Date.now();
-  setInterval(function(){var s=Math.floor((Date.now()-inicio)/1000);$("#tempo").textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},1000);
 
   var RET1={gente:"«uma rua cruzada constantemente por gente»",misterio:"«o mistério de uma rua»",si:"quem olha pensa em si: «um dos milhões do mundo que ninguém sabe quem é»",nada:"o poema não diz «nada»: diz «mistério». Olha outra vez."};
   var RET2={antitese:["<b>Sim.</b> «real por fora» / «real por dentro»: a mesma palavra, lados opostos. E repara no paralelismo dos dois versos, isto é, a mesma estrutura repetida."],onomatopeia:["<b>Não.</b> Onomatopeia imita sons (como o «r-r-r-r» da «Ode Triunfal»). Aqui há dois opostos: antítese.","cuidado"],hiperbole:["<b>Não.</b> Não há exagero; há dois opostos lado a lado: antítese.","cuidado"]};

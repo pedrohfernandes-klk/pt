@@ -18,8 +18,8 @@
 .apagao .stack{display:grid;gap:.4rem}.apagao .stack label{display:block}.apagao .options button{text-align:left}.apagao .markers{display:flex;gap:.3rem;flex-wrap:wrap}.apagao .mark{display:grid;place-items:center;min-width:1.6rem;height:1.6rem;border:1px solid var(--line);font-size:.76rem}
 .apagao .mark[data-grade="solo"]{color:#181d0d;background:var(--accent)}.apagao .mark[data-grade="aid"]{color:var(--accent)}.apagao .mark[data-grade="miss"]{color:var(--bad)}
 .apagao .case strong{font-weight:850;display:block;margin-top:.35rem}.apagao .case{font-size:clamp(1.13rem,4vw,1.43rem);border-left:3px solid var(--accent);padding-left:.9rem}.apagao .good{color:var(--accent)}.apagao .retry{color:var(--bad)}
-.apagao .feedback{border:1px solid var(--line);padding:.75rem;margin:.75rem 0}.apagao #ap-clock{font-variant-numeric:tabular-nums}.apagao.ap-inline{padding-top:.6rem}.apagao.ap-inline h1{font-size:clamp(2rem,10vw,3.8rem)}.apagao.ap-inline header .label,.apagao.ap-inline footer{display:none}.apagao summary{cursor:pointer}.apagao ul{padding-left:1.2rem}
-.apagao .case>span{display:block;color:var(--muted);font-size:.92em;line-height:1.55}.apagao .case>strong{font-family:Georgia,"Times New Roman",serif;font-size:1.13em;line-height:1.3}.apagao #ap-evidence{margin:.8rem 0 1.1rem;padding:.7rem 0;border-top:1px solid var(--line)}.apagao #ap-evidence h3{margin:.1rem 0 .55rem}.apagao #ap-evidence-feedback{margin:.5rem 0}.apagao .mark[aria-current="step"]{border:2px solid var(--accent)}.apagao #ap-stop-clock{font-size:.82rem}.apagao .feedback.seen{animation:ap-enter .23s ease-out}.apagao .case.seen{animation:ap-enter .25s ease-out}@keyframes ap-enter{from{transform:translateY(.28rem);opacity:.5}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.apagao *{animation:none!important}}
+.apagao .feedback{border:1px solid var(--line);padding:.75rem;margin:.75rem 0}.apagao.ap-inline{padding-top:.6rem}.apagao.ap-inline h1{font-size:clamp(2rem,10vw,3.8rem)}.apagao.ap-inline header .label,.apagao.ap-inline footer{display:none}.apagao summary{cursor:pointer}.apagao ul{padding-left:1.2rem}
+.apagao .case>span{display:block;color:var(--muted);font-size:.92em;line-height:1.55}.apagao .case>strong{font-family:Georgia,"Times New Roman",serif;font-size:1.13em;line-height:1.3}.apagao #ap-evidence{margin:.8rem 0 1.1rem;padding:.7rem 0;border-top:1px solid var(--line)}.apagao #ap-evidence h3{margin:.1rem 0 .55rem}.apagao #ap-evidence-feedback{margin:.5rem 0}.apagao .mark[aria-current="step"]{border:2px solid var(--accent)}.apagao .feedback.seen{animation:ap-enter .23s ease-out}.apagao .case.seen{animation:ap-enter .25s ease-out}@keyframes ap-enter{from{transform:translateY(.28rem);opacity:.5}to{transform:none;opacity:1}}@media(prefers-reduced-motion:reduce){.apagao *{animation:none!important}}
 </style>
 <link rel="stylesheet" href="../../assets/appearance.css?v=20261025-universal-1">
 <link rel="stylesheet" href="../../assets/apoios-leitura.css?v=20261203-cartoes">
@@ -46,7 +46,6 @@ if (window.self !== window.top && new URLSearchParams(location.search).get('embu
 <label><input type="radio" name="bank" value="poesia"> Poesia</label>
 <label hidden><input type="radio" name="bank" value="exame"> Ler o enunciado</label>
 </fieldset>
-<p><label><input id="ap-sprint" type="checkbox"> Modo relâmpago · 15 segundos para escrever antes de se abrirem as opções</label></p>
 <button class="primary" type="submit">Começar ronda</button>
 <p id="ap-storage" class="micro"></p>
 </form>
@@ -54,7 +53,6 @@ if (window.self !== window.top && new URLSearchParams(location.search).get('embu
 <section id="ap-play" aria-labelledby="ap-turn" hidden>
 <p id="ap-mode" class="label"></p><h2 id="ap-turn" tabindex="-1"></h2>
 <div id="ap-marks" class="markers" aria-label="Resultados da ronda"></div>
-<div class="buttons"><span id="ap-clock" class="micro" hidden></span><button type="button" id="ap-stop-clock" hidden>Continuar sem relógio</button></div>
 <p id="ap-prompt" class="case"></p>
 <form id="ap-guess">
 <label for="ap-input">Escreve o conceito</label>
@@ -992,17 +990,12 @@ if(mini){
  $('other').hidden=true;$('exit').textContent='Voltar ao início';
 }
 if(soExame){$('intro').textContent='Seis verbos do enunciado e um contra-ataque. Descobre o que cada pergunta te pede para fazer.';$('other').hidden=true;$('exit').textContent='Voltar ao início';}
-let bank='todos',sprint=false,sinais=[],feitas=[],atual=null,bloqueado=false,ajuda=false,timer=null;
-function parar(){clearInterval(timer);timer=null;$('clock').hidden=true;$('stop-clock').hidden=true;}
+let bank='todos',sinais=[],feitas=[],atual=null,bloqueado=false,ajuda=false;
 const screen=(x)=>{for(const t of ['menu','play','end'])$(t).hidden=t!==x;};
 function iniciar(){
- parar();feitas=[];
+ feitas=[];
  sinais=(mini?alvo:M.lista(bank,progresso)).map((card,i)=>({card,mode:(i+(progresso[card.i]?.turns||0))%2?'def':'example'}));
  screen('play');avancar();
-}
-function cronometro(){
- $('clock').hidden=false;$('stop-clock').hidden=false;let restam=15;$('clock').textContent='Relâmpago · '+restam+' s';
- timer=setInterval(()=>{restam--;$('clock').textContent='Relâmpago · '+restam+' s';if(restam===0){abrirOpcoes();}},1000);
 }
 function marcas(){
  const base=$('marks');base.replaceChildren();
@@ -1015,7 +1008,7 @@ function marcas(){
  }
 }
 function avancar(){
- parar();if(feitas.length===sinais.length+1){resumo();return;}
+ if(feitas.length===sinais.length+1){resumo();return;}
  atual=feitas.length<sinais.length?sinais[feitas.length]:M.retorno(feitas);
  ajuda=false;bloqueado=false;
  $('mode').textContent=nomes[bank]+' / '+(atual.isBoss?'Aplicação num caso novo':atual.mode==='def'?'Definição':'Pista em contexto');
@@ -1031,10 +1024,10 @@ function avancar(){
  $('evidence').hidden=true;$('evidence-feedback').textContent='';
  $('guess').hidden=false;$('input').value='';$('notice').textContent='';
  $('help').hidden=false;$('pass').hidden=false;$('options').hidden=true;$('options').replaceChildren();$('feedback').hidden=true;
- $('turn').focus();if(sprint&&!atual.isBoss)cronometro();
+ $('turn').focus();
 }
 function abrirOpcoes(){
- if(bloqueado||ajuda)return;parar();ajuda=true;
+ if(bloqueado||ajuda)return;ajuda=true;
  $('notice').textContent='Lê as três hipóteses e escolhe o conceito que o enunciado pede.';
  $('guess').hidden=true;$('help').hidden=true;
  const g=$('options');g.hidden=false;g.replaceChildren();
@@ -1060,7 +1053,7 @@ function prepararIndicio(){
  $('evidence').hidden=false;
 }
 function terminar(grade,escolhida=''){
- if(bloqueado)return;parar();bloqueado=true;
+ if(bloqueado)return;bloqueado=true;
  feitas.push({...atual,grade});M.guarda(progresso,atual.card.i,grade);
  if(disco)try{localStorage.setItem(key,JSON.stringify(progresso));}catch{disco=false;notaDisco();}
  marcas();$('guess').hidden=true;$('help').hidden=true;$('pass').hidden=true;$('options').hidden=true;$('notice').textContent='';
@@ -1086,18 +1079,17 @@ function resumo(){
  else{const p=document.createElement('p');p.textContent='Escolhe um dos conceitos e explica em voz alta que pormenor da pista te levou até ele.';out.append(p);}
  $('end-title').focus();
 }
-$('start').addEventListener('submit',e=>{e.preventDefault();bank=(mini||soExame)?tema:(new FormData(e.target).get('bank')||'todos');sprint=$('sprint').checked;iniciar();});
+$('start').addEventListener('submit',e=>{e.preventDefault();bank=(mini||soExame)?tema:(new FormData(e.target).get('bank')||'todos');iniciar();});
 $('guess').addEventListener('submit',e=>{
  e.preventDefault();if(bloqueado||ajuda)return;
  const x=$('input').value;if(!M.normalizar(x)){$('notice').textContent='Escreve um conceito ou abre as opções.';return;}
  if(M.acerta(atual.card,x))terminar('solo');
  else {const banco=atual.card.bank;const ajudas={cantigas:'Procura o indício na voz, na forma dos versos ou no modo de criticar.',cronica:'Observa quem atua, como o narrador conta e que palavras usa.',teatro:'Repara em quem fala, em quem ouve e no que o público vê em palco.',poesia:'Observa o que o pedido destaca nos versos, nos sons ou nas ideias.',exame:'Responde com o verbo que designa a tarefa pedida.'};$('notice').textContent='O jogo ainda não reconheceu essa formulação. '+ajudas[banco]+' Podes reformular ou abrir as opções.';$('input').focus();$('input').select();}
 });
-$('stop-clock').addEventListener('click',()=>{sprint=false;$('sprint').checked=false;parar();$('notice').textContent='A ronda continua ao teu ritmo.';$('input').focus();});
 $('help').addEventListener('click',abrirOpcoes);
 $('pass').addEventListener('click',()=>terminar('miss'));
 $('next').addEventListener('click',avancar);$('replay').addEventListener('click',iniciar);
-function menu(){parar();screen('menu');$('start').querySelector('button').focus();}
+function menu(){screen('menu');$('start').querySelector('button').focus();}
 $('other').addEventListener('click',menu);$('exit').addEventListener('click',menu);
 })();
 </script>

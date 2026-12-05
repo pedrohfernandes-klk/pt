@@ -737,9 +737,7 @@ class TarefasFaceisM9(unittest.TestCase):
                 self.assertEqual(sum(tempos[:4]), 90)
                 self.assertEqual(d['aquecer']['minutos'], 10)
                 self.assertEqual(f['producao_minutos'], 55)
-                self.assertEqual(pagina.count('data-max="10" data-passo="1" data-rotulo="Aquecimento"'), 1)
-                self.assertEqual(pagina.count('data-max="55" data-passo="5" data-rotulo="Produção em papel"'), 1)
-                self.assertEqual(pagina.count('data-relogio'), 2)
+                self.assertNotIn('data-relogio', (ROOT / 'tarefas' / slug / 'index.html').read_text('utf-8'))
                 self.assertEqual(f['kicker'], f'Tarefa individual, 90{N}minutos')
                 self.assertEqual(f['fazer'][0], f'Faz o aquecimento (10{N}minutos).')
         for rel in PAGINAS + AQUECIMENTOS + [GUIA, MAPA, PORTEFOLIO]:
@@ -752,7 +750,7 @@ class TarefasFaceisM9(unittest.TestCase):
         blocos = json.JSONDecoder().raw_decode(guia.split('BLOCOS=', 1)[1])[0]
         self.assertEqual([b[0] for b in blocos], [10, 10, 55, 15])
         self.assertEqual(re.findall(r'<b>([^<,]+), (\d+)' + N + r'min</b><span>([^<]*)</span>', guia), [(b[1], str(b[0]), b[2]) for b in blocos])
-        self.assertIn('<span class="relogio" id="relogio">10:00</span>', guia)
+        self.assertNotIn('id="relogio"', (ROOT / GUIA).read_text('utf-8'))
         for rel in DADOS_AQUECIMENTOS:
             self.assertIn('Dez minutos com consulta, sem nota.', ler(rel))
         # Os tempos do M2 não mudam (o acerto do M2 é só nas frases do guia).
@@ -976,8 +974,7 @@ class TarefasFaceisM9(unittest.TestCase):
                 self.assertEqual([o['data-correct'] for o in p.opcoes].count('true'), 1)
                 self.assertEqual(fonte.count('<details data-task-optional-preparation><summary>Experimentar uma pergunta</summary>'), 1)
                 tema = fonte[fonte.index('<section class="task-section tf-tema"'):fonte.index('<section class="task-section tf-pergunta" id="o-teu-plano"')]
-                self.assertLess(tema.index('data-rotulo="Produção em papel"'), tema.index('<div class="task-themes">'))
-                self.assertIn(f'data-chave="pt-relogio:tarefas/{slug}:producao"', tema)
+                self.assertIn('<div class="task-themes">', tema)
                 principal = fonte[fonte.index('<main'):fonte.index('</main>')]
                 for href in re.findall(r'<a href="([^"]+)"', principal):
                     if href.startswith('#'):

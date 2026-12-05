@@ -22,6 +22,7 @@ class CompactTasks(unittest.TestCase):
   for slug in SLUGS:
    with self.subTest(task=slug):
     text=(ROOT/'tarefas'/slug/'index.html').read_text('utf-8')
+    self.assertNotIn('data-relogio',text)
     # 13/11/2026: a m7-u1 e a m7-u2 saíram do formato compacto de três cartões (molde «mais fácil de fazer», camada tarefas_faceis_m7_20261113,
     # com o seu contrato em tests/test_tarefas_faceis_m7.py); confere-se aqui a forma do retrato compacto, com essa camada desfeita pela
     # auditoria, com contagem estrita. A exigência é a mesma.
@@ -51,12 +52,7 @@ class CompactTasks(unittest.TestCase):
     self.assertIn(len(links),(2,3))
     self.assertIn('task-reader.js?v=20261027-compact-1',text)
     self.assertIn('task-90.js?v=20261027-compact-1',text)
-    # 27/10/2026 (pedido do docente): relógio do aluno, até 60 min de produção, no enunciado.
-    # 30/10/2026 (decisão do docente): no M4, a aula começa com 10 minutos de cartões e a U1 e a U3 têm apresentações em
-    # pequenos grupos na mesma aula; a produção fica com 45 (U1) e 50 (U3) minutos. As outras tarefas compactas mantêm 60.
-    producao={'m4-u1':'45','m4-u3-discurso':'50'}.get(slug,'60')
-    self.assertIn('data-relogio data-max="'+producao+'" data-passo="5" data-rotulo="Produção em papel" data-chave="pt-relogio:tarefas/'+slug+':producao"',text)
-    self.assertLess(text.index('assets/relogio.js'),text.index('pt-lessons/casca.js'))
+    self.assertIn('pt-lessons/casca.js',text)
     for i in range(2):
      options=p.options[i*3:i*3+3]
      self.assertEqual(len(options),3)

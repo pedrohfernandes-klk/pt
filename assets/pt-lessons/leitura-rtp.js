@@ -43,11 +43,11 @@
       const p = document.createElement('p');
       p.dataset.rtpError = '';
       p.setAttribute('role', 'status');
-      p.textContent = 'A gravação não abriu. Podes usar a ligação à RTP Ensina abaixo.';
+      p.textContent = 'Não foi possível abrir a gravação. Podes usar a ligação à RTP Ensina abaixo.';
       box.append(p);
     });
     box.replaceChildren(video, back, close);
-    video.focus();
+    close.focus();
     video.src = url.href;
     video.play().catch(() => { /* Os controlos nativos permitem repetir a tentativa. */ });
     const observer = new MutationObserver(() => {

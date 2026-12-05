@@ -326,7 +326,7 @@ class TextosDasLicoes(unittest.TestCase):
 
 
 class DecisoesDoDocente(unittest.TestCase):
-    def test_tempos_10_10_55_15_no_quadro_e_nos_relogios(self):
+    def test_tempos_10_10_55_15_no_quadro(self):
         for slug in SLUGS:
             pagina = ler(f'tarefas/{slug}/index.html')
             with self.subTest(slug=slug):
@@ -334,10 +334,8 @@ class DecisoesDoDocente(unittest.TestCase):
                 tempos = [int(x) for x in re.findall(r'<th scope="row(?:group)?"[^>]*>(\d+)' + N + 'min</th>', quadro)]
                 self.assertEqual(tempos, [10, 10, 55, 15, 90])
                 self.assertEqual(sum(tempos[:4]), 90)
-                self.assertEqual(pagina.count('data-max="10" data-passo="1" data-rotulo="Aquecimento"'), 1)
-                self.assertEqual(pagina.count('data-max="55" data-passo="5" data-rotulo="Produção em papel"'), 1)
+                self.assertNotIn('data-relogio', (ROOT / 'tarefas' / slug / 'index.html').read_text('utf-8'))
                 self.assertNotRegex(visivel(pagina), r'\b60[ ' + N + r']min|\b5[ ' + N + r']min|10[ ' + N + r']a[ ' + N + r']15')
-        self.assertEqual(ler('tarefas/m7-u2/index.html').count('data-max="2" data-passo="0.5" data-rotulo="Apresentação da voz"'), 1)
         # 13/11/2026, revisão: no índice do módulo, o aquecimento das três unidades tem 10 minutos (o da unidade 1 dizia «10 a 15 min»),
         # e nem o índice nem o mapa nem o guia dizem «10 a 15».
         indice = ler(INDICE)

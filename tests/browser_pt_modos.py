@@ -66,7 +66,9 @@ def main():
                     expect(bar).to_be_hidden()
                     expect(page.locator(".phase-content")).to_be_visible()
                     expect(page.locator(".tool-links")).to_be_hidden()
-                    clock=page.locator(".relogio-mostrador")
+                    expect(page.locator(".relogio-mostrador")).to_have_count(0)
+                    page.locator(".pt-tempo-atalho").click()
+                    clock=page.locator(".pt-tempo-digitos")
                     expect(clock).to_be_visible()
                     assert clock.evaluate("""el => {
                         const r = document.createRange();
@@ -74,6 +76,7 @@ def main():
                         return r.getBoundingClientRect().right <= el.getBoundingClientRect().right + 1;
                     }"""), "O tempo tem de caber no relógio."
 
+                    page.locator(".pt-tempo-voltar").click()
                     controls.get_by_role("button",name="Modo noturno").click()
                     expect(page.locator("html")).to_have_attribute("data-theme","light")
                     if width==1280:

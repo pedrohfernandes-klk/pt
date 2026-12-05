@@ -161,11 +161,9 @@ class ChoiceTasks(unittest.TestCase):
                     self.assertEqual(len(opts), 3)
                     self.assertEqual(sum(a['data-correct'] == 'true' for a in opts), 1)
                     self.assertEqual(len({a['data-response'] for a in opts}), 3)
-                # Relógio do aluno: aquecimento até 15 min, produção até 60 min.
-                # 29/10/2026: com o aquecimento em cartões, até 10 min (os 90 minutos da aula: 10, 5, 60 e 10).
-                self.assertIn(f'data-relogio data-max="{10 if cartoes else 15}" data-passo="1" data-rotulo="Aquecimento" data-chave="pt-relogio:tarefas/{slug}:aquecimento"', source)
-                self.assertIn(f'data-relogio data-max="60" data-passo="5" data-rotulo="Produção em papel" data-chave="pt-relogio:tarefas/{slug}:producao"', source)
-                self.assertLess(source.index('assets/relogio.js'), source.index('pt-lessons/casca.js'))
+                live = (ROOT / 'tarefas' / slug / 'index.html').read_text('utf-8')
+                self.assertNotIn('data-relogio', live)
+                self.assertIn('pt-lessons/casca.js', source)
                 # 28/10/2026 (revisão do PR #122): task-choice.css muda (impressão do aquecimento, letras no nome
                 # acessível) e a versão passa a -2 nas quatro páginas.
                 for asset in ('task-choice.css?v=20261028-escolha-2', 'task-reader.js?v=20261028-escolha-2', 'task-90.js?v=20261027-compact-1'):

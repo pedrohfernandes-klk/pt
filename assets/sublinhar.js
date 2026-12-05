@@ -143,10 +143,14 @@
       save(pen); refresh(pen);
     };
     bar.append(undo);
-    const heading = scope.firstElementChild;
+    // Cada etapa mantém o excerto, o exemplo ou o treino no lugar definido pelo caderno.
+    const host = scope.matches('.etapa-caderno') && scope.querySelector(
+      ':scope > .passagem > figure, :scope > .exemplo-lido, :scope > .treino-autonomo'
+    ) || scope;
+    const heading = host.firstElementChild;
     if (before) before.before(bar);
     else if (heading?.matches('h1,h2,h3,h4')) heading.after(bar);
-    else scope.prepend(bar);
+    else host.prepend(bar);
     pens.set(scope,pen); refresh(pen);
   }
   function inspect(root) {

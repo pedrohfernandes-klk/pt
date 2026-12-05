@@ -717,9 +717,7 @@ class TarefasFaceisM8(unittest.TestCase):
                                  ['Aquecimento em cartões', 'Leitura do enunciado', 'Revisão e entrega', 'Total'])
                 self.assertEqual(d['aquecer']['minutos'], 10)
                 self.assertEqual(f['producao_minutos'], 55)
-                self.assertEqual(pagina.count('data-max="10" data-passo="1" data-rotulo="Aquecimento"'), 1)
-                self.assertEqual(pagina.count('data-max="55" data-passo="5" data-rotulo="Produção em papel"'), 1)
-                self.assertEqual(pagina.count('data-relogio'), 2)
+                self.assertNotIn('data-relogio', (ROOT / 'tarefas' / slug / 'index.html').read_text('utf-8'))
                 self.assertEqual(f['kicker'], f'Tarefa individual, 90{N}minutos')
                 self.assertEqual(f['fazer'][0], f'Faz o aquecimento (10{N}minutos).')
         # Nenhum «5 min» nem «60 min» antigos nas páginas do M8 ligadas à tarefa (nem por extenso).
@@ -736,7 +734,7 @@ class TarefasFaceisM8(unittest.TestCase):
         self.assertEqual([b[0] for b in blocos], [10, 10, 55, 15])
         self.assertEqual(sum(b[0] for b in blocos), 90)
         self.assertEqual(re.findall(r'<b>([^<,]+), (\d+)' + N + r'min</b><span>([^<]*)</span>', guia), [(b[1], str(b[0]), b[2]) for b in blocos])
-        self.assertIn('<span class="relogio" id="relogio">10:00</span>', guia)
+        self.assertNotIn('id="relogio"', (ROOT / GUIA).read_text('utf-8'))
         # Os aquecimentos do M8 já diziam «Dez minutos» e não falam da produção: ficam como no main.
         for rel in DADOS_AQUECIMENTOS:
             self.assertIn('Dez minutos com consulta, sem nota.', ler(rel))
@@ -941,11 +939,8 @@ class TarefasFaceisM8(unittest.TestCase):
                 self.assertEqual(len(p.opcoes), 3)
                 self.assertEqual([o['data-correct'] for o in p.opcoes].count('true'), 1)
                 self.assertEqual(fonte.count('<details data-task-optional-preparation><summary>Experimentar uma pergunta</summary>'), 1)
-                # O relógio de produção fica no cartão dos temas (escolhe-se primeiro), antes dos temas.
                 tema = fonte[fonte.index('<section class="task-section tf-tema"'):fonte.index('<section class="task-section tf-pergunta" id="o-teu-plano"')]
-                self.assertLess(tema.index('data-rotulo="Produção em papel"'), tema.index('<div class="task-themes">'))
-                self.assertIn(f'data-chave="pt-relogio:tarefas/{slug}:producao"', tema)
-                self.assertIn('<p class="tf-nota tf-relogio-nota" id="produzir">Começa este relógio depois da leitura.</p>', tema)
+                self.assertIn('<div class="task-themes">', tema)
                 # As ligações: as internas têm alvo na página; as outras são páginas do sítio que existem; nenhuma sai do sítio.
                 principal = fonte[fonte.index('<main'):fonte.index('</main>')]
                 for href in re.findall(r'<a href="([^"]+)"', principal):

@@ -7,10 +7,8 @@ públicos do ntfy.sh. Aqui confere-se, sem navegador, que:
 - nenhum ficheiro publicado (html, js) fala com o ntfy.sh nem abre os canais da Sala (EventSource,
   BroadcastChannel, window.EPISala), e não há botão nem formulário «Sala»;
 - onde a Sala existia (as páginas listadas no manifesto) corre a limpeza única do que ela deixou no aparelho;
-- os painéis do docente continuam a servir a aula no projetor (pedido, cronómetro, QR, pausa e relâmpago),
-  sem placar, sem código de sala e sem gravar nada; 28/10/2026 (revisão): como já não há telemóveis do outro
-  lado, o relâmpago mostra no projetor o material do cartão da lição, sem a solução, e a correção no fim do
-  tempo; o «Quem sou eu?» dá uma pista por cada terço do tempo; «Voltar ao início» (I) e a tecla A funcionam;
+- os painéis mostram a pergunta, as pistas e a correção quando o docente as pede, sem cronómetro,
+  placar ou código de sala;
 - o manifesto literal desfaz-se e refaz-se, e scripts/desligar_sala.py já não tem nada por fazer.
 O comportamento no navegador (sem pedidos para fora, limpeza a correr) está em tests/browser_sala_desligada.py.
 """
@@ -56,10 +54,14 @@ def banco(texto, marca):
 
 def codigo_do_painel(texto):
     """O painel sem os dados das lições (CARTOES, MATERIAL e ATL), que citam os textos e podem dizer «na sala»."""
-    i, j = texto.index('var ID="'), texto.index(',crono=null,tPistas=null;')
-    texto = texto[:i] + texto[j:]
-    a = texto.find('var ATL=')
-    return texto if a < 0 else texto[:a] + texto[texto.index('\n', a):]
+    decoder = json.JSONDecoder()
+    for marca in ('CARTOES=', ',MATERIAL=', 'var ATL='):
+        pos = texto.find(marca)
+        if pos >= 0:
+            inicio = pos + len(marca)
+            _, tamanho = decoder.raw_decode(texto[inicio:])
+            texto = texto[:inicio] + texto[inicio + tamanho:]
+    return texto
 
 
 class SalaDesligada(unittest.TestCase):
@@ -121,15 +123,14 @@ class SalaDesligada(unittest.TestCase):
     def test_paineis_continuam_a_servir_a_aula_sem_placar_nem_codigo_de_sala(self):
         # 28/10/2026 (revisão): as instruções dos painéis com Atlas anunciam a tecla A; entram «Voltar ao início» (I),
         # o material do relâmpago (MATERIAL) e o QR grande no ecrã de abertura
-        ficam = ('<h1 data-pedido>' + D.PAINEL_PEDIDO_NOVO + '</h1>', 'data-crono', '@keyframes pulsa',
+        ficam = ('<h1 data-pedido>' + D.PAINEL_PEDIDO_NOVO + '</h1>',
                  '<div class="qr"><img src="data:image/png;base64,', 'CARTOES=', ',MATERIAL=', '<select data-r-k>',
-                 'data-relampago', 'data-pausa', 'data-projetar', 'data-fecha', D.PAINEL_INICIO_NOVO, D.PAINEL_ESC_NOVO,
-                 'function contar(seg,aoFim){', 'main.grelha{flex:1;display:grid;grid-template-columns:1fr;',
-                 D.PAINEL_RELAMPAGO_JS, D.PAINEL_FECHA_INICIO_JS, D.PAINEL_TECLAS_JS, D.PAINEL_CSS_NOVO)
+                 'data-relampago', 'data-pausa', 'data-projetar', 'data-inicio', 'Mostrar correção', 'Trabalho individual')
         saem = ('placar', 'data-cod', 'sala-cod', 'Nova sala', 'data-nova', 'data-limpar', 'data-sorteio',
                 'data-votacao', 'data-codigo', 'data-add', 'data-canal', 'abrirSala', 'aoReceber', 'enviar(',
                 'localStorage', 'sessionStorage', 'fetch(', 'alcunha', 'na sala', 'minmax(300px,34%)',
-                'Fechar o cartão nos telemóveis', 'À espera das respostas')
+                'Fechar o cartão nos telemóveis', 'À espera das respostas',
+                'data-crono', 'data-r-s', 'data-p-min', 'data-a-s', 'setInterval(')
         self.assertEqual(len(PAGINAS['painel']), 93)
         atlas = 0
         for rel in PAGINAS['painel']:
@@ -139,9 +140,9 @@ class SalaDesligada(unittest.TestCase):
             with self.subTest(painel=rel):
                 for marca in ficam:
                     self.tem(marca, texto, rel)
-                self.tem(D.PAINEL_COMO_NOVO_ATLAS if com_atlas else D.PAINEL_COMO_NOVO, texto, rel)
                 if com_atlas:
-                    self.tem(D.PAINEL_ATLAS_JS, texto, rel)
+                    self.tem('Pista seguinte', texto, rel)
+                    self.tem('Mostrar resposta', texto, rel)
                     # 29/10/2026 (revisão do #129): a lista do Atlas diz a lição, não o nome da figura
                     rotulos = re.findall(r'<option value="[^"]+">([^<]*)</option>', re.search(r'<select data-a-id>(.*?)</select>', texto, re.S).group(1))
                     self.assertTrue(rotulos, rel)

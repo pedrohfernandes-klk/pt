@@ -110,15 +110,9 @@ def ecra(host, browser, slug):
                 assert all(imagens) and len(imagens) == (2 if (slug, i) == ('m1-u2', 3) else 0), (onde, CARTOES[i], imagens)
             # Os relógios: 10 minutos de aquecimento e 55 de produção.
             ir(page, 0)
-            relogio = page.locator('.task-relogio[data-chave$=":aquecimento"]')
-            assert relogio.get_attribute('data-max') == '10', onde
-            assert '10:00' in relogio.inner_text(), (onde, relogio.inner_text())
+            assert page.locator('.task-relogio:visible,.pt-tempo-atalho').count() == 0, onde
             ir(page, 1)
-            relogio = page.locator('.task-relogio[data-chave$=":producao"]')
-            assert relogio.get_attribute('data-max') == '55', onde
-            texto = relogio.inner_text()
-            assert 'até 55\xa0min' in texto.replace(' min', '\xa0min') and '55:00' in texto, (onde, texto)
-            assert page.locator('.task-relogio').count() == 2, onde
+            assert page.locator('.task-relogio:visible,.pt-tempo-atalho').count() == 0, onde
             # O quadro do primeiro cartão: 10, 10, 55, 15 e 90 minutos.
             ir(page, 0)
             tempos = page.locator('.tf-quadro tbody th').all_inner_texts()

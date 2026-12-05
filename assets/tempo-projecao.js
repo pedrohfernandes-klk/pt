@@ -140,16 +140,54 @@
       dialog.dispatchEvent(new CustomEvent('pt:marco-tempo',{bubbles:true,detail:{marco}}));
       clearSignal=setTimeout(()=>{delete dialog.dataset.sinal;delete mini.dataset.sinal;},800);
       if (!useSignals || !audio || audio.state==='closed' || !master) return;
-      const notes = kind==='end' ? [523.25,659.25,783.99] : kind==='near' ? [659.25,523.25] : kind==='half' ? [493.88] : [392,523.25];
-      notes.forEach((hz,index)=>{
-        const t=audio.currentTime+.02+index*(kind==='end'?.20:.13);
+      const onset=audio.currentTime+.018;
+      // Quatro gestos distintos: levantar, pousar, duas pancadas, deixar ressoar.
+      // Cada entrada indica atraso, frequência, duração e amplitude antes do volume da sala.
+      const strokes={
+        start:[[0,333,.27,.15],[.19,419,.38,.16]],
+        half:[[0,354,.25,.12]],
+        near:[[0,483,.16,.17],[.24,483,.22,.14]],
+        end:[[0,298,.55,.16]]
+      };
+      function voice(type,hz,delay,attack,length,peak,colour,pan=0,cents=0) {
+        const t=onset+delay;
         const tone=audio.createOscillator(), envelope=audio.createGain();
-        tone.type='sine'; tone.frequency.value=hz;
-        envelope.gain.setValueAtTime(.0001,t); envelope.gain.exponentialRampToValueAtTime(.24,t+.018);
-        envelope.gain.exponentialRampToValueAtTime(.0001,t+.48);
-        tone.connect(envelope).connect(master); tone.start(t); tone.stop(t+.5);
-        tone.onended=()=>{tone.disconnect();envelope.disconnect();};
-      });
+        tone.type=type;tone.frequency.value=hz;
+        tone.detune.setValueAtTime(cents,t);
+        tone.detune.linearRampToValueAtTime(0,t+length*.8);
+        envelope.gain.setValueAtTime(0,t);
+        envelope.gain.linearRampToValueAtTime(peak,t+attack);
+        envelope.gain.exponentialRampToValueAtTime(.00005,t+length-.012);
+        envelope.gain.linearRampToValueAtTime(0,t+length);
+        tone.connect(envelope);
+        let output=envelope;
+        const nodes=[tone,envelope];
+        if(colour) {
+          const filter=audio.createBiquadFilter();filter.type='lowpass';filter.Q.value=.55;
+          filter.frequency.setValueAtTime(colour,t);
+          filter.frequency.exponentialRampToValueAtTime(colour*.65,t+length);
+          output.connect(filter);output=filter;nodes.push(filter);
+        }
+        if(pan && audio.createStereoPanner) {
+          const position=audio.createStereoPanner();position.pan.value=pan;
+          output.connect(position);output=position;nodes.push(position);
+        }
+        output.connect(master);
+        tone.onended=()=>nodes.forEach(node=>node.disconnect());
+        tone.start(t);tone.stop(t+length+.005);
+      }
+      for (const [delay,hz,length,peak] of strokes[kind]) {
+        voice('sine',hz,delay,.013,length,peak,0);
+        // A pancada de madeira tem um parcial curto e ligeiramente inarmónico.
+        voice('sine',hz*(kind==='half'?1.81:2.37),delay,.005,.073,peak*.21,0,0,19);
+        // A reflexão chega de lado; a pancada central fica intacta em mono.
+        voice('triangle',hz,delay+.078,.028,length*.88,peak*.16,1120,kind==='near'?-.27:.26,-8);
+      }
+      if(kind==='end') {
+        // Um arco sem voz floresce depois do ataque e deixa a sala voltar ao silêncio.
+        voice('triangle',298,.11,.29,1.56,.082,1270,-.18,-5);
+        voice('sine',447.9,.18,.38,1.72,.048,0,.24,7);
+      }
     }
     function fadeBed() {
       if (!bed || !audio) return;

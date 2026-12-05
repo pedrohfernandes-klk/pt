@@ -236,10 +236,10 @@ class Aquecimentos(unittest.TestCase):
         self.assertNotIn('data-task-machine', s)
         self.assertNotIn('data-task-question="aquecer"', s)
         # 13/11/2026: no molde «mais fácil de fazer» (camada tarefas_faceis_m7_20261113), a ligação aos cartões é o passo 1 de «O que vais
-        # fazer», no mesmo primeiro cartão, e é a única da página; o cartão do aquecimento fica com o relógio de 10 minutos.
+        # fazer», no mesmo primeiro cartão, e é a única da página.
         self.assertIn('<a href="aquecimento/">Abrir o aquecimento em cartões</a>', s.split('<header>', 1)[1].split('id="aquecer"', 1)[0])
         self.assertEqual(s.count('<a href="aquecimento/">'), 1)
-        self.assertIn('data-max="10"', aquecer)
+        self.assertNotIn('data-relogio', aquecer)
         self.assertIn('Respostas exploradas: 0 de 1.', s)
         # Os dois exemplos resolvidos e o dossiê do tema B.
         # 13/11/2026: os exemplos resolvidos ficam junto do pedido, num desdobrável com outros casos (três, no molde novo: o texto do
@@ -388,7 +388,7 @@ class Aquecimentos(unittest.TestCase):
             # 11/11/2026: decisão 152 no M7 (achado 7): no guia, o tempo de cada bloco leva espaço que não quebra (U+00A0) entre o
             # número e «min»; o nome, os minutos e o texto são os de BLOCOS, como antes.
             self.assertIn(f'<div class="t"><b>{nome}, {minutos}\xa0min</b><span>{texto}</span></div>', guia)
-        self.assertIn(f'<span class="relogio" id="relogio">{blocos[0][0]}:00</span>', guia)
+        self.assertNotIn('id="relogio"', guia)
         i = guia.index('T=[{') + 2
         T, _ = json.JSONDecoder().raw_decode(guia, i)
         # 30/10/2026 (decisão 3a do docente): o aquecimento da U2 fica fixo em 10 minutos, como o da U3, para a aula caber

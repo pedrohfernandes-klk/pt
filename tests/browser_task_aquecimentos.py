@@ -267,8 +267,7 @@ def guia(browser, host):
     # 11/11/2026: decisão 152 no M7 (achado 7): o tempo de cada bloco leva espaço que não quebra (U+00A0) entre o número e «min».
     # 13/11/2026: decisão do docente para as tarefas do M7 (camada tarefas_faceis_m7_20261113): quatro blocos, 10, 10, 55 e 15 minutos.
     assert blocos == ['Aquecer, 10\xa0min', 'Ler o enunciado, 10\xa0min', 'Produzir, 55\xa0min', 'Rever, apresentar e entregar, 15\xa0min'], blocos
-    # 13/11/2026: o relógio do guia abre nos 10 minutos do primeiro bloco (era 15), e os quatro blocos somam 90.
-    assert page.locator('#relogio').inner_text() == '10:00'
+    assert page.locator('#relogio:visible,.pt-tempo-atalho').count() == 0
     assert sum(int(re.search(r', (\d+)\xa0min', b).group(1)) for b in blocos) == 90
     sem_deslizar(page, 'guia m7')
     assert not errors, errors

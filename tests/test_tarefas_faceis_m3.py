@@ -477,13 +477,11 @@ class TarefasFaceisM3(unittest.TestCase):
                 self.assertEqual(f['quadro']['linhas'][2][0], {'t': f'55{N}min', 'linhas': 3})
                 self.assertEqual(f['producao_minutos'], 55)
                 self.assertEqual(d['aquecer']['minutos'], 10)
-                # Na página: o quadro, e os dois relógios (10 e 55 minutos).
+                # O quadro distribui os quatro momentos da aula.
                 quadro = re.search(r'<table class="tf-quadro">.*?</table>', pagina, re.S).group(0)
                 self.assertEqual(re.findall(r'<th scope="row(?:group)?"(?: rowspan="3")?>(\d+)\xa0min</th>', quadro), ['10', '10', '55', '15', '90'])
                 self.assertIn(f'<th scope="rowgroup" rowspan="3">55{N}min</th><td>Pergunta{N}1</td>', quadro)
-                self.assertEqual(re.findall(r'data-relogio data-max="(\d+)" data-passo="(\d)" data-rotulo="([^"]+)" data-chave="pt-relogio:tarefas/' + slug + r':(\w+)"', pagina),
-                                 [('10', '1', 'Aquecimento', 'aquecimento'), ('55', '5', 'Produção em papel', 'producao')])
-                self.assertEqual(pagina.count('data-relogio'), 2)
+                self.assertNotIn('data-relogio', (ROOT / 'tarefas' / slug / 'index.html').read_text('utf-8'))
                 self.assertIn(f'Faz o aquecimento (10{N}minutos).', pagina)
                 self.assertIn(f'Nos 10{N}minutos de leitura, lê as duas perguntas e os passos dos dois temas.', pagina)
                 self.assertIn(f'<p class="task-kicker">Tarefa individual, 90{N}minutos</p>', pagina)
@@ -773,7 +771,7 @@ class TarefasFaceisM3(unittest.TestCase):
                 self.assertEqual(len({a['data-response'] for a in p.opcoes}), 3)
                 self.assertEqual(len(re.findall(r'<span class="task-letter">[ABC]<span class="sr-only">:</span></span> ', fonte)), 3)
                 # Os recursos: os mesmos do molde de 28/10, mais a folha e o leitor desta versão.
-                self.assertLess(fonte.index('assets/relogio.js'), fonte.index('pt-lessons/casca.js'))
+                self.assertIn('pt-lessons/casca.js', fonte)
                 # 13/11/2026: a folha mudou (o cabeçalho dos temas em papel), por isso a versão dos dois recursos passa de facil-6 a facil-7.
                 for recurso in ('task-choice.css?v=20261028-escolha-2', 'task-90.js?v=20261027-compact-1', 'task-reader.js?v=20261112-facil-7',
                                 'task-textos.css?v=20261112-facil-7', 'info-i.css?v=20261105', 'info-i.js?v=20261105'):

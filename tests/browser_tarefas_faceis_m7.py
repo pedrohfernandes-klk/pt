@@ -110,13 +110,10 @@ def ecra(host, browser, slug):
             ctx.close()
 
 
-def relogios_teclado_e_ligacoes(host, browser, slug):
+def teclado_e_ligacoes(host, browser, slug):
     ctx, page, erros = contexto(browser, 390, 844, 'light')
     page.goto(f'{host}/tarefas/{slug}/', wait_until='networkidle')
-    # Os relógios: o do aquecimento no primeiro cartão (10 minutos) e o de produção no segundo (55 minutos).
-    r = page.evaluate("""() => [...document.querySelectorAll('[data-relogio]')].map(e => [e.dataset.max, e.dataset.rotulo, e.closest('.task-reader-card').getAttribute('data-task-card'), e.textContent])""")
-    assert [x[:3] for x in r[:2]] == [['10', 'Aquecimento', '0'], ['55', 'Produção em papel', '1']], (slug, r)
-    assert re.search(r'até\s55\smin', r[1][3]) and '55:00' in r[1][3], (slug, r[1][3])
+    assert page.locator('.task-relogio:visible,.relogio-mini:visible,.pt-tempo-atalho').count() == 0, slug
     assert re.search(r'até\s10\smin', r[0][3]) and '10:00' in r[0][3], (slug, r[0][3])
     assert len(r) == (3 if slug == 'm7-u2' else 2), (slug, len(r))
     if slug == 'm7-u2':
@@ -266,9 +263,8 @@ def outras_paginas(host, browser):
         assert 'PLANO' in copiado and 'NOTAS DE TRABALHO' in copiado and 'VERIFICAÇÃO' in copiado and 'AUTOAVALIAÇÃO' not in copiado, (n, copiado)
         if n == 2:
             assert 'Opinião e conclusão' in copiado and 'Facto ou comparação' in copiado and 'Tese' not in copiado, copiado
-        # o relógio do guia começa nos 10 minutos do primeiro bloco
         page.locator('#voltar').click()
-        assert page.locator('#relogio').text_content() == '10:00', n
+        assert page.locator('#relogio:visible,.pt-tempo-atalho').count() == 0
         page.evaluate('document.querySelector("#arquivo-producoes").open = true')
     page.goto(f'{host}/m7/portefolio-do-modulo-m7/', wait_until='networkidle')
     texto = page.locator('body').text_content()
@@ -295,7 +291,7 @@ def main():
             paginas = {}
             for slug in CARTOES:
                 ecra(host, browser, slug)
-                relogios_teclado_e_ligacoes(host, browser, slug)
+                teclado_e_ligacoes(host, browser, slug)
                 paginas[slug] = papel(host, browser, slug)
             outras_paginas(host, browser)
             browser.close()

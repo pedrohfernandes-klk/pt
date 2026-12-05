@@ -147,15 +147,9 @@ def ecra(host, browser, slug):
                 assert page.locator('.task-reader-card:not([hidden]) img, .task-reader-card:not([hidden]) figure').count() == 0, (onde, CARTOES[i])
             # Os relógios: 10 minutos de aquecimento e 55 de produção.
             ir(page, 0)
-            relogio = page.locator('.task-relogio[data-chave$=":aquecimento"]')
-            assert relogio.get_attribute('data-max') == '10', onde
-            assert '10:00' in relogio.inner_text(), (onde, relogio.inner_text())
+            assert page.locator('.task-relogio:visible,.pt-tempo-atalho').count() == 0, onde
             ir(page, 1)
-            relogio = page.locator('.task-relogio[data-chave$=":producao"]')
-            assert relogio.get_attribute('data-max') == '55', onde
-            texto = relogio.inner_text()
-            assert 'até 55\xa0min' in texto.replace(' min', '\xa0min') and '55:00' in texto, (onde, texto)
-            assert page.locator('.task-relogio').count() == 2, onde
+            assert page.locator('.task-relogio:visible,.pt-tempo-atalho').count() == 0, onde
             # O quadro do primeiro cartão: 10, 10, 55, 15 e 90 minutos.
             ir(page, 0)
             tempos = page.locator('.tf-quadro tbody th').all_inner_texts()
@@ -256,8 +250,8 @@ def outras_paginas(host, browser):
                 'Aquecer, 10\xa0min', 'Ler o enunciado, 10\xa0min', 'Produzir, 55\xa0min', 'Rever e entregar, 15\xa0min'], largura
             assert page.locator('#blocos .bloco span').nth(1).inner_text() == 'Lê as duas perguntas e os temas A e B.'
             page.locator('#blocos .bloco button').nth(2).click()
-            page.wait_for_timeout(200)
-            assert re.match(r'5[45]:\d\d', page.locator('#relogio').inner_text()), page.locator('#relogio').inner_text()
+            assert page.locator('#blocos .bloco button').nth(2).get_attribute('aria-pressed') == 'true'
+            assert page.locator('#relogio:visible,.pt-tempo-atalho').count() == 0
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), ('guia', largura)
             # 13/11/2026 (decisão do docente): no guia, a «Autoavaliação» que se copiava para o Teams e «pergunta ao teu par de
             # trabalho» saíram. Em cada uma das três produções antigas: a página abre sem erros, não tem o título nem os botões dos

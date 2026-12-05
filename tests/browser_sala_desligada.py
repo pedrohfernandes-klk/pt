@@ -2,11 +2,11 @@
 
 Abre e responde a uma lição (M2-F01, até ao fim), abre outras duas lições (M1-F05, congelada, e M4-F20, onde o
 canal vinha noutra posição), abre três painéis (M1, M3 e M4: as variantes com e sem itálico, com e sem Atlas) e usa
-o relâmpago, a pausa, o fim do cronómetro, a tecla Esc e o «Quem sou eu?», abre o índice do M3 e corre o fim do
+a pergunta-relâmpago, o trabalho individual, a correção a pedido e o «Quem sou eu?», abre o índice do M3 e corre o fim do
 Desafio da unidade (onde estava o envio do resultado), abre o índice do M1, abre o Atlas e corre o fim de uma
 ronda (onde estava o envio para o mapa da turma), abre o antigo mapa da turma e a página inicial.
-28/10/2026 (revisão): nos painéis, o relâmpago mostra o material do cartão e, no fim do tempo, a correção; o
-«Quem sou eu?» (tecla A) dá uma pista por cada terço do tempo e a resposta no fim; I volta ao ecrã de abertura.
+28/10/2026 (revisão): nos painéis, o relâmpago mostra o material do cartão e, a pedido, a correção; o
+«Quem sou eu?» (tecla A) apresenta as pistas e a resposta quando o docente as pede; I volta ao ecrã de abertura.
 
 Em todas as páginas:
 - page.on('request') regista cada pedido; falha se algum sair da origem local, exceto os que essa página pede de
@@ -182,7 +182,7 @@ def material(page):
 
 
 ABERTURA = """() => [document.querySelector('[data-rot]').textContent, document.querySelector('[data-pedido]').textContent,
-  !!document.querySelector('.como'), document.querySelector('[data-crono]').hidden, document.querySelector('.qr img').getBoundingClientRect().width]"""
+  !!document.querySelector('.como'), !document.querySelector('[data-crono]')?.getClientRects().length, document.querySelector('.pt-qr-mini svg').getBoundingClientRect().width]"""
 
 
 def painel(browser, host, caminho, italico, com_atlas):
@@ -190,59 +190,49 @@ def painel(browser, host, caminho, italico, com_atlas):
     page = v.abrir(caminho)
     assert page.locator('.placar, [data-cod], .sala-cod, [data-nova], [data-sorteio], [data-votacao], [data-codigo]').count() == 0
     assert page.locator('[data-pedido]').inner_text() == 'Abre a lição no telemóvel pelo QR'
-    assert page.locator('.qr img').evaluate('i => i.complete && i.naturalWidth > 100'), 'QR da lição'
+    mini = page.locator('.pt-qr-mini')
+    mini.locator('svg').wait_for()
     abertura = page.evaluate(ABERTURA)
-    # 28/10/2026 (revisão): no ecrã de abertura o QR, agora a única entrada dos alunos, ocupa o lugar do placar
-    assert abertura[2] and abertura[3] and abertura[4] >= 300, abertura
+    assert abertura[2] and abertura[3] and abertura[4] > 0, abertura
+    mini.click()
+    shared = page.locator('.pt-qr-dialog[open]')
+    assert shared.locator('.pt-qr-grande svg').bounding_box()['width'] > abertura[4]
+    assert '/licao-' in shared.locator('a').get_attribute('href')
+    shared.get_by_role('button', name='Fechar', exact=True).click()
     C, M = cartoes(page), material(page)
     assert C and page.locator('[data-r-k] option').count() == len(C)
     for c in C[:3]:
         page.locator('[data-r-k]').select_option(str(c['k']))
         page.locator('[data-relampago]').click()
-        assert page.locator('[data-crono]').is_visible()
-        assert page.locator('[data-rot]').text_content() == 'Relâmpago, 60 segundos'
+        assert page.locator('[data-crono]:visible').count() == 0
+        assert page.locator('[data-rot]').text_content() == 'Relâmpago'
         esperado = re.sub(r'_([^_]+)_', r'\1', c['p']) if italico else c['p']
         assert page.locator('[data-pedido]').text_content() == esperado, (caminho, c['k'])
         if italico and '_' in c['p']:
             assert page.locator('[data-pedido] i').count() >= 1
         material_visivel(page, c, M)
-        page.keyboard.press('Escape')
-        assert page.locator('[data-crono]').is_hidden()
-    # no fim do tempo, a correção do cartão
-    page.fill('[data-r-s]', '1')
-    page.locator('[data-r-k]').select_option(str(C[0]['k']))
-    page.locator('[data-relampago]').click()
-    page.locator('[data-extra] .mat-correcao').wait_for(timeout=5000)
-    page.fill('[data-r-s]', '60')
-    page.locator('body').click(position={'x': 5, 'y': 200})
-    page.keyboard.press('r')
-    assert page.locator('[data-crono]').is_visible()
-    page.locator('[data-fecha]').click()
-    assert page.locator('[data-fecha]').text_content() == 'Parar o cronómetro'
-    assert page.locator('[data-crono]').is_hidden()
+        if M[str(c['k'])].get('f'):
+            page.get_by_role('button', name='Mostrar correção', exact=True).click()
+            assert page.locator('[data-extra] .mat-correcao').is_visible()
     # I volta ao ecrã de abertura (antes, depois do primeiro relâmpago, só recarregando)
     page.keyboard.press('i')
     assert page.evaluate(ABERTURA) == abertura, page.evaluate(ABERTURA)
     page.keyboard.press('p')
-    assert page.locator('[data-rot]').text_content() == 'Pausa de 3 minutos'
+    assert page.locator('[data-rot]').text_content() == 'Trabalho individual'
     assert page.locator('[data-pedido]').text_content() == 'Cartões 1 a 4, no telemóvel'
-    page.fill('[data-p-min]', '0.05')
-    page.locator('[data-pausa]').click()
-    page.wait_for_function('() => document.querySelector("[data-rot]").textContent === "Tempo"', timeout=10000)
-    assert page.locator('[data-pedido]').text_content() == 'Pousa o telemóvel e olha para o projetor'
-    assert page.locator('[data-crono]').evaluate('c => c.classList.contains("fim")')
+    assert page.locator('[data-crono]:visible').count() == 0
     if com_atlas:
-        # tecla A (o botão anunciava-a e não fazia nada); uma pista por cada terço do tempo; a resposta no fim
-        page.fill('[data-a-s]', '3')
         page.locator('body').click(position={'x': 5, 'y': 200})
         page.keyboard.press('a')
-        assert page.locator('[data-rot]').text_content() == 'Quem sou eu? 3 segundos'
+        assert page.locator('[data-rot]').text_content() == 'Quem sou eu?'
         assert page.locator('[data-pedido]').text_content() == 'Quem sou eu?'
         assert page.locator('[data-extra] .mat-pistas li').count() == 1
         assert page.locator('[data-extra] .material > ol:not(.mat-pistas) li').count() >= 2
-        page.wait_for_function('() => document.querySelectorAll("[data-extra] .mat-pistas li").length === 2', timeout=3000)
-        page.locator('[data-extra] .mat-remate').wait_for(timeout=5000)
-        assert page.locator('[data-extra] .mat-pistas li').count() == 3
+        for expected in [2, 3]:
+            page.get_by_role('button', name='Pista seguinte', exact=True).click()
+            assert page.locator('[data-extra] .mat-pistas li').count() == expected
+        page.get_by_role('button', name='Mostrar resposta', exact=True).click()
+        assert page.locator('[data-extra] .mat-remate').is_visible()
         assert page.locator('[data-pedido]').text_content() != 'Quem sou eu?'
         page.keyboard.press('i')
         assert page.evaluate(ABERTURA) == abertura
@@ -254,7 +244,7 @@ def painel(browser, host, caminho, italico, com_atlas):
     page.keyboard.press('r')
     externos += v.confirmar(caminho + '?local')
     v.fechar()
-    print('PASS painel', caminho, f'relâmpago com material ({min(3, len(C))} cartões), correção no fim, pausa, Esc, I',
+    print('PASS painel', caminho, f'relâmpago com material ({min(3, len(C))} cartões), correção a pedido, trabalho individual, I',
           '«Quem sou eu?» com a tecla A' if com_atlas else 'sem Atlas', 'sem placar nem pedidos para fora:',
           sorted(set(externos)), flush=True)
 
