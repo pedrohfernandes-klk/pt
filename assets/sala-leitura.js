@@ -180,6 +180,20 @@
       const pairs=await get(url('exame/aula/comparar.json'),true);
       if (pairs[key]) lesson.moments.push(comparison(pairs[key]));
     }
+    if (!exam && query.has('licao')) {
+      const notes=await get(url('aula/notas-docentes.json'),true);
+      const entry=notes[key];
+      if(entry) {
+        const [step,question,reading,writing]=entry;
+        const moment=lesson.moments[step-1];
+        if(moment){
+          const previous=moment.comment;
+          moment.comment=bundle(el('h3',question),block(reading),note('Ver uma resposta escrita',block(writing)));
+          if(previous.textContent.trim()) moment.comment.append(note('Outras pistas desta lição',previous));
+          moment.teacher=true;
+        }
+      }
+    }
     return lesson;
   }
   function classQR(target) {
@@ -210,6 +224,7 @@
     moments.forEach((m,i)=>{
       const opt=el('option',(i+1)+' · '+m.title);opt.value=i;select.append(opt);
       const panel=el('section',null,'momento');panel.id='passo-'+(i+1);
+      if(m.teacher) handout.append(link('Ir à passagem comentada','#'+panel.id));
       if(m.title==='Comparar duas respostas') handout.append(link(m.title,'#'+panel.id));
       const heading=el('h2',m.title);heading.tabIndex=-1;
       const pair=el('div',null,'painel-duplo');m.matter.classList.add('materia');pair.append(m.matter);

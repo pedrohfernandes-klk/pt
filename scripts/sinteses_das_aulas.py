@@ -49,7 +49,21 @@ def pagina_comparada(pdf, comparison, label, href):
     pdf.linkURL(href,(M,13*mm,M+220,20*mm),relative=0)
     pdf.showPage()
 
-def gerar(path,title,label,parts,base,finish,comparison=None,comparison_link=None):
+def pagina_docente(pdf, entry, label, base):
+    step,question,reading,writing=entry
+    y=H-M
+    linha(pdf,M,y,LARGURA,'#145a50')
+    y=par(pdf,M,y-12,label+' · LEITURA COMENTADA',LARGURA,9,'Helvetica-Bold','#145a50')-10
+    y=par(pdf,M,y,question,LARGURA,20,'Times-Bold',entrelinha=24)-16
+    for heading,body in [('Ler a passagem',reading),('Uma resposta possível',writing)]:
+        y=par(pdf,M,y,heading,LARGURA,11,'Helvetica-Bold','#145a50')-5
+        y=par(pdf,M,y,body,LARGURA,13,'Times-Roman',entrelinha=17)-14
+    pautar(pdf,y,23*mm,'Que palavra ou expressão do texto sustenta a minha resposta?')
+    par(pdf,M,18*mm,'Reencontrar esta passagem e o quadro na aula',LARGURA,9,'Helvetica-Bold','#145a50')
+    pdf.linkURL(base.split('#')[0]+f'#passo-{step}',(M,13*mm,M+220,20*mm),relative=0)
+    pdf.showPage()
+
+def gerar(path,title,label,parts,base,finish,comparison=None,comparison_link=None,teacher=None):
     path.parent.mkdir(parents=True,exist_ok=True)
     pdf=Canvas(str(path),pagesize=A4,invariant=1,pageCompression=1)
     pdf.setAuthor('Português · EPI');pdf.setTitle(title+' · Síntese para anotar')
@@ -70,6 +84,8 @@ def gerar(path,title,label,parts,base,finish,comparison=None,comparison_link=Non
     pdf.showPage()
     if comparison:
         pagina_comparada(pdf,comparison,label,comparison_link)
+    if teacher:
+        pagina_docente(pdf,teacher,label,base)
     pdf.save()
 
 def main():
@@ -78,6 +94,7 @@ def main():
         for path in Path(sys.argv[1]).glob('*.json'): cache.update(json.loads(path.read_text(encoding='utf-8')))
     data=json.loads((ROOT/'aula/catalogo.json').read_text(encoding='utf-8'))
     comparisons=json.loads((ROOT/'exame/aula/comparar.json').read_text(encoding='utf-8'))
+    teachers=json.loads((ROOT/'aula/notas-docentes.json').read_text(encoding='utf-8'))
     for item in data:
         ident=item['id'];key=item['path'].rstrip('/')
         cards=cache.get(key)
@@ -87,7 +104,7 @@ def main():
             cards=json.JSONDecoder().raw_decode(source[start.end():])[0]
         parts=paginas(item,cards)
         name=ident.replace('/','-')
-        gerar(ROOT/'aula/sinteses'/f'{name}.pdf',texto(item['title']),'PORTUGUÊS · '+ident.upper(),parts,parts[0][-1],'Uma passagem que sustenta a minha resposta',comparisons.get(ident),parts[0][-1].split('#')[0]+f'#passo-{sum(c["t"]=="ler" and bool(c.get("html")) for c in cards)+1}')
+        gerar(ROOT/'aula/sinteses'/f'{name}.pdf',texto(item['title']),'PORTUGUÊS · '+ident.upper(),parts,parts[0][-1],'Uma passagem que sustenta a minha resposta',comparisons.get(ident),parts[0][-1].split('#')[0]+f'#passo-{sum(c["t"]=="ler" and bool(c.get("html")) for c in cards)+1}',teachers.get(ident))
     sessions=json.loads((ROOT/'assets/exame/sessoes.json').read_text(encoding='utf-8'))['sessions']
     notes=json.loads((ROOT/'exame/aula/leituras.json').read_text(encoding='utf-8'))
     for s in sessions:
