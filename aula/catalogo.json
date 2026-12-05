@@ -1,0 +1,955 @@
+[
+ {
+  "id": "2026-1f/grupo-i",
+  "path": "exame/provas/2026-1f/grupo-i/",
+  "title": "Prova 639, 1.ª fase, 2026: Grupo I",
+  "nota": [
+   "Duas leituras do mesmo acontecimento",
+   "Distingue em cada narrativa quem vê, o que sabe e que vocabulário escolhe. Antes de escrever uma comparação, identifica uma diferença que só se torne visível quando pões as duas passagens lado a lado. Com Cesário, recomeça pelos pormenores que o sujeito perceciona."
+  ],
+  "oficiais": [
+   "https://eduqa.pt/wp-content/uploads/2026/06/portugues_prova_639_v2_enunciado.pdf",
+   "https://eduqa.pt/wp-content/uploads/2026/07/portugues_prova_639_cc.pdf"
+  ]
+ },
+ {
+  "id": "2026-1f/grupo-ii",
+  "path": "exame/provas/2026-1f/grupo-ii/",
+  "title": "Prova 639, 1.ª fase, 2026: Grupo II",
+  "nota": [
+   "De um som a uma conclusão",
+   "Organiza a leitura do texto de imprensa em três movimentos: o fenómeno descrito, o exemplo sonoro que o concretiza e a inferência do autor. Nos itens de gramática, regressa à frase inteira. A mesma palavra pode estabelecer relações diferentes em construções diferentes."
+  ],
+  "oficiais": [
+   "https://eduqa.pt/wp-content/uploads/2026/06/portugues_prova_639_v2_enunciado.pdf",
+   "https://eduqa.pt/wp-content/uploads/2026/07/portugues_prova_639_cc.pdf"
+  ]
+ },
+ {
+  "id": "2026-1f/grupo-iii",
+  "path": "exame/provas/2026-1f/grupo-iii/",
+  "title": "Prova 639, 1.ª fase, 2026: Grupo III",
+  "nota": [
+   "Da imagem a um juízo crítico",
+   "Projeta primeiro o cartoon sem as propostas de resposta. Pede uma descrição que alguém pudesse confirmar apontando para a imagem. Acrescenta só depois a relação entre os elementos e o efeito produzido. A avaliação fica fundamentada quando o leitor percebe por que razão uma escolha visual funciona."
+  ],
+  "oficiais": [
+   "https://eduqa.pt/wp-content/uploads/2026/06/portugues_prova_639_v2_enunciado.pdf",
+   "https://eduqa.pt/wp-content/uploads/2026/07/portugues_prova_639_cc.pdf"
+  ]
+ },
+ {
+  "id": "2026-2f/grupo-i",
+  "path": "exame/provas/2026-2f/grupo-i/",
+  "title": "Prova 639, 2.ª fase, 2026: Grupo I",
+  "nota": [
+   "Ler um poema e ler uma cena",
+   "Nos poemas, identifica que relação se estabelece entre a palavra e aquilo que ela procura dizer. Na cena de Garrett, refaz a sequência de falas e gestos antes de interpretar as intenções das personagens. Uma referência a uma fala e uma referência a uma rubrica demonstram aspetos diferentes."
+  ],
+  "oficiais": [
+   "https://eduqa.pt/wp-content/uploads/2026/07/EX-Port639-F2-2026-V2_net.pdf",
+   "https://eduqa.pt/wp-content/uploads/2026/07/EX-Port639-F2-2026-CC-VD_net.pdf"
+  ]
+ },
+ {
+  "id": "2026-2f/grupo-ii",
+  "path": "exame/provas/2026-2f/grupo-ii/",
+  "title": "Prova 639, 2.ª fase, 2026: Grupo II",
+  "nota": [
+   "Localizar uma afirmação e o seu alcance",
+   "Uma observação sobre uma forma de pensar pode ser limitada, explicada ou corrigida no parágrafo seguinte. Para testar uma opção, procura a palavra que muda o alcance da afirmação. Depois decide se essa mudança está autorizada pelo texto."
+  ],
+  "oficiais": [
+   "https://eduqa.pt/wp-content/uploads/2026/07/EX-Port639-F2-2026-V2_net.pdf",
+   "https://eduqa.pt/wp-content/uploads/2026/07/EX-Port639-F2-2026-CC-VD_net.pdf"
+  ]
+ },
+ {
+  "id": "2026-2f/grupo-iii",
+  "path": "exame/provas/2026-2f/grupo-iii/",
+  "title": "Prova 639, 2.ª fase, 2026: Grupo III",
+  "nota": [
+   "Transformar uma experiência num argumento",
+   "Uma memória escolar pode ilustrar a tua posição sobre o modo como se forma uma visão do mundo. Para a transformar em argumento, explica o que mudou na tua maneira de interpretar outro caso. Faz depois intervir a experiência pessoal e considera em que condições ela confirma ou limita o papel da escola."
+  ],
+  "oficiais": [
+   "https://eduqa.pt/wp-content/uploads/2026/07/EX-Port639-F2-2026-V2_net.pdf",
+   "https://eduqa.pt/wp-content/uploads/2026/07/EX-Port639-F2-2026-CC-VD_net.pdf"
+  ]
+ },
+ {
+  "id": "m1-f01",
+  "path": "m1/licao-m1-f01/",
+  "title": "A língua que se canta",
+  "unit": "u1",
+  "tema": "Vozes da lírica medieval"
+ },
+ {
+  "id": "m1-f02",
+  "path": "m1/licao-m1-f02/",
+  "title": "Cercada pelas ondas",
+  "unit": "u1",
+  "tema": "Vozes da lírica medieval"
+ },
+ {
+  "id": "m1-f04",
+  "path": "m1/licao-m1-f04/",
+  "title": "Louvar e troçar",
+  "unit": "u1",
+  "tema": "Vozes da lírica medieval"
+ },
+ {
+  "id": "m1-f05",
+  "path": "m1/licao-m1-f05/",
+  "title": "Luna, lua: o que caiu pelo caminho",
+  "unit": "u1",
+  "tema": "Vozes da lírica medieval"
+ },
+ {
+  "id": "m1-f06",
+  "path": "m1/licao-m1-f06/",
+  "title": "«Matam o Mestre!»",
+  "unit": "u2",
+  "tema": "A cidade na crónica de Fernão Lopes"
+ },
+ {
+  "id": "m1-f07",
+  "path": "m1/licao-m1-f07/",
+  "title": "Lisboa cercada",
+  "unit": "u2",
+  "tema": "A cidade na crónica de Fernão Lopes"
+ },
+ {
+  "id": "m1-f08",
+  "path": "m1/licao-m1-f08/",
+  "title": "Quem completa quem?",
+  "unit": "u2",
+  "tema": "A cidade na crónica de Fernão Lopes"
+ },
+ {
+  "id": "m1-f10",
+  "path": "m1/licao-m1-f10/",
+  "title": "Estar lá",
+  "unit": "u2",
+  "tema": "A cidade na crónica de Fernão Lopes"
+ },
+ {
+  "id": "m1-f11",
+  "path": "m1/licao-m1-f11/",
+  "title": "Ondas, gritos e grãos de trigo",
+  "unit": "u2",
+  "tema": "A cidade na crónica de Fernão Lopes"
+ },
+ {
+  "id": "m1-f15",
+  "path": "m1/licao-m1-f15/",
+  "title": "E, mas, portanto",
+  "unit": "u2",
+  "tema": "A cidade na crónica de Fernão Lopes"
+ },
+ {
+  "id": "m1-f19",
+  "path": "m1/licao-m1-f19/",
+  "title": "As cantigas lado a lado",
+  "unit": "u1",
+  "tema": "Vozes da lírica medieval"
+ },
+ {
+  "id": "m1-f20",
+  "path": "m1/licao-m1-f20/",
+  "title": "Entrar na cena",
+  "unit": "u2",
+  "tema": "A cidade na crónica de Fernão Lopes"
+ },
+ {
+  "id": "m1-f21",
+  "path": "m1/licao-m1-f21/",
+  "title": "Amar contra a vontade",
+  "unit": "u1",
+  "tema": "Vozes da lírica medieval"
+ },
+ {
+  "id": "m2-f01",
+  "path": "m2/licao-m2-f01/",
+  "title": "Deram-lhe um provérbio",
+  "unit": "u1",
+  "tema": "Ler a Farsa: desejos, escolhas e consequências"
+ },
+ {
+  "id": "m2-f02",
+  "path": "m2/licao-m2-f02/",
+  "title": "Inês, como panela sem asa",
+  "unit": "u1",
+  "tema": "Ler a Farsa: desejos, escolhas e consequências"
+ },
+ {
+  "id": "m2-f06",
+  "path": "m2/licao-m2-f06/",
+  "title": "Quero asno que me leve",
+  "unit": "u1",
+  "tema": "Ler a Farsa: desejos, escolhas e consequências"
+ },
+ {
+  "id": "m2-f07",
+  "path": "m2/licao-m2-f07/",
+  "title": "Promessas e controlo: orações em cena",
+  "unit": "u1",
+  "tema": "Ler a Farsa: desejos, escolhas e consequências"
+ },
+ {
+  "id": "m2-f08",
+  "path": "m2/licao-m2-f08/",
+  "title": "Quem é, afinal, Inês Pereira?",
+  "unit": "u2",
+  "tema": "Interpretar e representar: crítica, cena e atualidade"
+ },
+ {
+  "id": "m2-f09",
+  "path": "m2/licao-m2-f09/",
+  "title": "Asno ou cavalo, hoje",
+  "unit": "u2",
+  "tema": "Interpretar e representar: crítica, cena e atualidade"
+ },
+ {
+  "id": "m2-f10",
+  "path": "m2/licao-m2-f10/",
+  "title": "Da página ao palco",
+  "unit": "u2",
+  "tema": "Interpretar e representar: crítica, cena e atualidade"
+ },
+ {
+  "id": "m2-f11",
+  "path": "m2/licao-m2-f11/",
+  "title": "O que a farsa ensinou",
+  "unit": "u2",
+  "tema": "Interpretar e representar: crítica, cena e atualidade"
+ },
+ {
+  "id": "m2-f12",
+  "path": "m2/licao-m2-f12/",
+  "title": "Um adereço não é inocente",
+  "unit": "u2",
+  "tema": "Interpretar e representar: crítica, cena e atualidade"
+ },
+ {
+  "id": "m2-f13",
+  "path": "m2/licao-m2-f13/",
+  "title": "A defesa que se denuncia",
+  "unit": "u2",
+  "tema": "Interpretar e representar: crítica, cena e atualidade"
+ },
+ {
+  "id": "m2-f14",
+  "path": "m2/licao-m2-f14/",
+  "title": "As palavras também julgam",
+  "unit": "u1",
+  "tema": "Ler a Farsa: desejos, escolhas e consequências"
+ },
+ {
+  "id": "m2-f15",
+  "path": "m2/licao-m2-f15/",
+  "title": "Uma língua, várias formas",
+  "unit": "u2",
+  "tema": "Interpretar e representar: crítica, cena e atualidade"
+ },
+ {
+  "id": "m2-f16",
+  "path": "m2/licao-m2-f16/",
+  "title": "O riso muda de alvo",
+  "unit": "u1",
+  "tema": "Ler a Farsa: desejos, escolhas e consequências"
+ },
+ {
+  "id": "m3-f02",
+  "path": "m3/licao-m3-f02/",
+  "title": "Duas versões de 1498",
+  "unit": "u1",
+  "tema": "Camões: o mundo e a voz"
+ },
+ {
+  "id": "m3-f03",
+  "path": "m3/licao-m3-f03/",
+  "title": "Jerónimos: ler um edifício",
+  "unit": "u1",
+  "tema": "Camões: o mundo e a voz"
+ },
+ {
+  "id": "m3-f04",
+  "path": "m3/licao-m3-f04/",
+  "title": "Objetos com duas histórias",
+  "unit": "u1",
+  "tema": "Camões: o mundo e a voz"
+ },
+ {
+  "id": "m3-f05",
+  "path": "m3/licao-m3-f05/",
+  "title": "Leonor e o perdigão",
+  "unit": "u1",
+  "tema": "Camões: o mundo e a voz"
+ },
+ {
+  "id": "m3-f09",
+  "path": "m3/licao-m3-f09/",
+  "title": "Uma alma gentil, um «não sei quê»",
+  "unit": "u1",
+  "tema": "Camões: o mundo e a voz"
+ },
+ {
+  "id": "m3-f10",
+  "path": "m3/licao-m3-f10/",
+  "title": "Quem é a Musa?",
+  "unit": "u2",
+  "tema": "Dentro da epopeia: celebrar e questionar"
+ },
+ {
+  "id": "m3-f11",
+  "path": "m3/licao-m3-f11/",
+  "title": "Uma língua, muitos países",
+  "unit": "u2",
+  "tema": "Dentro da epopeia: celebrar e questionar"
+ },
+ {
+  "id": "m3-f13",
+  "path": "m3/licao-m3-f13/",
+  "title": "Um bicho da terra tão pequeno",
+  "unit": "u2",
+  "tema": "Dentro da epopeia: celebrar e questionar"
+ },
+ {
+  "id": "m3-f15",
+  "path": "m3/licao-m3-f15/",
+  "title": "Poder, dever, querer",
+  "unit": "u2",
+  "tema": "Dentro da epopeia: celebrar e questionar"
+ },
+ {
+  "id": "m3-f16",
+  "path": "m3/licao-m3-f16/",
+  "title": "Quem disse este verso?",
+  "unit": "u2",
+  "tema": "Dentro da epopeia: celebrar e questionar"
+ },
+ {
+  "id": "m3-f17",
+  "path": "m3/licao-m3-f17/",
+  "title": "Celebrar e criticar no mesmo poema",
+  "unit": "u2",
+  "tema": "Dentro da epopeia: celebrar e questionar"
+ },
+ {
+  "id": "m3-f18",
+  "path": "m3/licao-m3-f18/",
+  "title": "Uma epopeia por dentro",
+  "unit": "u2",
+  "tema": "Dentro da epopeia: celebrar e questionar"
+ },
+ {
+  "id": "m3-f19",
+  "path": "m3/licao-m3-f19/",
+  "title": "Mudar já não é o mesmo",
+  "unit": "u1",
+  "tema": "Camões: o mundo e a voz"
+ },
+ {
+  "id": "m4-f01",
+  "path": "m4/licao-m4-f01/",
+  "title": "Pregar a quem não ouve",
+  "unit": "u1",
+  "tema": "Pregar aos peixes"
+ },
+ {
+  "id": "m4-f02",
+  "path": "m4/licao-m4-f02/",
+  "title": "O sal e a terra",
+  "unit": "u1",
+  "tema": "Pregar aos peixes"
+ },
+ {
+  "id": "m4-f04",
+  "path": "m4/licao-m4-f04/",
+  "title": "Os grandes comem os pequenos",
+  "unit": "u1",
+  "tema": "Pregar aos peixes"
+ },
+ {
+  "id": "m4-f06",
+  "path": "m4/licao-m4-f06/",
+  "title": "Dizer é fazer",
+  "unit": "u1",
+  "tema": "Pregar aos peixes"
+ },
+ {
+  "id": "m4-f07",
+  "path": "m4/licao-m4-f07/",
+  "title": "Ilumino a minha casa",
+  "unit": "u2",
+  "tema": "O Romeiro diz «Ninguém»"
+ },
+ {
+  "id": "m4-f08",
+  "path": "m4/licao-m4-f08/",
+  "title": "«Ninguém»",
+  "unit": "u2",
+  "tema": "O Romeiro diz «Ninguém»"
+ },
+ {
+  "id": "m4-f09",
+  "path": "m4/licao-m4-f09/",
+  "title": "O nome que se perde",
+  "unit": "u2",
+  "tema": "O Romeiro diz «Ninguém»"
+ },
+ {
+  "id": "m4-f10",
+  "path": "m4/licao-m4-f10/",
+  "title": "Um peixe, um vício",
+  "unit": "u1",
+  "tema": "Pregar aos peixes"
+ },
+ {
+  "id": "m4-f11",
+  "path": "m4/licao-m4-f11/",
+  "title": "A palavra contra o poder",
+  "unit": "u3",
+  "tema": "Trinta dias no abrigo"
+ },
+ {
+  "id": "m4-f14",
+  "path": "m4/licao-m4-f14/",
+  "title": "Trinta dias no abrigo",
+  "unit": "u3",
+  "tema": "Trinta dias no abrigo"
+ },
+ {
+  "id": "m4-f15",
+  "path": "m4/licao-m4-f15/",
+  "title": "O que prende um texto",
+  "unit": "u1",
+  "tema": "Pregar aos peixes"
+ },
+ {
+  "id": "m4-f20",
+  "path": "m4/licao-m4-f20/",
+  "title": "O que só se vê em palco",
+  "unit": "u2",
+  "tema": "O Romeiro diz «Ninguém»"
+ },
+ {
+  "id": "m4-f25",
+  "path": "m4/licao-m4-f25/",
+  "title": "Os peixes e os homens",
+  "unit": "u1",
+  "tema": "Pregar aos peixes"
+ },
+ {
+  "id": "m4-f26",
+  "path": "m4/licao-m4-f26/",
+  "title": "Quem sabe o quê?",
+  "unit": "u2",
+  "tema": "O Romeiro diz «Ninguém»"
+ },
+ {
+  "id": "m4-f27",
+  "path": "m4/licao-m4-f27/",
+  "title": "Uma ideia precisa de uma prova",
+  "unit": "u3",
+  "tema": "Trinta dias no abrigo"
+ },
+ {
+  "id": "m4-f28",
+  "path": "m4/licao-m4-f28/",
+  "title": "O palco abriu uma pergunta",
+  "unit": "u2",
+  "tema": "O Romeiro diz «Ninguém»"
+ },
+ {
+  "id": "m5-f02",
+  "path": "m5/licao-m5-f02/",
+  "title": "Folheando os livros da cadeia",
+  "unit": "u1",
+  "tema": "Um amor contra duas famílias"
+ },
+ {
+  "id": "m5-f04",
+  "path": "m5/licao-m5-f04/",
+  "title": "A violência de um pai é sempre amor",
+  "unit": "u1",
+  "tema": "Um amor contra duas famílias"
+ },
+ {
+  "id": "m5-f07",
+  "path": "m5/licao-m5-f07/",
+  "title": "Quem faz o quê a quem",
+  "unit": "u1",
+  "tema": "Um amor contra duas famílias"
+ },
+ {
+  "id": "m5-f08",
+  "path": "m5/licao-m5-f08/",
+  "title": "Responder no alto mar",
+  "unit": "u1",
+  "tema": "Um amor contra duas famílias"
+ },
+ {
+  "id": "m5-f09",
+  "path": "m5/licao-m5-f09/",
+  "title": "Os lugares de Camilo",
+  "unit": "u1",
+  "tema": "Um amor contra duas famílias"
+ },
+ {
+  "id": "m5-f10",
+  "path": "m5/licao-m5-f10/",
+  "title": "Sombrio casarão",
+  "unit": "u2",
+  "tema": "A casa dos Maias"
+ },
+ {
+  "id": "m5-f11",
+  "path": "m5/licao-m5-f11/",
+  "title": "Jantar no Hotel Central",
+  "unit": "u2",
+  "tema": "A casa dos Maias"
+ },
+ {
+  "id": "m5-f12",
+  "path": "m5/licao-m5-f12/",
+  "title": "A voz que se infiltra",
+  "unit": "u2",
+  "tema": "A casa dos Maias"
+ },
+ {
+  "id": "m5-f13",
+  "path": "m5/licao-m5-f13/",
+  "title": "Falhámos a vida, menino!",
+  "unit": "u2",
+  "tema": "A casa dos Maias"
+ },
+ {
+  "id": "m5-f14",
+  "path": "m5/licao-m5-f14/",
+  "title": "Do livro ao ecrã",
+  "unit": "u2",
+  "tema": "A casa dos Maias"
+ },
+ {
+  "id": "m5-f15",
+  "path": "m5/licao-m5-f15/",
+  "title": "Dois modos de perder a vida",
+  "unit": "u2",
+  "tema": "A casa dos Maias"
+ },
+ {
+  "id": "m5-f16",
+  "path": "m5/licao-m5-f16/",
+  "title": "Aprender a viver",
+  "unit": "u2",
+  "tema": "A casa dos Maias"
+ },
+ {
+  "id": "m5-f17",
+  "path": "m5/licao-m5-f17/",
+  "title": "A carta que não chegou",
+  "unit": "u1",
+  "tema": "Um amor contra duas famílias"
+ },
+ {
+  "id": "m6-f01",
+  "path": "m6/licao-m6-f01/",
+  "title": "O cavaleiro que encontra o nada",
+  "unit": "u1",
+  "tema": "O ideal e a rua"
+ },
+ {
+  "id": "m6-f02",
+  "path": "m6/licao-m6-f02/",
+  "title": "Da procura ao descanso",
+  "unit": "u1",
+  "tema": "O ideal e a rua"
+ },
+ {
+  "id": "m6-f04",
+  "path": "m6/licao-m6-f04/",
+  "title": "Como se ligam as orações",
+  "unit": "u1",
+  "tema": "O ideal e a rua"
+ },
+ {
+  "id": "m6-f05",
+  "path": "m6/licao-m6-f05/",
+  "title": "Palavras com passado",
+  "unit": "u2",
+  "tema": "A cidade inteira"
+ },
+ {
+  "id": "m6-f06",
+  "path": "m6/licao-m6-f06/",
+  "title": "«Ave-Marias»",
+  "unit": "u1",
+  "tema": "O ideal e a rua"
+ },
+ {
+  "id": "m6-f07",
+  "path": "m6/licao-m6-f07/",
+  "title": "Da «Noite Fechada» às «Horas Mortas»",
+  "unit": "u2",
+  "tema": "A cidade inteira"
+ },
+ {
+  "id": "m6-f08",
+  "path": "m6/licao-m6-f08/",
+  "title": "Cesário nos dias de hoje",
+  "unit": "u2",
+  "tema": "A cidade inteira"
+ },
+ {
+  "id": "m6-f09",
+  "path": "m6/licao-m6-f09/",
+  "title": "Fora do mundo, dentro da cidade",
+  "unit": "u2",
+  "tema": "A cidade inteira"
+ },
+ {
+  "id": "m6-f11",
+  "path": "m6/licao-m6-f11/",
+  "title": "Quem conta a vida de um poeta",
+  "unit": "u1",
+  "tema": "O ideal e a rua"
+ },
+ {
+  "id": "m6-f12",
+  "path": "m6/licao-m6-f12/",
+  "title": "Um cabaz pode tornar-se um corpo?",
+  "unit": "u2",
+  "tema": "A cidade inteira"
+ },
+ {
+  "id": "m6-f13",
+  "path": "m6/licao-m6-f13/",
+  "title": "O sonho pode pedir ação?",
+  "unit": "u1",
+  "tema": "O ideal e a rua"
+ },
+ {
+  "id": "m6-f14",
+  "path": "m6/licao-m6-f14/",
+  "title": "Discordar sem excluir",
+  "unit": "u1",
+  "tema": "O ideal e a rua"
+ },
+ {
+  "id": "m6-f15",
+  "path": "m6/licao-m6-f15/",
+  "title": "Quem faz a rua",
+  "unit": "u2",
+  "tema": "A cidade inteira"
+ },
+ {
+  "id": "m7-f01",
+  "path": "m7/licao-m7-f01/",
+  "title": "Quantos somos?",
+  "unit": "u1",
+  "tema": "Pessoa: fingimento, memória e identidade"
+ },
+ {
+  "id": "m7-f02",
+  "path": "m7/licao-m7-f02/",
+  "title": "O poeta é um fingidor",
+  "unit": "u1",
+  "tema": "Pessoa: fingimento, memória e identidade"
+ },
+ {
+  "id": "m7-f04",
+  "path": "m7/licao-m7-f04/",
+  "title": "Pensar é estar doente dos olhos",
+  "unit": "u2",
+  "tema": "Heterónimos: modos de ver e de viver"
+ },
+ {
+  "id": "m7-f05",
+  "path": "m7/licao-m7-f05/",
+  "title": "À beira do rio",
+  "unit": "u2",
+  "tema": "Heterónimos: modos de ver e de viver"
+ },
+ {
+  "id": "m7-f06",
+  "path": "m7/licao-m7-f06/",
+  "title": "Da fábrica à «Tabacaria»",
+  "unit": "u2",
+  "tema": "Heterónimos: modos de ver e de viver"
+ },
+ {
+  "id": "m7-f07",
+  "path": "m7/licao-m7-f07/",
+  "title": "Como se soubesse a verdade",
+  "unit": "u2",
+  "tema": "Heterónimos: modos de ver e de viver"
+ },
+ {
+  "id": "m7-f08",
+  "path": "m7/licao-m7-f08/",
+  "title": "Deus quer, o homem sonha, a obra nasce",
+  "unit": "u3",
+  "tema": "Mensagem: imaginar o país e confrontar as vozes"
+ },
+ {
+  "id": "m7-f09",
+  "path": "m7/licao-m7-f09/",
+  "title": "É a hora!",
+  "unit": "u3",
+  "tema": "Mensagem: imaginar o país e confrontar as vozes"
+ },
+ {
+  "id": "m7-f10",
+  "path": "m7/licao-m7-f10/",
+  "title": "Argumentar com versos",
+  "unit": "u3",
+  "tema": "Mensagem: imaginar o país e confrontar as vozes"
+ },
+ {
+  "id": "m7-f11",
+  "path": "m7/licao-m7-f11/",
+  "title": "Quantas vozes cabem num homem",
+  "unit": "u3",
+  "tema": "Mensagem: imaginar o país e confrontar as vozes"
+ },
+ {
+  "id": "m7-f13",
+  "path": "m7/licao-m7-f13/",
+  "title": "«Ela canta, pobre ceifeira»",
+  "unit": "u1",
+  "tema": "Pessoa: fingimento, memória e identidade"
+ },
+ {
+  "id": "m7-f14",
+  "path": "m7/licao-m7-f14/",
+  "title": "«Não sei se é sonho, se realidade»",
+  "unit": "u1",
+  "tema": "Pessoa: fingimento, memória e identidade"
+ },
+ {
+  "id": "m7-f15",
+  "path": "m7/licao-m7-f15/",
+  "title": "A infância que não tive",
+  "unit": "u1",
+  "tema": "Pessoa: fingimento, memória e identidade"
+ },
+ {
+  "id": "m7-f23",
+  "path": "m7/licao-m7-f23/",
+  "title": "O pouco que duramos",
+  "unit": "u2",
+  "tema": "Heterónimos: modos de ver e de viver"
+ },
+ {
+  "id": "m7-f34",
+  "path": "m7/licao-m7-f34/",
+  "title": "«Chuva Oblíqua»",
+  "unit": "u1",
+  "tema": "Pessoa: fingimento, memória e identidade"
+ },
+ {
+  "id": "m7-f35",
+  "path": "m7/licao-m7-f35/",
+  "title": "O rio e o olhar",
+  "unit": "u2",
+  "tema": "Heterónimos: modos de ver e de viver"
+ },
+ {
+  "id": "m7-f36",
+  "path": "m7/licao-m7-f36/",
+  "title": "Nada, mas todos os sonhos",
+  "unit": "u2",
+  "tema": "Heterónimos: modos de ver e de viver"
+ },
+ {
+  "id": "m8-f01",
+  "path": "m8/licao-m8-f01/",
+  "title": "Três vozes, um século",
+  "unit": "u1",
+  "tema": "Três vozes, um século"
+ },
+ {
+  "id": "m8-f03",
+  "path": "m8/licao-m8-f03/",
+  "title": "Jorge de Sena, poeta testemunha",
+  "unit": "u1",
+  "tema": "Três vozes, um século"
+ },
+ {
+  "id": "m8-f04",
+  "path": "m8/licao-m8-f04/",
+  "title": "Eugénio de Andrade: a palavra essencial",
+  "unit": "u1",
+  "tema": "Três vozes, um século"
+ },
+ {
+  "id": "m8-f05",
+  "path": "m8/licao-m8-f05/",
+  "title": "Ana Luísa Amaral: reescrever a tradição",
+  "unit": "u1",
+  "tema": "Três vozes, um século"
+ },
+ {
+  "id": "m8-f06",
+  "path": "m8/licao-m8-f06/",
+  "title": "Verbos que duram, palavras que apontam",
+  "unit": "u1",
+  "tema": "Três vozes, um século"
+ },
+ {
+  "id": "m8-f08",
+  "path": "m8/licao-m8-f08/",
+  "title": "«George», uma mulher em três idades",
+  "unit": "u2",
+  "tema": "O que cabe num conto"
+ },
+ {
+  "id": "m8-f09",
+  "path": "m8/licao-m8-f09/",
+  "title": "Três imagens ao acaso",
+  "unit": "u2",
+  "tema": "O que cabe num conto"
+ },
+ {
+  "id": "m8-f10",
+  "path": "m8/licao-m8-f10/",
+  "title": "Poema com pintura ou álbum",
+  "unit": "u1",
+  "tema": "Três vozes, um século"
+ },
+ {
+  "id": "m8-f11",
+  "path": "m8/licao-m8-f11/",
+  "title": "Caderno de campo",
+  "unit": "u2",
+  "tema": "O que cabe num conto"
+ },
+ {
+  "id": "m8-f12",
+  "path": "m8/licao-m8-f12/",
+  "title": "Sugerir em vez de explicar",
+  "unit": "u2",
+  "tema": "O que cabe num conto"
+ },
+ {
+  "id": "m8-f13",
+  "path": "m8/licao-m8-f13/",
+  "title": "Quando as palavras se gastam",
+  "unit": "u1",
+  "tema": "Três vozes, um século"
+ },
+ {
+  "id": "m8-f14",
+  "path": "m8/licao-m8-f14/",
+  "title": "A história de uma tigela",
+  "unit": "u1",
+  "tema": "Três vozes, um século"
+ },
+ {
+  "id": "m8-f15",
+  "path": "m8/licao-m8-f15/",
+  "title": "A autora não é o poema",
+  "unit": "u1",
+  "tema": "Três vozes, um século"
+ },
+ {
+  "id": "m8-f16",
+  "path": "m8/licao-m8-f16/",
+  "title": "Recorte de «George»",
+  "unit": "u2",
+  "tema": "O que cabe num conto"
+ },
+ {
+  "id": "m9-f01",
+  "path": "m9/licao-m9-f01/",
+  "title": "Um convento, uma promessa",
+  "unit": "u1",
+  "tema": "A pedra e o sonho"
+ },
+ {
+  "id": "m9-f02",
+  "path": "m9/licao-m9-f02/",
+  "title": "Ver e não ver",
+  "unit": "u1",
+  "tema": "A pedra e o sonho"
+ },
+ {
+  "id": "m9-f03",
+  "path": "m9/licao-m9-f03/",
+  "title": "A voz que conta",
+  "unit": "u1",
+  "tema": "A pedra e o sonho"
+ },
+ {
+  "id": "m9-f04",
+  "path": "m9/licao-m9-f04/",
+  "title": "Uma visita à Casa dos Bicos",
+  "unit": "u2",
+  "tema": "Quem fala e quem faz a obra"
+ },
+ {
+  "id": "m9-f05",
+  "path": "m9/licao-m9-f05/",
+  "title": "Os que carregaram a pedra",
+  "unit": "u2",
+  "tema": "Quem fala e quem faz a obra"
+ },
+ {
+  "id": "m9-f07",
+  "path": "m9/licao-m9-f07/",
+  "title": "Três anos numa resposta",
+  "unit": "u2",
+  "tema": "Quem fala e quem faz a obra"
+ },
+ {
+  "id": "m9-f10",
+  "path": "m9/licao-m9-f10/",
+  "title": "De quem é uma obra?",
+  "unit": "u2",
+  "tema": "Quem fala e quem faz a obra"
+ },
+ {
+  "id": "m9-f11",
+  "path": "m9/licao-m9-f11/",
+  "title": "O cuidado também é ação",
+  "unit": "u1",
+  "tema": "A pedra e o sonho"
+ },
+ {
+  "id": "m9-f12",
+  "path": "m9/licao-m9-f12/",
+  "title": "Quando a música entra no projeto",
+  "unit": "u1",
+  "tema": "A pedra e o sonho"
+ },
+ {
+  "id": "m9-f13",
+  "path": "m9/licao-m9-f13/",
+  "title": "Da pista à interpretação",
+  "unit": "u2",
+  "tema": "Quem fala e quem faz a obra"
+ },
+ {
+  "id": "m9-f14",
+  "path": "m9/licao-m9-f14/",
+  "title": "Um rei em miniatura",
+  "unit": "u1",
+  "tema": "A pedra e o sonho"
+ },
+ {
+  "id": "m9-f15",
+  "path": "m9/licao-m9-f15/",
+  "title": "A festa vista do outro lado",
+  "unit": "u1",
+  "tema": "A pedra e o sonho"
+ },
+ {
+  "id": "m9-f16",
+  "path": "m9/licao-m9-f16/",
+  "title": "O instante dentro da duração",
+  "unit": "u2",
+  "tema": "Quem fala e quem faz a obra"
+ }
+]

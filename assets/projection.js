@@ -18,6 +18,10 @@ function notebookSlide(u){
   var uid=(u.hash.match(/^#(u[1-3])(?:-|$)/)||[])[1]||'u1';
   var base='/pt/'+match[1]+'/estudo/';
   var learner=base+'#'+uid+(u.hash.endsWith('-esquema')?'-quadro-aula':'-ler');
+  if(match[2] && frame.contentDocument && frame.contentDocument.body?.dataset.module===match[1]){
+    var pane=frame.contentDocument.getElementById(u.hash.slice(1)||uid+'-texto');
+    if(pane && pane.matches('.vista-aula[data-regresso]'))learner=base+'#'+pane.dataset.regresso;
+  }
   return {inClass:Boolean(match[2]),learner:learner,screen:base+'aula/#'+uid+(u.hash.endsWith('-quadro-aula')?'-esquema':'-texto')};
 }
 function studentPage(u){var book=notebookSlide(u);if(book&&book.inClass)return canonical(book.learner);var learner=new URL(u.href),m=learner.pathname.match(/^\/pt\/(m[1-9])\/painel-(m[1-9]-f\d+)\/?$/);if(m&&m[2].split('-')[0]===m[1])learner.pathname='/pt/'+m[1]+'/licao-'+m[2]+'/';return learner;}

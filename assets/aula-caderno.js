@@ -23,7 +23,7 @@
       if (link.dataset.fase === phase) link.setAttribute('aria-current', 'step');
       else link.removeAttribute('aria-current');
     }
-    back.href = '../#' + uid + (phase === 'esquema' ? '-quadro-aula' : '-ler');
+    back.href = '../#' + (current.dataset.regresso || uid + (phase === 'esquema' ? '-quadro-aula' : '-ler'));
     previous.disabled = index === 0;
     next.textContent = index === panes.length - 1 ? 'Concluir aula' :
       (panes[index + 1].dataset.unidade !== uid ? 'Unidade seguinte →' : 'Seguinte →');

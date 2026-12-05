@@ -1,0 +1,64 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const root = path.resolve(__dirname, '..');
+const origin = 'http://portugues.test/pt/';
+
+(async () => {
+  const b = await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});
+  try {
+    const catalog = JSON.parse(await fs.readFile(path.join(root,'aula/catalogo.json'),'utf8'));
+    const sessions = JSON.parse(await fs.readFile(path.join(root,'assets/exame/sessoes.json'),'utf8')).sessions;
+    const cases = catalog.map(x=>['aula/?'+(x.unit?'licao':'prova')+'='+encodeURIComponent(x.id),x.id])
+      .concat(sessions.map(s=>['exame/aula/?sessao='+s.id,s.id]));
+    assert.equal(cases.length,158);
+    const context=await b.newContext({viewport:{width:1280,height:720},reducedMotion:'reduce'});
+    await context.route('**/*',async r=>{
+      if(!r.request().url().startsWith(origin))return r.abort();
+      let p=new URL(r.request().url()).pathname.slice(4);
+      if(p.endsWith('/'))p+='index.html';
+      try{await r.fulfill({path:path.join(root,p)});}catch{await r.abort();}
+    });
+    let cursor=0;
+    async function worker(){
+      const page=await context.newPage();
+      while(cursor<cases.length){
+        const [route,id]=cases[cursor++];
+        await page.goto(origin+route,{waitUntil:'domcontentloaded'});
+        await page.locator('#aula h1').waitFor({timeout:15000}).catch(()=>{throw Error('Aula em falta: '+id);});
+        assert.equal(await page.locator('.momento:visible').count(),1,id);
+        assert.ok(await page.locator('.momento').count()>=2,id);
+        await page.getByRole('button',{name:'Seguinte',exact:true}).click();
+        await page.waitForURL(/#passo-2$/);
+        const learner=await page.getByRole('link',{name:'Ligação para este momento'}).getAttribute('href');
+        assert.ok(learner.includes('leitura=1')&&learner.endsWith('#passo-2'),id);
+        const pdf=await page.getByRole('link',{name:'Síntese para anotar (PDF)'}).getAttribute('href');
+        const bytes=await fs.readFile(path.join(root,new URL(pdf).pathname.slice(4)));
+        assert.equal(bytes.subarray(0,4).toString(),'%PDF',id);
+      }
+      await page.close();
+    }
+    await Promise.all(Array.from({length:4},worker));
+    const page=await context.newPage();
+    await page.goto(origin+'exame/aula/?sessao=s06#passo-1');
+    const left=page.locator('.momento:visible .materia'),right=page.locator('.momento:visible .comentada');
+    await left.waitFor();
+    assert.ok((await left.boundingBox()).x+(await left.boundingBox()).width<=(await right.boundingBox()).x);
+    if(process.env.AULA_CAPTURE)await page.screenshot({path:path.join(process.env.AULA_CAPTURE,'exame-projetado.png')});
+    await page.getByRole('link',{name:'Ligação para este momento'}).click();
+    await page.locator('.continuo .momento').nth(1).waitFor();
+    assert.ok(await page.locator('.momento:visible').count()>1);
+    await page.setViewportSize({width:320,height:780});
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Transbordo em telemóvel');
+    await page.goto(origin+'aula/?licao=m4-f01#passo-2');
+    await page.locator('#aula h1').waitFor();
+    if(process.env.AULA_CAPTURE)await page.screenshot({path:path.join(process.env.AULA_CAPTURE,'licao-telemovel.png')});
+    await page.goto(origin+'m4/licao-m4-f01/');
+    const entry=page.getByRole('link',{name:'Aula comentada',exact:true}).first();
+    await entry.waitFor();
+    assert.ok((await entry.getAttribute('href')).endsWith('aula/?licao=m4-f01'));
+    await entry.click();await page.locator('#aula h1').waitFor();
+    console.log(cases.length+' aulas verificadas; navegação, sínteses, ligação de regresso e composição responsiva.');
+  }finally{await b.close();}
+})().catch(err=>{console.error(err);process.exitCode=1;});

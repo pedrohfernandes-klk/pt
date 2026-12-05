@@ -1,0 +1,50 @@
+/* O excerto e a sua leitura mantêm a mesma ordem no caderno, na aula e no papel. */
+.retomar-foco { margin-top:1rem; padding:.75rem 0 0; border-top:1px solid currentColor; }
+.retomar-foco>strong { font:700 1rem/1.3 Georgia,serif; }
+.retomar-foco>div,.foco-acoes { display:flex; flex-wrap:wrap; gap:.3rem .9rem; }
+body[data-module] .retomar-foco a, .foco-acoes a {
+  display:inline-flex; align-items:center; min-height:44px; padding:.3rem .15rem; color:inherit;
+  font:700 .88rem/1.3 Arial,sans-serif; text-decoration:underline; text-underline-offset:.2em;
+}
+.rever-aula,.oficina-foco { background:var(--folha); color:var(--preto); border:1px solid var(--filete); border-top:3px solid currentColor;
+  margin:1rem 0 1.5rem; padding:clamp(.8rem,2.4vw,1.8rem); }
+.rever-aula header>p {font:700 .76rem/1.4 Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin:0;}
+body[data-module] :is(.rever-aula,.oficina-foco) h3 {font:750 clamp(1.4rem,3vw,2rem)/1.12 Arial,sans-serif;letter-spacing:-.03em;margin:.3rem 0 1rem;}
+.par-texto-quadro {display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:0;align-items:stretch;
+  border-block:1px solid var(--filete);}
+.par-texto-quadro .excerto-foco {margin:0;padding:clamp(.8rem,2.1vw,1.5rem);border:0;border-bottom:1px solid var(--filete);
+  background:var(--ano-papel);color:var(--ano-tinta);align-content:center;}
+.par-texto-quadro .excerto-foco blockquote {margin:0;max-width:38ch;color:inherit;font:400 clamp(1.2rem,2.15vw,1.88rem)/1.3 Georgia,serif; text-align:left;hyphens:manual;}
+.par-texto-quadro .excerto-foco figcaption {color:inherit;font:400 .82rem/1.4 Arial,sans-serif;margin:.65rem 0 0;}
+.indicio-foco {border-bottom:1px solid var(--filete);padding:.7rem 1rem;}
+.indicio-foco strong {font:750 1em/1.2 Arial,sans-serif;letter-spacing:-.015em;}
+body[data-module] .indicio-foco p {margin:.3rem 0 0;text-align:left;hyphens:manual;font:400 1em/1.34 Georgia,serif;}
+body[data-module] .par-texto-quadro + .fontes-foco {margin:.55rem 0;border:0;padding:0;}
+.fontes-foco summary {display:list-item;cursor:pointer;font:600 .9rem/1.35 Arial,sans-serif;min-height:44px;padding:.65rem 0;}
+.fontes-foco ul {padding-inline-start:1.35rem;margin:.5rem 0;}
+body[data-module] .foco-acoes {border-top:1px solid var(--filete);margin-top:.65rem;}
+body[data-module] .oficina-foco h4,.escrita-projetada h4 {margin:1rem 0 .4rem;font:700 1.05em/1.25 Arial,sans-serif;}
+.rascunho-foco {padding:.6rem 1rem;border-left:3px solid var(--ano-cor);background:var(--pagina);}
+.rascunho-foco blockquote {font:italic 1.15em/1.38 Georgia,serif;margin:.5rem 0;}
+body[data-module] .passos-escrita {padding-left:1.65rem;}
+.passos-escrita li {margin:.65rem 0;}
+.passos-escrita li::marker {font-weight:bold;}
+.passos-escrita p {margin:.15rem 0;}
+.revisao-foco {padding:.5rem 0;}
+.vista-aula:has(.par-texto-quadro) {font-size:clamp(1.1rem,1.65vw,1.48rem);}
+.vista-aula:has(.par-texto-quadro) h2 {max-width:45ch;}
+.vista-aula .excerto-foco figcaption {font-size:.68em;}
+.escrita-projetada .pergunta-foco, .oficina-foco .pergunta-foco {font-weight:bold;}
+/* A pergunta de leitura que existia no caderno continua junto ao novo quadro. */
+@media screen {
+  .rever-aula+.passagem>figure {display:none;}
+  .rever-aula+.passagem {display:block;}
+}
+@media (max-width:700px) {
+  .par-texto-quadro {grid-template-columns:1fr;}
+  .indicio-foco {padding:.7rem;}
+}
+@media print {
+  .retomar-foco,.foco-acoes {display:none;}
+  .rever-aula,.oficina-foco {border-color:#777;background:#fff;color:#111;}
+}

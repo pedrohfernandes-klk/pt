@@ -24,6 +24,38 @@
   link.title = 'Projetar esta página com QR para a turma';
   link.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="1"/><path d="M12 17v4m-5 0h10M6 7h4v4H6zm8 0h4v4h-4zM6 13h4m4 0h4"/></svg><span class="epi-projection-label">Projetar esta página · QR para a turma</span>';
 
+  var portalLink = document.querySelector('[data-entrada-aula]');
+  var curriculum = portalLink || document.createElement('a');
+  curriculum.className = 'epi-aula-comentada';
+  var local = location.pathname.slice(start + publicRoot.length).replace(/index\.html$/, '');
+  var lesson = /^m[1-9]\/licao-(m[1-9]-f\d+)\/$/.exec(local);
+  var proof = /^exame\/provas\/(2026-[12]f\/grupo-i{1,3})\/$/.exec(local);
+  var unitLessons = {"m1":[[1,2,5,4,21,19],[6,8,7,20,15,10,11]],"m2":[[1,2,16,14,7,6],[11,15,10,8,9,12,13]],"m3":[[2,3,4,5,9,19],[13,15,11,10,16,17,18]],"m4":[[1,2,4,25,6,15,10],[28,7,20,8,9,26],[14,27,11]],"m5":[[2,4,17,7,9,8],[10,16,11,12,14,13,15]],"m6":[[1,2,14,11,6,4,13],[7,5,8,15,9,12]],"m7":[[1,2,13,34,14,15],[4,35,5,23,7,6,36],[8,9,10,11]],"m8":[[1,3,4,13,5,14,15,6,10],[8,16,11,9,12]],"m9":[[1,14,15,2,3,11,12],[4,10,5,16,7,13]]};
+  var reading = null;
+  if (lesson) {
+    var parts = lesson[1].split('-f');
+    var unitIndex = unitLessons[parts[0]].findIndex(function(ids) {return ids.indexOf(Number(parts[1])) !== -1;});
+    if (unitIndex !== -1) {
+      reading = new URL('obras/ler/#' + parts[0] + '-u' + (unitIndex + 1), root).href;
+    }
+  }
+  var assessment = /^exame\//.test(local);
+  function teachingLink() {
+    if (lesson) return new URL('aula/?licao=' + lesson[1], root).href;
+    if (proof) return new URL('aula/?prova=' + encodeURIComponent(proof[1]), root).href;
+    var session = /^#(s\d\d)(?:\/|$)/.exec(location.hash) || /^exame\/aquecimentos\/(s\d\d)\//.exec(local);
+    var treino = /^exame\/treinos\/([^/]+)\//.exec(local);
+    var destinos = {'apreciacao-critica':'s25',coesao:'s22',conto:'s18',escrita:'s24',exposicao:'s23',gramatica:'s21',interpretacao:'s26','poesia-contemporanea':'s17'};
+    var id = session ? session[1] : treino && destinos[treino[1]];
+    return new URL('exame/aula/' + (id ? '?sessao=' + id : ''), root).href;
+  }
+  var isTeaching = site === 'pt' && (lesson || assessment) && !/^exame\/aula\//.test(local);
+  if (isTeaching) {
+    curriculum.textContent = lesson || proof ? 'Aula comentada' : 'Modo de aula';
+    curriculum.title = 'Projetar o texto e acompanhar a explicação';
+    style.textContent += '.epi-aula-comentada{display:inline-flex!important;align-items:center;min-height:44px;padding:5px 9px;margin:2px;border:1px solid currentColor;font:700 .85rem/1.1 Arial,sans-serif;color:inherit;text-decoration:none;flex-shrink:0}.epi-aula-comentada:focus-visible{outline:3px solid currentColor;outline-offset:2px}@media print{.epi-aula-comentada{display:none!important}}';
+  }
+
   function target() {
     var url = new URL('projetar/', root);
     url.searchParams.set('pagina', publicRoot + location.pathname.slice(start + publicRoot.length) + location.hash);
@@ -32,6 +64,7 @@
 
   function updateLinks() {
     link.href = target();
+    if (isTeaching) curriculum.href = teachingLink();
     document.querySelectorAll('.epi-projection-menu-link,[data-projetar]').forEach(function (a) { a.href = link.href; });
   }
 
@@ -53,13 +86,20 @@
       else if (host === main || host === document.body) host.insertBefore(link, host.firstChild);
       else host.appendChild(link);
     }
+    if (isTeaching && !portalLink && curriculum.parentNode !== host) host.insertBefore(curriculum, link);
     document.querySelectorAll('.casca-menu .c-menu-in > nav').forEach(function (nav) {
+      if (reading && !nav.querySelector('[data-leitura-da-unidade]')) {
+        var work = document.createElement('a');work.dataset.leituraDaUnidade='';work.href=reading;work.textContent='Ler as obras desta unidade';nav.appendChild(work);
+      }
       if (nav.querySelector('.epi-projection-menu-link,[data-projetar]')) return;
       var a = document.createElement('a');
       a.className = 'epi-projection-menu-link';
       a.textContent = 'Projetar esta página · QR para a turma';
       nav.appendChild(a);
     });
+    if (reading && !bar && breadcrumb && !breadcrumb.querySelector('[data-leitura-da-unidade]')) {
+      var books = document.createElement('a');books.dataset.leituraDaUnidade='';books.href=reading;books.textContent='Ler a obra';breadcrumb.appendChild(books);
+    }
     updateLinks();
   }
 

@@ -1,0 +1,180 @@
+{
+  "m1-u1": {
+    "titulo": "Como passa a roda de três a um convite aberto?",
+    "tema": "Airas Nunes · A bailia das avelaneiras",
+    "breve": "Da voz ao grupo",
+    "textos": [
+      {
+        "autor": "Airas Nunes",
+        "obra": "«Bailemos nós já todas três, ai amigas» · primeira estrofe, excertos",
+        "linhas": [
+          "Bailemos nós já todas três, ai amigas,",
+          "[…]",
+          "e quem for velida, como nós, velidas,",
+          "se amigo amar,",
+          "[…]",
+          "verrá bailar."
+        ],
+        "url": "https://cantigas.fcsh.unl.pt/cantiga.asp?cdcant=883"
+      }
+    ],
+    "quadro": [
+      [
+        "«nós» e «todas três»",
+        "A jovem inclui-se na dança e conta as duas amigas a quem fala."
+      ],
+      [
+        "«quem» e «se»",
+        "Outra jovem pode juntar-se à roda. O pronome deixa a identidade em aberto e a condição liga a sua chegada à experiência amorosa."
+      ],
+      [
+        "«verrá bailar»",
+        "O futuro antecipa a chegada. A dança que começa agora pode continuar a ganhar vozes."
+      ]
+    ],
+    "glosa": "«Velida» significa bela. «Verrá» corresponde a «virá». Os parênteses retos assinalam versos omitidos.",
+    "problema": "Explica como a primeira estrofe alarga o convite à dança.",
+    "rascunho": "A cantiga fala de três amigas que vão bailar.",
+    "diagnostico": "A frase conta o que a primeira linha anuncia. Falta-lhe explicar a mudança que ocorre entre o início e o fim da estrofe.",
+    "passos": [
+      [
+        "Delimitar o grupo",
+        "Começa por contar quem cabe em «nós»: a jovem que fala e as amigas a quem chama."
+      ],
+      [
+        "Localizar a mudança",
+        "Passa de «três», um número exato, para «quem», que deixa por identificar uma possível participante."
+      ],
+      [
+        "Explicar o alcance",
+        "Relaciona a condição e o futuro com a possibilidade de a roda crescer. A chegada é antecipada pelo canto."
+      ]
+    ],
+    "modelo": "A voz começa por convidar duas amigas e inclui-se no grupo de «todas três». Ao passar para «quem», deixa lugar a outra jovem que partilhe a experiência de amar. O futuro «verrá» projeta essa chegada para além do instante do convite e permite imaginar a roda a crescer.",
+    "revisao": "Consegues sublinhar na tua resposta uma expressão que fecha a contagem inicial e outra que volta a abri-la?",
+    "transferencia": "Se a estrofe terminasse em «todas três», que possibilidade desapareceria? Escreve duas frases e apoia a segunda numa palavra do excerto.",
+    "contraprova": "Lê «bailai» em vez de «bailemos». O número de pessoas referidas poderia continuar a ser três, mas a forma verbal já não incluiria necessariamente quem canta. É o cruzamento entre o verbo, o «nós» e o chamamento que permite reconstituir a roda.",
+    "lembrar": "Quem compõe a cantiga, quem fala dentro dela e quem é chamado a bailar ocupam lugares diferentes."
+  },
+  "m4-u1": {
+    "titulo": "Como distribui Vieira a responsabilidade pelo fracasso da pregação?",
+    "tema": "Padre António Vieira · Sermão de Santo António aos Peixes",
+    "breve": "As duas hipóteses de Vieira",
+    "textos": [
+      {
+        "autor": "Padre António Vieira",
+        "obra": "Sermão de Santo António aos Peixes · capítulo I",
+        "linhas": [
+          "Ou é porque o sal não salga, ou porque a terra se não deixa salgar."
+        ],
+        "url": "https://pt.wikisource.org/wiki/Serm%C3%A3o_de_Santo_Ant%C3%B3nio_(1654)"
+      }
+    ],
+    "quadro": [
+      [
+        "O sal não salga",
+        "Primeira hipótese: a falha pode estar em quem prega. O próprio exemplo do pregador pode contrariar a sua doutrina."
+      ],
+      [
+        "A terra não se deixa salgar",
+        "Segunda hipótese: os ouvintes podem resistir à mudança de costumes que a pregação lhes propõe."
+      ],
+      [
+        "Ou … ou …",
+        "A repetição dá às duas hipóteses uma construção paralela. O auditório é chamado a examinar tanto quem ensina como quem ouve."
+      ]
+    ],
+    "glosa": "No início do sermão, Vieira recupera a imagem bíblica do sal da terra e parte da função de conservação atribuída ao sal.",
+    "problema": "Mostra como a construção da frase impede que a crítica recaia apenas sobre os ouvintes.",
+    "rascunho": "Vieira usa uma metáfora e critica os homens.",
+    "diagnostico": "O recurso está identificado, mas a frase ainda não diz quem pode falhar nem de que modo as duas partes do período se relacionam.",
+    "passos": [
+      [
+        "Ler os dois sujeitos",
+        "Na primeira hipótese, o sujeito de «salga» é o sal. Na segunda, é a terra que pode recusar a ação."
+      ],
+      [
+        "Interpretar a imagem",
+        "Relaciona o sal com os pregadores e a terra com os ouvintes. Traduz cada falha em comportamento humano."
+      ],
+      [
+        "Responder ao que foi perguntado",
+        "Volta à repetição de «ou». Ao admitir que o sal falha, Vieira inclui na crítica o ofício que ele próprio exerce."
+      ]
+    ],
+    "modelo": "Vieira começa por admitir que «o sal não salga», atribuindo aos pregadores a possibilidade de falharem na sua missão. A segunda hipótese desloca a atenção para a terra que «se não deixa salgar», isto é, para a resistência dos ouvintes. A repetição de «ou» põe as duas explicações em paralelo e sujeita também quem prega ao exame que propõe ao auditório.",
+    "revisao": "Se tapares a expressão «usa uma metáfora», a tua resposta ainda explica quem pode falhar e por que motivo isso importa?",
+    "transferencia": "Imagina que o sermão começava diretamente pela recusa da terra. Em duas ou três frases, explica como mudaria a relação de Vieira com o auditório.",
+    "contraprova": "Lê a segunda hipótese como «a terra não é salgada». Nessa reformulação, apenas ficamos a saber que a ação não se realizou. Em «se não deixa salgar», a terra adquire capacidade de resistência. É esse pormenor que permite atribuir aos ouvintes uma parte da responsabilidade.",
+    "lembrar": "Nomear a metáfora identifica o recurso. Explicar o que cada termo permite julgar mostra como funciona o argumento."
+  },
+  "m7-u2": {
+    "titulo": "O que faz cada voz com aquilo que vê?",
+    "tema": "Fernando Pessoa · Caeiro, Reis e Campos",
+    "breve": "Três vozes perante o visível",
+    "textos": [
+      {
+        "autor": "Alberto Caeiro",
+        "obra": "O Guardador de Rebanhos · XXIX",
+        "linhas": [
+          "Mas quem olha bem vê que são as mesmas flores."
+        ],
+        "url": "https://pt.wikisource.org/wiki/Nem_sempre_sou_igual_no_que_digo_e_escrevo"
+      },
+      {
+        "autor": "Ricardo Reis",
+        "obra": "«Vem sentar-te comigo, Lídia, à beira do rio»",
+        "linhas": [
+          "Sossegadamente fitemos o seu curso e aprendamos",
+          "Que a vida passa […]"
+        ],
+        "url": "https://www.propor.esccb.pt/pessoa/het_ric_poemas-Vemsentar-te_com.htm"
+      },
+      {
+        "autor": "Álvaro de Campos",
+        "obra": "«Tabacaria» · expressões de dois versos sucessivos",
+        "linhas": [
+          "«coisa real por fora» / «coisa real por dentro»"
+        ],
+        "url": "https://pt.wikisource.org/wiki/Tabacaria"
+      }
+    ],
+    "quadro": [
+      [
+        "Caeiro · reconhecer",
+        "A luz altera a cor que se vê. A atenção permite reconhecer as mesmas flores sob aparências diferentes."
+      ],
+      [
+        "Reis · aprender",
+        "«Fitemos» reúne a voz e Lídia no ato de olhar. «Aprendamos» transforma a corrente do rio numa reflexão sobre a passagem da vida."
+      ],
+      [
+        "Campos · dividir-se",
+        "A construção repete «real» para falar da loja e da experiência interior. O sujeito sente-se dividido entre duas exigências de realidade."
+      ]
+    ],
+    "glosa": "Em Campos, as duas expressões estão citadas por ordem. A primeira refere-se à tabacaria em frente, a segunda à sensação de que tudo é sonho.",
+    "problema": "Compara o papel do olhar em Caeiro e em Reis. Apoia a comparação numa expressão de cada poema.",
+    "rascunho": "Caeiro gosta da natureza e Reis também, mas são heterónimos diferentes.",
+    "diagnostico": "Já há um ponto comum. Para que a diferença fique demonstrada, é preciso seguir o que acontece depois de cada voz olhar.",
+    "passos": [
+      [
+        "Fixar um termo comum",
+        "Nos dois poemas, a observação parte de algo concreto: umas flores e um rio. Usa essa semelhança para construir a comparação."
+      ],
+      [
+        "Escolher verbos que distingam",
+        "Em Caeiro, «olha bem» conduz ao reconhecimento. Em Reis, «fitemos» prepara «aprendamos»."
+      ],
+      [
+        "Formular a relação",
+        "Junta as duas leituras numa frase que compare operações: reconhecer uma coisa através da mudança da luz e tirar uma consequência para a vida."
+      ]
+    ],
+    "modelo": "Ambas as vozes partem da observação de um elemento concreto. Em Caeiro, quem «olha bem» reconhece as mesmas flores apesar da mudança da luz. Em Reis, o convite a fitar o rio conduz a «aprendamos»: olhar a corrente torna-se ocasião de pensar como viver o tempo que passa.",
+    "revisao": "Há uma frase em que os dois poemas entram na mesma comparação? Cada diferença que apontaste tem uma palavra do texto a sustentá-la?",
+    "transferencia": "Acrescenta Campos à comparação. Explica por que razão a repetição de «real» torna mais difícil escolher entre a loja e o que o sujeito sente.",
+    "contraprova": "Experimenta trocar apenas os nomes dos autores no rascunho. A frase continua a servir. Faz a mesma troca na resposta desenvolvida: os verbos e as conclusões deixam de corresponder aos excertos. Uma comparação precisa deve resistir a esta troca de etiquetas.",
+    "lembrar": "Para comparar vozes, escolhe um problema comum e segue uma operação verbal de cada poema."
+  }
+}

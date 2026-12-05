@@ -5,6 +5,8 @@ import re
 from html import escape
 from pathlib import Path
 
+from unidades_em_foco import FOCOS, atalhos_foco, escrever, lado_a_lado, oficina, rever
+
 ROOT = Path(__file__).resolve().parents[1]
 MARK = re.compile(r'<!-- aula-caderno -->.*?<!-- /aula-caderno -->', re.S)
 FASES = [('texto', 'Texto'), ('esquema', 'Esquema'), ('quadro', 'Quadro'), ('leitura', 'Interpretação')]
@@ -37,6 +39,17 @@ def desenvolver(dados, aprofundar):
             f'<p>{escape(dados["resposta"])}</p></details></details>')
 
 
+OFICINAS = json.loads((ROOT / 'scripts/oficinas_de_leitura.json').read_text(encoding='utf-8'))
+
+
+def oficina_unidade(codigo, prefixo):
+    titulo, pergunta, explicacao, exemplo, sessao = map(escape, OFICINAS[codigo])
+    return (f'<details class="nota-aula"><summary>{titulo}</summary>'
+            f'<h4>{pergunta}</h4><p>{explicacao}</p>'
+            f'<details><summary>Ler uma resposta comentada</summary><p>{exemplo}</p></details>'
+            f'<p><a href="{prefixo}exame/aula/?sessao={sessao}">Aprofundar na aula de exame</a></p></details>')
+
+
 def construir(numero, original, dados):
     modulo = f'm{numero}'
     ano = 10 + (numero - 1) // 3
@@ -44,6 +57,15 @@ def construir(numero, original, dados):
     texto = MARK.sub('', original)
     titulo = encontrar(r'<h1>(.*?)</h1>', texto)
     estilo = '<link rel="stylesheet" href="../../assets/aula-caderno.css?v=1">'
+    focos = {uid: foco for chave, foco in FOCOS.items()
+             for mod, uid in [chave.split('-')] if mod == modulo}
+    if focos:
+        estilo += '<link rel="stylesheet" href="../../assets/unidades-em-foco.css?v=1">'
+        entradas = ''.join(atalhos_foco(foco, modulo, uid) for uid, foco in focos.items())
+        alvo = '<!-- fim-pratica --></nav>'
+        if alvo not in texto:
+            raise ValueError(f'Sumário em falta no {modulo}')
+        texto = texto.replace(alvo, '<!-- fim-pratica -->' + inserir(entradas) + '</nav>', 1)
     texto = texto.replace('</head>', inserir(estilo) + '</head>', 1)
     marca = inserir(f'<span class="marca-caderno" aria-hidden="true">{simbolo}</span>')
     texto = texto.replace('</p><h1>', marca + '</p><h1>', 1)
@@ -67,11 +89,24 @@ def construir(numero, original, dados):
                              for nome, p in cartoes)
         quadro = esquema(d)
         acesso = f'<a class="aula-unidade" href="aula/#{uid}-texto">Projetar esta unidade</a>'
+        acesso += (f'<a class="aula-unidade" href="../../obras/ler/#{modulo}-{uid}">Ler as obras desta unidade</a>')
         unidade = unidade.replace(f'<h2 id="t{i}">{pergunta}</h2>', f'<h2 id="t{i}">{pergunta}</h2>' + inserir(acesso), 1)
         normal = (f'<section class="quadro-da-aula" id="{uid}-quadro-aula"><h3>{escape(d["titulo"])}</h3>{quadro}'
                   f'<details><summary>{escape(d["conclusao"])}</summary><p>{escape(d["comentario"])}</p></details>'
                   f'<a class="aula-unidade" href="aula/#{uid}-esquema">Projetar este esquema</a></section>')
         unidade = unidade.replace('<section aria-labelledby="estudar-', inserir(normal) + '<section aria-labelledby="estudar-', 1)
+        escrita = f'data-etapa="exemplo" id="{uid}-exemplo">'
+        estudo = (f'<section class="quadro-da-aula" id="{uid}-oficina-de-leitura"><h3>Da leitura à resposta escrita</h3>'
+                  + oficina_unidade(f'{modulo}-{uid}', '../../') + '</section>')
+        unidade = unidade.replace(escrita, escrita + inserir(estudo), 1)
+        foco = focos.get(uid)
+        if foco:
+            ler = f'data-etapa="ler" id="{uid}-ler">'
+            exemplo = f'data-etapa="exemplo" id="{uid}-exemplo">'
+            if ler not in unidade or exemplo not in unidade:
+                raise ValueError(f'Etapas em falta em {modulo}-{uid}')
+            unidade = unidade.replace(ler, ler + inserir(rever(foco, modulo, uid)), 1)
+            unidade = unidade.replace(exemplo, exemplo + inserir(escrever(foco, modulo, uid)), 1)
         unidades[i] = unidade
         atalhos.append(f'<a href="#{uid}-texto">Unidade {i} · {tema}</a>')
         opcoes.append(f'<option value="{uid}">Unidade {i} · {tema}</option>')
@@ -81,21 +116,30 @@ def construir(numero, original, dados):
             (encontrar(r'<h3 id="estudar-u\d+">(.*?)</h3>', unidade), tabela),
             (escape(d['conclusao']), desenvolver(d, aprofundar)),
         ]
+        if foco:
+            vistas[0] = (escape(foco['titulo']), lado_a_lado(foco))
+            vistas[3] = (escape(d['conclusao']), vistas[3][1] +
+                          '<details class="escrita-projetada"><summary>Do excerto à resposta</summary>' +
+                          oficina(foco) + '</details>')
+        vistas[3] = (vistas[3][0], vistas[3][1] + oficina_unidade(f'{modulo}-{uid}', '../../../'))
         for (chave, _), (titulo_vista, corpo) in zip(FASES, vistas):
-            paineis.append(f'<section class="vista-aula" id="{uid}-{chave}" data-unidade="{uid}">'
+            destinos = {'texto': f'{uid}-texto-da-aula', 'leitura': f'{uid}-resposta-escrita'}
+            regresso = f' data-regresso="{destinos[chave]}"' if foco and chave in destinos else ''
+            paineis.append(f'<section class="vista-aula" id="{uid}-{chave}" data-unidade="{uid}"{regresso}>'
                            f'<p class="origem-aula">Unidade {i} · {tema}</p>'
                            f'<h2 tabindex="-1">{titulo_vista}</h2>{corpo}</section>')
     if len(opcoes) != sum(k.startswith(modulo + '-') for k in dados):
         raise ValueError(f'Unidades em falta no {modulo}')
     fases = ''.join(f'<a href="#u1-{chave}" data-fase="{chave}">{rotulo}</a>' for chave, rotulo in FASES)
+    estilo_foco = '<link rel="stylesheet" href="../../../assets/unidades-em-foco.css?v=1">' if focos else ''
     aula = f'''<!doctype html>
 <html lang="pt-PT" data-appearance-site="pt">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{titulo} · Aula projetada · M{numero}</title>
 <link rel="stylesheet" href="../../../assets/appearance.css">
-<link rel="stylesheet" href="../../../assets/aula-caderno.css?v=1">
+<link rel="stylesheet" href="../../../assets/aula-caderno.css?v=1">{estilo_foco}
 <script defer src="../../../assets/appearance.js?v=20261025-universal-1"></script>
-<script defer src="../../../assets/aula-caderno.js?v=1"></script></head>
+<script defer src="../../../assets/aula-caderno.js?v={2 if focos else 1}"></script></head>
 <body class="aula-projetada" data-module="{modulo}">
 <header class="barra-aula"><div><a class="marca-aula" href="../../../" aria-label="Português · Página inicial">PT</a>
 <div class="identidade-aula"><p>{ano}.º ano · M{numero}</p><h1>{titulo}</h1></div></div>
