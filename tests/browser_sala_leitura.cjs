@@ -33,6 +33,14 @@ const origin = 'http://portugues.test/pt/';
         await page.waitForURL(/#passo-2$/);
         const learner=await page.getByRole('link',{name:'Ligação para este momento'}).getAttribute('href');
         assert.ok(learner.includes('leitura=1')&&learner.endsWith('#passo-2'),id);
+        if(route.includes('prova=')||route.includes('sessao=')){
+          const compare=page.getByRole('link',{name:'Comparar duas respostas'});
+          await compare.click();
+          const last=page.locator('.momento:visible');
+          await last.getByRole('heading',{name:'Segunda versão',exact:true}).waitFor();
+          await last.getByText('Abrir o comentário',{exact:true}).click();
+          assert.ok(await last.locator('details[open] p').innerText(),id);
+        }
         const pdf=await page.getByRole('link',{name:'Síntese para anotar (PDF)'}).getAttribute('href');
         const bytes=await fs.readFile(path.join(root,new URL(pdf).pathname.slice(4)));
         assert.equal(bytes.subarray(0,4).toString(),'%PDF',id);

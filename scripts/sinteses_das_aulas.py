@@ -35,7 +35,21 @@ def paginas(item, cards):
     href=PUBLIC+'aula/?'+kind+'='+quote(item['id'],safe='')
     return [(f'Momento {q[0]} · questão da lição',q[1],q[2],href+'#passo-'+str(q[0])) for q in (first,second) if q]
 
-def gerar(path,title,label,parts,base,finish):
+def pagina_comparada(pdf, comparison, label, href):
+    question,first,revised,reason=comparison
+    y=H-M
+    linha(pdf,M,y,LARGURA,'#145a50')
+    y=par(pdf,M,y-12,label+'  /  COMPARAR DUAS RESPOSTAS',LARGURA,9,'Helvetica-Bold','#145a50')-10
+    y=par(pdf,M,y,question,LARGURA,19,'Times-Bold',entrelinha=22)-14
+    for heading,body in [('Primeira versão',first),('Segunda versão',revised),('Comentário',reason)]:
+        y=par(pdf,M,y,heading,LARGURA,10,'Helvetica-Bold','#145a50')-5
+        y=par(pdf,M,y,body,LARGURA,12,'Times-Roman')-12
+    pautar(pdf,y,23*mm,'Como escreveria a minha resposta?')
+    par(pdf,M,18*mm,'Reencontrar esta comparação na aula',LARGURA,9,'Helvetica-Bold','#145a50')
+    pdf.linkURL(href,(M,13*mm,M+220,20*mm),relative=0)
+    pdf.showPage()
+
+def gerar(path,title,label,parts,base,finish,comparison=None,comparison_link=None):
     path.parent.mkdir(parents=True,exist_ok=True)
     pdf=Canvas(str(path),pagesize=A4,invariant=1,pageCompression=1)
     pdf.setAuthor('Português · EPI');pdf.setTitle(title+' · Síntese para anotar')
@@ -53,13 +67,17 @@ def gerar(path,title,label,parts,base,finish):
     pautar(pdf,y,23*mm,finish)
     par(pdf,M,18*mm,'Reabrir a aula e os textos de origem',LARGURA,9,'Helvetica-Bold','#145a50')
     pdf.linkURL(base,(M,13*mm,M+220,20*mm),relative=0)
-    pdf.showPage();pdf.save()
+    pdf.showPage()
+    if comparison:
+        pagina_comparada(pdf,comparison,label,comparison_link)
+    pdf.save()
 
 def main():
     cache={}
     if len(sys.argv)>1:
         for path in Path(sys.argv[1]).glob('*.json'): cache.update(json.loads(path.read_text(encoding='utf-8')))
     data=json.loads((ROOT/'aula/catalogo.json').read_text(encoding='utf-8'))
+    comparisons=json.loads((ROOT/'exame/aula/comparar.json').read_text(encoding='utf-8'))
     for item in data:
         ident=item['id'];key=item['path'].rstrip('/')
         cards=cache.get(key)
@@ -69,7 +87,7 @@ def main():
             cards=json.JSONDecoder().raw_decode(source[start.end():])[0]
         parts=paginas(item,cards)
         name=ident.replace('/','-')
-        gerar(ROOT/'aula/sinteses'/f'{name}.pdf',texto(item['title']),'PORTUGUÊS · '+ident.upper(),parts,parts[0][-1],'Uma passagem que sustenta a minha resposta')
+        gerar(ROOT/'aula/sinteses'/f'{name}.pdf',texto(item['title']),'PORTUGUÊS · '+ident.upper(),parts,parts[0][-1],'Uma passagem que sustenta a minha resposta',comparisons.get(ident),parts[0][-1].split('#')[0]+f'#passo-{sum(c["t"]=="ler" and bool(c.get("html")) for c in cards)+1}')
     sessions=json.loads((ROOT/'assets/exame/sessoes.json').read_text(encoding='utf-8'))['sessions']
     notes=json.loads((ROOT/'exame/aula/leituras.json').read_text(encoding='utf-8'))
     for s in sessions:
@@ -77,7 +95,7 @@ def main():
         step=len(s['source'].get('passages') or [None])+1
         parts=[('Ler com a turma',guide[0],guide[1],href+'#passo-1'),
                ('Construir a resposta',texto(s['writing']['prompt']),guide[2],href+f'#passo-{step}')]
-        gerar(ROOT/'exame/aula/sinteses'/f'{key}.pdf',texto(s['title']),'PREPARAÇÃO DE EXAME · '+key.upper(),parts,href,'A minha resposta e o indício em que se apoia')
+        gerar(ROOT/'exame/aula/sinteses'/f'{key}.pdf',texto(s['title']),'PREPARAÇÃO DE EXAME · '+key.upper(),parts,href,'A minha resposta e o indício em que se apoia',comparisons[key],href+f'#passo-{step+2}')
     print(f'{len(data)} sínteses de lição ou grupo e {len(sessions)} sínteses de exame.')
 
 if __name__=='__main__': main()

@@ -169,6 +169,19 @@
     moments.push({title:'Rever a explicação com a turma',label:'Discussão e critérios',matter:bundle(el('h3','Questões para discutir'),cases),comment:bundle(el('h3','Revisão em papel'),block(s.exit),note('Referências da preparação',sources),link('Consultar provas e critérios por fase',url('exame/provas/')))});
     return {title:s.title,origin:s.group+' · Preparação de exame',links,moments};
   }
+  function comparison([question,first,revised,reason]) {
+    const matter=bundle(el('h3','Primeira versão'),block(first),el('h3','Segunda versão'),block(revised));
+    const comment=bundle(el('h3',question),note('Abrir o comentário',block(reason)));
+    return {title:'Comparar duas respostas',matter,comment};
+  }
+  async function prepare() {
+    const lesson=await (exam?session():deck());
+    if (exam || query.has('prova')) {
+      const pairs=await get(url('exame/aula/comparar.json'),true);
+      if (pairs[key]) lesson.moments.push(comparison(pairs[key]));
+    }
+    return lesson;
+  }
   function classQR(target) {
     const qr=window.qrcodegen.QrCode.encodeText(target,window.qrcodegen.QrCode.Ecc.MEDIUM);
     const ns='http://www.w3.org/2000/svg',size=qr.size+8;
@@ -197,6 +210,7 @@
     moments.forEach((m,i)=>{
       const opt=el('option',(i+1)+' · '+m.title);opt.value=i;select.append(opt);
       const panel=el('section',null,'momento');panel.id='passo-'+(i+1);
+      if(m.title==='Comparar duas respostas') handout.append(link(m.title,'#'+panel.id));
       const heading=el('h2',m.title);heading.tabIndex=-1;
       const pair=el('div',null,'painel-duplo');m.matter.classList.add('materia');pair.append(m.matter);
       if(m.comment.textContent.trim()) {m.comment.classList.add('comentada');pair.append(m.comment);}else pair.style.gridTemplateColumns='minmax(0,76ch)';
@@ -222,5 +236,5 @@
     sync();if(continuous&&location.hash)panes[pos].scrollIntoView();
   }
   status.textContent='A abrir o texto da aula…';
-  (exam?session():deck()).then(display).catch(()=>{status.textContent='Não foi possível abrir esta aula. Escolhe uma entrada do índice ou volta a carregar a página.';});
+  prepare().then(display).catch(()=>{status.textContent='Não foi possível abrir esta aula. Escolhe uma entrada do índice ou volta a carregar a página.';});
 })();
