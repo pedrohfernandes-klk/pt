@@ -15,12 +15,14 @@ permissions:
   contents: read
 jobs:
   sala:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Conferir referências no catálogo oficial de exames
+        run: python3 scripts/verificar_fontes_provas.py
       - name: Preparar o navegador
         run: |
           npm install --prefix "$RUNNER_TEMP/pt-aula" --no-audit --no-fund playwright@1.58.2
