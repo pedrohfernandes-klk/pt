@@ -1,0 +1,64 @@
+name: Recolher duas imagens de Fernando Pessoa
+on:
+  push:
+    branches: [work/imagens-oficinas-20261205]
+    paths: ['.github/workflows/recolher-edicao-pessoa.yml']
+permissions:
+  contents: write
+jobs:
+  imagens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow PyMuPDF requests
+      - name: Obter o retrato e a capa da Biblioteca Particular
+        run: |
+          python - <<'PY'
+          import io, pathlib, requests, time
+          from concurrent.futures import ThreadPoolExecutor
+          from PIL import Image,ImageOps
+          import pymupdf
+          root=pathlib.Path('assets/iconografia')
+          root.mkdir(exist_ok=True,parents=True)
+          def fetch(urls):
+              err=None
+              for trial in range(3):
+                  for url in urls:
+                      try:
+                          response=requests.get(url,timeout=(10,45),headers={'User-Agent':'PortuguesEPI/1.0 (educational reproduction; github.com/pedrohfernandes-klk/pt)'})
+                          response.raise_for_status()
+                          if len(response.content)<2000: raise ValueError(f'{len(response.content)} bytes')
+                          return response.content
+                      except Exception as exc:
+                          err=exc
+                          print(str(exc),flush=True)
+                  time.sleep(2**trial)
+              raise err
+          def portrait():
+              data=fetch(['https://upload.wikimedia.org/wikipedia/commons/0/05/Pessoacopo.jpg','https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Pessoacopo.jpg/960px-Pessoacopo.jpg'])
+              im=ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert('RGB')
+              assert im.width>=960 and im.height>=1300
+              im.save(root/'pessoa-1929-copo-ampliada.webp',quality=89,method=5)
+              return im.size
+          def cover():
+              data=fetch(['https://bibliotecaparticular.casafernandopessoa.pt/8-435/2/8-435_master/8-435_PDF/8-435_0000_1-110_t24-C-R0150.pdf'])
+              with pymupdf.open(stream=data,filetype='pdf') as book:
+                  images=book[0].get_images(full=True)
+                  xref=max(images,key=lambda entry:entry[2]*entry[3])[0]
+                  bitmap=book.extract_image(xref)
+                  im=Image.open(io.BytesIO(bitmap['image'])).convert('RGB')
+                  print('Capa CFP original',im.size,flush=True)
+                  assert im.width>=600 and im.height>=870
+                  im.thumbnail((1800,2200))
+                  im.save(root/'mensagem-primeira-edicao.webp',quality=91,method=5)
+                  return im.size
+          with ThreadPoolExecutor() as pool:
+              jobs=[pool.submit(f) for f in (portrait,cover)]
+              for job in jobs: print(job.result(),flush=True)
+          PY
+      - name: Guardar as duas reproduções verificadas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/iconografia/pessoa-1929-copo-ampliada.webp assets/iconografia/mensagem-primeira-edicao.webp
+          if ! git diff --cached --quiet; then git commit -m "Recolhe o retrato de 1929 e a capa de Mensagem do exemplar do poeta"; git push; fi
