@@ -1,0 +1,128 @@
+{
+  "viagens": {
+    "title": "Viagens na Minha Terra",
+    "author": "Almeida Garrett",
+    "unit": "m5-u1",
+    "intro": "De Lisboa a Santarém, o narrador viaja por estrada, por lembranças e por histórias que encontra ou inventa. Podes ler os 49 capítulos seguidos ou começar pela janela onde aparece Joaninha.",
+    "credit": "Edição de 1846, Lisboa, Typographia da Gazeta dos Tribunaes. Texto e codificação da coleção ELTeC-por, a partir da transcrição do Project Gutenberg preparada por Rita Farinha e pela equipa Distributed Proofreaders. Codificação de Diana Santos. Conservou-se a grafia da transcrição.",
+    "source": "https://github.com/COST-ELTeC/ELTeC-por/blob/8886868916311001a8a8dd99aa6f18f6a2c68408/level1/POR0004_AlmGar_Viagens.xml",
+    "license": true,
+    "topics": {
+      "1": [
+        "A viagem antes da partida",
+        "Que relação cria o narrador com o leitor quando anuncia o que vai fazer e comenta esse anúncio? Lê o primeiro capítulo à procura de duas partidas, uma no espaço e outra na escrita."
+      ],
+      "5": [
+        "O pinhal que falta",
+        "Compara o que o viajante esperava encontrar com o que encontra. A distância entre o pinhal imaginado e o real abre caminho à sátira dos hábitos literários."
+      ],
+      "8": [
+        "Uma paisagem com memória",
+        "Distingue a paisagem percorrida dos acontecimentos que o narrador nela recorda. Como muda o sentido de atravessar um lugar quando se conhece a violência que ali ocorreu?"
+      ],
+      "10": [
+        "Uma janela no vale",
+        "Segue o percurso dos olhos do viajante até à janela. Em que momento a descrição de uma paisagem se transforma numa pergunta sobre quem vive ali?"
+      ],
+      "13": [
+        "O frade e o barão",
+        "Procura uma característica que o narrador atribui a cada figura. Porque lhe interessa pô-las em confronto quando está também a contar uma história individual?"
+      ],
+      "20": [
+        "O retrato de Joaninha",
+        "Repara na passagem do nome da personagem para o canto dos rouxinóis. Que parte do retrato se constrói através de sons e que parte depende de quem a observa?"
+      ],
+      "44": [
+        "A carta de Carlos",
+        "Compara o que já sabes sobre Carlos com aquilo que ele decide confessar a Joaninha. A primeira pessoa dá-lhe a palavra e a possibilidade de escolher a sua versão."
+      ],
+      "49": [
+        "O regresso do barão",
+        "Volta à oposição entre frade e barão do capítulo XIII. Que significado ganha essa discussão quando já conheces o destino de Carlos?"
+      ]
+    }
+  },
+  "ramires": {
+    "title": "A Ilustre Casa de Ramires",
+    "author": "Eça de Queirós",
+    "unit": "m5-u2",
+    "intro": "Gonçalo Mendes Ramires procura escrever sobre a grandeza dos seus antepassados. Acompanha o que ele põe no papel e o que faz depois de se levantar da mesa. A distância entre os dois planos alimenta a ironia do romance.",
+    "credit": "Primeira edição, Porto, Livraria Chardron, 1900. Coleção ELTeC-por, a partir da transcrição do Project Gutenberg preparada por Rita Farinha e pela equipa Distributed Proofreaders. Conservou-se a redação da edição digital.",
+    "source": "https://github.com/COST-ELTeC/ELTeC-por/blob/8886868916311001a8a8dd99aa6f18f6a2c68408/level1/POR0008_EcaQue_Ramires.xml",
+    "license": true,
+    "topics": {
+      "1": [
+        "O fidalgo em chinelos",
+        "Observa primeiro Gonçalo à mesa, depois a Torre e as figuras ancestrais a que a narrativa dá relevo. O que faz o pormenor doméstico à imagem de grandeza do título?"
+      ],
+      "3": [
+        "Como se escreve o passado",
+        "Procura as decisões que Gonçalo toma enquanto escreve. A história dos antepassados chega ao leitor através do trabalho presente de quem escolhe palavras e cenas."
+      ],
+      "10": [
+        "A imagem que Gonçalo faz de si",
+        "O que pode o narrador mostrar ao acompanhar o pensamento de Gonçalo durante a noite? Compara essa visão interior com a conduta que outras personagens conseguem observar."
+      ],
+      "12": [
+        "O que se diz no regresso",
+        "Quatro anos passam logo na abertura do capítulo. Distingue as mudanças que a narrativa mostra dos juízos que as personagens formulam acerca de Gonçalo."
+      ]
+    }
+  },
+  "cidade": {
+    "title": "A Cidade e as Serras",
+    "author": "Eça de Queirós",
+    "unit": "m5-u2",
+    "intro": "Zé Fernandes acompanha Jacinto do palácio parisiense às serras de Tormes. No capítulo III podes continuar, antes e depois do excerto da prova de 2024, a leitura do ritual das escovas.",
+    "credit": "Livraria Chardron, Porto, 1901. Versão com atualização ortográfica preparada por Manuela Alves e Ricardo F. Diogo, disponibilizada entre as edições do Project Gutenberg. A advertência da primeira edição encontra-se no fim do capítulo XVI.",
+    "source": "https://www.gutenberg.org/files/18220/old/modern/cidade.html",
+    "topics": {
+      "1": [
+        "Uma teoria de Jacinto",
+        "Antes de procurar a conclusão do romance, identifica o que o narrador sabe no início. Que sinais de riqueza e que ideias sobre a felicidade se associam a Jacinto?"
+      ],
+      "3": [
+        "O ritual das escovas",
+        "Lê desde a entrada de Zé Fernandes no quarto até à passagem pela sala de banho. Que atitudes do narrador se tornam audíveis no modo como enumera os objetos?"
+      ],
+      "8": [
+        "Chegar a Tormes",
+        "A chegada dos viajantes põe à prova o que os preparativos da viagem prometiam. Distingue aquilo que lhes falta do que começam entretanto a descobrir."
+      ],
+      "16": [
+        "Voltar a olhar para Paris",
+        "Compara o lugar que o palácio ocupa no fim com a sua importância no início. Que diferença introduz a possibilidade de escolher entre voltar e ficar?"
+      ]
+    }
+  },
+  "abobada": {
+    "title": "A Abóbada",
+    "author": "Alexandre Herculano",
+    "unit": "m5-u1",
+    "intro": "No mosteiro da Batalha, saber desenhar uma abóbada, conseguir erguê-la e convencer os outros de que ela ficará de pé são três problemas diferentes. Segue o percurso de Afonso Domingues ao longo das cinco partes da narrativa.",
+    "credit": "Texto de Lendas e Narrativas, tomo I. Transcrição de João Miguel Neves e da equipa Distributed Proofreaders, a partir da digitalização da Biblioteca Nacional de Portugal. Conservou-se a grafia da edição transcrita.",
+    "source": "https://www.gutenberg.org/ebooks/9654",
+    "topics": {
+      "1": [
+        "Um mestre que escuta",
+        "Que conhecimentos do edifício conserva Afonso Domingues depois de ter perdido a visão? Procura uma passagem em que o espaço ou o som lhe permita reconhecer o que acontece."
+      ],
+      "2": [
+        "Mestre Ouguet",
+        "Observa como as atitudes das personagens fazem pesar a familiaridade e a condição de estrangeiro no julgamento de um artífice. Quem pode avaliar o trabalho e com que autoridade?"
+      ],
+      "3": [
+        "Uma representação dentro da narrativa",
+        "Ao ler a representação, distingue quem atua de quem assiste. Que conflitos à volta da obra se deixam perceber no convívio entre as personagens?"
+      ],
+      "4": [
+        "O rei e o mestre",
+        "Distingue o poder de nomear quem dirige a obra do saber necessário para a sustentar. O diálogo dá a ver o que cada interlocutor pode pedir ao outro."
+      ],
+      "5": [
+        "O voto e a abóbada",
+        "Afonso Domingues põe o próprio corpo debaixo da construção. O que prova esse gesto aos olhos de quem assiste e que preço fica de fora da simples ideia de vitória?"
+      ]
+    }
+  }
+}

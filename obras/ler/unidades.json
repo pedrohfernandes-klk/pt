@@ -92,6 +92,13 @@
         "Crónica de D. João I",
         "obras/cronica/",
         "Passagens e contexto"
+      ],
+      [
+        "Crónica de Dom João I · Primeira Parte",
+        "obras/ler/cronica/primeira-parte.html",
+        "Edição crítica da Imprensa Nacional",
+        "Como muda a imagem de Lisboa entre a notícia da morte do Mestre e os dias de fome?",
+        "Abre o livro completo na edição de Teresa Amado. Os três atalhos levam aos capítulos XI, CXV e CXLVIII, na página em que começa cada um."
       ]
     ],
     "pergunta": "Como consegue um aviso produzir uma ação coletiva antes de alguém confirmar a notícia?",
@@ -429,6 +436,20 @@
         "Amor de Perdição",
         "obras/ler/perdicao/",
         "Romance integral"
+      ],
+      [
+        "Viagens na Minha Terra",
+        "obras/ler/viagens/",
+        "Livro integral",
+        "Em que momento uma paisagem pede que se conte uma história?",
+        "Podes ler os 49 capítulos ou acompanhar a seleção da unidade. No capítulo X, uma janela no vale leva o narrador a procurar uma história."
+      ],
+      [
+        "A Abóbada",
+        "obras/ler/abobada/",
+        "Narrativa integral",
+        "Quem pode avaliar o trabalho de quem constrói?",
+        "Abre uma das cinco partes da narrativa. O saber de Afonso Domingues e o poder de dirigir a obra nem sempre pertencem à mesma pessoa."
       ]
     ],
     "pergunta": "O que pode o narrador descobrir num livro de entradas de presos e o que fica por narrar?",
@@ -465,6 +486,20 @@
         "Os Maias",
         "obras/ler/maias/",
         "Romance integral · dois volumes"
+      ],
+      [
+        "A Ilustre Casa de Ramires",
+        "obras/ler/ramires/",
+        "Romance integral",
+        "Como se relacionam o antepassado que Gonçalo imagina e o presente em que escreve?",
+        "Lê o romance em paralelo com Os Maias ou como outra opção de leitura de Eça. Segue a alternância entre a história da família e a vida do seu autor."
+      ],
+      [
+        "A Cidade e as Serras",
+        "obras/ler/cidade/",
+        "Romance integral · leitura de exame",
+        "O que vê Zé Fernandes quando acompanha Jacinto?",
+        "A aula da segunda fase de 2024 parte do capítulo III. Podes começar no ritual das escovas ou acompanhar os dois amigos desde o início do romance."
       ]
     ],
     "pergunta": "No fim de Os Maias, como é que a corrida para o americano altera o sentido da conversa entre Carlos e Ega?",
@@ -578,6 +613,27 @@
         "Fernando Pessoa",
         "obras/pessoa/",
         "Poemas e vozes"
+      ],
+      [
+        "Não sei se é sonho, se realidade",
+        "obras/ler/pessoa/ilha.html",
+        "Poema integral",
+        "O último «ali» aponta para o mesmo lugar que o primeiro?",
+        "Marca a primeira ilha que o sujeito imagina e o lugar onde o poema termina. A repetição aproxima duas ideias cuja diferença só se torna clara na estrofe final."
+      ],
+      [
+        "Quando as crianças brincam",
+        "obras/ler/pessoa/infancia.html",
+        "Poema integral",
+        "Como pode alegrar-nos a infância que não tivemos?",
+        "O som do presente vem de crianças que o sujeito ouve. A infância evocada já pertence a outro plano. Procura em cada estrofe o verbo que permite passar de um plano para o outro."
+      ],
+      [
+        "Abdicação",
+        "obras/ler/pessoa/abdicacao.html",
+        "Poema integral",
+        "O que deixa o sujeito ao abandonar a coroa?",
+        "Segue o destino da espada, do cetro e da armadura. O último terceto permite ligar aqueles gestos ao pedido que abre o soneto."
       ]
     ],
     "pergunta": "Na segunda estrofe de «Autopsicografia», o que muda quando os leitores passam a sujeitos da frase?",
@@ -586,7 +642,9 @@
       "m7-f02": "obras/ler/pessoa/autopsicografia.html",
       "m7-f13": "obras/ler/pessoa/ceifeira.html",
       "m7-f34": "obras/ler/pessoa/chuva-obliqua.html",
-      "s12": "obras/ler/pessoa/autopsicografia.html"
+      "s12": "obras/ler/pessoa/autopsicografia.html",
+      "m7-f14": "obras/ler/pessoa/ilha.html",
+      "m7-f15": "obras/ler/pessoa/infancia.html"
     }
   },
   "m7-u2": {
@@ -667,13 +725,27 @@
         "Índice de leitura",
         "Que marcas permitem distinguir duas vozes?",
         "Compara o modo como se dirigem a alguém, o comprimento dos versos e aquilo que cada uma toma por certo. Começa por dois versos antes de dar um nome à diferença."
+      ],
+      [
+        "Vem sentar-te comigo, Lídia, à beira do rio",
+        "obras/ler/pessoa/lidia.html",
+        "Poema integral",
+        "Que acontece às mãos de Reis e Lídia?",
+        "Acompanha os verbos que as unem e separam. Lê o convite na margem do rio à luz do que o sujeito imagina recordar quando um dos dois já tiver morrido."
+      ],
+      [
+        "Segue o teu destino",
+        "obras/ler/pessoa/destino.html",
+        "Poema integral",
+        "Que parte da vida cabe nos imperativos de Reis?",
+        "Distingue as ações que se podem realizar de imediato das atitudes que exigem duração. As plantas e as rosas dão uma medida concreta ao conselho inicial."
       ]
     ],
     "pergunta": "Porque pode o dia parecer eterno às rosas de Ricardo Reis, embora vivam tão pouco?",
     "nota": "Traça o arco de um dia e marca nele o nascimento e a morte das rosas. Agora fixa o ponto de vista. Que parte desse arco é acessível às flores?",
     "selecao": {
       "m7-f04": "obras/ler/pessoa/guardador.html",
-      "m7-f05": "obras/ler/pessoa/odes-livro-primeiro.html",
+      "m7-f05": "obras/ler/pessoa/lidia.html",
       "m7-f06": "obras/ler/pessoa/ode-triunfal.html",
       "m7-f23": "obras/ler/pessoa/odes-livro-primeiro.html#poema-2",
       "m7-f35": "revisao-m147/obras/caeiro-guardador-xx.html",
@@ -710,6 +782,13 @@
         "Mensagem",
         "obras/ler/mensagem/",
         "Obra integral · 44 poemas"
+      ],
+      [
+        "Segue o teu destino",
+        "obras/ler/pessoa/destino.html",
+        "Poema integral",
+        "Que parte da vida cabe nos imperativos de Reis?",
+        "Distingue as ações que se podem realizar de imediato das atitudes que exigem duração. As plantas e as rosas dão uma medida concreta ao conselho inicial."
       ]
     ],
     "pergunta": "Quem age no início de «O Infante» e quem fica visível em «Mar Português»?",
@@ -717,7 +796,8 @@
     "selecao": {
       "m7-f08": "obras/ler/mensagem/parte-2.html#poema-1",
       "m7-f09": "obras/ler/mensagem/parte-3.html#poema-13",
-      "s16": "obras/ler/mensagem/parte-2.html#poema-1"
+      "s16": "obras/ler/mensagem/parte-2.html#poema-1",
+      "m7-f11": "obras/ler/pessoa/destino.html"
     }
   },
   "m8-u1": {

@@ -31,8 +31,8 @@ def escolhas_inicio(html):
     dados = json.loads(re.search(r'window\.EPI_ANOS=(\{.*?\});\(function', html).group(1))
     percurso = {m['m']: {l['url'] for l in m['licoes']} for m in dados['mods']}
     guia = ('<!-- pt-escolhas:inicio --><p class="guia-escolha">'
-            'Segue o <strong>caderno</strong> para estudar a matéria de cada unidade, dos exemplos aos exercícios. '
-            'Para trabalhar uma aula em particular, <strong>escolhe a lição</strong> pelo título.</p><!-- pt-escolhas:fim -->')
+            '<strong>Abre o caderno</strong> para ler a obra e seguir a matéria pela ordem das unidades. '
+            '<strong>Escolhe uma lição</strong> para ir diretamente à explicação e aos exercícios dessa aula.</p><nav class="leituras-inicio" aria-label="Leitura e projeção"><a href="obras/ler/">Ler as obras</a><a href="exame/aula/">Projetar uma aula de exame</a></nav><!-- pt-escolhas:fim -->')
     html = html.replace('<nav class="mobile-jump"', guia + '<nav class="mobile-jump"', 1)
 
     def inserir(match):

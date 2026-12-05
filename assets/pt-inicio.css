@@ -114,3 +114,8 @@
   }
   .raiz .escolhas-modulo .abrir-caderno { margin-inline-end: .35rem; }
 }
+
+.raiz .guia-escolha{margin-bottom:.45rem}
+.raiz .leituras-inicio{display:flex;align-items:center;flex-wrap:wrap;gap:.15rem 1.4rem;margin:0 0 1.1rem}
+.raiz .leituras-inicio a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font:700 .88rem/1.35 Arial,Helvetica,sans-serif;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.raiz .leituras-inicio a:is(:hover,:focus-visible){text-decoration-thickness:2px}

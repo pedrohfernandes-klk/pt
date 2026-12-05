@@ -60,6 +60,8 @@ function createAnthologies(parse, sources, meta, notes) {
     files['obras/ler/pessoa/'+slug+'.html']=template(title,authors[key],detail(question,guide)+markup+credits,links,'pessoa');
     shelves[key].push([slug,title]);
   }
+  shelves.Pessoa.push(['ilha','Não sei se é sonho, se realidade'],['infancia','Quando as crianças brincam']);
+  shelves.Reis.push(['lidia','Vem sentar-te comigo, Lídia, à beira do rio'],['destino','Segue o teu destino']);
   let shelf='<p>Escolhe uma voz e abre o poema ou a sequência que queres ler. Cada texto tem uma pergunta de leitura e a referência da publicação em que se baseia.</p>';
   for(const [key,items] of Object.entries(shelves))shelf+='<section class="colecao" id="'+key.toLowerCase()+'"><h2>'+authors[key]+'</h2><ul class="links-obra">'+items.map(([slug,t])=>'<li>'+a(slug+'.html',t)+'</li>').join('')+'</ul><p>'+a('../../../aula/?licao='+lessons[key],'Projetar uma lição sobre esta voz')+'</p></section>';
   files['obras/ler/pessoa/index.html']=template('Pessoa e os heterónimos','12.º ano · Antologia',shelf,nav(Object.entries(authors).map(([k,v])=>[v,'#'+k.toLowerCase()])),'pessoa');

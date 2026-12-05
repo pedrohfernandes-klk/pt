@@ -21,3 +21,12 @@ body.sala{margin:0;background:var(--fundo);color:var(--letra);font:1.04rem/1.53 
 .recursos .nota{border:0;padding:0}.qr-turma svg{width:min(230px,75vw);height:auto;display:block}.recursos:has(details[open]){align-items:flex-start}
 
 .documento-prova iframe{display:block;width:100%;height:min(68vh,740px);border:1px solid var(--traco);background:var(--folha)}.materia>a{display:inline-block;margin:.35rem 0}.materia blockquote{margin:1rem 0;padding:.6rem 1rem;border-inline-start:3px solid var(--tinta);font-style:italic}.materia .documento-prova{margin-top:.7rem}
+
+/* Dar espaço à leitura longa sem deslocar a explicação da passagem projetada. */
+.prosa-integral p{margin-block:0 .9em;text-align:justify;hyphens:auto}
+@media(min-width:751px){.sala .comentada>p,.sala .continuo .materia>p{text-align:justify;hyphens:auto}}
+.comandos button:not(:disabled):hover,.comandos select:hover,.navega-livro a:hover{border-color:var(--tinta);background:var(--claro)}
+.comandos button[aria-pressed=true]:hover{background:var(--tinta)}
+.recursos a:focus-visible,.navega-livro a:focus-visible{outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){.comandos button,.navega-livro a{transition:background-color .16s ease,border-color .16s ease}}
+@media(max-width:450px){.prosa-integral p{text-align:start}}
