@@ -167,7 +167,7 @@
   'use strict';
   if (!doc.currentScript || doc.documentElement.dataset.appearanceSite !== 'pt') return;
   var assets = new URL('./', doc.currentScript.src);
-  ['indice-pt.js','leitura-editorial.js'].forEach(function (name) {
+  ['indice-pt.js','leitura-editorial.js','ampliar-leitura.js','vinhetas.js'].forEach(function (name) {
     var script = doc.createElement('script');
     script.src = new URL(name, assets).href;
     doc.head.appendChild(script);

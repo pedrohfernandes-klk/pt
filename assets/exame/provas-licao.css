@@ -81,3 +81,26 @@
    estão; as estrofes, as notas, os enunciados e as tabelas ficam à esquerda. --epi-texto-corrido vem de assets/appearance.css
    (à esquerda abaixo de 22.5em). */
 .jogo .ler .prova-l:not(.estrofe){text-align:var(--epi-texto-corrido,justify);text-align-last:auto;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3;word-spacing:normal;overflow-wrap:break-word}
+
+/* Apoio editorial nos cartões de abertura e de revisão das provas de 2026. */
+.jogo .ler .oficina-prova summary {
+  cursor: pointer;
+  min-height: 2.75rem;
+  padding-block: .65em;
+  box-sizing: border-box;
+}
+.jogo .ler .oficina-prova ul {
+  margin-block: .35em 0;
+  padding-inline-start: 1.35em;
+}
+.jogo .ler .oficina-prova a {
+  display: inline-block;
+  padding-block: .4em;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+}
+.jogo .ler .oficina-prova :is(summary, a):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

@@ -1,0 +1,219 @@
+/* A capa usa as cores do cartaz do ano. A folha aberta usa as do caderno. */
+.pt-desafio {
+  --desafio-folha: var(--pt-papel, var(--paper, #fbfaf7));
+  --desafio-tinta: var(--pt-tinta, var(--ink, #211f1c));
+  --desafio-filete: var(--pt-linha-forte, #71847c);
+  --desafio-capa: var(--ano-papel, #eee8da);
+  --desafio-tinta-capa: var(--ano-tinta, #171715);
+  --desafio-marca: var(--ano-cor, #973e27);
+  container-type: inline-size;
+  min-width: 0;
+  margin: 1.3rem 0;
+  padding: 0;
+  border: 1px solid var(--desafio-filete);
+  background: var(--desafio-folha);
+  color: var(--desafio-tinta);
+  overflow-wrap: anywhere;
+}
+.pt-desafio, .pt-desafio * { box-sizing: border-box; }
+.pt-desafio [hidden] { display: none !important; }
+.pt-desafio > .pt-desafio-cab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .75rem;
+  align-items: center;
+  min-height: 48px;
+  margin: 0;
+  padding: .8rem clamp(.8rem, 3%, 1.65rem) 1rem;
+  border: 0;
+  border-inline-start: .35rem solid var(--desafio-marca);
+  background: var(--desafio-capa);
+  color: var(--desafio-tinta-capa);
+  list-style: none;
+  cursor: pointer;
+}
+.pt-desafio-cab::-webkit-details-marker { display: none; }
+.pt-desafio[open] > .pt-desafio-cab {
+  border-bottom: 1px solid var(--desafio-filete);
+  margin: 0;
+}
+.pt-desafio .pt-desafio-cab h2 {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-transform: none;
+}
+.pt-desafio .pt-desafio-rotulo {
+  display: block;
+  margin: 0 0 .22rem;
+  font: 700 .74rem/1.4 Arial, Helvetica, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .095em;
+}
+.pt-desafio .pt-desafio-titulo {
+  display: block;
+  font: 500 clamp(1.4rem, 4vw, 2.15rem)/1.12 Georgia, "Times New Roman", serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.pt-desafio-cab::after {
+  content: "";
+  width: .65rem;
+  height: .65rem;
+  margin-inline: .3rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-.14rem) rotate(45deg);
+}
+.pt-desafio[open] > .pt-desafio-cab::after { transform: translateY(.14rem) rotate(225deg); }
+.pt-desafio-cab:hover .pt-desafio-titulo { text-decoration: underline; text-underline-offset: .15em; }
+.pt-desafio > .pt-desafio-cab:focus-visible { outline: 3px solid currentColor; outline-offset: -4px; }
+.pt-desafio-corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: .65rem;
+  padding: clamp(.85rem, 3.2%, 1.8rem);
+}
+.pt-desafio .pt-desafio-fonte {
+  margin: 0;
+  color: var(--pt-sec, var(--muted, #504e47));
+  font: 500 .81rem/1.4 Arial, Helvetica, sans-serif;
+  text-align: start;
+}
+.pt-desafio .pt-desafio-corpo blockquote {
+  max-width: 42ch;
+  margin: 0 0 .55rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  white-space: pre-line;
+  font: 400 clamp(1.25rem, 3vw, 1.8rem)/1.4 Georgia, "Times New Roman", serif;
+  text-align: start;
+}
+.pt-desafio .pt-desafio-pergunta {
+  margin: 0;
+  color: inherit;
+  font: 700 1rem/1.4 Arial, Helvetica, sans-serif;
+  text-align: start;
+}
+.pt-desafio-opcoes { display: grid; gap: .4rem; }
+.pt-desafio button, .pt-desafio-acoes a {
+  min-height: 44px;
+  max-width: 100%;
+  margin: 0;
+  border-radius: 0;
+  color: var(--desafio-tinta);
+  font: 600 .95rem/1.4 Arial, Helvetica, sans-serif;
+  overflow-wrap: anywhere;
+}
+.pt-desafio-opcoes button {
+  position: relative;
+  width: 100%;
+  padding: .6rem .75rem .6rem 2rem;
+  border: 1px solid var(--desafio-filete);
+  background: var(--desafio-folha);
+  text-align: start;
+  cursor: pointer;
+}
+.pt-desafio-opcoes button::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: .72rem;
+  top: calc(50% - .28rem);
+  width: .56rem;
+  height: .56rem;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.pt-desafio-opcoes button[data-resposta="rever"] {
+  border-style: dashed;
+  border-color: var(--pt-pista, #754712);
+}
+.pt-desafio-opcoes button[data-resposta="certa"] {
+  border-color: var(--desafio-tinta);
+  background: var(--desafio-tinta);
+  color: var(--desafio-folha);
+}
+.pt-desafio-opcoes button[data-resposta="certa"]::before {
+  border-width: 0 0 2px 2px;
+  border-radius: 0;
+  height: .32rem;
+  transform: rotate(-45deg);
+}
+.pt-desafio-opcoes button:is(:disabled, [aria-disabled="true"]) { opacity: 1; cursor: default; }
+.pt-desafio-opcoes button:focus-visible, .pt-desafio-acoes :focus-visible {
+  outline: 3px solid var(--desafio-tinta);
+  outline-offset: 2px;
+}
+@media (hover: hover) {
+  .pt-desafio-opcoes button:not(:disabled, [aria-disabled="true"]):hover {
+    border-color: var(--desafio-tinta);
+    box-shadow: inset 3px 0 var(--desafio-tinta);
+  }
+}
+.pt-desafio .pt-desafio-feedback {
+  max-width: 70ch;
+  margin: .25rem 0 0;
+  padding: .65rem .85rem;
+  border-inline-start: 3px solid;
+  color: var(--desafio-tinta);
+  background: var(--pt-tinta-suave, var(--desafio-capa));
+  font: 400 1rem/1.5 Georgia, "Times New Roman", serif;
+}
+.pt-desafio .pt-desafio-feedback[data-estado="pista"] {
+  border-color: var(--pt-pista, #754712);
+  background: var(--pt-pista-fundo, #fcf1d6);
+  color: var(--pt-pista, #754712);
+}
+.pt-desafio .pt-desafio-feedback:empty {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  position: absolute;
+}
+html[data-appearance-site="pt"] .pt-desafio :is(.pt-desafio-pergunta, .pt-desafio-fonte, .pt-desafio-feedback) {
+  text-align: start;
+  hyphens: manual;
+}
+.pt-desafio-acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .15rem 1rem;
+}
+.pt-desafio-acoes button, .pt-desafio-acoes a {
+  display: inline-flex;
+  align-items: center;
+  padding: .3rem 0;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+@container (min-width: 42rem) {
+  .pt-desafio-corpo {
+    grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 1fr);
+    column-gap: clamp(1.6rem, 5cqw, 3.5rem);
+  }
+  .pt-desafio-fonte { grid-area: 1 / 1; }
+  .pt-desafio-corpo blockquote { grid-area: 2 / 1; }
+  .pt-desafio-pergunta { grid-area: 1 / 2; }
+  .pt-desafio-opcoes { grid-area: 2 / 2; }
+  .pt-desafio-feedback, .pt-desafio-acoes { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pt-desafio-cab::after { transition: transform .16s ease-out; }
+}
+@media print {
+  .pt-desafio, a[href="#desafio-de-leitura"] { display: none !important; }
+}
+:is(.epi-projection, .projection, .projected) :is(.pt-desafio, a[href="#desafio-de-leitura"]) {
+  display: none !important;
+}

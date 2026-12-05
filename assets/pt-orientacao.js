@@ -18,6 +18,14 @@
   const from = /^m[1-9]$/.test(params.get('caderno') || '') ? params.get('caderno') : '';
   const sessionOrigin = /^s[0-9]{2,3}\/(aquecer|ler|escrever|corrigir|fechar)$/.test(params.get('sessao')||'') ? params.get('sessao') : '';
   const projected = body.classList.contains('projected') || params.get('projetar')==='1';
+  if (notebook && !projected && window.self === window.top) {
+    const sheet = document.createElement('link');
+    sheet.rel = 'stylesheet';
+    sheet.href = to('assets/desafio-caderno.css');
+    const challenge = document.createElement('script');
+    challenge.src = to('assets/desafio-caderno.js');
+    document.head.append(sheet, challenge);
+  }
   const make = (tag, cls, txt) => {
     const node=document.createElement(tag);
     if(cls) node.className=cls;
@@ -128,7 +136,7 @@
   } else if(exam) {
     extras(examinationExtras);
   } else if(front) {
-    extras([['Mapa de Português',to('mapa/')],['Obras',to('obras/')]]);
+    if (!homePage) extras([['Mapa de Português',to('mapa/')],['Obras',to('obras/')]]);
     if(window.self===window.top) {
       const room = new URL('projetar/',base);
       room.searchParams.set('pagina',location.pathname+location.hash);
@@ -249,8 +257,11 @@
         place.textContent='M'+modulePage[1]+' · Aulas e tarefas';
         actions.replaceChildren(link('Estudar',c),link('Aulas','#sumario-do-caderno',true),
           link('Praticar',c+'#pratica'),link('Exame',c+'#exame'));
+      } else if (homePage) {
+        place.textContent='Português · EPI';
+        actions.remove();
       } else {
-        place.textContent=yearPage?(9+Number(yearPage[1]))+'.º ano · Português':'Português · EPI';
+        place.textContent=(9+Number(yearPage[1]))+'.º ano · Português';
         actions.replaceChildren(link('Cadernos','#cadernos-de-modulo',true),link('Obras',to('obras/')),
           link('Preparar exame',to('exame/#inicio')));
       }

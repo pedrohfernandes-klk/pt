@@ -1,0 +1,163 @@
+/* A mesma composição acompanha texto literário, comentário e prática. */
+:root {
+  --ed-papel: #fffaf0;
+  --ed-campo: #f0eadc;
+  --ed-tinta: #26271f;
+  --ed-verde: #24554c;
+  --ed-ocre: #d7ae53;
+  --ed-oxido: #913e2f;
+  --ed-filete: #a59b85;
+  --ed-legenda: #524d42;
+  --ed-serif: Georgia, "Times New Roman", serif;
+  --ed-sans: Arial, Helvetica, sans-serif;
+}
+:root[data-theme="dark"] {
+  --ed-papel: #232722; --ed-campo: #30362e; --ed-tinta: #f5efe0;
+  --ed-verde: #a6d1bc; --ed-ocre: #e6c374; --ed-oxido: #ffb49a;
+  --ed-filete: #827e6f; --ed-legenda: #d3ccba;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ed-papel: #232722; --ed-campo: #30362e; --ed-tinta: #f5efe0;
+    --ed-verde: #a6d1bc; --ed-ocre: #e6c374; --ed-oxido: #ffb49a;
+    --ed-filete: #827e6f; --ed-legenda: #d3ccba;
+  }
+}
+:where(main, article) :where(h1,h2,h3) { text-wrap: balance; }
+:where(main, article) :where(p,li) { orphans: 3; widows: 3; }
+:where(main, article) :where(a,summary) { text-underline-offset: .17em; }
+body.sala { background: var(--ed-campo); color: var(--ed-tinta); }
+.sala .pagina-livro, .sala main #indice, .sala main .folha {
+  color: var(--ed-tinta); background: var(--ed-papel);
+  border: 1px solid var(--ed-filete); border-top: 5px solid var(--ed-verde);
+}
+.sala .pagina-livro, .sala main #indice { padding: clamp(1rem, 3.8vw, 3.7rem); }
+.sala .pagina-livro > .rubrica, .sala .frontispicio .rubrica,
+.sala #indice > .rubrica { color: var(--ed-oxido); letter-spacing: .12em; text-transform: uppercase; }
+.sala .frontispicio {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(9rem, 23%);
+  align-items: center; gap: clamp(1rem, 5vw, 4.5rem);
+  border-block-end: 1px solid var(--ed-filete); padding-block-end: clamp(1rem, 2.8vw, 2.5rem);
+}
+.sala .frontispicio.sem-estampa { grid-template-columns: 1fr; }
+.sala .frontispicio h1 { font-size: clamp(2.5rem, 5vw, 5rem); max-width: 20ch; line-height: 1.01; }
+.sala .frontispicio .abertura-literaria { max-width: 52ch; font: 1.1rem/1.53 var(--ed-serif); margin: .8rem 0; }
+.estampa { margin: 0; min-width: 0; color: var(--ed-tinta); }
+.estampa > a { display: block; background: var(--ed-campo); border: 1px solid var(--ed-filete); padding: .5rem; }
+.estampa > a > img { display: block; width: 100%; height: clamp(7rem, 13vw, 11rem); object-fit: contain; }
+.estampa figcaption, .sala .estampa figcaption { margin-top: .4rem; font: .81rem/1.4 var(--ed-sans); color: var(--ed-legenda); }
+.sala .frontispicio .navega-livro { margin-bottom: 0; }
+.sala .frontispicio .navega-livro a:first-child { color: var(--ed-papel); background: var(--ed-verde); border-color: var(--ed-verde); }
+.sala .pagina-livro .texto-obra {
+  max-width: 63ch; font: clamp(1.12rem, 1.38vw, 1.33rem)/1.64 var(--ed-serif);
+  margin: clamp(1.1rem, 3vw, 2.6rem) auto; color: var(--ed-tinta);
+}
+.sala .texto-obra > p:not([class]), .sala .prosa-integral p { margin: 0 0 .76em; }
+.sala .texto-obra > details:not(.edicao-exterior) {
+  border-block-start: 1px solid var(--ed-filete); margin: 0 0 .6rem;
+}
+.sala .texto-obra > details > summary {
+  font: 700 .94rem/1.4 var(--ed-sans); min-height: 44px; padding: .75rem 0; color: var(--ed-verde);
+}
+.sala .texto-obra .estrofe, .sala .texto-obra .versos-camoes {
+  text-align: start; hyphens: manual; line-height: 1.52;
+}
+.sala .texto-obra .versos-camoes { margin: 1em 0; }
+.sala .texto-obra .estrofe + .estrofe { margin-block-start: 1.1em; }
+.sala .texto-obra :is(h3[id],.poema-camoes,.colecao,section[id^="poema-"]) {
+  border-block-start: 1px solid var(--ed-filete); margin-block-start: 2rem; padding-block-start: 1rem;
+}
+.sala .texto-obra .numero { color: var(--ed-oxido); font-variant-numeric: tabular-nums; }
+.sala .texto-obra .didascalia, .sala .texto-obra .presencas {
+  color: var(--ed-verde); font-style: italic; text-align: start;
+  border-inline-start: 2px solid var(--ed-ocre); padding: .15em 0 .15em .85em; margin: 1.25em 0 .7em;
+}
+.sala .texto-obra .fala-vicentina {
+  display: grid; grid-template-columns: minmax(5.5rem, 7.3rem) minmax(0, 1fr); gap: .85rem;
+  margin: .65em 0; align-items: baseline;
+}
+.sala .texto-obra .personagem {
+  color: var(--ed-oxido); font: 700 .78rem/1.45 var(--ed-sans);
+  letter-spacing: .07em; text-transform: uppercase;
+}
+.sala .texto-obra .versos-fala { grid-column: 2; text-align: start; hyphens: manual; margin: 0; line-height: 1.5; }
+.sala .texto-obra .replica .personagem { margin-inline-end: .25em; }
+.sala .texto-obra .elenco { columns: 2; padding-inline-start: 1.3em; font: .97rem/1.55 var(--ed-sans); }
+.sala .texto-obra .elenco li { break-inside: avoid; margin-block: .25em; }
+.sala .texto-obra .argumento .folha-rosto h2 { font-size: 1.25em; }
+.sala .texto-obra .argumento p { margin-bottom: .75em; }
+.sala .texto-obra :target { outline: 1px solid var(--ed-filete); outline-offset: .3rem; }
+body[data-module] .panorama .documento-caderno {
+  display: grid; grid-template-columns: clamp(5.5rem, 17vw, 10.5rem) minmax(0, 1fr);
+  gap: clamp(.85rem, 2vw, 1.6rem); align-items: center;
+  background: var(--ed-campo); padding: .85rem; margin: 1rem 0 1.25rem;
+  border-block: 1px solid var(--ed-filete);
+}
+.documento-caderno figcaption span { font-weight: 700; color: var(--ed-verde); }
+body[data-module] .panorama .documento-caderno figcaption p {
+  font: 1.03rem/1.47 var(--ed-serif); color: var(--ed-tinta); margin: .4rem 0 0; max-width: 54ch; text-align: start;
+}
+body[data-site="pt"] .raiz .ano-c .ano-tit .ano-art { position: relative; width: 100%; }
+.raiz .ano-art img { display: block; width: 100%; aspect-ratio: 2/3; object-fit: cover; border: 1px solid var(--entry-accent); }
+.raiz .ano-art i { position: absolute; bottom: -.37em; right: -.08em; background: var(--entry-paper); color: var(--entry-ink); padding: .08em; font: bold 1.15rem/1 Georgia,serif; }
+.pg .mod .mod-sim { background: var(--ed-campo); color: var(--ed-verde); }
+.casca .jogo .aula-plano, .casca .jogo .ler .ex-depois { border-top-color: var(--ed-verde); }
+.casca .jogo .ler .ex-antes > b:first-child, .casca .jogo .aula-plano dt { color: var(--ed-oxido); }
+.casca .jogo .ler :is(blockquote, .citacao):not([class*="verso"]) { border-inline-start: 3px solid var(--ed-ocre); padding-inline-start: .8em; }
+.aula-projetada .vista-aula blockquote, .sala .materia blockquote { border-inline-start-color: var(--ed-ocre); }
+.sala .momento .comentada { border-inline-start-color: var(--ed-verde); }
+.sala .cadernos-exame { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: 1rem; align-items: start; }
+.sala .sumario-exame { background: var(--ed-campo); border-top: 3px solid var(--ed-verde); padding: .8rem 1rem; }
+.sala .sumario-exame h3 { font: 600 1.25rem/1.2 var(--ed-serif); margin: .2em 0 .4em; }
+.sala .sumario-exame ol { padding-inline-start: 1.65rem; margin: 0; }
+.sala .sumario-exame li::marker { color: var(--ed-oxido); font: bold .8rem var(--ed-sans); }
+.sala .sumario-exame a { display: block; padding: .6rem 0; min-height: 44px; color: var(--ed-tinta); text-decoration-thickness: 1px; }
+.sala .sumario-exame li + li { border-block-start: 1px solid var(--ed-filete); }
+.oficina-exame .pe-guia, body.treino .cartao-p { border-block-start: 3px solid var(--ed-verde); }
+.oficina-exame .pe-pergunta { border-block-start: 2px solid var(--ed-ocre); }
+body.treino .cartao-p .num { color: var(--ed-oxido); }
+@media (min-width: 40rem) {
+  :is(.panorama-intro,.abertura-literaria,.prosa-integral p) { text-align: justify; hyphens: auto; }
+}
+@media (max-width: 40rem) {
+  .sala .frontispicio { grid-template-columns: minmax(0,1fr) 5.2rem; gap: .7rem; align-items: start; }
+  .sala .frontispicio > div { display: contents; }
+  .sala .frontispicio .rubrica, .sala .frontispicio h1 { grid-column: 1; margin: 0; }
+  .sala .frontispicio .estampa { grid-column: 2; grid-row: 1 / span 2; }
+  .sala .frontispicio .estampa img { height: 5.5rem; }
+  .sala .frontispicio .estampa figcaption { font-size: .7rem; line-height: 1.25; }
+  .sala .frontispicio .abertura-literaria, .sala .frontispicio nav { grid-column: 1 / -1; margin: .2rem 0; }
+  .sala .texto-obra .fala-vicentina { grid-template-columns: 1fr; gap: .12rem; margin: .85em 0; }
+  .sala .texto-obra .versos-fala { grid-column: 1; }
+  .sala header.barra { flex-wrap: wrap; }
+  .sala .texto-obra .elenco { columns: 1; }
+}
+@media print {
+  .sala .frontispicio { display: block; border-bottom: 1px solid; }
+  .sala .frontispicio .estampa, .raiz .ano-art { display: none; }
+  .sala .texto-obra { max-width: none; }
+  .sala .texto-obra .personagem, .sala .texto-obra .didascalia { color: black; }
+  .sala .texto-obra .personagem { break-after: avoid; }
+  .sala .texto-obra .fala-vicentina { display: block; }
+  .sala .pagina-livro, .sala main #indice, .sala main .folha { padding: 0; border: 0; background: white; color: black; }
+}
+
+.sala .frontispicio .entradas-cena { align-self: flex-start; max-width: 100%; }
+.sala .frontispicio .entradas-cena summary { font: 700 .93rem/1.3 var(--ed-sans); padding: .7rem .75rem; min-height: 44px; color: var(--ed-verde); }
+.sala .frontispicio .entradas-cena[open] { flex-basis: 100%; border-block: 1px solid var(--ed-filete); }
+.sala .frontispicio .entradas-cena ol { margin: 0 0 .75rem; padding-left: 2rem; }
+.sala .frontispicio .entradas-cena li a { display: inline-flex; align-items: center; min-height: 44px; padding: .2em; border: 0; background: transparent; color: var(--ed-verde); text-decoration: underline; }
+.sala .texto-obra > .argumento:first-child { border-block-start: 0; }
+@media (min-width: 41rem) {
+  .sala .frontispicio .estampa { justify-self: end; width: min(100%, 12rem); }
+  .sala .frontispicio .estampa img { height: 12.5rem; }
+}
+
+/* Prosa de apoio nas lições, nas obras, nas tarefas e no exame. */
+@media screen and (min-width: 46rem) {
+  html[data-appearance-site="pt"] :is(.ler, .c-expl, .comentada, .panorama, .task-reader, .unidade, .pe-guia) p.pt-prosa {
+    max-inline-size: 68ch; line-height: 1.57;
+  }
+}
+:where(main,article) .pt-nota-editorial > summary::marker { color: var(--ed-verde); }
+:where(main,article) figure > figcaption { text-wrap: pretty; }

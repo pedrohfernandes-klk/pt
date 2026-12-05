@@ -75,7 +75,7 @@
     if(acessos.length) {
       const nav=document.createElement('nav');
       nav.className='percurso-acessos';
-      nav.setAttribute('aria-label','Obras e projeção da unidade');
+      nav.setAttribute('aria-label','Leitura, escrita e projeção da unidade');
       acessos[0].before(nav);
       for(const a of acessos) {
         a.setAttribute('aria-label',a.textContent);
@@ -121,21 +121,45 @@
     }
   }
 
-  function addExamReturn() {
+  function addReadingReturn() {
     const params = new URLSearchParams(location.search);
     const session = params.get('sessao');
-    if (!session || !/^s[0-9]{2,3}\/(?:aquecer|ler|escrever|corrigir|fechar)$/.test(session)) return;
-    let id;
-    try { id = decodeURIComponent(location.hash.slice(1)); } catch {}
-    const target = id && document.getElementById(id);
-    const block = target?.closest('.oficina-origem,.materia,.aplicar-lingua');
+    const target = document.getElementById(location.hash.slice(1));
+    const block = target?.closest('.oficina-da-unidade,.oficina-origem,.materia,.aplicar-lingua');
+    let destination, label;
+    if (/^s[0-9]{2,3}\/(?:aquecer|ler|escrever|corrigir|fechar)$/.test(session || '')) {
+      destination = new URL('../../exame/', location.href);
+      if (params.get('projetar') === '1') destination.searchParams.set('projetar','1');
+      destination.hash = session;
+      label = 'Voltar à sessão de exame';
+    } else if (block?.matches('.oficina-da-unidade')) {
+      const exam = params.get('aulaExame');
+      const lesson = params.get('aula') || params.get('licao');
+      if (/^s[0-9]{2}$/.test(exam || '')) {
+        destination = new URL('../../exame/aula/', location.href);
+        destination.searchParams.set('sessao', exam);
+        label = 'Voltar à aula de exame';
+      } else if (/^m[1-9]-f\d{2,3}$/.test(lesson || '') && lesson.split('-')[0] === document.body.dataset.module) {
+        if (params.has('aula')) {
+          destination = new URL('../../aula/', location.href);
+          destination.searchParams.set('licao', lesson);
+          label = 'Voltar à aula comentada';
+        } else {
+          destination = new URL('../licao-' + lesson + '/', location.href);
+          label = 'Voltar à lição';
+        }
+      }
+      if (destination && (exam || params.has('aula'))) {
+        if (params.get('leitura') === '1') destination.searchParams.set('leitura','1');
+        const step = params.get('passo');
+        if (/^[1-9]\d?$/.test(step || '')) destination.hash = 'passo-' + step;
+      }
+    }
+    if (!destination) return;
     const link = document.createElement('a');
     link.className = 'caderno-regresso-exame';
-    const destination = new URL('../../exame/', location.href);
-    if (params.get('projetar') === '1') destination.searchParams.set('projetar','1');
-    destination.hash = session;
     link.href = destination.href;
-    link.textContent = 'Voltar à sessão de exame';
+    link.textContent = label;
     if (block) block.append(link);
     else document.querySelector('.entrada-caderno .cover').append(link);
   }
@@ -206,6 +230,6 @@
     for(const note of notasImpressas) note.open=false;
     notasImpressas=[];
   });
-  addExamReturn();
+  addReadingReturn();
   route(Boolean(location.hash));
 })();

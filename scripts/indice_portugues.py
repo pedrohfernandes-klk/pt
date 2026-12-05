@@ -32,6 +32,27 @@ def texto(node):
     return ' '.join(node.stripped_strings) if node else ''
 
 
+def completar_licoes(fichas, inicio):
+    """Inclui as lições do índice do curso que ainda não constem das capas de módulo."""
+    for bloco in inicio.select('.ano-c[data-ano] li[data-m]'):
+        ano = bloco.find_parent(attrs={'data-ano': True})['data-ano']
+        modulo = bloco['data-m']
+        for lista in bloco.select('.licoes-modulo ol'):
+            unidade = texto(lista.find_previous_sibling('p'))
+            numero = re.match(r'Unidade\s+(\d+)\b', unidade)
+            if not numero:
+                continue
+            grupo = f'{ano}.º ano · {modulo} · U{numero[1]}'
+            for a in lista.select('a[href]'):
+                caminho = a['href']
+                codigo = re.fullmatch(r'm[1-9]/licao-(m[1-9]-f\d+)/', caminho)
+                if caminho in fichas or not codigo:
+                    continue
+                for nota in a.select('small'):
+                    nota.decompose()
+                fichas[caminho] = [texto(a), caminho, grupo, f'{codigo[1].upper()} {unidade}']
+
+
 def mapa_anterior(text):
     """Recupera o mapa anterior ao índice para conferir as edições de novembro."""
     if '<!-- indice-unidades -->' not in text:
@@ -68,6 +89,8 @@ def construir():
         ('Forca literária', 'apoios/forca/', 'jogo palavras'),
         ('Sala de Corte', 'apoios/sala-de-corte/', 'oficina escrita'),
         ('Ler as obras', 'obras/ler/', 'biblioteca textos integrais autores'),
+        ('Esquemas e documentos', 'obras/percursos/', 'imagens manuscritos diagramas oficinas de escrita'),
+        ('Verbos de comando', 'exame/verbos-de-comando/', 'exame enunciado explicar justificar comparar'),
         ('Guias das obras', 'obras/', 'literatura interpretação'),
         ('Aulas de Português', 'aula/', 'projetar'),
         ('Aulas de exame', 'exame/aula/', 'projetar exame')]:
@@ -91,6 +114,16 @@ def construir():
                 codigo = a.parent.get('data-passo', '').upper()
                 entrada(titulo, url, rotulo, ' '.join([codigo, tema, texto(a.select_one('.f'))]))
 
+    oficinas = json.loads((ROOT/'scripts/oficinas_textuais.json').read_text(encoding='utf-8'))
+    for codigo, d in oficinas.items():
+        mod, uid = codigo.split('-')
+        destino = f'{mod}/estudo/#{uid}'
+        grupo = 'Oficina · ' + codigo.upper().replace('-', ' · ')
+        entrada(d['titulo'], destino+'-oficina-de-leitura', grupo, d['autor']+' '+d['obra']+' escrita')
+        entrada(d['diagrama']['titulo'], destino+'-diagrama', grupo, d['autor']+' esquema diagrama')
+        for i, imagem in enumerate(d['imagens'], 1):
+            entrada(imagem['legenda'], destino+f'-imagem-{i}', grupo, imagem['credito']+' imagem documento')
+
     for u in pagina('obras/ler/index.html').select('.colecao section[id]'):
         for a in u.select('.links-obra a[href]'):
             entrada(texto(a), urljoin(BASE+'obras/ler/', a['href']),
@@ -100,6 +133,7 @@ def construir():
     for s in sessoes['sessions']:
         entrada(s['title'], 'exame/#'+s['id']+'/aquecer', 'Exame · '+s['module'],
                 ' '.join([s['id'], s['focus'], s['source'].get('author',''), *s['tags']]))
+    completar_licoes(fichas, pagina('index.html'))
     return list(fichas.values())
 
 

@@ -2,6 +2,7 @@
 from html import escape
 from pathlib import Path
 from reportlab.lib import colors
+from reportlab.lib.enums import TA_JUSTIFY, TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
@@ -16,9 +17,10 @@ TINTA = '#21211E'
 TONS = {'m1': ('#F1EBDD','#813B2B'), 'm4': ('#E4EDEE','#315A69'), 'm7': ('#ECEDE8','#4C533A')}
 
 
-def par(pdf, x, y, texto, largura, tamanho=11, fonte='Times-Roman', tinta=TINTA, entrelinha=None):
+def par(pdf, x, y, texto, largura, tamanho=11, fonte='Times-Roman', tinta=TINTA, entrelinha=None, *, prosa=False):
     estilo = ParagraphStyle('leitura', fontName=fonte, fontSize=tamanho,
-                            leading=entrelinha or tamanho*1.28, textColor=colors.HexColor(tinta))
+                            leading=entrelinha or tamanho*1.28, textColor=colors.HexColor(tinta),
+                            alignment=TA_JUSTIFY if prosa else TA_LEFT, justifyLastLine=0, justifyBreaks=0)
     obj = Paragraph(escape(texto).replace('\n','<br/>'), estilo)
     _, alto = obj.wrap(largura, H)
     obj.drawOn(pdf, x, y-alto)
@@ -73,35 +75,36 @@ def escrever_pdf(modulo, uid, d, destino):
         grupos = [(t,[p]) for t,p in zip(d['textos'],d['quadro'])]
     for texto, pares in grupos:
         topo = yl
-        yl = par(pdf,M,yl,'\n'.join(texto['linhas']),metade-gap,13,'Times-Roman')-5
+        yl = par(pdf,M,yl,'\n'.join(texto['linhas']),metade-gap,13,'Times-Roman',
+                 prosa=texto.get('forma') == 'prosa')-5
         yl = par(pdf,M,yl,texto['autor']+' · '+texto['obra'],metade-gap,8.5,'Helvetica')-6
         pdf.linkURL(texto['url'],(M,yl,M+metade-gap,topo),relative=0)
         for termo, leitura in pares:
             yr = par(pdf,M+metade+gap,yr,termo,LARGURA-metade-gap,11,'Helvetica-Bold')-2
-            yr = par(pdf,M+metade+gap,yr,leitura,LARGURA-metade-gap,11)-8
+            yr = par(pdf,M+metade+gap,yr,leitura,LARGURA-metade-gap,11,prosa=True)-8
         y = min(yl,yr)-4
         linha(pdf,M,y,LARGURA)
         yl = yr = y-9
-    y = par(pdf,M,y-10,d['glosa'],LARGURA,9,'Helvetica')-12
+    y = par(pdf,M,y-10,d['glosa'],LARGURA,9,'Helvetica',prosa=True)-12
     y = par(pdf,M,y,'Para guardar',LARGURA,12,'Helvetica-Bold',acento)-4
-    y = par(pdf,M,y,d['lembrar'],LARGURA,12)-16
+    y = par(pdf,M,y,d['lembrar'],LARGURA,12,prosa=True)-16
     pautar(pdf,y,22*mm,'Uma palavra que sublinhei e o que ela me permitiu ler')
     pdf.showPage()
 
     y = cabecalho('Do excerto à resposta',2)
-    y = par(pdf,M,y,d['problema'],LARGURA,13,'Helvetica-Bold')-10
+    y = par(pdf,M,y,d['problema'],LARGURA,13,'Helvetica-Bold',prosa=True)-10
     y = par(pdf,M,y,'Primeira tentativa',LARGURA,10,'Helvetica-Bold',acento)-3
-    y = par(pdf,M,y,d['rascunho'],LARGURA,12,'Times-Italic')-4
-    y = par(pdf,M,y,d['diagnostico'],LARGURA)-12
+    y = par(pdf,M,y,d['rascunho'],LARGURA,12,'Times-Italic',prosa=True)-4
+    y = par(pdf,M,y,d['diagnostico'],LARGURA,prosa=True)-12
     for i,(rotulo,passo) in enumerate(d['passos'],1):
         y = par(pdf,M,y,f'{i}. {rotulo}',LARGURA,10,'Helvetica-Bold',acento)-2
-        y = par(pdf,M,y,passo,LARGURA)-7
+        y = par(pdf,M,y,passo,LARGURA,prosa=True)-7
     y = par(pdf,M,y-3,'Uma resposta possível',LARGURA,10,'Helvetica-Bold',acento)-3
-    y = par(pdf,M,y,d['modelo'],LARGURA,11.5)-12
+    y = par(pdf,M,y,d['modelo'],LARGURA,11.5,prosa=True)-12
     y = par(pdf,M,y,'Experimenta outra leitura',LARGURA,10,'Helvetica-Bold',acento)-3
-    y = par(pdf,M,y,d['transferencia'],LARGURA)-9
+    y = par(pdf,M,y,d['transferencia'],LARGURA,prosa=True)-9
     pautar(pdf,y,30*mm,'A minha resposta')
-    par(pdf,M,27*mm,d['revisao'],LARGURA,8.5,'Helvetica')
+    par(pdf,M,27*mm,d['revisao'],LARGURA,8.5,'Helvetica',prosa=True)
     pdf.showPage()
     pdf.save()
 

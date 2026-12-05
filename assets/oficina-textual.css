@@ -1,0 +1,308 @@
+.oficina-da-unidade { scroll-margin-block: 1.5rem; }
+.oficina-textual { color: var(--preto, currentColor); }
+.oficina-colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(1.25rem, 3.5vw, 3rem);
+  align-items: start;
+}
+.oficina-pagina, .oficina-trabalho { min-width: 0; }
+.oficina-textual figure {
+  margin: 0;
+  padding: clamp(1rem, 2.2vw, 1.8rem);
+  color: var(--ano-tinta);
+  background: var(--ano-papel);
+  border-block-start: 3px solid currentColor;
+}
+.oficina-textual figcaption {
+  display: grid;
+  gap: .15rem;
+  color: inherit;
+  font: .9rem/1.4 Arial, sans-serif;
+}
+.oficina-textual figcaption strong { font-weight: 750; }
+.oficina-textual figcaption cite { font: italic 1em/1.4 Georgia, serif; }
+body[data-module] .oficina-textual blockquote {
+  margin: 1em 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: 400 clamp(1.1rem, 1.7vw, 1.45rem)/1.52 Georgia, serif;
+}
+body[data-module] .oficina-textual blockquote p {
+  margin: .7em 0 0;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  hyphens: manual;
+}
+.oficina-textual .oficina-trabalho h4 {
+  font: 750 1rem/1.35 Arial, sans-serif;
+  margin: 1.25rem 0 .25rem;
+}
+.oficina-textual .oficina-trabalho h4:first-child { margin-top: 0; }
+.oficina-textual .oficina-trabalho > p { margin: 0 0 .6rem; }
+.oficina-textual details {
+  margin: 0;
+  padding: .12rem 0;
+  border: 0;
+  border-block-end: 1px solid var(--filete);
+  background: transparent;
+  border-radius: 0;
+}
+.oficina-textual summary {
+  padding: .67rem 0;
+  cursor: pointer;
+  font: 700 .94rem/1.45 Arial, sans-serif;
+}
+.oficina-textual details p, .oficina-textual details ul { margin: .25rem 0 .85rem; }
+.oficina-textual details ul { padding-inline-start: 1.4em; }
+.oficina-textual li + li { margin-top: .5em; }
+.oficina-textual .oficina-revisao details { padding-inline-start: 1rem; border-inline-start: 2px solid var(--filete); }
+.oficina-textual .oficina-ligacoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.3rem;
+  margin-block-start: 1rem;
+  padding-block-start: .45rem;
+  border-block-start: 1px solid var(--filete);
+}
+.oficina-textual a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.oficina-textual .oficina-ligacoes a { display: inline-flex; align-items: center; min-height: 44px; font: 700 .9rem/1.4 Arial, sans-serif; }
+.oficina-rascunho[hidden] { display: none; }
+.oficina-rascunho label, .oficina-rascunho small { display: block; font: .86rem/1.35 Arial, sans-serif; }
+.oficina-rascunho textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: .4rem 0;
+  padding: .7rem;
+  font: 1rem/1.55 Georgia, serif;
+  background: var(--folha);
+  color: inherit;
+  border: 1px solid currentColor;
+  resize: vertical;
+}
+.oficina-textual :is(summary, a, textarea):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* O contorno da unidade já delimita a página do caderno. */
+body[data-module] .etapa-caderno .quadro-da-aula.oficina-da-unidade {
+  border-inline: 0;
+  border-bottom: 0;
+  padding-inline: 0;
+  background: transparent;
+  box-shadow: none;
+}
+body[data-module] .oficina-da-unidade > h3 {
+  max-width: 35ch;
+  margin-block: .65rem 1rem;
+  font: 750 clamp(1.35rem, 2.45vw, 2rem)/1.12 Arial, sans-serif;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.oficina-textual { container: oficina / inline-size; }
+body[data-module] .oficina-textual .oficina-trabalho h4 {
+  display: inline-block;
+  margin-bottom: .35rem;
+  padding-bottom: .12rem;
+  border-bottom: 2px solid currentColor;
+}
+body[data-module] .oficina-textual details.pt-nota-editorial {
+  margin-block: 0;
+  padding: .1rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--filete);
+  background: transparent;
+  box-shadow: none;
+}
+body[data-module] .oficina-textual .oficina-diagrama {
+  margin-block: 1.15rem 0;
+  border-block-start: 1px solid var(--filete);
+  scroll-margin-block: 7rem 1rem;
+}
+body[data-module] .oficina-textual .oficina-diagrama > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .13rem .7rem;
+  padding: .8rem 0;
+  min-height: 44px;
+}
+.oficina-textual .oficina-diagrama > summary span {
+  grid-column: 1;
+  color: var(--cinza);
+  font: 700 .79rem/1.35 Arial, sans-serif;
+}
+.oficina-textual .oficina-diagrama > summary strong {
+  grid-column: 1;
+  font: 700 1.06rem/1.35 Arial, sans-serif;
+}
+body[data-module] .oficina-textual .oficina-diagrama > summary::after {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  justify-self: end;
+}
+.oficina-textual .figura-logica {
+  --ligacao: var(--cinza);
+  --intervalo: clamp(.65rem, 1.5vw, 1.15rem);
+  margin: .55rem 0 1.1rem;
+}
+body[data-module] .oficina-textual .figura-logica > :is(ul, ol) {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  align-items: stretch;
+  gap: var(--intervalo);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+body[data-module] .oficina-textual .figura-logica li {
+  position: relative; min-width: 0; margin: 0; padding: .8rem .9rem;
+  background: var(--ano-papel); color: var(--ano-tinta); border: 0;
+}
+.oficina-textual .figura-logica li strong { font: 700 1rem/1.32 Arial, sans-serif; }
+body[data-module] .oficina-textual .figura-logica li p {
+  margin: .4rem 0 0;
+  font: 400 1rem/1.47 Georgia, serif;
+  color: inherit;
+  text-align: start !important;
+  text-wrap: pretty;
+}
+body[data-module] .oficina-textual .figura-logica .relacao-logica {
+  margin: 0; font: 700 .94rem/1.4 Arial,sans-serif;
+  text-align: center; text-align-last: center; color: var(--preto);
+}
+body[data-module] .oficina-textual .figura-logica .conclusao-logica {
+  margin: .4rem 0 0; padding: .75rem 1rem;
+  background: var(--folha); color: var(--preto);
+  border: 1px solid var(--ligacao);
+  font: 400 1.05rem/1.47 Georgia, serif;
+}
+/* As duas colunas partilham a mesma entrada e nunca sugerem uma ordem cronológica. */
+.oficina-textual .comparacao > ul { border-block: 1px solid var(--ligacao); }
+body[data-module] .oficina-textual .comparacao li {
+  padding: .8rem .95rem .95rem;
+  background: transparent; color: var(--preto);
+}
+body[data-module] .oficina-textual .comparacao li + li { border-inline-start: 1px solid var(--filete); }
+.oficina-textual .comparacao .relacao-logica { padding-top: .65rem; }
+/* A linha liga os três números e torna visível a ordem de leitura. */
+.oficina-textual .sequencia ol { counter-reset: etapa; }
+body[data-module] .oficina-textual .sequencia li {
+  padding: 0 .1rem .5rem 0;
+  background: transparent; color: var(--preto); counter-increment: etapa;
+}
+.oficina-textual .sequencia li::before {
+  content: counter(etapa);
+  display: grid; place-items: center; position: relative; z-index: 1;
+  width: 1.9rem; height: 1.9rem; margin-bottom: .55rem;
+  border: 1px solid var(--preto);
+  background: var(--folha); color: var(--preto);
+  font: 700 .91rem/1 Arial, sans-serif;
+}
+.oficina-textual .sequencia li:not(:last-child)::after {
+  content: ''; position: absolute; top: .95rem; left: 1.9rem; right: calc(-1 * var(--intervalo));
+  border-top: 1px solid var(--ligacao);
+}
+.oficina-textual .sequencia .relacao-logica { padding-top: .35rem; }
+/* Cada indício ganha um ramo e todos desembocam na mesma conclusão. */
+.oficina-textual .convergencia > ul { padding-bottom: 1rem !important; }
+.oficina-textual .convergencia li::before, .oficina-textual .convergencia li::after {
+  content: ''; position: absolute; top: 100%; height: 1rem;
+}
+.oficina-textual .convergencia li::before { left: 50%; border-inline-start: 1px solid var(--ligacao); }
+.oficina-textual .convergencia li::after {
+  left: calc(-.5 * var(--intervalo)); right: calc(-.5 * var(--intervalo)); border-bottom: 1px solid var(--ligacao);
+}
+.oficina-textual .convergencia li:first-child::after { left: 50%; }
+.oficina-textual .convergencia li:last-child::after { right: 50%; }
+.oficina-textual .convergencia .relacao-logica::before {
+  content: ''; display: block; width: 1px; height: .7rem; margin: 0 auto .2rem; background: var(--ligacao);
+}
+body[data-module] .oficina-textual .erro-logico {
+  padding-top: .55rem; margin: 0 0 .75rem;
+  color: var(--cinza); font: .94rem/1.49 Arial, sans-serif;
+}
+.oficina-textual .erro-logico strong { display: block; color: var(--preto); }
+@container oficina (max-width: 38rem) {
+  body[data-module] .oficina-textual .figura-logica > :is(ul,ol) {
+    grid-auto-flow: row; grid-template-columns: minmax(0,1fr);
+  }
+  body[data-module] .oficina-textual .comparacao > ul { gap: 0; }
+  body[data-module] .oficina-textual .comparacao li { padding: .7rem .18rem; }
+  body[data-module] .oficina-textual .comparacao li + li { border-inline-start: 0; border-top: 1px solid var(--filete); }
+  body[data-module] .oficina-textual .sequencia li { padding: .08rem 0 .2rem 2.7rem; }
+  .oficina-textual .sequencia li::before { position: absolute; left: 0; top: 0; }
+  .oficina-textual .sequencia li:not(:last-child)::after {
+    left: .95rem; right: auto; top: 1.9rem; bottom: calc(-1 * var(--intervalo));
+    border-top: 0; border-inline-start: 1px solid var(--ligacao);
+  }
+  body[data-module] .oficina-textual .convergencia > ul {
+    padding: 0 0 .35rem 1.3rem !important; border-inline-start: 1px solid var(--ligacao);
+  }
+  .oficina-textual .convergencia li::before {
+    left: -1.3rem; top: 50%; height: 0; width: 1.3rem; border: 0; border-top: 1px solid var(--ligacao);
+  }
+  .oficina-textual .convergencia li::after { display: none; }
+  body[data-module] .oficina-textual .convergencia .relacao-logica {
+    padding: .25rem 0 .25rem 1.3rem; text-align: start; text-align-last: start;
+    border-inline-start: 1px solid var(--ligacao);
+  }
+  .oficina-textual .convergencia .relacao-logica::before { display: none; }
+}
+.oficina-imagem { margin: .7rem 0 1.2rem; }
+.oficina-textual .oficina-imagem {
+  display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr);
+  gap: 1.2rem; border: 0; background: transparent; padding: 0; color: inherit;
+}
+.oficina-imagem > a { display: grid; position: relative; place-items: center; min-width: 0; background: var(--pagina); }
+.oficina-imagem img { width: 100%; height: auto; max-height: 23rem; object-fit: contain; }
+.oficina-imagem > a > span {
+  position: absolute; right: .5rem; bottom: .5rem; padding: .38rem .6rem;
+  background: #141716; color: white; font: 700 .82rem/1.2 Arial,sans-serif;
+}
+.oficina-textual .oficina-imagem figcaption { display: block; align-self: center; color: inherit; }
+.oficina-imagem .pergunta-documento { font-weight: 700; }
+.oficina-imagem small { display: block; line-height: 1.5; }
+@media (max-width: 620px) {
+  .oficina-textual .oficina-imagem { grid-template-columns: 1fr; gap: .7rem; }
+}
+.aula-projetada .oficina-textual :is(.oficina-trabalho > p, blockquote) { font-size: clamp(1.2rem, 2vw, 1.65rem); }
+.aula-projetada .oficina-textual figcaption { font-size: 1rem; }
+.aula-projetada .oficina-textual summary { font-size: 1.05rem; }
+@media screen and (min-width: 880px) and (min-height: 620px) {
+  .oficina-pagina { position: sticky; top: 1rem; }
+}
+@media (max-width: 720px) {
+  .oficina-colunas { grid-template-columns: 1fr; gap: 1.1rem; }
+  body[data-module] .entrada-caderno { grid-template-columns: minmax(0,1fr); }
+  body[data-module] .entrada-caderno :is(.cover,.index,.entrada-texto,.index li,.index li a) { min-width: 0; }
+  body[data-module] .entrada-caderno :is(h1,.entrada-texto,.caderno-intencoes a) { overflow-wrap: anywhere; }
+  .aula-projetada .roteiro-aula { grid-template-columns: minmax(0,1fr); }
+  .aula-projetada .fases-aula { grid-template-columns: repeat(auto-fit,minmax(min(100%,7.5rem),1fr)); }
+  .aula-projetada .passos-aula { flex-wrap: wrap; }
+  .aula-projetada .roteiro-aula :is(nav,button,a) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+}
+@media print {
+  body[data-module] :is(.oficina-da-unidade, .oficina-textual) {
+    --preto: #111; --cinza: #222; --ano-tinta: #111; --ano-papel: white;
+    --folha: white; --filete: #666; --ligacao: #444;
+    color: #111 !important; background: white !important;
+    container-type: normal;
+  }
+  body[data-module] .oficina-textual :is(h3, h4, figcaption, cite, blockquote, p, a, summary, strong, small, li) {
+    color: #111 !important; opacity: 1 !important; text-shadow: none !important;
+  }
+  body[data-module] .oficina-textual :is(figure, details, blockquote, li, .conclusao-logica) { background: white !important; }
+  .oficina-da-unidade > h3, .oficina-trabalho h4 { break-after: avoid-page; }
+  .oficina-textual .oficina-colunas {
+    display: block; break-inside: avoid-page; page-break-inside: avoid;
+  }
+  .oficina-pagina { position: static !important; }
+  .oficina-textual .oficina-trabalho { margin-top: .65rem; }
+  body[data-module] .oficina-textual blockquote { font-size: 11pt; line-height: 1.4; }
+  body[data-module] .oficina-textual blockquote p { orphans: 3; widows: 3; }
+  .oficina-textual :is(figure, .figura-logica) { break-inside: avoid-page; }
+  .oficina-textual .oficina-ligacoes, .oficina-rascunho { display: none !important; }
+}

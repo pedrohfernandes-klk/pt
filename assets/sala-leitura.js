@@ -77,7 +77,11 @@
   function classLinks(item) {
     const module=item.id.split('-')[0];
     const resources=[link('Abrir a lição com os exercícios',url(item.path))];
-    if(item.unit) resources.push(link('Caderno desta unidade',url(module+'/estudo/#'+item.unit)),link('Leituras desta unidade',url('obras/ler/#'+module+'-'+item.unit)),link('Da leitura à resposta escrita',url(module+'/estudo/#'+item.unit+'-oficina-de-leitura')));
+    if(item.unit) {
+      const escrita=link('Discutir o excerto e escrever no caderno',url(module+'/estudo/?aula='+item.id+'#'+item.unit+'-oficina-de-leitura'));
+      escrita.dataset.regressarAoPasso='';
+      resources.push(link('Caderno desta unidade',url(module+'/estudo/#'+item.unit)),link('Leituras desta unidade',url('obras/ler/#'+module+'-'+item.unit)),escrita);
+    }
     else {
       resources.push(link('Outras aulas de exame',url('exame/aula/')));
       if(item.oficiais)resources.push(link('Enunciado oficial (PDF)',item.oficiais[0]),link('Critérios oficiais desta fase (PDF)',item.oficiais[1]));
@@ -163,6 +167,15 @@
     }
     const criter=el('ul');s.writing.criteria.forEach(x=>criter.append(el('li',tidy(x))));
     moments.push({title:'Do texto à resposta',label:'Construção da resposta',matter:bundle(el('h3','Pedido de escrita'),block(s.writing.prompt),note('Ver uma resposta possível',block(s.correction.model))),comment:bundle(el('h3','Como desenvolver o raciocínio'),block(guide[2]),note('Rever a resposta',criter))});
+    const codigoUnidade=s.id==='s19'?'m9-u1':unitKeys[s.order-1];
+    const oficina=codigoUnidade && s.id!=='s13' && s.id!=='s15';
+    const origem=new URLSearchParams({aulaExame:s.id,passo:String(moments.length)});
+    const [modulo,unidade]=(codigoUnidade||'').split('-');
+    const destino=oficina ? modulo+'/estudo/?'+origem+'#'+unidade+'-oficina-de-leitura'
+      : 'exame/verbos-de-comando/?'+origem;
+    const ajuda=link(oficina?'Discutir o excerto e escrever no caderno':'O que pede o verbo do enunciado?',url(destino));
+    ajuda.dataset.regressarAoPasso=String(moments.length);
+    moments[moments.length-1].matter.append(ajuda);
     const cases=el('div');
     for(const w of s.warmup.slice(0,3)) cases.append(note(tidy(w.q),block(w.feedback)));
     const sources=el('ul');data.sources.forEach(x=>{const li=el('li');li.append(link(x.label,x.url));sources.append(li);});
@@ -318,6 +331,12 @@
       panes.forEach((p,i)=>{p.hidden=!continuous&&i!==pos;});
       sheet.classList.toggle('continuo',continuous);read.setAttribute('aria-pressed',String(continuous));
       const revisit=new URL(location.href);revisit.searchParams.set('leitura','1');revisit.hash='passo-'+(pos+1);learner.href=revisit.href;showQR();
+      sheet.querySelectorAll('[data-regressar-ao-passo]').forEach(a=>{
+        const target=new URL(a.href);
+        target.searchParams.set('passo',a.dataset.regressarAoPasso||String(pos+1));
+        if(continuous)target.searchParams.set('leitura','1');else target.searchParams.delete('leitura');
+        a.href=target.href;
+      });
       select.value=pos;prev.disabled=pos===0;next.disabled=pos===panes.length-1;
       if(focus){panes[pos].querySelector('h2').focus({preventScroll:!continuous});if(!continuous)controls.scrollIntoView({block:'nearest'});}
     }

@@ -1,0 +1,91 @@
+/* Edição descarregável dos cadernos e das quatro fichas de leitura. */
+@page {
+  size: A4;
+  margin: 15mm 19mm 18mm;
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    color: #555;
+    font: 9pt Arial, sans-serif;
+  }
+}
+@media print {
+  html.edicao-pdf, html.edicao-pdf body {
+    color-scheme: light; color: #171717; background: white;
+  }
+  .edicao-pdf main { max-width: none; padding: 0; }
+  .edicao-pdf main p {
+    text-align: justify; text-align-last: start; text-justify: inter-word;
+    hyphens: auto; overflow-wrap: break-word; orphans: 3; widows: 3;
+  }
+  .edicao-pdf main :is(h1,h2,h3,h4,h5,summary,li,th,td,caption,figcaption,blockquote,
+    blockquote p,.meta,.origem,.note,.print-link,.cartao-leitura-tipo,.pergunta-resolvida,.entrada-tipo),
+  .edicao-pdf main :is(figcaption,th,td,li) p {
+    text-align: start !important; text-align-last: auto; hyphens: manual;
+  }
+  .edicao-pdf main :is(blockquote.excerto-prosa, blockquote.excerto-prosa p, .tentativa blockquote) {
+    text-align: justify !important; text-align-last: start; text-justify: inter-word; hyphens: auto;
+  }
+  .edicao-pdf main :is(h1,h2,h3,h4,h5,summary,caption,.meta) { break-after: avoid-page; }
+  .edicao-pdf main :is(tr,.work,.oficina-impressa,.oficina-textual figure,.oficina-revisao,
+    .unit div.print-only:has(ol),.exemplo-lido > ol,.resolucoes-oficinas-pdf article) {
+    break-inside: avoid-page;
+  }
+  .edicao-pdf main table { overflow: visible; }
+  .edicao-pdf main thead { display: table-header-group; }
+  .edicao-pdf main .indice-pdf { padding: 0 0 8pt; border-bottom: 1pt solid #536963; }
+  .edicao-pdf .vinheta-pdf { float: right; width: 23mm; height: 23mm; object-fit: contain; margin: 0 0 4pt 8pt; }
+  .edicao-pdf main .indice-pdf h1 {
+    font: 500 26pt/1.1 Georgia, serif; max-width: none; margin: 3pt 0 9pt;
+  }
+  .edicao-pdf main .indice-pdf h2 { font: bold 12pt/1.3 Arial, sans-serif; margin: 6pt 0 3pt; }
+  .edicao-pdf main .indice-pdf ul { list-style: none; margin: 0; padding: 0; }
+  .edicao-pdf main .indice-pdf li { margin: 1pt 0; }
+  .edicao-pdf main .indice-pdf a { color: #264e48; font: 10.1pt/1.3 Arial, sans-serif; }
+  .edicao-pdf main .panorama { margin-top: 11pt; }
+  .edicao-pdf main .unit[id], .edicao-pdf main .chaves-novas, .edicao-pdf main .resolucoes-revisao {
+    break-before: auto; margin: 12pt 0 0; border-top: 1pt solid #536963; padding-top: 7pt;
+  }
+  .edicao-pdf main .print-link { break-before: avoid-page; }
+  .edicao-pdf main .unit details:is(.fontes-foco,.oficina-diagrama,.oficina-documentos),
+  .edicao-pdf main .unit :is(.oficina-textual,.rever-aula,.oficina-foco,.quadro-da-aula,.cartao-leitura) details[open] {
+    display: block !important; padding: 2pt 0; border: 0; margin: 3pt 0; background: white;
+  }
+  .edicao-pdf main .unit details[open]::details-content { content-visibility: visible; }
+  .edicao-pdf main .unit .oficina-rascunho,
+  .edicao-pdf main :is(.oficina-ligacoes,.oficina-imagem > a > span,.foco-acoes,.aula-unidade,.caderno-regresso-exame) {
+    display: none !important;
+  }
+  .edicao-pdf main .oficina-da-unidade {
+    border: 0; padding: 0; margin: 11pt 0; break-inside: auto;
+  }
+  .edicao-pdf main .oficina-textual .oficina-colunas { display: block; break-inside: avoid-page; }
+  .edicao-pdf main .apoio-oficina-pdf { margin: 5pt 0 3pt; }
+  .edicao-pdf main .oficina-textual .oficina-pagina { position: static; }
+  .edicao-pdf main .oficina-pagina > figure { padding: 6pt 10pt; border-top: 1.5pt solid #35544e; }
+  .edicao-pdf main .oficina-textual summary {
+    display: block; font: bold 10.6pt/1.3 Arial, sans-serif; margin: 4pt 0 2pt; padding: 0; min-height: 0;
+  }
+  .edicao-pdf main .oficina-textual summary::marker { content: ""; }
+  .edicao-pdf main .oficina-textual :is(p,li) { font: 10.6pt/1.4 Arial,sans-serif; margin: 3pt 0; }
+  .edicao-pdf main .oficina-textual blockquote p { font: 12pt/1.42 Georgia,serif; margin: 4pt 0; }
+  .edicao-pdf main .oficina-textual .oficina-trabalho h4 { font: bold 11pt/1.3 Arial,sans-serif; margin: 7pt 0 2pt; }
+  .edicao-pdf main .oficina-textual :is(.oficina-trabalho > p,.figura-logica p,.oficina-pagina details p) { max-width: none; }
+  .edicao-pdf main .resposta-pautada-pdf {
+    height: 39pt; margin: 3pt 0; break-before: avoid-page; break-inside: avoid-page;
+    background: repeating-linear-gradient(white 0 12pt,#aaa 12pt 12.6pt);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .edicao-pdf main .figura-logica { margin: 3pt 0; }
+  .edicao-pdf main .figura-logica :is(ul,ol) { gap: 5pt; }
+  .edicao-pdf main .figura-logica li { padding: 4pt 6pt; }
+  .edicao-pdf main .oficina-textual .oficina-imagem {
+    display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 9pt; padding: 3pt 0; margin: 2pt 0;
+  }
+  .edicao-pdf main .oficina-imagem img { width: 100%; max-height: 67mm; object-fit: contain; }
+  .edicao-pdf main .oficina-imagem figcaption p { font: 10.1pt/1.35 Arial,sans-serif; }
+  .edicao-pdf main .oficina-imagem small, .edicao-pdf main .oficina-fontes a { font: 9pt/1.3 Arial,sans-serif; }
+  .edicao-pdf main .resolucoes-oficinas-pdf { margin: 13pt 0; }
+  .edicao-pdf main .resolucoes-oficinas-pdf h2 { font: 500 22pt/1.15 Georgia,serif; }
+  .edicao-pdf main .resolucoes-oficinas-pdf p { font: 10.6pt/1.4 Arial,sans-serif; }
+}

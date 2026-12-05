@@ -1,5 +1,6 @@
 {
   "s14": {
+    "formaPassagem": "versos",
     "titulo": "Como pode a luz ser eterna para uma rosa que dura um dia?",
     "rotulo": "A rosa e o tempo em Ricardo Reis",
     "fonte": "Ricardo Reis · «As rosas amo dos jardins de Adónis»",
@@ -84,6 +85,7 @@
     "treino": "escrita"
   },
   "s17": {
+    "formaPassagem": "versos",
     "titulo": "O que têm em comum uma luz pequena e um cristal?",
     "rotulo": "Comparar uma escolha de linguagem em dois poemas",
     "fonte": "Jorge de Sena · «Uma pequenina luz» / Eugénio de Andrade · «As Palavras»",
@@ -200,6 +202,7 @@
     "treino": "apreciacao-critica"
   },
   "s23": {
+    "formaPassagem": "versos",
     "titulo": "Como apresentar duas reflexões sobre o amor em Camões?",
     "rotulo": "Duas formas de pensar o amor na lírica camoniana",
     "fonte": "Luís de Camões · «Alma minha gentil, que te partiste» / «Amor é fogo que arde sem se ver»",

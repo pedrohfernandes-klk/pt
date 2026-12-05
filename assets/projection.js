@@ -22,7 +22,9 @@ function notebookSlide(u){
     var pane=frame.contentDocument.getElementById(u.hash.slice(1)||uid+'-texto');
     if(pane && pane.matches('.vista-aula[data-regresso]'))learner=base+'#'+pane.dataset.regresso;
   }
-  return {inClass:Boolean(match[2]),learner:learner,screen:base+'aula/#'+uid+(u.hash.endsWith('-quadro-aula')?'-esquema':'-texto')};
+  var fase=u.hash.endsWith('-quadro-aula')?'-esquema':'-texto';
+  if(u.hash.endsWith('-oficina-de-leitura'))fase='-oficina';
+  return {inClass:Boolean(match[2]),learner:learner,screen:base+'aula/#'+uid+fase};
 }
 function studentPage(u){var book=notebookSlide(u);if(book&&book.inClass)return canonical(book.learner);var learner=new URL(u.href),m=learner.pathname.match(/^\/pt\/(m[1-9])\/painel-(m[1-9]-f\d+)\/?$/);if(m&&m[2].split('-')[0]===m[1])learner.pathname='/pt/'+m[1]+'/licao-'+m[2]+'/';return learner;}
 function slideAction(u){var link=document.getElementById('projection-slides'),match=u.pathname.match(/^\/pt\/(m[1-9])\//),target=null,label='Diapositivos';var book=notebookSlide(u);if(book){target=book.inClass?book.learner:book.screen;label=book.inClass?'Caderno de estudo':'Projetar aula';}else if(match){target=/\/diapositivos\/$/.test(u.pathname)?'/pt/'+match[1]+'/':'/pt/'+match[1]+'/diapositivos/';if(/\/diapositivos\/$/.test(u.pathname))label='Percurso do módulo';}else if(u.pathname.indexOf('/pt/')===0){target='/pt/diapositivos/';label='Escolher diapositivos';}else{var module=u.pathname.match(/^\/lente\/cidadania\/(?:ferramentas\/)?m([12])(?:\/|-)/);if(module){target=/diapositivos\/$/.test(u.pathname)?'/lente/cidadania/m'+module[1]+'/':'/lente/cidadania/ferramentas/m'+module[1]+'-aula-01-diapositivos/';if(/diapositivos\/$/.test(u.pathname))label='Percurso do módulo';}}link.hidden=!target;if(target){link.href=localURL(canonical(target)).href;link.textContent=label;link.dataset.page=target;}}

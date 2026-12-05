@@ -8,6 +8,14 @@ on:
       - 'exame/aula/**'
       - 'assets/sala-leitura*'
       - 'assets/leitura-unidade*'
+      - 'assets/oficina-textual*'
+      - 'assets/ampliar-leitura*'
+      - 'assets/iconografia/**'
+      - 'obras/percursos/**'
+      - 'm*/estudo/**'
+      - 'scripts/oficina_textual.py'
+      - 'scripts/oficinas_textuais.json'
+      - 'tests/test_oficinas_textuais.py'
       - 'tests/browser_sala_leitura.cjs'
       - '.github/workflows/pt-aulas-leitura.yml'
   workflow_dispatch:
@@ -28,6 +36,10 @@ jobs:
           python3 scripts/verificar_fontes_provas.py
       - name: Conferir os controlos de aparência em todas as páginas
         run: python3 -m unittest discover -s tests -p 'test_appearance_universal.py'
+      - name: Conferir as vinte oficinas, fontes visuais e fichas imprimíveis
+        run: |
+          python3 scripts/caderno_aula.py --verificar
+          python3 -m unittest discover -s tests -p 'test_oficinas_textuais.py'
       - name: Conferir as oito folhas de treino
         run: |
           node scripts/quadros_treinos.mjs

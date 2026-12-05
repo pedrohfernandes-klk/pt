@@ -54,6 +54,25 @@ dialog.pt-indice-painel {
 input.pt-indice-input {display:block;width:100%;min-width:0;min-height:48px;border:1px solid var(--pt-indice-letra);
   border-radius:0;padding:.6rem .75rem;background:var(--pt-indice-folha);color:inherit;font:400 1rem/1.4 Arial,sans-serif}
 .pt-indice-input::placeholder {color:var(--pt-indice-sec);opacity:1}
+.pt-indice-filtros {
+  display:flex; flex-wrap:wrap; gap:.2rem .4rem; margin:.6rem 0 0;
+  border-bottom:1px solid var(--pt-indice-filete);
+}
+.pt-indice-filtros button {
+  min-height:44px; margin:0; padding:.45rem .7rem;
+  border:0; border-bottom:3px solid transparent; border-radius:0;
+  background:transparent; color:var(--pt-indice-sec);
+  font:700 .88rem/1.2 Arial,Helvetica,sans-serif; cursor:pointer;
+}
+.pt-indice-filtros button[aria-pressed="true"] {
+  color:var(--pt-indice-letra); border-bottom-color:currentColor;
+}
+.pt-indice-licoes svg {
+  width:1rem; height:1rem; flex:none; stroke:currentColor; stroke-width:1.8; fill:none;
+}
+.raiz .portas-curso .pt-indice-licoes {
+  display:inline-flex; align-items:center; gap:.45rem; min-height:44px;
+}
 .pt-indice-atalhos {display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem}
 .pt-indice-atalhos a, .pt-indice-fechar, .pt-indice-mais {
   display:inline-flex;align-items:center;justify-content:center;min-height:44px; padding:.4rem .72rem;
@@ -72,12 +91,16 @@ ul.pt-indice-resultados {list-style:none;padding:0;margin:.45rem 0}
 :is(.pt-indice-painel,[data-pesquisa-indice]) :is(a,button):hover {background:var(--pt-indice-relevo)}
 :is(.pt-indice-painel,[data-pesquisa-indice]) :focus-visible, .pt-indice-abrir:focus-visible {outline:2px solid var(--pt-indice-acento);outline-offset:2px}
 @media (max-width:680px) {
+  .pt-indice-filtros {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(min(3.35em,100%),1fr)); gap:0;
+  }
+  .pt-indice-filtros button {padding-inline:.15rem; overflow-wrap:anywhere}
   .pt-indice-abrir span {display:none}
   html[data-appearance-site="pt"] .pt-indice-abrir {width:40px;padding:.3rem}
   .pt-indice-resultados a {grid-template-columns:1fr}
 }
 @media print {
-  html[data-appearance-site="pt"] .pt-indice-abrir, dialog.pt-indice-painel, [data-pesquisa-indice] {display:none!important}
+  html[data-appearance-site="pt"] .pt-indice-abrir, .pt-indice-licoes, dialog.pt-indice-painel, [data-pesquisa-indice] {display:none!important}
 }
 
 html[data-appearance-site="pt"][data-appearance-family="cards"] [data-appearance-control]:has(>.pt-indice-abrir) {

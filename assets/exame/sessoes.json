@@ -227,7 +227,24 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Localiza cada jovem",
+              "Nos textos A e C, regista onde está a jovem e que relação tem com a água que vê."
+            ],
+            [
+              "Escolhe dois verbos",
+              "Procura em Codax um verbo dirigido às ondas e em Mendinho um que indique o que as ondas fazem."
+            ],
+            [
+              "Compara o efeito",
+              "Completa «Em ambas as cantigas…» e «Em Mendinho, porém…». Verifica se as duas frases tratam a mesma questão."
+            ]
+          ],
+          "manual": "Manual de apoio ao exame, pp. 16–17 · leitura da voz e do refrão em Martim Codax."
+        }
       },
       "correction": {
         "model": "A mesma paisagem pode cumprir funções distintas. Em Ondas do mar de Vigo, a voz dirige às ondas uma pergunta sobre o amigo. Na cantiga de Mendinho, a água que sobe cerca a jovem e transforma a espera numa ameaça. A comparação não se limita a dizer que ambas falam de amor: mostra como a interpelação e a situação espacial constroem experiências diferentes da ausência.",
@@ -405,7 +422,24 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Segue o aviso",
+              "Quem dá o grito? Quem o ouve? Marca o ponto em que várias pessoas começam a agir ao mesmo tempo."
+            ],
+            [
+              "Abranda a cena",
+              "Relê uma fala repetida ou uma sequência de verbos de movimento. Imagina como se alteraria o ritmo se a suprimisses."
+            ],
+            [
+              "Liga ação e efeito",
+              "Usa uma das marcas para explicar o comportamento da população e a outra para mostrar como o leitor acompanha esse movimento."
+            ]
+          ],
+          "manual": "Manual de apoio ao exame, pp. 28–29 · ação individual e coletiva na Crónica de D. João I."
+        }
       },
       "correction": {
         "model": "A multidão deixa de ser mero cenário quando age, reage e comunica. A sucessão de verbos acelera o episódio; as vozes que circulam aproximam o leitor da agitação. Uma resposta fundamentada relaciona essas marcas com o protagonismo coletivo, em vez de apresentar uma lista de características de Fernão Lopes. As referências escolhidas devem pertencer ao excerto em análise.",
@@ -530,7 +564,24 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "O que Inês desejava",
+              "Procura nas primeiras falas uma qualidade que Inês exigia a quem a pretendesse."
+            ],
+            [
+              "O que Inês escolhe",
+              "Recupera uma ação da parte final da peça. Confronta-a com a primeira exigência."
+            ],
+            [
+              "O que o público vê",
+              "Formula uma hipótese sobre a mudança de Inês. Pergunta o que um espectador percebe no gesto que a personagem explica de outra maneira."
+            ]
+          ],
+          "manual": "Manual de apoio ao exame, pp. 40–41 · caracterização das personagens na Farsa de Inês Pereira."
+        }
       },
       "correction": {
         "model": "A mudança de Inês pode ser lida como uma aprendizagem pragmática: depois do casamento que restringe a sua liberdade, procura uma relação em que conserve margem de ação. A interpretação exige mostrar o contraste entre as escolhas com sinais da peça. Não basta reduzir Inês a uma qualidade moral. Também importa perceber como o desfecho convoca o provérbio e expõe interesses que as falas procuram disfarçar.",
@@ -761,7 +812,23 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Escolhe um par",
+              "Lê «Alma minha gentil, que te partiste» e uma das redondilhas da lição. Escreve uma pergunta sobre a experiência humana a que ambos os textos respondam."
+            ],
+            [
+              "Ouve os versos",
+              "No soneto, observa como a voz se dirige a alguém. Na redondilha escolhida, verifica o que produz uma repetição ou uma mudança de ritmo."
+            ],
+            [
+              "Constrói a comparação",
+              "Junta no mesmo parágrafo uma aproximação temática e uma diferença de expressão. Dá a ouvir uma passagem breve de cada poema."
+            ]
+          ]
+        }
       },
       "correction": {
         "model": "A aproximação temática não elimina a diferença entre as vozes. Uma resposta pode partir da perda ou do desejo comum aos textos e depois analisar o que o ritmo, a imagem ou o contraste acrescentam em cada um. Identificar soneto e redondilha situa as formas, mas não explica, por si só, o seu efeito. A comparação deve regressar às palavras escolhidas, evitando atribuir ao autor todos os sentimentos do sujeito poético.",
@@ -1002,7 +1069,24 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Escolhe a estância",
+              "Na I, 106, observa onde começa a interrogação. Na VIII, 96, localiza o momento em que o Poeta se dirige ao leitor."
+            ],
+            [
+              "Muda de escala",
+              "Na estância escolhida, sublinha a palavra que leva a reflexão para além da aventura dos navegadores."
+            ],
+            [
+              "Explica a passagem",
+              "Indica a situação que motivou o comentário. Usa duas marcas para mostrar que questão passa a estar em causa."
+            ]
+          ],
+          "manual": "Manual de apoio ao exame, pp. 92–93 · reflexões do Poeta sobre a viagem."
+        }
       },
       "correction": {
         "model": "A reflexão interrompe a ação para considerar o seu alcance. A voz que comenta pode interrogar a fragilidade humana, a ambição ou as condições do reconhecimento. Uma resposta deve identificar a preocupação efetivamente presente no excerto, explicar como uma imagem ou uma oposição a torna visível e relacionar esse comentário com o plano da viagem. Não é necessário transformar toda a reflexão numa condenação dos descobrimentos.",
@@ -1194,7 +1278,24 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Fixa um peixe",
+              "Se optares pela repreensão, escolhe um dos peixes do capítulo V. Se preferires o louvor, procura na lição uma qualidade que o pregador destaca."
+            ],
+            [
+              "Ouve a interpelação",
+              "Lê em voz alta a passagem em que Vieira se dirige ao peixe. Que reação procura obter ao perguntar ou repreender?"
+            ],
+            [
+              "Chega ao ouvinte",
+              "Passa do comportamento animal à conduta humana visada. Testa se o pormenor que citaste sustenta essa ligação."
+            ]
+          ],
+          "manual": "Manual de apoio ao exame, pp. 102–103 · alegoria, destinatário e finalidade persuasiva."
+        }
       },
       "correction": {
         "model": "O exemplo do peixe ganha sentido na passagem para a conduta humana. O pregador não apresenta apenas uma descrição zoológica: seleciona características para tornar a crítica reconhecível e persuasiva. A resposta deve explicitar essa relação e analisar como a interpelação, a oposição ou a gradação orientam o auditório. Nomear um recurso expressivo sem explicar a sua função deixa a interpretação incompleta.",
@@ -1383,7 +1484,23 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Uma fala",
+              "Na cena dos retratos, que informação esperava Maria obter de Telmo? Se preferires a cena do incêndio, pergunta o que Madalena procura perceber."
+            ],
+            [
+              "Um gesto",
+              "Oculta as falas e imagina que só vês o movimento indicado numa didascália da tua cena. O que poderias suspeitar?"
+            ],
+            [
+              "Dois pontos de vista",
+              "Distingue o que a personagem pode afirmar naquele instante do que a assistência já tem motivos para pressentir."
+            ]
+          ]
+        }
       },
       "correction": {
         "model": "Uma cena produz tensão quando as personagens interpretam sinais de maneiras diferentes. O público pode antecipar uma ameaça que uma personagem ainda não reconhece. A resposta deve situar a cena, selecionar uma fala e uma indicação cénica e explicar como ambas fazem avançar o conflito. O conhecimento do desfecho ajuda a interpretar, mas não autoriza acrescentar à personagem, naquele momento, informações que ainda não possui.",
@@ -1563,7 +1680,24 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Fixa a decisão",
+              "Escolhe um momento em que Simão ou Teresa tenha de decidir. Escreve o que a personagem faz, com um verbo preciso."
+            ],
+            [
+              "Localiza a pressão",
+              "Identifica quem pode impedir, ordenar ou punir essa escolha. Indica qual das alternativas se torna difícil."
+            ],
+            [
+              "Explica a ação",
+              "Liga a pressão à decisão por uma relação de causa. Relê e verifica se introduziste um juízo moral que o enunciado não pede."
+            ]
+          ],
+          "manual": "Manual de apoio ao exame, pp. 165–167 · a paixão e o percurso de Simão."
+        }
       },
       "correction": {
         "model": "Uma decisão pode ser pessoal e, ao mesmo tempo, surgir num campo de pressões. O conflito amoroso articula desejos, rivalidades familiares e consequências das ações. Explicar esse condicionamento não significa desculpar toda a violência nem retirar responsabilidade às personagens. A resposta ganha rigor ao analisar um episódio concreto e ao distinguir o que o narrador apresenta da avaliação que o leitor constrói.",
@@ -1718,7 +1852,23 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Nome e fachada",
+              "No início do capítulo I, anota a expectativa criada pelo nome «Ramalhete» e escolhe um pormenor visível da casa."
+            ],
+            [
+              "Encontra um segundo indício",
+              "Procura no exterior ou no interior um elemento que confirme, complique ou contrarie a primeira impressão."
+            ],
+            [
+              "Interpreta o olhar",
+              "Explica o que essa escolha de pormenores permite perceber acerca dos habitantes ou do meio social. Mostra o percurso até à tua conclusão."
+            ]
+          ]
+        }
       },
       "correction": {
         "model": "A descrição seleciona sinais e organiza um ponto de vista. Um objeto, um qualificativo ou uma oposição podem sugerir valores e contradições que ultrapassam a aparência do espaço. A resposta deve citar dois pormenores e mostrar o percurso entre observação e interpretação. Dizer apenas que o lugar simboliza decadência substitui a análise por uma conclusão que ainda precisa de ser demonstrada.",
@@ -1944,7 +2094,23 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "O que se espera",
+              "Nas quadras de «O Palácio da Ventura», procura um gesto do cavaleiro que mostre o que espera encontrar."
+            ],
+            [
+              "O que se abre",
+              "Marca o verso em que a abertura das portas altera aquilo que o sujeito pode ver ou ouvir."
+            ],
+            [
+              "Volta ao título",
+              "Relê o nome do palácio depois do último verso. Que valor ganhou agora a palavra «Ventura»?"
+            ]
+          ]
+        }
       },
       "correction": {
         "model": "O pensamento do poema constrói-se num percurso. A expectativa inicial pode ser confrontada com uma descoberta que a altera ou destrói. A análise deve seguir esse movimento, mostrando como uma oposição ou uma imagem marca a mudança. O final não deve ser resumido por uma etiqueta como pessimismo: importa explicar aquilo a que a voz chega e a relação dessa conclusão com o caminho anterior.",
@@ -2235,7 +2401,23 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Enquadra uma imagem",
+              "Em «Noite Fechada», escolhe uma luz, um som ou um edifício que o sujeito encontra ao caminhar."
+            ],
+            [
+              "Segue a associação",
+              "Procura o que essa perceção lhe faz recordar ou imaginar. Distingue o objeto observado da imagem que nasce dele."
+            ],
+            [
+              "Explica o contraste",
+              "Escolhe duas expressões que sustentem a passagem da perceção da cidade para uma reflexão social ou histórica."
+            ]
+          ]
+        }
       },
       "correction": {
         "model": "O percurso pela cidade é também um movimento de perceção. Sensações concretas aproximam o leitor dos espaços, enquanto contrastes entre figuras, tempos ou condições de vida abrem uma reflexão. A resposta deve mostrar como se passa daquilo que é visto para o seu significado. Uma enumeração de cheiros e cores, sem interpretação, não esclarece a visão crítica nem a inquietação da voz poética.",
@@ -2486,7 +2668,24 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Quem sente",
+              "Em «Autopsicografia», aproxima «fingir» de «deveras». Se escolheres «Isto», repara na relação entre o verbo sentir e a imaginação."
+            ],
+            [
+              "Quem lê",
+              "Em «Autopsicografia», segue a passagem de «ele» para «eles». Em «Isto», observa a quem compete sentir no verso final."
+            ],
+            [
+              "Distingue os momentos",
+              "Ordena o que pertence à vida, à escrita e à leitura. Escolhe uma expressão que mostre a passagem entre dois desses momentos."
+            ]
+          ],
+          "manual": "Manual de apoio ao exame, p. 240 · sentir, escrever e ler em «Autopsicografia»."
+        }
       },
       "correction": {
         "model": "O fingimento poético transforma a experiência em construção verbal. Não se limita a reproduzir uma emoção nem equivale a uma mentira sobre os factos. A resposta deve explicar a relação entre a experiência, a forma que o poema lhe dá e o efeito no leitor. Uma referência breve ao texto precisa de ser comentada: é esse comentário que permite distinguir o conceito de um uso quotidiano da palavra fingir.",
@@ -2710,7 +2909,23 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Compara os rios",
+              "Nos primeiros versos, lê lado a lado o juízo sobre a beleza do Tejo e a repetição desse juízo com «não»."
+            ],
+            [
+              "Distribui os indícios",
+              "Numa coluna, aponta o que quem fala pode ver no rio da aldeia. Noutra, o que certas pessoas associam ao Tejo."
+            ],
+            [
+              "Explica o critério",
+              "Pergunta por que razão uma informação conhecida de muita gente e uma experiência próxima podem dar medidas diferentes de um rio."
+            ]
+          ]
+        }
       },
       "correction": {
         "model": "A comparação desloca a atenção da grandeza consagrada para a relação imediata com aquilo que se vê. O rio conhecido de perto vale pela experiência que permite, não por um significado que lhe seja imposto. A resposta deve explicar esse deslocamento através de duas marcas do poema. Afirmar que Caeiro não pensa, sem analisar a posição que a voz constrói, transforma uma proposta poética numa simplificação.",
@@ -2915,7 +3130,24 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Mede o dia",
+              "Numa linha, assinala o nascer e o pôr do Sol. Marca onde começa e termina a vida das rosas."
+            ],
+            [
+              "Escuta o convite",
+              "Encontra a forma verbal em que a voz inclui Lídia numa proposta de vida."
+            ],
+            [
+              "Une imagem e atitude",
+              "Que aspeto da vida das rosas pode passar para a recomendação dirigida a uma pessoa que sabe que vai morrer?"
+            ]
+          ],
+          "manual": "Manual de apoio ao exame, p. 259 · contemplação da natureza e aprendizagem na ode a Lídia."
+        }
       },
       "correction": {
         "model": "A consciência da passagem do tempo pode sustentar uma escolha de contenção. A voz procura uma forma de viver o presente sem pretender dominar o destino. A resposta deve mostrar como uma imagem e uma orientação ao destinatário constroem essa atitude. Não basta chamar-lhe indiferença: importa distinguir a ausência de reflexão de uma disciplina que decorre precisamente da consciência do limite.",
@@ -3129,7 +3361,23 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Ouve a negação",
+              "Lê as frases iniciais de «Tabacaria». Observa o que muda quando a voz passa da negação à referência aos sonhos."
+            ],
+            [
+              "Olha pela janela",
+              "Escolhe um elemento do exterior a que o poema volta. Pergunta como interfere com aquilo que a voz pensa acerca de si."
+            ],
+            [
+              "Sustenta a tensão",
+              "Usa duas marcas da linguagem para mostrar como um desejo pode persistir mesmo quando a voz desvaloriza a própria capacidade de agir."
+            ]
+          ]
+        }
       },
       "correction": {
         "model": "A voz pode negar o próprio valor e, simultaneamente, desejar todas as possibilidades. Essa tensão não deve ser resolvida como se uma afirmação anulasse simplesmente a outra. A resposta precisa de explicar a força da negação, o alcance do desejo e a relação com aquilo que a voz observa. O comentário às formas de expressão dá consistência a uma leitura que, de outro modo, se limitaria a repetir o tema da crise.",
@@ -3421,7 +3669,24 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Parte de um ato",
+              "Se escolheres «O Infante», distribui os três verbos do primeiro verso pelos respetivos sujeitos. Se escolheres «Mar Português», localiza quem atravessa e quem fica."
+            ],
+            [
+              "Escolhe uma imagem",
+              "Identifica o ponto em que a viagem passa a representar algo que ultrapassa o percurso no mar."
+            ],
+            [
+              "Relê o fim",
+              "Relaciona o símbolo com a visão do país que o poema deixa em aberto ou propõe ao leitor."
+            ]
+          ],
+          "manual": "Manual de apoio ao exame, pp. 280–281 · o papel do herói e o custo da travessia em Mensagem."
+        }
       },
       "correction": {
         "model": "O poema não funciona como uma cronologia abreviada. A figura histórica pode adquirir um sentido que ultrapassa o episódio e contribui para uma ideia de realização coletiva. A resposta deve identificar o símbolo, fundamentar o seu valor no texto e explicar o efeito da perspetiva assumida. Não é rigoroso atribuir a todos os poemas de Mensagem a mesma atitude, independentemente das palavras do excerto.",
@@ -3548,7 +3813,24 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Dois autores",
+              "Escreve o título e o autor de cada poema. Formula uma pergunta sobre o tempo, o corpo ou a criação a que ambos possam responder."
+            ],
+            [
+              "Duas provas",
+              "Escolhe em cada poema uma imagem, uma pausa ou uma repetição que ajude a responder à mesma pergunta."
+            ],
+            [
+              "Um confronto",
+              "Lê as duas passagens seguidas. Diz em que se aproximam as experiências e de que modo as palavras de cada poema fazem sentir a diferença."
+            ]
+          ],
+          "manual": "Para quem escolher Eugénio de Andrade, a p. 308 do manual analisa a procura da palavra em «A sílaba»."
+        }
       },
       "correction": {
         "model": "A comparação deve partir de um eixo comum e reconhecer diferenças. Uma experiência pode ganhar forma por uma imagem concentrada, por uma voz de testemunho ou pela revisão de uma tradição. O importante é mostrar como isso acontece nos dois poemas escolhidos. As categorias não substituem a leitura: uma resposta fundamentada analisa as palavras e evita transformar cada autor numa fórmula que explicaria todos os seus textos.",
@@ -3670,7 +3952,24 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Distingue as idades",
+              "Localiza um encontro de George com Gi ou com Georgina. Regista a etapa da vida sugerida por cada figura."
+            ],
+            [
+              "Reúne duas pistas",
+              "Procura uma pergunta, um pormenor físico ou um objeto que aproxime as figuras ou faça sentir a distância entre elas."
+            ],
+            [
+              "Testa a inferência",
+              "Escreve «Este encontro sugere que…». Para cada pista, explica por que motivo permite ir além do relato literal."
+            ]
+          ],
+          "manual": "Manual de apoio ao exame, p. 294 · juventude, maturidade e velhice em «George»."
+        }
       },
       "correction": {
         "model": "Uma inferência relaciona sinais que o texto oferece, sem exigir que tudo seja declarado. A aproximação de figuras em diferentes momentos da vida pode produzir uma reflexão sobre identidade, memória e passagem do tempo. A resposta deve identificar a relação efetivamente sustentada pelo conto e comentar duas pistas. O silêncio permite interpretar; não autoriza atribuir às personagens pensamentos ou acontecimentos que o texto não apoia.",
@@ -3801,7 +4100,24 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Escolhe o ponto de observação",
+              "Procura uma passagem sobre a construção do convento. Quem ganha nome, voz ou espaço nessa passagem?"
+            ],
+            [
+              "Segue o trabalho",
+              "Identifica duas escolhas do narrador, como deter-se num gesto, enumerar nomes ou comentar quem será lembrado."
+            ],
+            [
+              "Muda a legenda",
+              "Imagina que o episódio ficava reduzido ao nome do rei e à data da obra. Que parte da História se perderia? Fundamenta no excerto."
+            ]
+          ],
+          "manual": "Manual de apoio ao exame, pp. 348 e 357 · trabalhadores do convento e memória do sacrifício coletivo."
+        }
       },
       "correction": {
         "model": "A construção não é apenas uma decisão régia: envolve trabalho, recursos e vidas que a narrativa torna visíveis. Uma intervenção do narrador pode orientar a atenção para esse contraste e questionar a distribuição do reconhecimento. A resposta deve analisar o efeito das marcas escolhidas, distinguindo a época dos acontecimentos do momento de onde se conta. Não se deve confundir automaticamente narrador com autor real nem comentário com antecipação.",
@@ -3922,7 +4238,23 @@
           "Reformulei sem acrescentar comentários pessoais.",
           "Cheguei à meta de treino de 80–⁠100 palavras.",
           "Revi coesão, construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Segue as articulações",
+              "No texto sobre a consulta digital, localiza «Contudo» e «por isso». Escreve à margem a relação que cada expressão estabelece."
+            ],
+            [
+              "Reduz cada ideia",
+              "Fecha o texto e escreve uma frase tua sobre a vantagem do acesso, outra sobre a seleção e outra sobre o trabalho de quem estuda."
+            ],
+            [
+              "Confere e corta",
+              "Reabre o original e verifica se conservaste as relações entre as ideias. Retira comentários pessoais e conta as palavras."
+            ]
+          ]
+        }
       },
       "correction": {
         "model": "O acesso digital amplia as possibilidades de consulta, mas exige critérios de seleção. A biblioteca contribui para essa seleção ao organizar fontes e apoiar os leitores. O trabalho com documentos deve incluir comparação, identificação da origem e distinção entre factos e interpretações. Embora a rapidez facilite a pesquisa, não substitui o tempo de compreender e relacionar a informação. Assim, estudar implica transformar o que se encontra em conhecimento organizado, e não apenas reunir resultados ou copiar excertos.",
@@ -4034,7 +4366,23 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Dá uma razão",
+              "Escolhe uma ação da obra e explica por que ocorre. Sublinha a oração que exprimirá essa causa no teu parágrafo."
+            ],
+            [
+              "Retoma um nome",
+              "Acrescenta uma oração relativa sobre uma personagem, um objeto ou um lugar. Traça uma seta do pronome relativo até ao antecedente."
+            ],
+            [
+              "Faz a experiência",
+              "Lê o parágrafo omitindo uma subordinada de cada vez. Diz que explicação ou informação deixou de estar disponível em cada leitura."
+            ]
+          ]
+        }
       },
       "correction": {
         "model": "Uma relação causal permite apresentar uma razão para uma interpretação; uma relativa pode identificar ou caracterizar um referente. O teste não consiste em inserir conectores ao acaso. Depois de escrever, isola cada oração, verifica a sua dependência e explica a função que desempenha no teu texto. Uma classificação correta deve poder ser justificada pela estrutura e pelo sentido, não apenas pela presença de uma palavra inicial.",
@@ -4147,7 +4495,23 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Resolve a ambiguidade",
+              "Em «a Inês falou com a Leonor quando ela chegou», quem chegou? Aplica o mesmo teste aos pronomes do teu parágrafo."
+            ],
+            [
+              "Nomeia a relação",
+              "Antes de escolher «por isso» ou «no entanto», decide se a segunda ideia decorre da primeira ou contraria uma expectativa."
+            ],
+            [
+              "Muda um tempo",
+              "Experimenta «observou» e «observava» numa frase tua. Escolhe a forma adequada ao que queres apresentar como acontecimento ou como situação em curso."
+            ]
+          ]
+        }
       },
       "correction": {
         "model": "Rever a coesão não é multiplicar conectores. Uma retoma deve permitir recuperar o antecedente sem ambiguidade; um conector deve exprimir a relação que o argumento precisa. O valor de uma forma verbal depende do contexto em que é usada. A justificação das três escolhas mostra se a revisão melhorou a leitura ou se apenas substituiu palavras. Convém comparar as duas versões e explicar o efeito de cada alteração.",
@@ -4259,7 +4623,23 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Fixa o eixo",
+              "Completa «Em ambas as obras, a escolha de uma personagem é condicionada por…». Confirma se consegues discutir esse fator nas duas obras."
+            ],
+            [
+              "Escolhe dois episódios",
+              "Para cada obra, regista a decisão, a condição que a limita e uma consequência. Dispensa episódios que nada acrescentem à explicação."
+            ],
+            [
+              "Liga os parágrafos",
+              "Coloca as duas situações em relação. Termina explicitando aquilo que o confronto permite entender acerca da liberdade de escolher."
+            ]
+          ]
+        }
       },
       "correction": {
         "model": "Na _Farsa de Inês Pereira_ e em _Amor de Perdição_, as escolhas individuais confrontam-se com regras sociais e relações familiares. No entanto, os textos representam esse confronto de modos diferentes: a farsa expõe interesses através do cómico, enquanto a narrativa de Camilo desenvolve um conflito de consequências trágicas.\n\nInês procura uma vida que corresponda às suas expectativas e rejeita inicialmente Pêro Marques. A experiência do casamento com o Escudeiro confronta o desejo de distinção com uma limitação concreta da liberdade. A escolha seguinte resulta de uma aprendizagem que o desfecho permite discutir. O provérbio organiza essa comparação, mas a sátira impede que a personagem seja lida como um simples exemplo de virtude.\n\nEm _Amor de Perdição_, a relação de Simão e Teresa situa-se num contexto de rivalidade familiar e de autoridade sobre as decisões dos mais novos. As pressões sociais não eliminam a responsabilidade individual: as ações das personagens também fazem avançar o conflito e agravam as suas consequências. Explicar os condicionamentos é, por isso, diferente de desculpar automaticamente tudo o que fazem.\n\nAs duas obras tornam visível a distância entre desejar e poder agir. Contudo, a negociação irónica de interesses na farsa e o desenvolvimento trágico da narrativa produzem leituras diferentes dessa distância. Comparar não exige apagar tais diferenças; exige mostrar como cada obra transforma um conflito humano numa construção literária própria.",
@@ -4371,7 +4751,23 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Pesa «necessariamente»",
+              "Imagina duas pessoas com acesso às mesmas notícias que chegam a decisões diferentes. Que posição sobre a autonomia consegues defender?"
+            ],
+            [
+              "Separa as razões",
+              "Para cada argumento, regista um exemplo e aquilo que ele demonstra. Testa se a segunda razão acrescenta algo à primeira."
+            ],
+            [
+              "Ouve a objeção",
+              "Escreve a melhor pergunta que um leitor faria contra a tua posição. Responde-lhe, admitindo um limite da tese se for preciso."
+            ]
+          ]
+        }
       },
       "correction": {
         "model": "Ter mais informação não garante, por si só, maior autonomia. As possibilidades de consulta ampliam escolhas, mas a escolha só se torna informada quando compreendemos e avaliamos o que encontramos. Por exemplo, resultados numerosos sobre um tema podem repetir a mesma fonte e dar uma falsa impressão de consenso. Além disso, a autonomia depende da capacidade de justificar decisões. Receber recomendações poupa tempo, mas não substitui a pergunta sobre os critérios que as produziram. É verdade que ninguém consegue verificar pessoalmente tudo aquilo que lê. Por isso, confiar em instituições, especialistas e métodos transparentes pode ser uma decisão autónoma, desde que essa confiança seja refletida e revisável. Essa confiança exige, porém, disponibilidade para rever conclusões quando surgem provas melhores. Não precisamos de recusar toda a mediação para pensar com autonomia; precisamos de reconhecer as mediações e de saber quando as devemos questionar. A educação para a leitura crítica deve, assim, acompanhar o acesso à informação. Esse trabalho requer tempo de leitura, diálogo e confronto entre perspetivas distintas. Comparar fontes, identificar interesses e admitir a possibilidade de erro são práticas que transformam abundância em conhecimento. A autonomia cresce menos com a quantidade de resultados do que com a qualidade das perguntas que fazemos e com a responsabilidade com que usamos as respostas.",
@@ -4483,7 +4879,23 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Identifica o objeto",
+              "Escolhe algo que possas descrever com precisão. Se for um filme, aponta uma cena de que te lembres bem."
+            ],
+            [
+              "Examina duas escolhas",
+              "Compara, por exemplo, o que se vê e o que se ouve nessa cena. Noutro objeto cultural, escolhe dois aspetos igualmente observáveis."
+            ],
+            [
+              "Fundamenta o juízo",
+              "Liga cada observação ao efeito produzido. Indica uma qualidade e uma reserva que possas defender com os pormenores escolhidos."
+            ]
+          ]
+        }
       },
       "correction": {
         "model": "O cartaz de entrada deste percurso apresenta a preparação de exame como um trabalho que se desenvolve por etapas. O título, a indicação de tempo e o convite para abrir as sessões criam uma hierarquia legível, adequada a quem chega ao site à procura de um ponto de partida.\n\nA dimensão dominante de «45» é uma escolha eficaz: torna concreta uma atividade que poderia parecer extensa e pouco delimitada. A informação sobre escrever, corrigir e guardar o trabalho acrescenta um percurso de ação ao nome do conjunto. Assim, o cartaz não funciona apenas como decoração; ajuda a perceber o que é possível fazer depois do clique.\n\nA cor surge em apontamentos, sem competir com todos os elementos do texto. O contraste e a economia gráfica favorecem uma leitura rápida. Além disso, a ligação ocupa o cartaz, o que facilita o acesso tanto no computador como no telemóvel e evita um botão isolado de pequenas dimensões.\n\nHá, contudo, um limite a considerar. Um cartaz pode orientar a entrada, mas não demonstra, por si só, a qualidade dos materiais. Essa promessa precisa de ser confirmada na clareza dos enunciados, na utilidade das correções e na possibilidade de retomar o estudo.\n\nNo conjunto, a composição é convincente porque associa identidade visual e função. O seu mérito está menos em chamar a atenção a qualquer preço do que em transformar essa atenção numa escolha informada e num acesso simples ao trabalho.",
@@ -4595,7 +5007,23 @@
           "Usei referências pertinentes e expliquei a sua relação com a interpretação.",
           "Organizei as ideias com ligações e referentes claros.",
           "Revi construção frásica, pontuação e ortografia."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "Assinala três lugares",
+              "Na resposta antiga, marca uma afirmação pouco apoiada, uma ligação difícil de seguir e uma construção que precise de revisão."
+            ],
+            [
+              "Reescreve por camadas",
+              "Trata primeiro do conteúdo, depois da ordem e só então da frase. Compara o resultado com a pergunta original."
+            ],
+            [
+              "Documenta as alterações",
+              "Em cada nota, identifica uma mudança concreta e explica o que o leitor passa a compreender melhor."
+            ]
+          ]
+        }
       },
       "correction": {
         "model": "A primeira versão é matéria de trabalho. Uma revisão eficaz começa por identificar se a resposta cumpre o pedido e se as referências utilizadas sustentam a interpretação. Depois, verifica a ordem das ideias e a clareza das relações entre elas. Só então trata de problemas locais, como repetições, referentes ambíguos ou construção frásica. As notas de revisão devem explicar o efeito das alterações: não basta afirmar que a segunda versão ficou melhor.",
@@ -4706,7 +5134,23 @@
           "Expliquei a relação entre a dificuldade, a ação e a verificação.",
           "Usei uma ideia da proposta de estudo, sem a tomar como garantia de resultado.",
           "Revi a clareza, a pontuação e as repetições."
-        ]
+        ],
+        "plan": {
+          "passos": [
+            [
+              "O caso da Inês",
+              "Escolhe uma frase diferente daquela que a Inês já conhece. Que tarefa lhe permitiria mostrar que reconhece uma função sintática nessa frase?"
+            ],
+            [
+              "O caso do Rui",
+              "Tapa a citação usada pelo Rui e lê a afirmação que a acompanha. Que passo teria de acrescentar para um leitor perceber a ligação?"
+            ],
+            [
+              "Define a verificação",
+              "Escreve uma frase para cada aluno começando por «Vou saber que melhorou quando…». Identifica um resultado que se possa observar."
+            ]
+          ]
+        }
       },
       "correction": {
         "kind": "Orientação de correção",

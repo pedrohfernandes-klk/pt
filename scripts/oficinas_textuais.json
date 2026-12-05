@@ -1,0 +1,1429 @@
+{
+  "m1-u1": {
+    "titulo": "A mesma pergunta, duas vezes",
+    "autor": "Martim Codax",
+    "obra": "«Ondas do mar de Vigo», estrofes I e II",
+    "fonte": "https://cantigas.fcsh.unl.pt/cantiga.asp?cdcant=1308&pv=sim",
+    "excertos": [
+      [
+        "Ondas do mar de Vigo,",
+        "se vistes meu amigo?",
+        "e ai Deus, se verrá cedo?"
+      ],
+      [
+        "Ondas do mar levado,",
+        "se vistes meu amado?",
+        "e ai Deus, se verrá cedo?"
+      ]
+    ],
+    "nota": "Lê primeiro só os dois versos que começam por «se vistes». A troca de «amigo» por «amado» permite à jovem retomar a pergunta sobre o mesmo homem. Esta repetição de uma construção com pequenas variações chama-se paralelismo. No terceiro verso de cada estrofe, até a pequena variação desaparece. O refrão reúne a invocação a Deus e a pergunta que mais inquieta a jovem. «Verrá» significa «virá».",
+    "discussao": "Se uma voz disser os dois primeiros versos de cada estrofe e a turma disser o refrão, que pergunta continua por responder?",
+    "enunciado": "Explica como a variação do segundo verso e a repetição do refrão dão a sentir a espera da jovem. Apoia a resposta numa expressão de cada um desses versos.",
+    "pista": "Compara «amigo» com «amado». Depois procura no refrão a palavra que diz quando a jovem gostaria de o ver.",
+    "modelo": "Ao perguntar às ondas pelo seu «amado», a jovem volta a procurar o «amigo» da primeira estrofe. Muda a palavra, mas continua a faltar a notícia que procura. O regresso de «se verrá cedo?» deixa ouvir a sua impaciência. A segunda estrofe termina e ela continua sem saber quando ele virá.",
+    "criterios": [
+      "Mostrei que «amigo» e «amado» designam a mesma pessoa.",
+      "Usei uma palavra do refrão para explicar o que a repetição revela sobre a espera."
+    ],
+    "manual": "Livro de apoio ao exame, pp. 16–17. Caracterização formal e temática de «Ondas do mar de Vigo».",
+    "sessao": "s01",
+    "diagrama": {
+      "tipo": "comparacao",
+      "titulo": "Duas maneiras de perguntar pela mesma pessoa",
+      "relacao": "mantêm a pergunta",
+      "partes": [
+        [
+          "Primeira estrofe",
+          "«meu amigo» fecha a pergunta dirigida às ondas de Vigo."
+        ],
+        [
+          "Segunda estrofe",
+          "«meu amado» ocupa o mesmo lugar na pergunta às ondas do mar agitado."
+        ]
+      ],
+      "conclusao": "O refrão volta a perguntar pela chegada do amado e prolonga uma espera que a mudança de palavras não resolve.",
+      "erro": "Tomar «amigo» e «amado» por duas pessoas diferentes."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/ajuda-danca-59r.webp",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Cancioneiro_da_Ajuda_folio_59r.jpg",
+        "credito": "Cancioneiro da Ajuda, fólio 59r, iluminador desconhecido. Biblioteca da Ajuda.",
+        "licenca": "Domínio público",
+        "alt": "Iluminura com um nobre, uma bailadeira com castanholas e um jogral com saltério.",
+        "legenda": "No fólio 59r do Cancioneiro da Ajuda, a dança e a música ocupam o mesmo espaço. É uma imagem da cultura trovadoresca. A música de Martim Codax conserva-se noutro manuscrito, o Pergaminho Vindel.",
+        "observar": "Localiza as mãos da bailadeira e do músico. Em que momento de um refrão farias coincidir a palavra, o gesto e o som?",
+        "largura": 680,
+        "altura": 680,
+        "miniatura": "assets/iconografia/previas/ajuda-danca-59r.webp"
+      },
+      {
+        "imagem": "img/fontes/codax-pergaminho-vindel.jpg",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Martim_Codax_Cantigas_de_Amigo.jpg",
+        "credito": "Pergaminho Vindel, cantigas de Martim Codax. The Morgan Library & Museum, MS M.979.",
+        "licenca": "Domínio público",
+        "alt": "Colunas de escrita manuscrita com iniciais de cor e pautas musicais sobre os versos.",
+        "legenda": "Pergaminho Vindel, finais do século XIII ou inícios do XIV. As pautas acompanham as palavras das cantigas de Martim Codax.",
+        "observar": "Em que zonas distingues a escrita das palavras e a notação musical? Escolhe a entoação com que cantarias «se verrá cedo?» depois de ouvires a mesma pergunta pela segunda vez.",
+        "ampliada": "assets/iconografia/codax-pergaminho-vindel-ampliada.webp",
+        "largura": 420,
+        "altura": 304
+      }
+    ],
+    "forma": "verso",
+    "materia": {
+      "conceito": "O vocativo e o sujeito",
+      "explicacao": "A jovem dirige-se às ondas com «vistes». No refrão, chama por Deus, mas continua a perguntar pela chegada do amigo. Experimenta descobrir a quem corresponde o sujeito de cada verbo. Quem viu? Quem virá?",
+      "contraste": "No refrão, a jovem pergunta «Virá Deus?» ou «Virá o meu amigo?» Que palavra da estrofe anterior permite decidir?",
+      "aplicar": "Experimenta dizer «Ó ondas, vireis cedo?». Que entidade passa a ser, ao mesmo tempo, destinatária da pergunta e sujeito de «vireis»?",
+      "paginas": "Pp. 16–17. Leitura formal e temática da cantiga de Codax. Aplicação gramatical ao vocativo e à pessoa verbal."
+    }
+  },
+  "m1-u2": {
+    "titulo": "O Mestre tem de aparecer à janela",
+    "autor": "Fernão Lopes",
+    "obra": "Crónica de D. João I, primeira parte, capítulo 11",
+    "fonte": "https://iem-fernaolopes.fcsh.unl.pt/page/recursos-educativos/textos-das-cronicas-adotados-pelo-programa-de-portugues-10o-ano/cronica-de-d-joao-i-capitulo-11",
+    "excertos": [
+      [
+        "— Pois se vivo he, mostrae‑no‑lo e ve‑lo‑emos."
+      ],
+      [
+        "[…]"
+      ],
+      [
+        "— Amigos, apacificae‑vos, ca eu vivo e são som, a Deus graças."
+      ]
+    ],
+    "nota": "Chega à rua a notícia de que o Mestre vive. A gente reunida junto do paço põe uma condição para acreditar. «Mostrae-no-lo» equivale a «mostrai-o a nós». A terminação de «ve-lo-emos» faz ouvir um «nós». Quando o Mestre se mostra à janela, uma voz individual responde à voz coletiva. O discurso direto deixa-nos ouvir o momento em que a cidade exige uma prova e aquele que ela procura lhe pede calma.",
+    "discussao": "Imagina a segunda fala dita atrás de uma porta fechada. Teria o mesmo efeito sobre as pessoas na rua?",
+    "enunciado": "Explica por que razão a multidão exige ver o Mestre e como ele procura tranquilizá-la. Apoia cada parte da resposta numa das falas.",
+    "pista": "Na primeira fala, repara em quem verá. Na segunda, identifica a palavra com que o Mestre se dirige às pessoas reunidas.",
+    "modelo": "A multidão ouviu dizer que o Mestre estava a ser morto. Como já circulam notícias contraditórias, exige confirmar com os próprios olhos que ele vive. O plural de «ve-lo-emos» faz dessa exigência uma decisão comum. À janela, o Mestre chama «Amigos» aos que vieram socorrê-lo e apresenta-se vivo perante eles, dando fundamento ao pedido de calma.",
+    "criterios": [
+      "Expliquei por que motivo ouvir mais uma notícia é insuficiente para a multidão.",
+      "Relacionei a aparição à janela com uma palavra da resposta do Mestre."
+    ],
+    "manual": "Livro de apoio ao exame, pp. 28–29. Atores individuais e coletivos no capítulo 11 da crónica.",
+    "sessao": "s02",
+    "diagrama": {
+      "tipo": "sequencia",
+      "titulo": "Como se desfaz o alarme?",
+      "relacao": "pede confirmação",
+      "partes": [
+        [
+          "Uma dúvida",
+          "«se vivo he» deixa a notícia em suspenso."
+        ],
+        [
+          "Uma exigência",
+          "«mostrae‑no‑lo» pede que o Mestre se deixe ver."
+        ],
+        [
+          "Uma voz à janela",
+          "O próprio Mestre declara à multidão que está «vivo e são»."
+        ]
+      ],
+      "conclusao": "O Mestre pode pedir calma porque a multidão tem finalmente diante de si aquele cuja vida estava em dúvida.",
+      "erro": "Confundir a notícia da morte com uma morte presenciada pela multidão."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/joao-jacente.webp",
+        "fonte": "https://www.gutenberg.org/files/45581/45581-h/45581-h.htm#page_116",
+        "credito": "Gravura segundo a estátua jacente de D. João I, reproduzida em The Story of Portugal, de H. Morse Stephens, p. 116. Project Gutenberg.",
+        "licenca": "Domínio público",
+        "alt": "Rosto coroado de D. João I, de frente, com um largo colar trabalhado.",
+        "legenda": "O retrato impresso reproduz a cabeça da estátua tumular de D. João I na Batalha. Em 1383, quando se passa a cena do alvoroço de Lisboa, a personagem da crónica é ainda Mestre de Avis.",
+        "observar": "Que pormenor anuncia já o rei nesta imagem? Procura uma ação do povo no capítulo 11 e explica o que a crónica acrescenta a um retrato centrado numa única pessoa.",
+        "largura": 649,
+        "altura": 780,
+        "miniatura": "assets/iconografia/previas/joao-jacente.webp"
+      }
+    ],
+    "forma": "prosa",
+    "materia": {
+      "conceito": "Condição e justificação",
+      "explicacao": "A multidão coloca a sobrevivência do Mestre como hipótese com «se». Quando ele aparece, «ca» introduz a razão que apresenta para pedir calma. Em poucas palavras, a mesma notícia muda de estatuto para os dois interlocutores.",
+      "contraste": "Quem poderia dizer «Se vive, queremos vê-lo»? E quem poderia dizer «Acalmai-vos, porque estou vivo»? Distingue a prova exigida da razão dada.",
+      "aplicar": "Troca «se está vivo» por «como está vivo» na fala da multidão, em português atual. Que certeza passas a atribuir-lhe antes de o Mestre aparecer?",
+      "paginas": "Pp. 28–29. A multidão e o Mestre no capítulo 11. Transferência para o valor das ligações entre as orações do diálogo."
+    }
+  },
+  "m2-u1": {
+    "titulo": "O que revela uma cadeira?",
+    "autor": "Gil Vicente",
+    "obra": "Farsa de Inês Pereira, primeira visita de Pêro Marques",
+    "fonte": "https://ceteatro.pt/wp-content/uploads/2018/01/ines_pereira1523-fca.pdf#page=10",
+    "excertos": [
+      [
+        "Mãe — Tomai aquela cadeira.",
+        "[…]",
+        "Assentou-se com as costas pera elas e diz:",
+        "Eu cuido que não estou bem."
+      ]
+    ],
+    "nota": "Pêro vem apresentar-se em casa de Inês como pretendente. A mãe oferece-lhe um lugar e ele senta-se de costas para as duas mulheres. A indicação cénica, ou didascália, informa quem representa sobre o gesto a executar. Para quem assiste, o corpo de Pêro já revelou a dificuldade de se comportar naquela visita quando ele próprio começa a suspeitar de que algo correu mal. «Cuido» significa aqui «julgo».",
+    "discussao": "Experimentem dizer a última fala primeiro de frente e depois de costas para quem recebeu a visita. Em que versão pode o público rir antes de ouvir Pêro?",
+    "enunciado": "Explica como a posição de Pêro na cadeira e a fala que se segue contribuem para a sua caracterização e para o cómico da cena.",
+    "pista": "Quem vê de imediato o erro? Que grau de certeza exprime a personagem quando diz «cuido»?",
+    "modelo": "Ao sentar-se de costas para as anfitriãs, Pêro deixa ver o seu embaraço perante as convenções da visita. O público reconhece logo o erro. Quando o pretendente diz «Eu cuido que não estou bem», a sua dúvida chega depois de o gesto ter tornado o problema evidente. Esse desfasamento produz o efeito cómico.",
+    "criterios": [
+      "Identifiquei o gesto indicado pela didascália e o que ele revela sobre Pêro.",
+      "Expliquei a diferença entre o que a assistência já percebeu e aquilo de que Pêro ainda duvida."
+    ],
+    "manual": "Livro de apoio ao exame, pp. 40–41 e 48–49. Caracterização das personagens e leitura de uma cena com Pêro Marques.",
+    "sessao": "s03",
+    "diagrama": {
+      "tipo": "sequencia",
+      "titulo": "O público percebe primeiro",
+      "relacao": "antecipa a fala",
+      "partes": [
+        [
+          "Convite",
+          "A Mãe indica uma cadeira ao visitante."
+        ],
+        [
+          "Gesto",
+          "Pêro senta-se de costas para as anfitriãs."
+        ],
+        [
+          "Dúvida",
+          "Só depois Pêro admite que talvez esteja mal sentado."
+        ]
+      ],
+      "conclusao": "O intervalo entre o erro visível e a dúvida expressa por Pêro dá tempo ao público para rir do embaraço.",
+      "erro": "Atribuir o cómico apenas às palavras de Pêro e ignorar a indicação cénica."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/ines-frontispicio.webp",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Auto_de_In%C3%AAs_Pereira_de_Gil_Vicente.jpg",
+        "credito": "Frontispício do Auto de Inês Pereira. Reprodução em José Marques da Cruz, História da Literatura, 1939, p. 215. Wikimedia Commons.",
+        "licenca": "Domínio público",
+        "alt": "Folha impressa com o título Auto de Ines Pereira, quatro figuras e texto em caracteres góticos.",
+        "legenda": "O título e as figuras apresentam a peça ao leitor antes das primeiras falas. A farsa foi representada em 1523.",
+        "observar": "Repara na direção dos rostos e nos gestos. Escolhe duas figuras e propõe a posição que darias aos atores no primeiro encontro de Inês com Pêro Marques. Justifica a opção com a cena.",
+        "largura": 609,
+        "altura": 780,
+        "miniatura": "assets/iconografia/previas/ines-frontispicio.webp"
+      },
+      {
+        "imagem": "img/fontes/gil-vicente-copilacam-1562.jpg",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Imagem160_Gil_Vicente._Compila%C3%A7am_de_todalas_obras._Joam_Alvarez_impressor._Lisboa,_1562.jpg",
+        "credito": "Gil Vicente, Copilaçam de todalas obras. Impressão de João Álvares, Lisboa, 1562. Reprodução de Victorcouto.",
+        "licenca": "Domínio público",
+        "alt": "Frontispício da compilação das obras de Gil Vicente, impressa em Lisboa em 1562.",
+        "legenda": "A compilação de 1562 reuniu em livro textos que tinham sido representados. Esta é a folha de rosto do volume.",
+        "observar": "Localiza o título e o nome do autor. Depois consulta a cena da cadeira: que indicação impressa precisa de se tornar um gesto para produzir o efeito cómico?",
+        "ampliada": "assets/iconografia/gil-vicente-copilacam-1562-ampliada.webp",
+        "largura": 598,
+        "altura": 900
+      }
+    ],
+    "forma": "teatro",
+    "materia": {
+      "conceito": "Caracterização indireta",
+      "explicacao": "Quem lê vê Pêro virar as costas e ouve-o avaliar a própria posição. Uma indicação de movimento pode ser muito precisa e deixar por dizer o traço da personagem que o público vai inferir. Procura o gesto que sustentaria a tua escolha de adjetivo.",
+      "contraste": "«Pêro é desajeitado» e «Pêro volta as costas às visitas» dariam ao ator a mesma indicação? Qual das duas deixa ao público a tarefa de caracterizar Pêro?",
+      "aplicar": "Imagina que Pêro entra com excesso de confiança. Escreve uma didascália de uma linha que o mostre pelo modo como ocupa a cadeira, sem usar «confiante».",
+      "paginas": "Pp. 40–41. Caracterização direta e indireta. Pp. 48–49. Leitura de uma cena com Pêro Marques."
+    }
+  },
+  "m2-u2": {
+    "titulo": "Quem ouve o comentário do Moço?",
+    "autor": "Gil Vicente",
+    "obra": "Farsa de Inês Pereira, o Escudeiro e o Moço antes da visita",
+    "fonte": "https://pt.wikisource.org/wiki/Farsa_de_In%C3%AAs_Pereira",
+    "excertos": [
+      [
+        "Escudeiro",
+        "[…]",
+        "Avisa-te, que hás-de estar",
+        "Sem barrete onde eu estou."
+      ],
+      [
+        "Moço (à parte)",
+        "Como a rei! Corpo de mi!",
+        "Mui bem vai isso assi..."
+      ]
+    ],
+    "nota": "O Escudeiro dá instruções ao criado antes de se apresentar a Inês. Exige-lhe uma marca visível de respeito. O aparte abre um segundo diálogo em cena. Quem assiste ouve a avaliação do Moço enquanto o amo prossegue convencido de que tem a situação sob controlo. A comparação com um rei mede o excesso da cerimónia exigida. O ator pode fazer ouvir a ironia pela entoação, mesmo que o corpo continue em posição obediente.",
+    "discussao": "Como dirias «Mui bem vai isso assi...» para que a assistência perceba o que o Moço pensa sem que o Escudeiro se volte?",
+    "enunciado": "Explica como o aparte modifica a imagem que o Escudeiro procura dar de si. Relaciona a ordem sobre o barrete com a comparação feita pelo Moço.",
+    "pista": "Se a fala do Moço fosse retirada, que versão da autoridade do Escudeiro ficaria em cena?",
+    "modelo": "O Escudeiro manda o criado tirar o barrete na sua presença para exibir a deferência que julga merecer. O Moço comenta «Como a rei!», exagerando a importância do amo até tornar a exigência ridícula. Como o comentário é dito à parte, o público descobre uma resistência que o Escudeiro, satisfeito com a obediência exterior, ignora.",
+    "criterios": [
+      "Indiquei quem ouve o aparte e quem fica excluído dele.",
+      "Expliquei como a comparação com o rei permite ao público avaliar a vaidade do Escudeiro."
+    ],
+    "manual": "Livro de apoio ao exame, pp. 38–39 e 44–45. Indicações cénicas, comicidade de linguagem e sátira.",
+    "sessao": "s03",
+    "diagrama": {
+      "tipo": "comparacao",
+      "titulo": "Quem ouve o quê?",
+      "relacao": "altera o público da fala",
+      "partes": [
+        [
+          "A ordem",
+          "O Escudeiro exige que o Moço tire o barrete na sua presença."
+        ],
+        [
+          "O aparte",
+          "O público ouve «Como a rei!» sem que o amo dê sinal de o ouvir."
+        ]
+      ],
+      "conclusao": "O aparte dá ao público acesso ao juízo do criado e expõe o exagero na importância que o Escudeiro se atribui.",
+      "erro": "Ler a observação do Moço como elogio dirigido em voz alta ao Escudeiro."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/copilacam-1586.webp",
+        "fonte": "https://github.com/GITenberg/Four-Plays-of-Gil-Vicente_28399/blob/master/28399-page-images/p0000.png",
+        "credito": "Copilaçam de todalas obras de Gil Vicente, folha de rosto da edição de 1586. Fac-símile em Four Plays of Gil Vicente, edição de Aubrey F. G. Bell, 1920. Project Gutenberg.",
+        "licenca": "Domínio público",
+        "alt": "Folha de rosto tipográfica da compilação de Gil Vicente, com referência ao Santo Ofício e ao privilégio real.",
+        "legenda": "Em 1586, o impressor anuncia que as obras foram emendadas pelo Santo Ofício. A folha de rosto guarda um vestígio do controlo exercido sobre o que chegava ao leitor.",
+        "observar": "Amplia a frase «Vam emmendadas polo Sancto Officio». Que informação dá ela sobre a edição? Para saber se uma fala específica da farsa foi alterada, o que terias de comparar?",
+        "largura": 506,
+        "altura": 780,
+        "miniatura": "assets/iconografia/previas/copilacam-1586.webp"
+      }
+    ],
+    "forma": "teatro",
+    "materia": {
+      "conceito": "Comparação elíptica",
+      "explicacao": "«Como a rei!» deixa por dizer a ação comparada. O público recupera-a da ordem anterior, a de tirar o barrete perante o Escudeiro. Basta nomear o rei para se medir a distância entre a posição do amo e a cerimónia que exige.",
+      "contraste": "Compara «Tenho de o saudar como se saúda um rei» com «O meu amo veste-se como um rei». Qual das expansões recupera o gesto da fala anterior?",
+      "aplicar": "Experimenta «Como a um vizinho!» no lugar da comparação com o rei. Que diferença social deixa de alimentar a graça da resposta do Moço?",
+      "paginas": "Pp. 44–45. Comicidade de linguagem e sátira em Gil Vicente. Transferência para a construção elíptica do aparte."
+    }
+  },
+  "m3-u1": {
+    "titulo": "Por que cabem o choro e o riso no mesmo verso?",
+    "autor": "Luís de Camões",
+    "obra": "«Tanto de meu estado me acho incerto», primeira quadra, versos 2–4",
+    "fonte": "https://iconline.ipleiria.pt/server/api/core/bitstreams/7d0c0d8a-5669-4693-870f-293b2ac27d2d/content#page=3",
+    "excertos": [
+      [
+        "que em vivo ardor tremendo estou de frio;",
+        "sem causa, juntamente choro e rio,",
+        "o mundo todo abarco e nada aperto."
+      ]
+    ],
+    "nota": "No início do soneto, o sujeito procura perceber o seu estado. Cada verso oferece uma experiência que parece desmentir-se a si própria. O calor convive com o frio, o choro com o riso, a sensação de abraçar o mundo com a de ficar de mãos vazias. «Juntamente» permite distinguir a coexistência destas experiências de uma simples mudança de humor. A regularidade do verso dá uma forma precisa ao desconcerto que a voz sente.",
+    "discussao": "Se substituísses «juntamente» por «depois», que história diferente passaria o verso a contar?",
+    "enunciado": "Explica de que modo «juntamente» altera a relação entre «choro» e «rio». Mostra como a mesma dificuldade de compreender o que sente reaparece noutro verso.",
+    "pista": "Observa a quem pertencem os dois verbos. No último verso, compara a dimensão daquilo que o sujeito abarca com aquilo que consegue apertar.",
+    "modelo": "«Juntamente» indica que a mesma pessoa chora e ri ao mesmo tempo. Os dois gestos, que de início parecem exprimir estados incompatíveis, tornam sensível a confusão do sujeito. No verso seguinte, ele imagina que abraça o mundo inteiro e, contudo, nada consegue apertar. A nova oposição prolonga a experiência íntima que procura compreender.",
+    "criterios": [
+      "Expliquei a simultaneidade dos estados a partir de uma palavra do verso.",
+      "Interpretei um segundo par de termos opostos e relacionei-o com o desconcerto do sujeito."
+    ],
+    "manual": "Livro de apoio ao exame, pp. 66–67. Forma do soneto e expressão da experiência amorosa em «Tanto de meu estado me acho incerto».",
+    "sessao": "s04",
+    "diagrama": {
+      "tipo": "convergencia",
+      "titulo": "Sentimentos que ocupam o mesmo instante",
+      "relacao": "coexistem",
+      "partes": [
+        [
+          "No corpo",
+          "O sujeito treme de frio em pleno «ardor»."
+        ],
+        [
+          "Na expressão",
+          "«juntamente» põe o choro e o riso no mesmo instante."
+        ],
+        [
+          "No gesto",
+          "Abarcar o mundo coincide com nada conseguir apertar."
+        ]
+      ],
+      "conclusao": "A acumulação de experiências incompatíveis dá forma à dificuldade do sujeito em compreender o seu estado.",
+      "erro": "Descrever uma sucessão de mudanças de humor quando o advérbio indica simultaneidade."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/camoes-soneto-1843.webp",
+        "fonte": "https://pt.wikisource.org/wiki/P%C3%A1gina:Obras_completas_de_Luis_de_Cam%C3%B5es_II_(1843).djvu/79",
+        "credito": "Luís de Camões, Obras completas, vol. II, 1843, p. 5. Fac-símile disponível na Wikisource.",
+        "licenca": "Domínio público",
+        "alt": "Página da edição de 1843 com dois sonetos de Camões. O segundo, numerado IX, começa por «Tanto de meu estado me acho incerto».",
+        "legenda": "O soneto IX dispõe na página as contradições do sujeito poético. A disposição estrófica ajuda a localizar a pergunta a que o último terceto responde.",
+        "observar": "Procura o terceto que começa por «Se me pergunta alguem». Que explicação é que o sujeito só aí arrisca? Que palavra conserva a dúvida?",
+        "largura": 462,
+        "altura": 780,
+        "miniatura": "assets/iconografia/previas/camoes-soneto-1843.webp"
+      }
+    ],
+    "forma": "verso",
+    "materia": {
+      "conceito": "A disposição das rimas",
+      "explicacao": "Recupera no título do soneto a palavra «incerto», que fecha o primeiro verso. A quadra põe «frio» junto de «rio» e faz «aperto» responder ao verso inicial. O ouvido encontra uma ordem que a experiência amorosa descrita parece desafiar.",
+      "contraste": "Atribui a mesma letra às palavras que rimam em «incerto / frio / rio / aperto». Obtiveste ABAB ou ABBA?",
+      "aplicar": "Na segunda quadra do soneto, aponta apenas as quatro palavras finais. Verifica se os pares de rimas conservam a posição que ocupavam na primeira.",
+      "paginas": "Pp. 66–67. Versificação, rima e experiência amorosa em «Tanto de meu estado me acho incerto»."
+    }
+  },
+  "m3-u2": {
+    "titulo": "Quando o narrador interrompe a viagem",
+    "autor": "Luís de Camões",
+    "obra": "Os Lusíadas, canto I, estância 105, versos 1–2 e 5–6",
+    "fonte": "https://www.enciclopediacamoes.pt/1980/06/os-lusiadas-texto-canto-i.html",
+    "excertos": [
+      [
+        "O recado que trazem é de amigos,",
+        "Mas debaxo o veneno vem coberto,",
+        "[…]",
+        "Ó grandes e gravíssimos perigos,",
+        "Ó caminho de vida nunca certo,"
+      ]
+    ],
+    "nota": "No fim do canto I, a frota recebe uma mensagem aparentemente amistosa. A imagem do veneno escondido permite ao narrador revelar o perigo que a cortesia disfarça. Poucos versos depois, deixa por instantes de contar o sucedido e exclama. Repara no alcance da palavra «vida». O engano que ameaça os navegadores dá origem a uma reflexão sobre a incerteza que qualquer pessoa experimenta ao confiar nos sinais que recebe.",
+    "discussao": "Lê em voz alta até «coberto». Que alteração de tom farias ao retomar a leitura em «Ó»?",
+    "enunciado": "Explica como o narrador passa de um incidente da viagem a uma reflexão sobre a condição humana. Usa uma expressão de cada momento.",
+    "pista": "Que aspeto da mensagem sugere «veneno»? A quem pode dizer respeito um «caminho de vida»?",
+    "modelo": "O recado parece vir «de amigos», mas a imagem do veneno escondido denuncia a intenção hostil por trás da aparência de amizade. Quando exclama «Ó caminho de vida nunca certo», o narrador alarga o alcance desse episódio. A possibilidade de confiar em aparências enganadoras apresenta-se como um risco de qualquer vida humana.",
+    "criterios": [
+      "Interpretei o contraste entre a aparência do recado e o perigo que ele encerra.",
+      "Identifiquei a passagem da narração à reflexão e expliquei como a palavra «vida» alarga o alcance do episódio."
+    ],
+    "manual": "Livro de apoio ao exame, pp. 92–93. Reflexões do Poeta e questionamento da visão heroica da viagem.",
+    "sessao": "s05",
+    "diagrama": {
+      "tipo": "sequencia",
+      "titulo": "Do recado a uma pergunta sobre a vida",
+      "relacao": "alarga o alcance",
+      "partes": [
+        [
+          "Aparência",
+          "O recado apresenta-se como vindo de amigos."
+        ],
+        [
+          "Engano",
+          "O «veneno» escondido revela a hostilidade sob essa aparência."
+        ],
+        [
+          "Reflexão",
+          "O narrador passa a interpelar o «caminho de vida»."
+        ]
+      ],
+      "conclusao": "A incerteza que ameaça os navegadores leva o narrador a pensar na insegurança de qualquer percurso humano.",
+      "erro": "Ler a exclamação final como mais uma fala dos portadores do recado."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/restelo-gravura.webp",
+        "fonte": "https://www.gutenberg.org/files/64775/64775-h/64775-h.htm#Lam_8",
+        "credito": "Kostka, desenho, e E. Martín, gravura. Los Lusiadas, Montaner y Simón, 1913, ilustração do canto IV, estância 95. Project Gutenberg.",
+        "licenca": "Domínio público",
+        "alt": "Um velho, em terra, ergue o braço na direção dos homens que se afastam num barco a remos.",
+        "legenda": "A gravura que acompanha a estância 95 do canto IV imagina o discurso do Velho do Restelo a partir de dois lugares, o de quem parte e o de quem fica.",
+        "observar": "Segue o braço erguido do velho até às figuras no barco. A quem se dirige ele? Escolhe uma expressão do discurso que possa tornar esse gesto uma advertência.",
+        "largura": 630,
+        "altura": 780,
+        "miniatura": "assets/iconografia/previas/restelo-gravura.webp"
+      },
+      {
+        "imagem": "img/fontes/lusiadas-1572-rosto.jpg",
+        "fonte": "https://commons.wikimedia.org/wiki/File:BookFrontOsLusiadas1572.jpg",
+        "credito": "Luís de Camões, Os Lusíadas, Lisboa, 1572. Reprodução da Academia Brasileira de Letras, via Wikimedia Commons.",
+        "licenca": "Domínio público",
+        "alt": "Folha de rosto de Os Lusíadas de 1572, com o título ao centro de uma moldura ornamental.",
+        "legenda": "Na edição de 1572, o nome de Luís de Camões aparece na folha de rosto da epopeia.",
+        "observar": "Localiza o título e o nome do poeta. No excerto, que palavra te faz ouvir a voz que comenta a viagem?",
+        "ampliada": "assets/iconografia/lusiadas-1572-rosto-ampliada.webp",
+        "largura": 389,
+        "altura": 565
+      }
+    ],
+    "forma": "verso",
+    "materia": {
+      "conceito": "Apóstrofe e invocação épica",
+      "explicacao": "O narrador pode dirigir-se a uma entidade sem lhe pedir ajuda. Ao exclamar «Ó caminho de vida nunca certo», trata o caminho como interlocutor. Na invocação às Tágides, dirige a palavra às ninfas para lhes pedir inspiração para o canto.",
+      "contraste": "«Ó» introduz aqui um pedido de auxílio ou uma queixa sobre a insegurança da vida? Procura uma forma verbal que exprima um pedido e verifica se aparece.",
+      "aplicar": "No início do canto I, lê o verso da invocação que começa por «Dai-me». Identifica quem deve dar e o que a voz que canta espera receber.",
+      "paginas": "Pp. 80–81 e 92–93. Invocação e reflexões do Poeta. Comparação entre duas formas de interpelação no canto I."
+    }
+  },
+  "m4-u1": {
+    "titulo": "Para onde aponta o pregador?",
+    "autor": "Padre António Vieira",
+    "obra": "Sermão de Santo António aos Peixes, capítulo IV",
+    "fonte": "https://aeaveiro.pt/biblioteca/view/469/Sermao%20de%20Santo%20Antonio%20aos%20Pei%20-%20Padre%20Antonio%20Vieira.pdf#page=14",
+    "excertos": [
+      [
+        "Não só vos comeis uns aos outros, senão que os grandes comem os pequenos."
+      ],
+      [
+        "[…]",
+        "Olhai, peixes, lá do mar para a terra."
+      ]
+    ],
+    "nota": "No capítulo IV começam as repreensões. A expressão «uns aos outros» poderia sugerir uma violência recíproca. Ao distinguir o tamanho de quem come e de quem é comido, Vieira dá uma direção ao abuso. Repara agora no imperativo. Os peixes continuam a ser os destinatários a quem se fala, mas o pregador manda-os olhar para onde vivem as pessoas que o escutam. No Maranhão, a denúncia da exploração dos indígenas pelos colonos dava à imagem uma consequência muito concreta.",
+    "discussao": "Se estivesses a ouvir o sermão na igreja, em que palavra começarias a sentir-te observado?",
+    "enunciado": "Explica como a oposição entre «grandes» e «pequenos» prepara a ordem de olhar para terra. Mostra o que o pregador quer que os ouvintes reconheçam na sua própria conduta.",
+    "pista": "Desenha uma seta de quem come para quem é comido. Experimenta substituir os nomes dos peixes por duas posições numa relação de poder.",
+    "modelo": "Os peixes grandes alimentam-se dos pequenos, pelo que a diferença de tamanho favorece sempre o mesmo lado. Quando Vieira ordena «Olhai», transfere essa desigualdade para terra. Quem censurou os peixes por devorarem os mais fracos é agora levado a reconhecer a mesma prática entre pessoas que tiram proveito da fragilidade dos outros.",
+    "criterios": [
+      "Identifiquei quem exerce o poder e quem sofre as consequências da sua ação.",
+      "Expliquei a função de «Olhai» e relacionei a imagem dos peixes com uma conduta humana."
+    ],
+    "manual": "Manual de apoio ao exame, pp. 102–103. Alegoria, destinatários e finalidade persuasiva das repreensões.",
+    "sessao": "s06",
+    "diagrama": {
+      "tipo": "comparacao",
+      "titulo": "O mesmo gesto, do mar à terra",
+      "relacao": "transfere o sentido",
+      "partes": [
+        [
+          "No mar",
+          "Os «grandes» alimentam-se dos «pequenos». A diferença de tamanho favorece os primeiros."
+        ],
+        [
+          "Em terra",
+          "A ordem «Olhai» convida os ouvintes a reconhecer quem se aproveita de quem tem menos poder."
+        ]
+      ],
+      "conclusao": "A mudança de direção do olhar transforma uma imagem de predação numa acusação dirigida à sociedade humana.",
+      "erro": "Concluir que Vieira pretende apenas corrigir os hábitos alimentares dos peixes."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/sermoes-vieira-1679.webp",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Serm%C3%B5es_do_Padre_Ant%C3%B3nio_Vieira_da_Companhia_de_Jesus,_1679.jpg",
+        "credito": "António Vieira, Sermões, primeira parte. Impressão de João da Costa, Lisboa, 1679.",
+        "licenca": "Domínio público",
+        "alt": "Folha de rosto seiscentista com o título dos sermões, o nome de Vieira e a dedicatória ao príncipe.",
+        "legenda": "A folha de rosto identifica o pregador e apresenta a coleção ao príncipe. Um texto nascido para ser ouvido no púlpito chegava assim a outros leitores.",
+        "observar": "Localiza a dedicatória. Compara os três destinatários que consegues distinguir: o leitor homenageado no livro, os peixes interpelados e os ouvintes visados pelo sermão.",
+        "largura": 549,
+        "altura": 780,
+        "miniatura": "assets/iconografia/previas/sermoes-vieira-1679.webp"
+      }
+    ],
+    "forma": "prosa",
+    "materia": {
+      "conceito": "Do vício geral ao caso particular",
+      "explicacao": "Vieira organiza as censuras por etapas. No capítulo IV, «os grandes» e «os pequenos» permitem descrever uma relação entre grupos. No capítulo V, o pregador dirige-se sucessivamente a diferentes tipos de peixe e examina a conduta de cada um.",
+      "contraste": "«Os grandes comem os pequenos» descreve um modo geral de exercer poder ou identifica uma espécie de peixe? Que informação seria necessária para a segunda leitura?",
+      "aplicar": "Procura os pegadores no capítulo V. Regista um comportamento desse peixe e substitui-o por um verbo que possa descrever a atitude humana censurada.",
+      "paginas": "Pp. 102–103. Organização das repreensões, primeiro em geral e depois em particular."
+    }
+  },
+  "m4-u2": {
+    "titulo": "O que conta o cenário antes da primeira fala?",
+    "autor": "Almeida Garrett",
+    "obra": "Frei Luís de Sousa, indicações cénicas de abertura dos atos I e III, respetivamente",
+    "fonte": "https://be.age-mgpoente.pt/view/186/Frei%20Luis%20de%20Sousa%20-%20Almeida%20Garrett.pdf",
+    "excertos": [
+      [
+        "[…] duas grandes janelas rasgadas […] donde se vê toda Lisboa […]"
+      ],
+      [
+        "[…] um casarão vasto sem ornato algum. […] uma grande cruz negra de tábua […]"
+      ]
+    ],
+    "nota": "Uma didascália dá indicações a quem encena a peça. Aqui, basta mudar o que o público vê para fazer avançar o drama. No primeiro ato, as janelas prolongam o espaço familiar até à cidade. No terceiro, a parte baixa do palácio de D. João é vasta, mas o olhar detém-se na cruz e nos objetos do culto. O espaço despojado antecipa a separação de Manuel e Madalena e a sua entrada na vida religiosa.",
+    "discussao": "Se só pudesses levar para o palco um elemento de cada ato, o que escolherias para o público sentir a mudança?",
+    "enunciado": "Compara o que o espectador pode ver em cada cenário. Explica como a passagem de um espaço para o outro prepara o desfecho da ação.",
+    "pista": "No primeiro ato, segue a linha do olhar até ao exterior. No terceiro, procura o objeto que concentra esse olhar.",
+    "modelo": "As grandes janelas voltadas para Lisboa estendem o primeiro cenário para lá da casa e sugerem uma família ligada à vida da cidade. No terceiro ato, a grande cruz domina um espaço quase despido. A mudança orienta o espectador para a cerimónia religiosa que irá separar o casal e encerrar a sua vida em comum.",
+    "criterios": [
+      "Comparei dois pormenores visíveis, um de cada cenário.",
+      "Relacionei a transformação do espaço com o destino de Manuel e Madalena."
+    ],
+    "manual": "Manual de apoio ao exame, pp. 122–123. Evolução do espaço dramático e valor simbólico das didascálias.",
+    "sessao": "s07",
+    "diagrama": {
+      "tipo": "comparacao",
+      "titulo": "O que ocupa o olhar em cada ato?",
+      "relacao": "muda o horizonte da família",
+      "partes": [
+        [
+          "Ato I",
+          "As grandes janelas deixam ver Lisboa a partir da casa."
+        ],
+        [
+          "Ato III",
+          "Uma cruz negra domina o espaço despojado."
+        ]
+      ],
+      "conclusao": "A passagem da vista da cidade para a presença da cruz prepara a renúncia à vida familiar e a entrada na vida religiosa.",
+      "erro": "Tratar janelas e cruz como inventário de adereços sem função dramática."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/sintra-sala-arabe-1908.webp",
+        "fonte": "https://www.gutenberg.org/files/29370/29370-h/29370-h.htm#Fig_8",
+        "credito": "L. Oram, Sala dos Árabes do Palácio de Sintra. Fotografia publicada em Portuguese Architecture, de Walter Crum Watson, 1908, fig. 8.",
+        "licenca": "Domínio público",
+        "alt": "Interior do Palácio de Sintra com aberturas em arco, revestimentos de azulejo e uma fonte no centro da sala.",
+        "legenda": "A sala fotografada em Sintra permite ensaiar uma escolha de cenário. A peça de Garrett situa a ação em Almada.",
+        "observar": "Para encenar a casa do primeiro ato, que elementos desta sala aproveitarias? O que retirarias ou cobririas para sugerir o despojamento do terceiro? Justifica duas decisões com as didascálias.",
+        "largura": 680,
+        "altura": 483,
+        "miniatura": "assets/iconografia/previas/sintra-sala-arabe-1908.webp"
+      },
+      {
+        "imagem": "img/fontes/frei-luis-personagens-1844.jpg",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Frei_Luiz_de_Sousa,_Dramatis_person%C3%A6_(1844).png",
+        "credito": "Almeida Garrett, Frei Luiz de Sousa, primeira edição, 1844. Biblioteca Nacional de Portugal.",
+        "licenca": "Domínio público",
+        "alt": "Lista de personagens da primeira edição de Frei Luís de Sousa. Entre os nomes da família aparece «O Romeiro».",
+        "legenda": "Na lista de personagens da edição de 1844, Garrett apresenta pelo nome os membros da família e chama «O Romeiro» ao homem que regressa.",
+        "observar": "Procura a designação do viajante. Na encenação, que objeto do palácio de D. João ajudará a descobrir de quem se trata?",
+        "ampliada": "assets/iconografia/frei-luis-personagens-1844-ampliada.webp",
+        "largura": 598,
+        "altura": 900
+      }
+    ],
+    "forma": "teatro",
+    "materia": {
+      "conceito": "O espaço representado e o espaço evocado",
+      "explicacao": "As janelas pertencem à sala representada em palco. Lisboa alarga o espaço da ação para além dessa sala. Uma encenação pode sugerir a cidade pela direção de um olhar, pela luz ou pelo som, mesmo quando o público vê um cenário muito simples.",
+      "contraste": "A didascália exige que as personagens estejam «numa rua de Lisboa» ou «numa sala de onde Lisboa se avista»? Qual dos dois espaços pode ficar fora de cena?",
+      "aplicar": "Imagina que dispões apenas de uma janela e de um som vindo do exterior. Escreve uma indicação que situe a cidade para além da sala e outra que a faça parecer inacessível.",
+      "paginas": "Pp. 122–123. Didascálias e significado do espaço em Frei Luís de Sousa. Aplicação à relação entre palco e espaço evocado."
+    }
+  },
+  "m4-u3": {
+    "titulo": "Quem ficou fora da votação?",
+    "autor": "Português · EPI",
+    "obra": "Trinta dias no abrigo · diálogo original para esta oficina",
+    "fonte": "https://pedrohfernandes-klk.github.io/pt/m4/estudo/#u3",
+    "excertos": [
+      [
+        "RUI — Só vota quem estiver nesta sala. Assim, contamos todos os votos à vista.",
+        "LIA — E a pessoa que ficou de guarda à porta?",
+        "(Pela janela, vê-se uma mão erguida. Rui começa a contar. Para.)"
+      ]
+    ],
+    "nota": "Rui quer que qualquer pessoa presente possa verificar a contagem. A pergunta de Lia testa as consequências da regra. Foi a própria comunidade que encarregou alguém de vigiar a porta e, por causa disso, essa pessoa perde o voto. A indicação cénica torna visível a contradição. A mão que o público vê e Rui hesita em contar permite discutir que alteração conciliaria participação e transparência.",
+    "discussao": "Que muda para o público se Rui continuar a contar sem a pausa final?",
+    "enunciado": "Redige uma emenda à regra de Rui. Justifica-a atendendo à objeção de Lia e explica como a turma poderia continuar a verificar a contagem.",
+    "pista": "Indica quem pode votar, como se recolhe o voto da pessoa que está de guarda e em que momento entram os votos na contagem comum.",
+    "modelo": "Cada pessoa do abrigo tem direito a um voto. Antes da contagem, duas pessoas levam a urna à porta, para que quem está de guarda possa votar sem abandonar o posto. Depois, abrem a urna na sala perante a assembleia. A emenda inclui quem assegura a vigilância e mantém a contagem pública que Rui queria garantir.",
+    "criterios": [
+      "A minha emenda permite que a pessoa de guarda vote sem abandonar o posto.",
+      "Indiquei um procedimento que permite verificar a contagem e expliquei que preocupação de Rui preserva."
+    ],
+    "manual": "Aplicação à escrita de uma cena a partir do manual de apoio ao exame, pp. 122–123. Uma didascália altera o que o público compreende.",
+    "sessao": "s07",
+    "diagrama": {
+      "tipo": "convergencia",
+      "titulo": "Que duas condições tem de cumprir a emenda?",
+      "relacao": "exigem uma regra comum",
+      "partes": [
+        [
+          "Contar à vista",
+          "Rui quer que a assembleia possa verificar a contagem."
+        ],
+        [
+          "Incluir a guarda",
+          "Lia lembra que alguém está de serviço à porta quando se vota."
+        ]
+      ],
+      "conclusao": "Levar a urna a quem está de guarda e abri-la perante a assembleia permite conciliar participação e contagem pública.",
+      "erro": "Confundir o direito de votar com a obrigação de estar na sala durante toda a votação."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/carolina-voto-1911.webp",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Carolina_Beatriz_%C3%82ngelo_e_Ana_de_Castro_Os%C3%B3rio.jpg",
+        "credito": "Joshua Benoliel, Carolina Beatriz Ângelo e Ana de Castro Osório. Ilustração Portuguesa, n.º 276, 5 de junho de 1911, p. 714. Arquivo Nacional da Torre do Tombo.",
+        "licenca": "Domínio público",
+        "alt": "Fotografia a preto e branco de Carolina Beatriz Ângelo e Ana de Castro Osório, lado a lado, de chapéu.",
+        "legenda": "Na reportagem de 1911, a legenda chama a Carolina Beatriz Ângelo «a primeira eleitora portuguesa» e identifica Ana de Castro Osório como presidente da Liga das Sufragistas Portuguesas.",
+        "observar": "Que informação decisiva perderias se cobrisses a legenda da fotografia? Escreve uma legenda para a pessoa à porta do abrigo antes da emenda à regra e outra para depois da votação.",
+        "largura": 550,
+        "altura": 780,
+        "miniatura": "assets/iconografia/previas/carolina-voto-1911.webp"
+      }
+    ],
+    "forma": "teatro",
+    "materia": {
+      "conceito": "Deixis espacial",
+      "explicacao": "Para saber a que lugar «nesta sala» se refere, é preciso saber onde está Rui quando fala. A expressão define a fronteira da votação a partir dessa posição. Um pequeno movimento em palco pode alterar quem a regra inclui, mesmo que a fala se mantenha.",
+      "contraste": "«Nesta sala» e «na sala do conselho» funcionam da mesma maneira se Rui passar para a sala ao lado? Qual depende diretamente da posição de quem fala?",
+      "aplicar": "Coloca Rui junto da pessoa que guarda a porta e dá-lhe a fala «Só vota quem estiver aqui». Assinala num esboço da cena a quem ele poderia agora apontar.",
+      "paginas": "Pp. 122–123. Valor dramático do espaço em Frei Luís de Sousa. Transferência para os demonstrativos e advérbios da cena original da oficina."
+    }
+  },
+  "m5-u1": {
+    "titulo": "Porque nos conta o fim tão cedo?",
+    "autor": "Camilo Castelo Branco",
+    "obra": "Amor de Perdição, introdução",
+    "fonte": "https://penguinlivros.pt/wp-content/uploads/2022/01/Amor-de-Perdicao.pdf#page=26",
+    "excertos": [
+      [
+        "Dezoito anos!... E degredado da pátria, do amor, e da família!"
+      ],
+      [
+        "[…]",
+        "Amou, perdeu-se, e morreu amando."
+      ]
+    ],
+    "nota": "Na introdução, o narrador encontra o nome de Simão no registo de entrada de presos. Uma idade que cabia numa ficha passa a ocupar uma exclamação inteira. O narrador convida o leitor a imaginar o que significa o degredo para alguém tão novo. Ao anunciar o desfecho, reúne numa única frase a paixão, a perda e a morte. Assim começa a construir Simão como herói romântico. Que escolhas e que pressões terão levado o estudante até ali?",
+    "discussao": "Sabendo já a última coisa que acontece a Simão, o que terias vontade de descobrir no primeiro capítulo?",
+    "enunciado": "Explica como a exclamação sobre a idade e a repetição do verbo «amar» orientam a nossa leitura de Simão antes de a ação começar.",
+    "pista": "Experimenta ler «dezoito anos» com a entoação de quem preenche uma ficha. Depois lê a exclamação e repara na palavra que ainda acompanha Simão no momento da morte.",
+    "modelo": "A exclamação «Dezoito anos!» leva o leitor a medir o que Simão perde tão cedo ao ser afastado da família e da pátria. No resumo da sua vida, «Amou» abre a frase e «amando» prolonga o sentimento até à morte. O narrador orienta assim a nossa simpatia pela personagem antes de contar os seus atos.",
+    "criterios": [
+      "Expliquei o que a exclamação acrescenta ao simples registo da idade.",
+      "Relacionei a posição de «Amou» e «amando» na frase com a imagem de Simão que o narrador constrói."
+    ],
+    "manual": "Manual de apoio ao exame, pp. 165–167. A construção de Simão como herói romântico e o lugar da paixão no seu percurso.",
+    "sessao": "s08",
+    "diagrama": {
+      "tipo": "convergencia",
+      "titulo": "Como se forma a primeira impressão de Simão?",
+      "relacao": "orientam a simpatia",
+      "partes": [
+        [
+          "A idade",
+          "A exclamação dos dezoito anos acentua a precocidade do degredo."
+        ],
+        [
+          "A vida resumida",
+          "«Amou» e «amando» enquadram a perda e a morte."
+        ]
+      ],
+      "conclusao": "Conhecer o desfecho antes dos acontecimentos leva o leitor a perguntar como chegou um jovem que amava a perder tanto.",
+      "erro": "Tomar os dezoito anos mencionados como indicação da idade de Simão à morte."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/camilo-1882.webp",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Camilo_Castelo_Branco_(1882)_-_Uni%C3%A3o_%E2%80%93_Photographia_da_Casa_Real-Porto.png",
+        "credito": "União – Photographia da Casa Real, Porto. Retrato de Camilo Castelo Branco, 7 de março de 1882.",
+        "licenca": "Domínio público",
+        "alt": "Camilo Castelo Branco de bigode, com um casaco escuro de gola larga, vira o rosto de lado para a câmara.",
+        "legenda": "A fotografia conserva a aparência do autor em 1882. A introdução do romance faz uma operação diferente com Simão, ao partir de um assento de preso para imaginar uma vida.",
+        "observar": "Descreve um pormenor observável do retrato. Que palavra da introdução revela algo que uma imagem ou um registo de identificação dificilmente conseguiria dizer?",
+        "largura": 440,
+        "altura": 620
+      },
+      {
+        "imagem": "assets/iconografia/camilo-retrato-1901.webp",
+        "fonte": "https://www.gutenberg.org/cache/epub/33752/pg33752-images.html",
+        "credito": "Artista não identificado. Reprodução de um retrato a crayon da família de Camilo, publicada em Os Netos de Camillo, de Alberto Pimentel, Lisboa, 1901.",
+        "licenca": "Domínio público",
+        "alt": "Retrato oval de Camilo Castelo Branco, de bigode, casaco e laço ao pescoço.",
+        "legenda": "A edição de 1901 apresenta este retrato como cópia de um desenho que pertencia aos netos de Camilo. Imagem e legenda dão-nos informações diferentes sobre a pessoa retratada.",
+        "observar": "Escreve um pormenor que a imagem permite verificar e outro que só a legenda revela. Aplica a distinção à leitura de Simão: o que vem do registo de prisão e o que acrescenta o narrador?",
+        "largura": 522,
+        "altura": 780,
+        "miniatura": "assets/iconografia/previas/camilo-retrato-1901.webp"
+      }
+    ],
+    "forma": "prosa",
+    "materia": {
+      "conceito": "O tempo do sumário narrativo",
+      "explicacao": "Três verbos cabem numa linha, embora os acontecimentos que representam ocupem uma parte importante da vida de Simão. Este desnível entre o tempo vivido e o espaço ocupado pelo relato permite reconhecer um sumário. Uma cena demoraria o leitor nos gestos ou nas palavras de um momento particular.",
+      "contraste": "«Amou, perdeu-se, e morreu amando» permite acompanhar uma conversa na sua duração ou atravessar várias fases de uma vida? Que pormenores ficaram por contar?",
+      "aplicar": "Desenvolve o instante da separação numa cena de três linhas, com uma fala e um gesto. Compara o tempo que aí passa com o tempo abrangido pelos três verbos de Camilo.",
+      "paginas": "Pp. 162–163. Concentração temporal em Amor de Perdição. Aplicação da relação entre tempo vivido e tempo narrado à introdução."
+    }
+  },
+  "m5-u2": {
+    "titulo": "O que envelheceu no jardim do Ramalhete?",
+    "autor": "Eça de Queirós",
+    "obra": "Os Maias, capítulo XVIII",
+    "fonte": "https://humanitas.ufrn.br/wp-content/uploads/2025/02/Os-Maias.pdf#page=402",
+    "excertos": [
+      [
+        "[…] o cipreste e o cedro envelheciam juntos, como dois amigos num ermo […]"
+      ],
+      [
+        "[…] o prantozinho da cascata, esfiado saudosamente, gota a gota […]"
+      ]
+    ],
+    "nota": "Na visita de Carlos e Ega ao Ramalhete, os dois amigos sentam-se em silêncio. A descrição passa então para o jardim. Um ermo é um lugar deserto ou isolado. Quando o narrador aproxima as árvores de dois amigos, o jardim parece continuar a cena humana. Na cascata, o diminutivo e as gotas sucessivas dão ao ruído da água a duração de um choro discreto. A saudade ganha uma forma que se pode ver e ouvir.",
+    "discussao": "Que som escolherias para filmar o regresso de Carlos ao jardim? Lê as palavras que justificam a tua escolha.",
+    "enunciado": "Explica como a descrição das árvores e da cascata dá a sentir a passagem do tempo no regresso de Carlos ao Ramalhete.",
+    "pista": "Começa por ler o jardim como um inventário de objetos. Depois devolve-lhe as expressões «dois amigos» e «gota a gota». Que experiência humana reaparece?",
+    "modelo": "O cipreste e o cedro, comparados a «dois amigos num ermo», parecem ter envelhecido em companhia, à semelhança dos visitantes que ali se sentam. O «prantozinho» da cascata transforma a água numa voz de tristeza. A sucessão lenta das gotas prolonga a impressão de saudade que envolve o regresso à casa.",
+    "criterios": [
+      "Expliquei a comparação entre as árvores e os amigos no contexto da visita.",
+      "Relacionei o ritmo ou o som das gotas com o sentimento que acompanha o regresso."
+    ],
+    "manual": "Manual de apoio ao exame, pp. 194–196. O epílogo, a comparação e o valor expressivo do advérbio na descrição do Ramalhete.",
+    "sessao": "s09",
+    "diagrama": {
+      "tipo": "convergencia",
+      "titulo": "Duas marcas de tempo no jardim",
+      "relacao": "dão forma à saudade",
+      "partes": [
+        [
+          "O que se vê",
+          "O cedro e o cipreste envelhecem juntos como dois amigos."
+        ],
+        [
+          "O que se ouve",
+          "O correr da água assemelha-se a um choro, «gota a gota»."
+        ]
+      ],
+      "conclusao": "O envelhecimento atribuído às árvores e o lamento sugerido pela água fazem do regresso ao jardim uma experiência de perda.",
+      "erro": "Atribuir literalmente às personagens o choro que o texto associa à cascata."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/eca-bordalo-1880.webp",
+        "fonte": "https://commons.wikimedia.org/wiki/File:E%C3%A7a_de_Queiroz_(%C3%81lbum_das_Gl%C3%B3rias,_n.%C2%BA_9,_Julho_1880).png",
+        "credito": "Rafael Bordalo Pinheiro, Álbum das Glórias, n.º 9, julho de 1880. Hemeroteca Municipal de Lisboa.",
+        "licenca": "Domínio público",
+        "alt": "Eça de Queirós, de bigode e pernas cruzadas num sofá verde, leva os dedos ao rosto. Ao lado estão a cartola e a bengala.",
+        "legenda": "Bordalo constrói uma imagem de Eça por meio da caricatura. No romance, o narrador também escolhe que traços avultar, mesmo quando descreve um jardim.",
+        "observar": "Indica um traço que o desenho acentua. No Ramalhete, que detalhe minúsculo escolhe o narrador para tornar sensível a saudade de Carlos e Ega?",
+        "largura": 490,
+        "altura": 780,
+        "miniatura": "assets/iconografia/previas/eca-bordalo-1880.webp"
+      },
+      {
+        "imagem": "img/fontes/hotel-central-1910.jpg",
+        "fonte": "https://commons.wikimedia.org/wiki/File:HotelCentral(Lx)1910.jpg",
+        "credito": "Joshua Benoliel, Hotel Central, Lisboa, cerca de 1910.",
+        "licenca": "Domínio público",
+        "alt": "Exterior do Hotel Central em Lisboa, visto da rua numa fotografia a preto e branco.",
+        "legenda": "O Hotel Central, onde decorre o jantar do capítulo VI, aparece nesta fotografia de Lisboa, posterior ao tempo da ação de Os Maias.",
+        "observar": "Escolhe um pormenor que a fotografia permita descrever. Que palavras teria de acrescentar um narrador para atribuir uma emoção a este edifício, como faz no jardim do Ramalhete?",
+        "ampliada": "assets/iconografia/hotel-central-1910-ampliada.webp",
+        "largura": 640,
+        "altura": 449
+      }
+    ],
+    "forma": "prosa",
+    "materia": {
+      "conceito": "O imperfeito na descrição",
+      "explicacao": "Ao escrever que as árvores «envelheciam», o narrador apresenta o processo como ainda em curso no momento da visita. O leitor vê o jardim durante uma transformação que começou antes da chegada dos amigos. A escolha do tempo verbal ajuda a tornar sensível a passagem dos anos.",
+      "contraste": "Compara «envelheciam juntos» com «envelheceram juntos». Qual das formas te coloca dentro do processo? Qual permite contemplá-lo globalmente?",
+      "aplicar": "Escreve uma legenda para a queda das gotas com «caíam» e outra com «caíram». Escolhe a que prolonga o instante em que Carlos e Ega permanecem calados.",
+      "paginas": "Pp. 194–196. Visita final ao Ramalhete e linguagem da descrição. Transferência para o valor do pretérito imperfeito."
+    }
+  },
+  "m6-u1": {
+    "titulo": "Como pode uma alma livre dizer-se submissa?",
+    "autor": "Antero de Quental",
+    "obra": "«Hino à Razão», primeira quadra, excerto",
+    "fonte": "https://imprensanacional.pt/wp-content/uploads/2022/09/A-Poesia-do-Dia_brochura.pdf#page=15",
+    "excertos": [
+      [
+        "Razão, irmã do Amor e da Justiça,",
+        "Mais uma vez escuta a minha prece.",
+        "[…]",
+        "Duma alma livre, só a ti submissa."
+      ]
+    ],
+    "nota": "O vocativo «Razão» abre o poema como se uma ideia pudesse escutar. Ao chamar-lhe irmã do Amor e da Justiça, o sujeito aproxima o pensamento racional do afeto e da vida em comum. A palavra «prece» dá à invocação o tom de uma oração. No último verso da quadra, a posição de «só» é decisiva. A voz que se declara livre escolhe o princípio a que aceita obedecer.",
+    "discussao": "Se riscasses «só» do último verso, que dúvida surgiria sobre a liberdade de quem fala?",
+    "enunciado": "Interpreta a relação entre «alma livre» e «a ti submissa». Fundamenta a tua leitura no modo como a Razão é apresentada à entrada do poema.",
+    "pista": "Identifica a quem se refere «ti». Pergunta depois que relação o parentesco com o Amor e a Justiça estabelece entre os três valores.",
+    "modelo": "Ao dirigir-se à Razão, o sujeito restringe a sua obediência com a expressão «só a ti». Declara-se livre para escolher o princípio pelo qual se guia. A Razão surge como «irmã do Amor e da Justiça». Segui-la implica aceitar uma orientação que envolve o pensamento, os afetos e a maneira de tratar os outros.",
+    "criterios": [
+      "Indiquei a quem se dirige o sujeito e expliquei o alcance de «só».",
+      "Usei a imagem do parentesco para interpretar a liberdade reivindicada na quadra."
+    ],
+    "manual": "Manual de apoio ao exame, p. 217. Apóstrofe à Razão e relação entre os valores invocados no soneto.",
+    "sessao": "s10",
+    "diagrama": {
+      "tipo": "convergencia",
+      "titulo": "Como se escolhe a quem obedecer?",
+      "relacao": "definem a escolha",
+      "partes": [
+        [
+          "«alma livre»",
+          "O sujeito apresenta-se como alguém capaz de escolher a sua orientação."
+        ],
+        [
+          "«só a ti»",
+          "A restrição dirige a submissão exclusivamente à Razão."
+        ],
+        [
+          "«irmã»",
+          "O parentesco atribuído à Razão aproxima-a do Amor e da Justiça."
+        ]
+      ],
+      "conclusao": "O sujeito exerce a liberdade ao escolher um princípio que reúne pensamento, afeto e justiça.",
+      "erro": "Entender a submissão como renúncia forçada à liberdade."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/antero-cerca-1887.webp",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Antero_de_Quental_(ca._1887).jpg",
+        "credito": "Fotógrafo não identificado, cerca de 1887. Publicado em Antero de Quental. In Memoriam, Lisboa, 1896. Biblioteca Nacional de Portugal.",
+        "licenca": "Domínio público",
+        "alt": "Retrato de busto de Antero de Quental. O rosto, voltado para a esquerda, tem a testa alta e uma barba comprida.",
+        "legenda": "Este retrato foi publicado num livro de homenagem a Antero. O soneto compõe outro tipo de retrato quando a voz que fala se chama «alma livre».",
+        "observar": "Escreve uma frase sobre Antero que a fotografia permita comprovar. Que outra afirmação acerca da liberdade só podes sustentar citando o soneto?",
+        "largura": 647,
+        "altura": 800
+      }
+    ],
+    "forma": "verso",
+    "materia": {
+      "conceito": "Anáfora e progressão do argumento",
+      "explicacao": "Depois de se declarar submissa à Razão, a voz explica o lugar que lhe atribui. O regresso de «Por ti» reúne exemplos de campos diferentes, dos astros à ação das nações. A repetição dá continuidade ao argumento enquanto cada exemplo lhe aumenta o alcance.",
+      "contraste": "Quando regressa «Por ti», o poema repete o mesmo exemplo ou conserva a causa e muda o exemplo? Compara o que se diz dos astros com o que se diz das nações.",
+      "aplicar": "Lê o primeiro terceto depois da segunda quadra. Transcreve apenas o grupo que nomeia quem procura a liberdade e explica que dimensão nova introduz no hino.",
+      "paginas": "P. 217. Estrutura anafórica de «Hino à Razão» e desenvolvimento dos valores atribuídos à Razão."
+    }
+  },
+  "m6-u2": {
+    "titulo": "Que naus se veem do cais?",
+    "autor": "Cesário Verde",
+    "obra": "«O Sentimento dum Ocidental», I, «Ave-Marias», excerto",
+    "fonte": "https://www.bu.edu/pusteblume/9/issue-1-cesario-verde.htm",
+    "excertos": [
+      [
+        "E evoco, então, as crónicas navais:",
+        "[…]",
+        "Luta Camões no Sul, salvando um livro a nado!",
+        "Singram soberbas naus que eu não verei jamais!"
+      ]
+    ],
+    "nota": "O sujeito percorre a zona ribeirinha e vê os trabalhadores que regressam das oficinas. Junto aos cais, a paisagem desperta a memória das viagens marítimas. «Evoco» assinala a entrada da imaginação. Os presentes «Luta» e «Singram» dão movimento à imagem de Camões e das naus. O futuro «não verei» repõe a distância entre essa visão e a Lisboa em que o observador caminha. Repara como o mesmo verso aproxima e afasta os navios.",
+    "discussao": "Se filmasses este momento no cais, em que palavra começaria a imagem imaginada? Que som ou gesto permitiria voltar ao presente?",
+    "enunciado": "Explica como dois tempos verbais permitem ao sujeito tornar o passado visível e reconhecer a distância que o separa dele.",
+    "pista": "Experimenta trocar «Singram» por «Singraram». Depois lê o último verso até «jamais» e pergunta quem tem, de facto, acesso àquela imagem.",
+    "modelo": "Em «Luta» e «Singram», o presente dá à evocação a vivacidade de uma cena que decorre diante dos olhos. O futuro «não verei», reforçado por «jamais», lembra que as naus pertencem a um tempo inacessível a quem passeia no cais. A imaginação recupera a cena por instantes e torna sensível a distância histórica.",
+    "criterios": [
+      "Identifiquei o presente e o futuro com formas do excerto.",
+      "Expliquei o efeito de cada tempo na relação entre a Lisboa observada e o passado evocado."
+    ],
+    "manual": "Manual de apoio ao exame, p. 224. Deambulação em «Ave-Marias» e evocação do passado marítimo a partir da cidade observada.",
+    "sessao": "s11",
+    "diagrama": {
+      "tipo": "sequencia",
+      "titulo": "O passado chega ao cais pela imaginação",
+      "relacao": "muda o tempo verbal",
+      "partes": [
+        [
+          "«evoco»",
+          "O sujeito identifica a origem da visão nas crónicas navais."
+        ],
+        [
+          "«Luta» e «Singram»",
+          "O presente faz Camões e as naus parecerem contemporâneos do passeio."
+        ],
+        [
+          "«não verei jamais»",
+          "O futuro com negação assinala a distância histórica."
+        ]
+      ],
+      "conclusao": "A evocação dá presença momentânea às naus e permite ao sujeito medir o que ficou fora da sua experiência.",
+      "erro": "Colocar as naus históricas entre as embarcações que o sujeito realmente vê."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/cesario-ocidental-1887.webp",
+        "fonte": "https://commons.wikimedia.org/wiki/File:O_Sentimento_d'um_Occidental_(O_Livro_de_Cesario_Verde,_1887).png",
+        "credito": "Cesário Verde, O Livro de Cesário Verde, Lisboa, 1887. Primeira página de «O Sentimento dum Ocidental». Biblioteca Nacional de Portugal.",
+        "licenca": "Domínio público",
+        "alt": "Primeira página impressa do poema, com o título na grafia da época e versos agrupados em quadras.",
+        "legenda": "A edição póstuma de 1887 permite ver como o início do passeio foi disposto na página. A primeira parte situa a observação da cidade ao fim da tarde.",
+        "observar": "Localiza a indicação da hora do dia na abertura. Que pormenor a fixa? Segue o percurso até ao momento em que os barcos visíveis no cais dão lugar às naus recordadas.",
+        "largura": 561,
+        "altura": 780,
+        "miniatura": "assets/iconografia/previas/cesario-ocidental-1887.webp"
+      },
+      {
+        "imagem": "img/fontes/varinas-ribeira-nova-1900.jpg",
+        "fonte": "https://commons.wikimedia.org/wiki/File:BAR000276_-_Mercado_de_peixe_na_Ribeira_Nova.jpg",
+        "credito": "José Artur Leitão Bárcia, Mercado de peixe na Ribeira Nova, cerca de 1900. Arquivo Municipal de Lisboa.",
+        "licenca": "Domínio público",
+        "alt": "Mercado de peixe ao ar livre. Várias pessoas juntam-se junto ao pavilhão; à esquerda, uma mulher leva um cesto à cabeça.",
+        "legenda": "O mercado de peixe da Ribeira Nova, cerca de vinte anos depois de Cesário escrever «O Sentimento dum Ocidental». O trabalho ribeirinho continuava a marcar a rua.",
+        "observar": "Começa pelo que se vê nas mãos e à cabeça das pessoas. Que parte do cais pode a fotografia documentar? Qual das duas imagens do cais no excerto de Cesário depende da imaginação?",
+        "ampliada": "assets/iconografia/varinas-ribeira-nova-1900-ampliada.webp",
+        "largura": 640,
+        "altura": 465
+      }
+    ],
+    "forma": "verso",
+    "materia": {
+      "conceito": "A memória literária da cidade",
+      "explicacao": "Um livro salvo a nado identifica Camões por uma imagem que a tradição associa ao poeta. O cais convoca, assim, uma memória cultural partilhada. Para perceber a evocação, interessa distinguir os sinais que o caminhante encontra na cidade das figuras que traz à imaginação.",
+      "contraste": "O verso apresenta o caminhante como testemunha presencial do naufrágio ou como alguém que recorda uma imagem de Camões? Que verbo introduz a passagem?",
+      "aplicar": "Na secção «Noite fechada», procura a estátua do poeta. Distingue o objeto urbano que o caminhante pode ver e o passado literário que esse objeto lhe permite recordar.",
+      "paginas": "Pp. 224–225. Percurso urbano de Cesário Verde e cruzamento da observação com a memória. Aplicação a duas evocações de Camões."
+    }
+  },
+  "m7-u1": {
+    "titulo": "A palavra que muda a ideia de fingimento",
+    "autor": "Fernando Pessoa",
+    "obra": "«Autopsicografia», primeira quadra",
+    "fonte": "https://repositorio.ulisboa.pt/bitstream/10451/39380/1/PP.n15_15.pdf#page=18",
+    "excertos": [
+      [
+        "O poeta é um fingidor.",
+        "Finge tão completamente",
+        "Que chega a fingir que é dor",
+        "A dor que deveras sente."
+      ]
+    ],
+    "nota": "Lê o primeiro verso como uma definição e experimenta parar aí. «Fingidor» pode fazer pensar em alguém que simula uma tristeza que nunca sentiu. O fim da quadra obriga a reler a palavra. O advérbio «deveras» confirma a existência da emoção. Ao repetir «dor» dos dois lados da mudança de verso, Pessoa aproxima a experiência de sentir uma dor do trabalho de lhe dar uma forma que outra pessoa possa ler.",
+    "discussao": "Se a quadra acabasse em «dor», no terceiro verso, que suspeita ficaria por resolver?",
+    "enunciado": "Um leitor afirma que o poeta inventou a dor que sentiu. Corrige essa leitura num parágrafo em que expliques o valor de «deveras» e o sentido de «fingir» nesta quadra.",
+    "pista": "Diz primeiro o que se passa antes da escrita. Depois explica o que o poeta faz dessa experiência quando escolhe as palavras do poema.",
+    "modelo": "«Deveras» indica que a dor foi realmente sentida. O fingimento acontece quando o poeta a transforma em matéria de um poema. O leitor encontra uma dor construída com palavras e com um ritmo próprio. É essa elaboração que permite comunicar uma experiência que, enquanto vivida, pertencia apenas a quem a sentiu.",
+    "criterios": [
+      "Expliquei que «deveras» confirma a autenticidade da emoção vivida.",
+      "Distingui a experiência da dor do trabalho de a recriar em palavras."
+    ],
+    "manual": "Manual de apoio ao exame, p. 240. A leitura de «Autopsicografia» distingue a emoção vivida, a elaboração poética e o efeito da leitura.",
+    "sessao": "s12",
+    "diagrama": {
+      "tipo": "comparacao",
+      "titulo": "A mesma palavra em dois momentos",
+      "relacao": "ganha forma na escrita",
+      "partes": [
+        [
+          "Dor vivida",
+          "«deveras» confirma a realidade da experiência."
+        ],
+        [
+          "Dor fingida",
+          "Ao escrever, o poeta dá à experiência uma forma verbal."
+        ]
+      ],
+      "conclusao": "A repetição de «dor» aproxima a emoção sentida da que o poeta recria para poder ser lida.",
+      "erro": "Concluir, a partir de «fingidor», que o poeta nunca sentiu a dor."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/orpheu-sumario-1915.webp",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Orpheu1915.jpg",
+        "credito": "Orpheu, n.º 1, Lisboa, 1915. Reprodução da primeira página por Pmms2005, Wikimedia Commons.",
+        "licenca": "Domínio público",
+        "alt": "Página de apresentação de Orpheu, com o título da revista, a identificação do número e o sumário.",
+        "legenda": "O sumário de Orpheu, em 1915, põe o nome Fernando Pessoa junto de «O Marinheiro». Um sumário identifica quem assina cada obra. Já o início de «Autopsicografia» fala de «o poeta», na terceira pessoa.",
+        "observar": "Localiza o nome Fernando Pessoa no sumário. Depois relê «O poeta é um fingidor». O que mudaria se o verso começasse por «Eu sou»? Justifica a diferença entre identificar um autor e interpretar o sujeito de uma frase.",
+        "largura": 511,
+        "altura": 780,
+        "miniatura": "assets/iconografia/previas/orpheu-sumario-1915.webp"
+      }
+    ],
+    "forma": "verso",
+    "materia": {
+      "conceito": "A metáfora no fecho do poema",
+      "explicacao": "Na última quadra, Pessoa aproxima o coração de um comboio de corda. Há movimento, mas há também calhas que lhe dão um percurso. A imagem ajuda a voltar à primeira quadra e a pensar como a dor ganha uma forma que a razão pode acompanhar.",
+      "contraste": "Compara «a emoção corre ao acaso» com «a emoção ganha um percurso ao entrar no poema». Que leitura consegue explicar as calhas?",
+      "aplicar": "Imagina o mesmo comboio fora dos carris. Que parte da tua leitura de «fingir» se tornaria mais difícil de sustentar com essa imagem?",
+      "paginas": "P. 240. O fingimento em «Autopsicografia» e a metáfora do coração na quadra final."
+    }
+  },
+  "m7-u2": {
+    "titulo": "Quanto dura a eternidade de uma rosa?",
+    "autor": "Ricardo Reis",
+    "obra": "«As rosas amo dos jardins de Adónis», segunda estrofe",
+    "fonte": "https://casafernandopessoa.pt/pt/cfp/visita/museu/poemas-e-textos-escolhidos/portugues/ricardo-reis/rosas-amo-dos-jardins-de-adonis",
+    "excertos": [
+      [
+        "A luz para elas é eterna, porque",
+        "Nascem nascido já o sol, e acabam",
+        "Antes que Apolo deixe",
+        "O seu curso visível."
+      ]
+    ],
+    "nota": "A estrofe cruza duas durações. A primeira é a do percurso visível do Sol, associado a Apolo. A segunda é a da vida das rosas, que começa depois de o Sol nascer e acaba antes do anoitecer. «Para elas» muda a escala de medida. Por breve que seja a sua vida, toda ela decorre à luz do dia. Na estrofe seguinte, Reis convida Lídia a tomar essa experiência como exemplo de atenção ao presente.",
+    "discussao": "Se observasses o jardim a partir da noite seguinte, continuarias a chamar «eterna» à luz? E se só pudesses ver o que as rosas viram?",
+    "enunciado": "Explica de que modo as expressões «para elas» e «Antes que» permitem conciliar a brevidade das rosas com a aparente eternidade da luz.",
+    "pista": "Imagina duas linhas. Numa, marca o nascer e o pôr do Sol. Na outra, marca o nascimento e a morte das rosas.",
+    "modelo": "A expressão «para elas» indica que a duração da luz é avaliada a partir da experiência das rosas. Já há sol quando nascem e elas morrem «Antes que» ele desapareça. Embora vivam pouco tempo, nunca chegam a conhecer a escuridão. À escala da sua vida inteira, a luz parece eterna.",
+    "criterios": [
+      "Localizei o nascimento e a morte das rosas dentro do período de luz.",
+      "Expliquei por que razão «para elas» altera o sentido de «eterna»."
+    ],
+    "manual": "Manual de apoio ao exame, p. 259. A ode a Lídia associa a brevidade da vida das rosas à aprendizagem humana através da contemplação da natureza.",
+    "sessao": "s14",
+    "diagrama": {
+      "tipo": "comparacao",
+      "titulo": "Dois modos de medir o mesmo dia",
+      "relacao": "mudam a escala",
+      "partes": [
+        [
+          "Percurso do Sol",
+          "A luz já começou quando as rosas nascem e continua depois da sua morte."
+        ],
+        [
+          "Vida das rosas",
+          "Entre nascer e morrer, as flores só chegam a conhecer a luz."
+        ]
+      ],
+      "conclusao": "A luz pode dizer-se «eterna» quando o tempo se mede pela duração da vida das rosas.",
+      "erro": "Atribuir a eternidade às próprias rosas."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/orpheu-sumario-1915.webp",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Orpheu1915.jpg",
+        "credito": "Orpheu, n.º 1, Lisboa, 1915. Reprodução da primeira página por Pmms2005, Wikimedia Commons.",
+        "licenca": "Domínio público",
+        "alt": "Página de apresentação de Orpheu, com o título da revista, a identificação do número e o sumário.",
+        "legenda": "No mesmo número de Orpheu aparecem os nomes Fernando Pessoa e Álvaro de Campos. Cada assinatura está associada a títulos próprios.",
+        "observar": "Procura as duas assinaturas no sumário. Que género acompanha «O Marinheiro»? Que títulos estão atribuídos a Campos? Explica o que um leitor de 1915 podia concluir só por esta página.",
+        "largura": 511,
+        "altura": 780,
+        "miniatura": "assets/iconografia/previas/orpheu-sumario-1915.webp"
+      }
+    ],
+    "forma": "verso",
+    "materia": {
+      "conceito": "Anástrofe",
+      "explicacao": "Experimenta ler o primeiro verso da ode na ordem mais habitual, «Amo as rosas dos jardins de Adónis». O verbo já identificava quem ama. Abrir o poema com o objeto amado dá às rosas o primeiro lugar na atenção do leitor.",
+      "contraste": "Em «As rosas amo», as rosas praticam a ação de amar ou são aquilo que a voz do poema ama? Que terminação verbal permite decidir?",
+      "aplicar": "Volta agora a «Nascem nascido já o sol». Reordena a expressão que indica o nascer do Sol e mostra, com duas setas ou duas frases, qual dos dois nascimentos ocorre primeiro.",
+      "paginas": "P. 259. Ordem das palavras e linguagem clássica na ode de Ricardo Reis."
+    }
+  },
+  "m7-u3": {
+    "titulo": "Quem cabe na palavra «nosso»?",
+    "autor": "Fernando Pessoa",
+    "obra": "Mensagem, «Mar Português», versos 3–6",
+    "fonte": "https://ensina.rtp.pt/artigo/fernando-pessoa-mar-portugues/",
+    "excertos": [
+      [
+        "Por te cruzarmos, quantas mães choraram,",
+        "Quantos filhos em vão rezaram!",
+        "Quantas noivas ficaram por casar",
+        "Para que fosses nosso, ó mar!"
+      ]
+    ],
+    "nota": "O sujeito de «cruzarmos» é um «nós». Seria fácil imaginar a bordo de um navio todos os que essa forma verbal representa. Os versos seguintes deslocam o olhar para terra. Cada nome de parentesco traz consigo uma relação interrompida e cada verbo conta um efeito da ausência. Quando chega a «nosso», a voz do poema já incluiu no destino coletivo tanto os navegadores como as pessoas que ficaram à sua espera.",
+    "discussao": "Se filmasses estes quatro versos, em que momento deixarias de mostrar o navio? Que imagem escolherias para a seguir?",
+    "enunciado": "Interpreta o valor da repetição de «quantas» e «quantos». Relaciona dois dos grupos enumerados com o significado do possessivo «nosso» no último verso.",
+    "pista": "Escolhe dois verbos que descrevam o que aconteceu em terra. Pergunta depois quem pode reclamar uma parte nesta história.",
+    "modelo": "A repetição de «quantas» e «quantos» sugere que o sofrimento atingiu um número incalculável de famílias. As mães choraram a separação e as noivas viram interrompido um futuro que esperavam partilhar. Quando o mar se diz «nosso», o possessivo reúne numa mesma história a viagem dos navegadores e o preço pago por quem ficou.",
+    "criterios": [
+      "Expliquei o efeito da repetição recorrendo a dois grupos e às respetivas experiências.",
+      "Relacionei «nosso» com a participação de quem partiu e de quem ficou em terra."
+    ],
+    "manual": "Manual de apoio ao exame, p. 280. Na segunda parte de Mensagem, «Mar Português» avalia o esforço coletivo da travessia.",
+    "sessao": "s16",
+    "diagrama": {
+      "tipo": "convergencia",
+      "titulo": "Quem faz parte de «nosso»?",
+      "relacao": "partilham uma história",
+      "partes": [
+        [
+          "Quem atravessa",
+          "«cruzarmos» coloca a viagem na primeira pessoa do plural."
+        ],
+        [
+          "Quem espera",
+          "O choro das mães, as preces dos filhos e os casamentos por realizar dão lugar a quem ficou."
+        ]
+      ],
+      "conclusao": "O possessivo «nosso» ganha o peso das vidas afetadas em terra pela travessia do mar.",
+      "erro": "Restringir a experiência coletiva às pessoas que viajaram."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/mensagem-primeira-edicao.webp",
+        "fonte": "https://commons.wikimedia.org/wiki/File:1edicao_Mensagem_1934.jpg",
+        "credito": "Fernando Pessoa, Mensagem. Lisboa, Parceria António Maria Pereira, 1934. Reprodução via Wikimedia Commons.",
+        "licenca": "Domínio público",
+        "alt": "Capa da primeira edição de Mensagem, com o título e o nome de Fernando Pessoa.",
+        "legenda": "Primeira edição de Mensagem, publicada em 1934. Observa o livro como o encontraria um leitor antes de chegar aos títulos das três partes.",
+        "observar": "Lê primeiro só o título da capa. Depois consulta «Brasão», «Mar Português» e «O Encoberto». Qual dessas palavras torna mais precisa ou mais ambígua a tua primeira hipótese sobre a mensagem?",
+        "largura": 525,
+        "altura": 780,
+        "miniatura": "assets/iconografia/previas/mensagem-primeira-edicao.webp"
+      }
+    ],
+    "forma": "verso",
+    "materia": {
+      "conceito": "O alcance de uma condição",
+      "explicacao": "Depois de ouvir o custo humano da travessia, o leitor encontra uma pergunta sobre o seu valor. Na segunda estrofe, a resposta parece absoluta até chegar ao verso que começa por «Se». Essa palavra subordina o juízo a uma qualidade de quem enfrenta a dificuldade.",
+      "contraste": "«Qualquer sacrifício vale sempre a pena» e «o valor do sacrifício depende de uma condição» conservam igualmente o sentido dos dois versos da resposta?",
+      "aplicar": "Experimenta colocar o verso iniciado por «Se» antes de «Tudo vale a pena». O que se mantém no sentido e o que muda na expectativa de quem lê?",
+      "paginas": "P. 280. Avaliação do esforço da travessia em «Mar Português». Aplicação à ordem da condição e da conclusão."
+    }
+  },
+  "m8-u1": {
+    "titulo": "O que muda quando se muda de verso?",
+    "autor": "Português · EPI, duas versões originais para esta oficina",
+    "obra": "Exercício de escrita e leitura em diálogo com «A sílaba», de Eugénio de Andrade",
+    "fonte": "https://ler.letras.up.pt/uploads/ficheiros/2691.pdf#page=3",
+    "excertos": [
+      [
+        "Na fotografia do cais",
+        "ainda estás ao meu lado."
+      ],
+      [
+        "Na fotografia do cais",
+        "ainda",
+        "estás ao meu lado."
+      ]
+    ],
+    "nota": "As duas versões usam exatamente as mesmas palavras. Na primeira, o advérbio liga-se de imediato ao verbo. Na segunda, o olhar encontra «ainda» sozinho e pode demorar-se nele antes de descobrir o que permanece. Experimenta dizer os versos sem forçar a pausa. Em «A sílaba», disponível na fonte, Eugénio de Andrade dedica uma manhã à procura de uma unidade mínima da palavra. Esta experiência permite perceber quanto pode depender de uma decisão igualmente pequena.",
+    "discussao": "Em que versão te parece mais presente a pessoa da fotografia? Lê ambas em voz alta e deixa a turma discutir duas maneiras de as dizer.",
+    "enunciado": "Compara a posição de «ainda» nas duas versões e explica como a mudança de verso pode alterar a leitura da ausência ou da presença da pessoa fotografada.",
+    "pista": "Lê a segunda versão parando um instante depois de «ainda». O que ficas à espera de saber nesse instante?",
+    "modelo": "Na primeira versão, «ainda» faz parte da afirmação de que a pessoa continua ao lado de quem fala na fotografia. Na segunda, o advérbio ocupa um verso inteiro. A demora permite suspeitar de uma ausência fora da imagem. Quando o verso seguinte chega, a presença prometida pode pertencer apenas ao instante fotografado.",
+    "criterios": [
+      "Identifiquei a mudança de posição de «ainda», comum às duas versões.",
+      "Relacionei a divisão dos versos com uma interpretação que a fotografia permite."
+    ],
+    "manual": "Manual de apoio ao exame, p. 308. «A sílaba», de Eugénio de Andrade, põe em evidência o trabalho de depuração do poema. As duas versões acima são uma experiência original de aplicação.",
+    "sessao": "s17",
+    "diagrama": {
+      "tipo": "comparacao",
+      "titulo": "Duas posições para «ainda»",
+      "relacao": "alteram o ritmo",
+      "partes": [
+        [
+          "Junto do verbo",
+          "Na primeira versão, «ainda estás» permite reconhecer logo a presença na fotografia."
+        ],
+        [
+          "Um verso só",
+          "Na segunda, o leitor pode deter-se em «ainda» antes de chegar ao verbo."
+        ]
+      ],
+      "conclusao": "O isolamento do advérbio permite imaginar uma distância entre o momento conservado na fotografia e o presente de quem fala.",
+      "erro": "Afirmar que a pessoa morreu quando os versos deixam em aberto o motivo da sua possível ausência."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/florbela-soror-saudade.webp",
+        "fonte": "https://www.gutenberg.org/ebooks/68691",
+        "credito": "Florbela Espanca, Livro de «Sóror Saudade», edição da autora, 1923. Reprodução da HathiTrust Digital Library disponibilizada no Project Gutenberg.",
+        "licenca": "Domínio público",
+        "alt": "Capa com riscas verticais, o nome de Florbela Espanca e o título Livro de «Sóror Saudade».",
+        "legenda": "O nome da autora aparece acima do nome que o título coloca entre aspas. A capa deste livro de 1923 convida a distinguir o nome civil e as figuras de voz que uma poeta constrói.",
+        "observar": "Distingue os dois nomes da capa. Depois lê o soneto «Eu...», do livro anterior de Florbela. De que maneiras a pergunta «quem fala?» se complica quando passas da capa para um poema?",
+        "largura": 448,
+        "altura": 780,
+        "miniatura": "assets/iconografia/previas/florbela-soror-saudade.webp"
+      }
+    ],
+    "forma": "verso",
+    "materia": {
+      "conceito": "A viragem adversativa",
+      "explicacao": "Em «A sílaba», uma conjunção adversativa altera a expectativa criada em torno de uma procura aparentemente pequena. No exercício do cais, «ainda» prolonga uma presença. Um verso introduzido por «mas» pode obrigar-nos a reconsiderar onde essa presença é possível.",
+      "contraste": "Experimenta continuar «ainda estás ao meu lado» com «e sorrimos os dois» e depois com «mas só dentro da moldura». Qual das duas continuações contraria a expectativa criada pela voz?",
+      "aplicar": "Escreve outra continuação para o dístico do cais com «mas». Faz com que a fotografia conserve um pormenor que se perdeu no presente de quem fala.",
+      "paginas": "P. 308. Valor adversativo de «Mas» em «A sílaba», de Eugénio de Andrade. Transferência para os versos originais da oficina."
+    }
+  },
+  "m8-u2": {
+    "titulo": "Quem decide para que serve o desenho?",
+    "autor": "Português · EPI, síntese original de duas situações do conto",
+    "obra": "«George», de Maria Judite de Carvalho. A fonte inclui o excerto da conversa entre Gi e George.",
+    "fonte": "https://estudoemcasa-2020-2021.s3.eu-west-3.amazonaws.com/resources/fcef2d37334390d65998ddaf0652f84b/26_Portugu%C3%AAs_12.%C2%BA_ano_%20O%20conto%20%E2%80%9CGeorge%E2%80%9D%2C%20Maria%20Judite%20de%20Carvalho.pdf#page=2",
+    "excertos": [
+      [
+        "Gi sabe desenhar. A família imagina que, depois de casar, poderá entreter-se a fazer retratos dos filhos."
+      ],
+      [
+        "George fez da pintura a sua profissão. Entre as figuras que voltou a pintar ao longo da vida está a rapariga que ela própria foi."
+      ]
+    ],
+    "nota": "Ao pôr a jovem Gi e a pintora adulta frente a frente, o conto permite ouvir duas idades da mesma mulher. O desenho fornece um fio para as acompanhar. Quando a família elogia o jeito da rapariga, já escolheu o lugar que esse talento poderá ocupar na sua vida. A pintora que regressa conhece o caminho que tomou. A conversa faz caber no mesmo presente as expectativas de então e as escolhas que vieram depois.",
+    "discussao": "O elogio da família ao talento de Gi abre-lhe possibilidades ou limita-as? Em que circunstância poderia fazer as duas coisas?",
+    "enunciado": "Compara o lugar dado ao desenho no futuro que a família prevê para Gi e na vida de George. Explica o que essa diferença permite compreender acerca do encontro entre as duas.",
+    "pista": "Completa «Na vida que a família imagina, desenhar caberia…». Depois escreve outra frase que comece por «Na vida que George construiu, pintar ocupa…».",
+    "modelo": "Para a família de Gi, o desenho poderá ocupar o tempo livre de uma futura esposa e mãe. George, pelo contrário, fez da pintura uma profissão e ganhou reconhecimento pelo seu trabalho. Ao conversar com a jovem que foi, encontra a expectativa da qual precisou de se afastar para escolher a sua própria vida.",
+    "criterios": [
+      "Distingui o desenho como ocupação doméstica e a pintura como profissão.",
+      "Expliquei como o encontro aproxima a juventude e a maturidade da mesma personagem."
+    ],
+    "manual": "Manual de apoio ao exame, p. 294. O esquema das três idades de Gi, George e Georgina permite situar o diálogo entre a jovem recordada e a adulta que regressa.",
+    "sessao": "s18",
+    "diagrama": {
+      "tipo": "comparacao",
+      "titulo": "O mesmo talento em duas idades",
+      "relacao": "revelam uma escolha",
+      "partes": [
+        [
+          "Gi",
+          "A família reserva ao desenho um lugar nos intervalos das obrigações domésticas."
+        ],
+        [
+          "George",
+          "A pintora adulta faz da criação artística a sua profissão."
+        ]
+      ],
+      "conclusao": "O encontro entre a jovem e a adulta torna visível a distância entre o futuro que a família previa e o que a protagonista escolheu.",
+      "erro": "Tomar Gi e George por duas amigas com profissões diferentes."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/eca-contos-1913.webp",
+        "fonte": "https://www.gutenberg.org/files/31347/31347-h/31347-h.htm",
+        "credito": "Retrato de Eça de Queirós reproduzido em Contos, 3.ª edição, Porto, Livraria Chardron, 1913. Edição digital do Project Gutenberg, preparada por Pedro Saborano e pela equipa de revisão distribuída.",
+        "licenca": "Domínio público",
+        "alt": "Retrato de perfil de Eça de Queirós, com bigode e uma flor na lapela.",
+        "legenda": "O volume de 1913 apresenta Eça de Queirós ao leitor através de um retrato. Na leitura complementar de «A aia», o narrador apresenta uma personagem por escolhas muito diferentes.",
+        "observar": "Observa como o perfil e a roupa orientam o olhar. Depois encontra um gesto pelo qual o narrador te dá a conhecer a aia. Que informação acrescenta o gesto àquilo que um retrato poderia mostrar?",
+        "largura": 512,
+        "altura": 780,
+        "miniatura": "assets/iconografia/previas/eca-contos-1913.webp"
+      }
+    ],
+    "forma": "prosa",
+    "materia": {
+      "conceito": "Recordação e projeção",
+      "explicacao": "A pintora adulta pode dar rosto à jovem que já foi e à idosa que imagina vir a ser. A referência à idade, por si só, não decide se estamos perante recordação ou antecipação. É preciso situar cada figura em relação ao presente de George.",
+      "contraste": "Quando aparece Georgina, George recupera uma experiência já vivida ou dá forma a um futuro possível? Que diferença há entre Georgina e a jovem Gi?",
+      "aplicar": "Imagina duas legendas para um retrato de George aos setenta anos. Escreve uma que a mulher de quarenta e cinco possa usar agora e outra que só possa escrever depois de viver essa idade.",
+      "paginas": "P. 294. Gi, George e Georgina, entre o passado recordado, o presente da ação e o futuro imaginado."
+    }
+  },
+  "m9-u1": {
+    "titulo": "Duas legendas para a mesma pedra",
+    "autor": "Português · EPI, duas legendas originais para discutir o romance",
+    "obra": "Memorial do Convento, de José Saramago. Capítulo XIX, transporte da pedra.",
+    "fonte": "https://www.josesaramago.org/livro/memorial-do-convento/",
+    "excertos": [
+      [
+        "D. João V manda erguer o convento de Mafra."
+      ],
+      [
+        "De Pêro Pinheiro até Mafra, os trabalhadores conduzem o carro que leva a pedra. Francisco Marques morre no caminho."
+      ]
+    ],
+    "nota": "Uma legenda decide quem fica em primeiro plano. Na primeira, a ação cabe num verbo de mando e num destino, o convento. Na segunda, há um percurso a vencer e um homem que perde a vida. O capítulo XIX do romance demora-se no transporte da pedra e dá nomes aos trabalhadores. Ao leres o episódio, repara em como a duração da viagem e a identificação de uma vítima modificam o que entendes por construir um monumento.",
+    "discussao": "Se só pudesses afixar uma destas legendas à entrada do convento, o que se perderia com a tua escolha?",
+    "enunciado": "Explica como a mudança do sujeito e a presença de um nome próprio na segunda legenda alteram a memória da construção de Mafra. Refere um acontecimento do capítulo XIX.",
+    "pista": "Sublinha quem manda na primeira legenda e quem tem de fazer o caminho na segunda. Observa onde surge o nome de Francisco Marques.",
+    "modelo": "Na primeira legenda, D. João V ocupa o centro da construção porque deu a ordem. A segunda põe os trabalhadores em movimento e identifica Francisco Marques, que morre no transporte da pedra. O convento passa a guardar também a memória de uma perda individual, que a referência isolada ao rei deixaria de fora.",
+    "criterios": [
+      "Distingui a iniciativa do rei do trabalho de quem transportou a pedra.",
+      "Expliquei o efeito de nomear Francisco Marques e relacionei-o com um acontecimento do romance."
+    ],
+    "manual": "Manual de apoio ao exame, pp. 348 e 357. A enumeração do capítulo XIX e o comentário sobre a exploração dos operários orientam a leitura do episódio da pedra.",
+    "sessao": "s19",
+    "diagrama": {
+      "tipo": "comparacao",
+      "titulo": "Quem faz o quê na construção?",
+      "relacao": "mudam o foco",
+      "partes": [
+        [
+          "O rei",
+          "D. João V dá a ordem que põe a obra em marcha."
+        ],
+        [
+          "Os trabalhadores",
+          "O transporte da pedra exige esforço coletivo e custa a vida a Francisco Marques."
+        ]
+      ],
+      "conclusao": "Nomear um trabalhador morto devolve à memória do monumento uma perda que o nome do rei, por si só, deixaria invisível.",
+      "erro": "Confundir quem manda erguer o convento com quem realiza fisicamente a obra."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/mafra-roque-gameiro-1917.webp",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Constru%C3%A7%C3%A3o_do_Convento_de_Mafra_(Roque_Gameiro,_Quadros_da_Hist%C3%B3ria_de_Portugal,_1917).png",
+        "credito": "Alfredo Roque Gameiro, Construção do Convento de Mafra, em Quadros da História de Portugal, 1917. Reprodução via Wikimedia Commons.",
+        "licenca": "Domínio público",
+        "alt": "Ilustração histórica de Roque Gameiro que representa a construção do convento de Mafra.",
+        "legenda": "Roque Gameiro imaginou esta cena no século XX, quase dois séculos depois da construção. O romance de Saramago também escolhe a distância e o ponto de vista a partir dos quais vemos o trabalho.",
+        "observar": "Escolhe uma figura na ilustração. Que ação consegues atribuir-lhe? Compara o que vês com uma passagem em que o narrador dá um nome ou uma voz a quem trabalha.",
+        "largura": 680,
+        "altura": 499,
+        "miniatura": "assets/iconografia/previas/mafra-roque-gameiro-1917.webp"
+      },
+      {
+        "imagem": "assets/iconografia/mafra-planta-1908.webp",
+        "fonte": "https://www.gutenberg.org/files/29370/29370-h/29370-h.htm#Page_264",
+        "credito": "Desenhador não identificado. Planta reproduzida por Walter Crum Watson em Portuguese Architecture, Londres, 1908.",
+        "licenca": "Domínio público",
+        "alt": "Planta simétrica do conjunto de Mafra, com a igreja a meio da fachada e pátios e dependências distribuídos pelos dois lados.",
+        "legenda": "Vista de cima, a planta permite distinguir o corpo central e as sucessivas alas de Mafra. Um traço representa uma parede já pronta.",
+        "observar": "Escolhe uma parede no desenho. Que ações, ferramentas e pessoas precisariam de aparecer numa legenda que contasse como a pedra chegou até ali? Que pormenor do romance dá um rosto a esse trabalho?",
+        "largura": 680,
+        "altura": 756,
+        "miniatura": "assets/iconografia/previas/mafra-planta-1908.webp"
+      },
+      {
+        "imagem": "assets/iconografia/mafra-fachada-1908.webp",
+        "fonte": "https://www.gutenberg.org/files/29370/29370-h/29370-h.htm#Fig_100",
+        "credito": "Fotografia da fachada ocidental em Portuguese Architecture, de Walter Crum Watson, Londres, 1908, fig. 100.",
+        "licenca": "Domínio público",
+        "alt": "Vista oblíqua da fachada de Mafra com duas torres entre alas compridas e sucessivas filas de janelas.",
+        "legenda": "O ponto de vista junto à fachada faz as janelas repetirem-se até ao fundo da imagem. O edifício aparece concluído. No capítulo XIX, Saramago acompanha o transporte de uma das pedras que a obra exigiu.",
+        "observar": "Cobre a metade da fotografia mais próxima de ti. Que indício da escala do edifício se perde? Dá ao capítulo XIX uma legenda que devolva à imagem quem transportou a pedra.",
+        "largura": 609,
+        "altura": 780,
+        "miniatura": "assets/iconografia/previas/mafra-fachada-1908.webp"
+      }
+    ],
+    "forma": "prosa",
+    "materia": {
+      "conceito": "A enumeração e a memória coletiva",
+      "explicacao": "No capítulo XIX, a sequência alfabética dá aos trabalhadores um espaço que uma legenda sobre o rei deixaria em branco. O narrador comenta a escolha dos nomes. Ler esse comentário ajuda a perceber como a ficção pode homenagear pessoas cuja identidade a história não conservou.",
+      "contraste": "A sequência de nomes vale como prova documental de cada identidade ou como gesto de homenagem a uma multidão? Que intervenção do narrador permite escolher?",
+      "aplicar": "Retoma a legenda que nomeia Francisco Marques. Acrescenta uma frase que reconheça o trabalho dos companheiros sem sugerir que possuímos a lista completa dos participantes.",
+      "paginas": "P. 348. Enumeração dos trabalhadores no capítulo XIX. P. 353. Os trabalhadores como personagem coletiva."
+    }
+  },
+  "m9-u2": {
+    "titulo": "De quem é a invenção?",
+    "autor": "Bartolomeu Lourenço de Gusmão",
+    "obra": "Petição sobre o instrumento de voar, excerto de uma transcrição histórica. Leitura em diálogo com Memorial do Convento.",
+    "fonte": "https://digital.bbm.usp.br/bitstream/bbm/6961/1/45000009127_Output.o.pdf#page=47",
+    "excertos": [
+      [
+        "Diz o Padre Bartholomeu Lourenço, que elle tem descoberto um instrumento para se andar pelo ar […]"
+      ]
+    ],
+    "nota": "Uma petição identifica quem pede e em que se funda o pedido. A grafia antiga «elle» aponta para o padre que reclama a descoberta do instrumento. No romance de Saramago, a pergunta pela autoria leva mais longe. Bartolomeu concebe a máquina, Baltasar trabalha na sua construção e Blimunda recolhe as vontades humanas indispensáveis ao voo. O documento dá um nome ao invento. A ficção permite acompanhar os gestos de pessoas que o documento não menciona.",
+    "discussao": "Se preparasses os créditos de um filme sobre o primeiro voo da passarola no romance, que função escreverias ao lado de cada nome?",
+    "enunciado": "Compara a atribuição da descoberta na petição com a realização da passarola no romance. Explica o contributo de duas personagens e o sentido que a sua colaboração dá ao voo.",
+    "pista": "Na petição, identifica a pessoa a que se refere «elle». No romance, pergunta de que serviria a máquina pronta se Blimunda não tivesse recolhido as vontades.",
+    "modelo": "A petição atribui a descoberta ao padre. No romance, o projeto de Bartolomeu ganha corpo com o trabalho de Baltasar. Mesmo construída, a máquina depende das vontades humanas que Blimunda recolhe. O voo concretiza uma ideia que só ganha forma graças ao trabalho e aos poderes que cada um traz ao grupo.",
+    "criterios": [
+      "Distingui a figura identificada no documento das personagens tal como o romance as apresenta.",
+      "Expliquei pelo menos dois contributos e mostrei por que depende o voo da sua colaboração."
+    ],
+    "manual": "Manual de apoio ao exame, p. 348. A linha da construção da passarola identifica a colaboração de Bartolomeu, Baltasar e Blimunda. A petição histórica serve de termo de comparação.",
+    "sessao": "s19",
+    "diagrama": {
+      "tipo": "convergencia",
+      "titulo": "Três contributos para um voo",
+      "relacao": "tornam possível o voo",
+      "partes": [
+        [
+          "Bartolomeu",
+          "O padre concebe o engenho."
+        ],
+        [
+          "Baltasar",
+          "O seu trabalho ajuda a dar corpo ao projeto."
+        ],
+        [
+          "Blimunda",
+          "Recolhe as vontades humanas que sustentam a máquina no ar."
+        ]
+      ],
+      "conclusao": "Ao inventor identificado na petição, o romance associa duas personagens cujo trabalho torna o voo uma realização partilhada.",
+      "erro": "Atribuir à petição histórica as vontades humanas que fazem voar a passarola no romance."
+    },
+    "imagens": [
+      {
+        "imagem": "assets/iconografia/passarola-gravura-1709.webp",
+        "fonte": "https://commons.wikimedia.org/wiki/File:Passarola.png",
+        "credito": "Representação da passarola divulgada no Wienerisches Diarium, 1709. Reprodução via Wikimedia Commons.",
+        "licenca": "Domínio público",
+        "alt": "Desenho de uma embarcação voadora associada ao projeto de Bartolomeu de Gusmão.",
+        "legenda": "Esta estampa divulgou uma representação do projeto de voo em 1709. Saramago imagina no romance outras condições para a construção e o voo da passarola.",
+        "observar": "Escolhe dois elementos do desenho que te façam pensar num barco ou numa ave. Na passagem do romance, identifica o que faz subir a passarola e explica o papel de Blimunda.",
+        "largura": 680,
+        "altura": 542,
+        "miniatura": "assets/iconografia/previas/passarola-gravura-1709.webp"
+      }
+    ],
+    "forma": "prosa",
+    "materia": {
+      "conceito": "O que pode provar uma fonte?",
+      "explicacao": "Uma petição preserva as palavras de quem pede e as razões que apresenta. «Diz» atribui a descoberta ao testemunho do padre. Para estabelecer que a máquina se elevou nas condições descritas seria necessária informação adicional, mesmo sabendo que o pedido existiu.",
+      "contraste": "Compara «o padre declarou ter descoberto um instrumento» com «uma testemunha independente confirmou o voo do instrumento». Qual destas frases a petição sustenta por si só?",
+      "aplicar": "Faz duas legendas, uma para a petição e outra para um desenho de Blimunda a recolher vontades. Começa cada legenda por identificar a fonte que permite afirmar o que se vê.",
+      "paginas": "Pp. 348–349. Construção da passarola e relação entre história e ficção no romance. Transferência para a leitura crítica da petição histórica."
+    }
+  }
+}

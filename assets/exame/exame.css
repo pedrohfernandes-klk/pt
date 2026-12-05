@@ -7,3 +7,54 @@
 .site-head nav{flex-wrap:wrap;row-gap:0}
 /* 29/10/2026 (Provas em cartões): no laboratório, a 320 px e com letra de substituição larga (DejaVu Sans, no CI), a lista dos textos de treino alargava a página; o rótulo e a lista passam a poder ir para linhas diferentes e a lista encolhe. */
 body.oficina .of-escolha-texto{flex-wrap:wrap;min-width:0}:root body.oficina .of-escolha-texto select{min-width:0;flex:1 1 auto}
+
+.phase-content details.plano-resposta {
+  margin: 1.1rem 0 1.4rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+}
+.phase-content .plano-resposta > summary {
+  min-height: 44px;
+  padding: .65rem .85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.plano-resposta > summary:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.plano-resposta .plano-conteudo { padding: .1rem .85rem .85rem; }
+.plano-resposta .plano-origem, .plano-resposta .plano-fonte {
+  margin: 0;
+  color: var(--ink);
+  font-size: .85em;
+}
+.plano-resposta .plano-conteudo ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .8rem 1rem;
+  padding: 0;
+  margin: .7rem 0 0;
+  list-style-position: inside;
+}
+.plano-resposta .plano-conteudo li {
+  margin: 0;
+  padding: .5rem 0 0;
+  border-block-start: 1px solid var(--line);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.plano-resposta li::marker { font-weight: 700; }
+.plano-resposta li p {
+  margin: .25rem 0 0;
+  font-size: .95em;
+  line-height: 1.5;
+  text-align: start;
+}
+.plano-resposta .plano-fonte { margin-block-start: .85rem; }
+@media print {
+  #print-sheet .plano-impresso { border-inline-start: 1.5pt solid; padding-left: 9pt; }
+  #print-sheet .plano-impresso li { break-inside: avoid; }
+  #print-sheet .plano-impresso li p { margin: 0 0 3pt; }
+  #print-sheet .plano-origem, #print-sheet .plano-fonte { font-size: 9pt; }
+}
