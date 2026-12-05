@@ -196,6 +196,11 @@ def portas_sala_leitura():
 def undo_for_path(rel, text):
     from camada_sem_contagem import repor_para_auditoria
     text = repor_para_auditoria(str(rel), text)
+    if str(rel) == 'assets/exame/app.js':
+        pares = json.loads((ROOT / 'tests/fixtures/exame-sem-relogio.json').read_text(encoding='utf-8'))
+        if all(text.count(atual) == 1 for atual, _ in pares):
+            for atual, anterior in reversed(pares):
+                text = text.replace(atual, anterior, 1)
     if str(rel) in ('m7/m7-fingidor-maquina/index.html', 'm7/olhar-pessoa/index.html'):
         dados = json.loads((ROOT / 'scripts/pessoa_edicoes_20261205.json').read_text(encoding='utf-8'))
         trocas = dados[str(rel)]

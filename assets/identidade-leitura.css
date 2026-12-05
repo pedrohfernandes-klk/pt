@@ -156,6 +156,19 @@
     text-decoration: underline;
     text-underline-offset: .2em;
   }
+  /* O relógio de projeção conserva o seu contraste nos dois temas da oficina. */
+  html[data-appearance-site="pt"] .oficina .pt-tempo-atalho:hover {
+    background: var(--tempo-papel);
+    color: var(--tempo-tinta);
+  }
+  html[data-appearance-site="pt"] .oficina .pt-tempo-palco button:hover {
+    background: #263b39;
+    color: var(--tempo-papel);
+  }
+  html[data-appearance-site="pt"] .oficina .pt-tempo-palco .pt-tempo-principal:hover {
+    background: var(--tempo-ouro);
+    color: var(--tempo-tinta);
+  }
   html[data-appearance-site="pt"] :is(.casca,.etapa-caderno,.pagina-livro,.mesa,.projection-toolbar,
     .treino,.oficina,.task-page,.map-shell,.raiz,.pt-module) :is(a,button,summary,input,select,textarea):focus-visible {
     outline: 3px solid var(--pt-cartaz-ativo);

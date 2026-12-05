@@ -1,0 +1,18 @@
+[
+  [
+    "=Promise.resolve(),saveTimeout=null,objectURLs=[],revealed=false,filters",
+    "=Promise.resolve(),saveTimeout=null,clock=null,clocks={},objectURLs=[],revealed=false,filters"
+  ],
+  [
+    "e class=\"session-tools\" aria-label=\"Materiais da sessão\"><div class=\"tool-links\"><button type=\"button\" data-action=\"print\">Imprimir enunciado</button><button type=\"button\" data-action=\"print-correction\">Imprimir correção</button>'+(!projected?'<a href=\"#dossie\">O meu dossiê →</a>':'')+'<a href=\"#cobertura\">Programa e fontes →</a></div></aside></div>';\n bindSession();if(phase===4&&!projected)renderPhotos().catch(error);}\n",
+    "e class=\"session-tools\" aria-label=\"Relógio e materiais\"><div class=\"session-relogio\" id=\"relogio-fase\"></div><div class=\"tool-links\"><button type=\"button\" data-action=\"print\">Imprimir enunciado</button><button type=\"button\" data-action=\"print-correction\">Imprimir correção</button>'+(!projected?'<a href=\"#dossie\">O meu dossiê →</a>':'')+'<a href=\"#cobertura\">Programa e fontes →</a></div></aside></div>';\n bindSession();mountClock();if(phase===4&&!projected)renderPhotos().catch(error);}\n/* Relógio do aluno (27/10/2026): duração escolhida até ao tempo da fase; duas pausas; depois, parar recomeça.\n   29/10/2026: um relógio por sessão e fase, guardado em memória. Voltar a desenhar a fase (proposta de correção, outro aquecimento)\n   volta a pôr o mesmo relógio, mesmo sem armazenamento; sair da fase com o relógio a contar conta como pausa, como no laboratório. */\nfunction mountClock(){const slot=document.getElementById('relogio-fase');if(!slot||!window.EPIRelogio)return;const key=session.id+'-'+phaseKeys[phase];\n if(!clocks[key]){const host=document.createElement('div');clocks[key]={box:host,api:EPIRelogio.criar(host,{max:duration(session,phase)/60,passo:1,rotulo:'Tempo para '+(session.video&&phase===1?'ver e aplicar':phaseNames[phase].toLowerCase()),chave:projected?null:'pt-exame-relogio-'+(phase===0?'v2-':'')+key})};}\n slot.replaceChildren(clocks[key].box);clock=clocks[key].api;clock.atualizar();}\nfunction leaveClock(){if(!clock)return;const c=clock;clock=null;if(!c.estado().corre)return;c.pausar();const s=c.estado();message(s.iniciado?'Relógio da fase em pausa (pausa '+s.pausasUsadas+' de 2).':'Usaste as duas pausas: o relógio da fase voltou ao início.');}\n"
+  ],
+  [
+    "5 min</td></tr></tbody></table><p>A duração prevista é de 50 minutos. Avança para a fase seguinte quando terminares.</p><p>A escrita extensa pode ser r",
+    "5 min</td></tr></tbody></table><p>A soma é sempre 50. O relógio não avança fases nem revela correções automaticamente.</p><p>A escrita extensa pode ser r"
+  ],
+  [
+    "flush();if(token!==viewToken)return;delete document.body.dataset.fase;re",
+    "flush();if(token!==viewToken)return;leaveClock();delete document.body.dataset.fase;re"
+  ]
+]
