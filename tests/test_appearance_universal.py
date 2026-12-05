@@ -8,7 +8,7 @@ class AppearanceCoverage(unittest.TestCase):
   self.assertTrue(pages)
   for p in pages:
    s=p.read_text('utf-8')
-   if not re.search(r'</head\s*>',s,re.I):continue
+   if not re.search(r'<html\b',s,re.I):continue
    with self.subTest(page=p.relative_to(R).as_posix()):
     for asset in ('css','js'):
      refs=re.findall(r'(?:href|src)="([^"]*assets/appearance\.'+asset+r'[^\"]*)"',s)
