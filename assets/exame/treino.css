@@ -232,3 +232,5 @@ ul.sem-marcas{list-style:none;padding-left:0}
 .cartao-p .est{font-size:.84rem;color:var(--suave);margin-top:10px}
 
 @media print{.apoio{position:static}.passos,.nav-p,.pe button,.migalhas,.site-head nav,.tr-nav,.skip{display:none}}
+
+.cartao-p .aula-treino{margin-inline-start:.35rem}.entrada-aula-treino{margin:.5rem 0 1rem}.aula-treino{white-space:normal}@media(max-width:520px){.cartao-p .aula-treino{margin-inline-start:0;margin-block-start:.35rem}}

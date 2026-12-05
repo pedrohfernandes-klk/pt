@@ -144,6 +144,23 @@ CREDITOS = ('<p class="creditos">Itens e critérios: Exame Final Nacional de Por
             '(<a href="%sassets/exame/fontes/Fraunces-OFL.txt">Fraunces</a>, <a href="%sassets/exame/fontes/IBM-Plex-Sans-OFL.txt">IBM Plex Sans</a>).</p>')
 
 
+QUADROS_AULA = {
+    'interpretacao': ('s14', 'A rosa e o tempo em Ricardo Reis'),
+    'gramatica': ('s21', 'O teste da frase ativa'),
+    'escrita': ('s24', 'A experiência pessoal e o que a escola ensina'),
+    'poesia-contemporanea': ('s17', 'Comparar uma escolha de linguagem em dois poemas'),
+    'conto': ('s18', 'A correção da linguagem em «George»'),
+    'coesao': ('s22', 'Seguir um referente sem perder a frase'),
+    'apreciacao-critica': ('s25', 'A escala humana na gravura de Piranesi'),
+    'exposicao': ('s23', 'Duas formas de pensar o amor na lírica camoniana'),
+}
+
+
+def quadro_aula(pid, exame):
+    sessao_id, assunto = QUADROS_AULA[pid]
+    return '<a class="btn aula-treino" href="%saula/?sessao=%s#treino">Projetar o quadro<span class="so-leitor">: %s</span></a>' % (exame, sessao_id, assunto)
+
+
 def pagina_treino(pid, atual, migalha, titulo, descr, cab_html, apoios, treino):
     """apoios: dict id -> html; treino: dict com passos. Devolve (caminho no repositório, página)."""
     ap = ''.join('<div data-apoio="%s" hidden>%s</div>' % (k, v) for k, v in apoios.items())
@@ -158,7 +175,7 @@ def pagina_treino(pid, atual, migalha, titulo, descr, cab_html, apoios, treino):
         '<div class="apoio-corpo" id="apoio-corpo" tabindex="0" role="region" aria-labelledby="apoio-rot">%s</div></aside>'
         '<section class="passo" id="passo" aria-labelledby="passo-t"></section>'
         '</div></main>\n'
-    ) % (cab_html, ap)
+    ) % (cab_html.replace('</p><dl class="liga">', '</p><p class="entrada-aula-treino">'+quadro_aula(pid,'../../')+'</p><dl class="liga">', 1), ap)
     pe = ('<span id="pe-guarda">As tuas respostas e as duas versões do teu texto ficam só neste dispositivo (localStorage). Nada é enviado.</span>'
           '<button type="button" id="recomecar">Recomeçar este treino</button>')
     dados = json.dumps(treino, ensure_ascii=False).replace('</', '<\\/')

@@ -1,0 +1,230 @@
+{
+  "s14": {
+    "titulo": "Como pode a luz ser eterna para uma rosa que dura um dia?",
+    "rotulo": "A rosa e o tempo em Ricardo Reis",
+    "fonte": "Ricardo Reis · «As rosas amo dos jardins de Adónis»",
+    "passagem": "«A luz para elas é eterna»\n«Assim façamos nossa vida um dia»",
+    "pergunta": "Que trabalho faz a palavra «Assim»?",
+    "explicacao": "Lê primeiro a estrofe das rosas, deixando por um momento em suspenso o conselho. A luz dura mais do que a flor. Como a rosa nasce e morre dentro do dia, toda a sua experiência decorre à luz. Volta então a «Assim». O advérbio recolhe a imagem anterior e permite passar de uma observação sobre a flor para uma escolha humana.",
+    "quadro": [
+      [
+        "No poema",
+        "Passagem para a interpretação"
+      ],
+      [
+        "«para elas»",
+        "A duração depende do ponto de vista da flor."
+      ],
+      [
+        "«Assim façamos»",
+        "O sujeito inclui Lídia numa proposta de vida."
+      ],
+      [
+        "«voluntariamente»",
+        "Há uma escolha consciente na forma de habitar o presente."
+      ]
+    ],
+    "modelo": "Para as rosas, a luz ocupa toda a vida, embora dure apenas um dia. Ao propor «Assim façamos», o sujeito toma a flor como modelo de uma atenção voluntária ao presente.",
+    "treino": "interpretacao"
+  },
+  "s21": {
+    "titulo": "Como distinguir um complemento agente da passiva?",
+    "rotulo": "O teste da frase ativa",
+    "fonte": "Exemplo construído para a aula",
+    "passagem": "A turma gravou o ruído da praça.\nO ruído da praça foi gravado pela turma.\nA turma passou pela praça.",
+    "pergunta": "Por que motivo «pela turma» e «pela praça» têm funções diferentes?",
+    "explicacao": "Começa pelas duas primeiras frases. O que foi gravado mantém-se. Muda o lugar em que aparece quem grava. Em seguida, lê a terceira frase e procura o mesmo percurso. A praça designa um lugar de passagem. Não pratica a ação de passar. A preposição, tomada isoladamente, deixaria estes dois casos por distinguir.",
+    "quadro": [
+      [
+        "Teste",
+        "Resultado"
+      ],
+      [
+        "Converter a passiva em ativa",
+        "«Pela turma» corresponde ao sujeito «a turma»."
+      ],
+      [
+        "Manter os participantes",
+        "O ruído continua a ser aquilo que se grava."
+      ],
+      [
+        "Testar a terceira frase",
+        "A turma já é sujeito de «passou». A praça indica o trajeto."
+      ]
+    ],
+    "modelo": "Na segunda frase, «pela turma» é complemento agente da passiva. Ao converter a frase em ativa, o mesmo participante passa a sujeito e mantém o papel de quem grava.",
+    "treino": "gramatica"
+  },
+  "s24": {
+    "titulo": "Como pôr duas fontes de conhecimento a trabalhar no mesmo argumento?",
+    "rotulo": "A experiência pessoal e o que a escola ensina",
+    "fonte": "Exemplo de argumentação para o tema da prova de 2026 · 2.ª fase",
+    "passagem": "Na fotografia que fiz da manifestação, o largo parecia cheio. Quando comparei a minha fotografia com outra tirada da varanda, percebi o que o meu enquadramento tinha deixado de fora.",
+    "pergunta": "Em que momento o episódio começa a sustentar uma posição?",
+    "explicacao": "O episódio dá uma experiência concreta, mas ainda deixa ao leitor a tarefa de tirar a conclusão. Pede à turma que nomeie o saber que permite rever a primeira impressão. O enquadramento seleciona uma parte do real. O que se aprende sobre imagens pode, por isso, modificar o que se julgava saber por ter estado no local.",
+    "quadro": [
+      [
+        "Peça do argumento",
+        "Função"
+      ],
+      [
+        "Estive no local",
+        "Identifica o que a experiência me permitiu observar."
+      ],
+      [
+        "Comparei dois enquadramentos",
+        "Torna verificável o limite da minha primeira leitura."
+      ],
+      [
+        "Revi a interpretação",
+        "Explica a relação entre a experiência e o conhecimento adquirido."
+      ]
+    ],
+    "modelo": "A experiência dá-nos um ponto de vista que a escola pode ajudar a interrogar. Perceber como funciona um enquadramento permitiu-me voltar à fotografia e distinguir o que tinha visto daquilo que a imagem me levava a concluir.",
+    "treino": "escrita"
+  },
+  "s17": {
+    "titulo": "O que têm em comum uma luz pequena e um cristal?",
+    "rotulo": "Comparar uma escolha de linguagem em dois poemas",
+    "fonte": "Jorge de Sena · «Uma pequenina luz» / Eugénio de Andrade · «As Palavras»",
+    "passagem": "Sena termina o poema com «Mas brilha.»\nAndrade abre o poema com «São como um cristal, / as palavras.»",
+    "pergunta": "A fragilidade produz o mesmo efeito nos dois poemas?",
+    "explicacao": "Experimenta ler o fim de Sena sem a conjunção. O brilho continua a existir, mas deixa de responder com a mesma força ao que o precede. Em Andrade, detém a leitura em «cristal» antes de revelar «as palavras». A comparação pede ao leitor que transfira para a linguagem uma qualidade de um objeto que pode partir-se.",
+    "quadro": [
+      [
+        "Escolha verbal",
+        "O que permite dizer"
+      ],
+      [
+        "Sena · «Mas»",
+        "A luz persiste apesar do que a ameaça."
+      ],
+      [
+        "Andrade · «como»",
+        "A comparação torna sensível a fragilidade das palavras."
+      ],
+      [
+        "Um eixo para os dois",
+        "A fragilidade aparece como resistência num caso e como qualidade material no outro."
+      ]
+    ],
+    "modelo": "Em Sena, a adversativa dá relevo à persistência de uma luz frágil. Em Eugénio de Andrade, a comparação com o cristal faz imaginar a fragilidade das palavras como uma propriedade que quase se pode tocar.",
+    "treino": "poesia-contemporanea"
+  },
+  "s18": {
+    "titulo": "Até onde podemos interpretar uma palavra corrigida?",
+    "rotulo": "A correção da linguagem em «George»",
+    "fonte": "Maria Judite de Carvalho · «George» · recorte usado no treino",
+    "passagem": "«De idade não, George detesta eufemismos, mesmo só pensados, uma mulher velha.»",
+    "pergunta": "O que se pode inferir da substituição e onde termina a prova?",
+    "explicacao": "Lê a frase com uma pausa depois de «não». A recusa interrompe uma maneira de nomear a mulher. O inciso sobre os pensamentos ajuda a localizar essa exigência na própria George. A passagem permite interpretar a sua relação com as palavras. Para explicar toda a sua relação com a velhice, seria preciso ler para além destas linhas.",
+    "quadro": [
+      [
+        "Indício",
+        "Inferência"
+      ],
+      [
+        "«De idade não»",
+        "A primeira designação é recusada."
+      ],
+      [
+        "«mesmo só pensados»",
+        "A exigência chega à linguagem interior."
+      ],
+      [
+        "«uma mulher velha»",
+        "A segunda expressão nomeia diretamente a velhice."
+      ]
+    ],
+    "modelo": "George vigia até as palavras com que pensa. A substituição de «de idade» por «velha» mostra que rejeita uma forma atenuada de nomear a mulher. A passagem, por si só, não permite concluir o que sente perante o próprio envelhecimento.",
+    "treino": "conto"
+  },
+  "s22": {
+    "titulo": "Como descobrir o que um pronome retoma?",
+    "rotulo": "Seguir um referente sem perder a frase",
+    "fonte": "Frases construídas para a aula",
+    "passagem": "A Rita levou a maquete à professora. Esta examinou-a junto à janela.\nDepois de a professora sair, a Rita corrigiu a maquete.",
+    "pergunta": "Que substituições deixam as duas frases coerentes?",
+    "explicacao": "Lê a primeira frase devagar e conserva os dois referentes femininos, pessoa e objeto. Na segunda, experimenta nomes no lugar de «Esta» e de «-a». A concordância permite mais de uma candidata em abstrato. O sentido de examinar e a sequência das ações tornam uma leitura especialmente natural.",
+    "quadro": [
+      [
+        "Forma",
+        "Teste no contexto"
+      ],
+      [
+        "«Esta»",
+        "Substitui por «a professora» e identifica quem examina."
+      ],
+      [
+        "«-a»",
+        "Substitui por «a maquete» e identifica o que é examinado."
+      ],
+      [
+        "«depois de»",
+        "Ordena as duas ações e separa a relação temporal da retoma pronominal."
+      ]
+    ],
+    "modelo": "«Esta» retoma a professora e o pronome «-a» retoma a maquete. A reconstrução «a professora examinou a maquete» conserva os participantes e o sentido da ação.",
+    "treino": "coesao"
+  },
+  "s25": {
+    "titulo": "Como passar de um pormenor visível a um juízo crítico?",
+    "rotulo": "A escala humana na gravura de Piranesi",
+    "fonte": "Giovanni Battista Piranesi · Interior da Basílica de São Pedro · imagem usada no treino",
+    "imagem": [
+      "img/fontes/licoes-20261101/piranesi.jpg",
+      "Figuras humanas de pequena dimensão entre os pilares e as abóbadas da basílica."
+    ],
+    "passagem": "Encontra uma figura humana junto à base de um pilar. Sobe com o olhar até à abóbada. Que proporção se torna visível ao fazer esse percurso?",
+    "pergunta": "O que ganhamos ao trocar «é grandioso» por uma observação precisa?",
+    "explicacao": "Começa por isolar dois elementos cuja dimensão possas comparar dentro da gravura. Junta-lhes depois um verbo que descreva o efeito dessa relação no olhar. A tua apreciação ganha um fundamento que outra pessoa pode localizar e discutir. Para uma composição completa, procura mais dois aspetos e relaciona-os com o teu juízo.",
+    "quadro": [
+      [
+        "Movimento da leitura",
+        "Exemplo"
+      ],
+      [
+        "Descrever",
+        "Uma figura ocupa uma pequena parte da altura de um pilar."
+      ],
+      [
+        "Relacionar",
+        "A proximidade dos dois elementos permite medir a desproporção."
+      ],
+      [
+        "Apreciar",
+        "A presença humana torna sensível a monumentalidade do interior."
+      ]
+    ],
+    "modelo": "A gravura torna percetível a escala da basílica ao colocar pequenas figuras junto dos pilares. O olhar consegue medir a altura da arquitetura a partir de um corpo, e é essa comparação que dá força à impressão de grandeza.",
+    "treino": "apreciacao-critica"
+  },
+  "s23": {
+    "titulo": "Como apresentar duas reflexões sobre o amor em Camões?",
+    "rotulo": "Duas formas de pensar o amor na lírica camoniana",
+    "fonte": "Luís de Camões · «Alma minha gentil, que te partiste» / «Amor é fogo que arde sem se ver»",
+    "passagem": "«Repousa lá no céu eternamente, / E viva eu cá na terra sempre triste.»\n«É um contentamento descontente»",
+    "pergunta": "O que seria perder a diferença entre estes dois poemas?",
+    "explicacao": "No primeiro soneto, acompanha o gesto de falar a alguém que morreu. «Lá» e «cá» dão à separação dois lugares. No segundo, repara que o sujeito tenta formular uma definição. Os termos contraditórios obrigam a pensar o amor como experiência que junta estados incompatíveis. A exposição pode organizar-se por estas duas operações.",
+    "quadro": [
+      [
+        "Em cada soneto",
+        "Reflexão a desenvolver"
+      ],
+      [
+        "Oposição entre «lá» e «cá»",
+        "A morte separa os amantes e a fala conserva o vínculo."
+      ],
+      [
+        "«contentamento descontente»",
+        "O amor reúne prazer e sofrimento numa mesma experiência."
+      ],
+      [
+        "Na conclusão",
+        "Recupera a diferença entre falar à pessoa amada e tentar definir o amor."
+      ]
+    ],
+    "modelo": "Camões pensa o amor através de duas situações de linguagem. Num soneto, a invocação conserva o diálogo com a pessoa que a morte afastou. Noutro, a definição avança por paradoxos e dá forma à coexistência de sentimentos contrários.",
+    "treino": "exposicao"
+  }
+}

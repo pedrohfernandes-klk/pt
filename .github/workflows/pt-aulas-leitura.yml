@@ -28,6 +28,13 @@ jobs:
           python3 scripts/verificar_fontes_provas.py
       - name: Conferir os controlos de aparência em todas as páginas
         run: python3 -m unittest discover -s tests -p 'test_appearance_universal.py'
+      - name: Conferir as oito folhas de treino
+        run: |
+          node scripts/quadros_treinos.mjs
+          git diff --exit-code -- 'exame/aula/sinteses/*-quadro.pdf'
+          for folha in exame/aula/sinteses/*-quadro.pdf; do
+            pdftotext "$folha" - | grep -q 'A minha resposta'
+          done
       - name: Preparar o navegador
         run: |
           npm install --prefix "$RUNNER_TEMP/pt-aula" --no-audit --no-fund playwright@1.58.2

@@ -169,6 +169,24 @@
     moments.push({title:'Rever a explicação com a turma',label:'Discussão e critérios',matter:bundle(el('h3','Questões para discutir'),cases),comment:bundle(el('h3','Revisão em papel'),block(s.exit),note('Referências da preparação',sources),link('Consultar provas e critérios por fase',url('exame/provas/')))});
     return {title:s.title,origin:s.group+' · Preparação de exame',links,moments};
   }
+  function treinoComTurma(dados) {
+    const matter=bundle(el('h3',dados.fonte),...dados.passagem.split('\n').map(block));
+    if(dados.imagem){
+      const image=el('img');
+      image.src=url(dados.imagem[0]);
+      image.alt=dados.imagem[1];
+      image.className='gravura-treino';
+      matter.prepend(image);
+      matter.append(link('Ampliar ou imprimir a gravura',url('obras/ler/documentos/piranesi.html')));
+    }
+    const comment=bundle(el('h3',dados.pergunta),block(dados.explicacao),readingTable(dados.quadro),
+      note('Ler uma resposta possível',block(dados.modelo)));
+    const pdf=link('Descarregar este quadro para anotar (PDF)',url('exame/aula/sinteses/'+key+'-quadro.pdf'));
+    pdf.download='';
+    matter.append(pdf,block('Também podes escrever a tua resposta na folha e compará-la com o exemplo depois da discussão.'),
+      link('Praticar no treino correspondente',url('exame/treinos/'+dados.treino+'/')));
+    return {title:dados.titulo,matter,comment,treino:true};
+  }
   function comparison([question,first,revised,reason]) {
     const matter=bundle(el('h3','Primeira versão'),block(first),el('h3','Segunda versão'),block(revised));
     const comment=bundle(el('h3',question),note('Abrir o comentário',block(reason)));
@@ -249,6 +267,10 @@
         }
       }
     }
+    if(exam && query.has('sessao')) {
+      const quadros=await get(url('exame/aula/quadros-treinos.json'),true);
+      if(quadros[key])lesson.moments.push(treinoComTurma(quadros[key]));
+    }
     return lesson;
   }
   function classQR(target) {
@@ -263,6 +285,7 @@
     if(!moments.length) throw new Error('Esta aula ainda não tem passagens.');
     document.title=title+' · Aula · Português';
     const sheet=el('article',null,'folha');
+    const posTreino=moments.findIndex(m=>m.treino);
     const pdf=link('Síntese para anotar (PDF)',url((exam?'exame/aula/sinteses/':'aula/sinteses/')+key.replace(/\//g,'-')+'.pdf'));
     pdf.download='';
     const learner=link('Ligação para este momento',location.href);
@@ -279,6 +302,7 @@
     moments.forEach((m,i)=>{
       const opt=el('option',(i+1)+' · '+m.title);opt.value=i;select.append(opt);
       const panel=el('section',null,'momento');panel.id='passo-'+(i+1);
+      if(m.treino) handout.append(link('Ver o quadro do treino','#treino'));
       if(m.teacher) handout.append(link('Ir à passagem comentada','#'+panel.id));
       if(m.title==='Comparar duas respostas') handout.append(link(m.title,'#'+panel.id));
       const heading=el('h2',m.title);heading.tabIndex=-1;
@@ -290,7 +314,7 @@
     sheet.append(footer);stage.append(sheet);index.hidden=true;stage.hidden=false;status.textContent='';
     let pos=0,continuous=query.get('leitura')==='1';
     function sync(focus=false){
-      const hash=/^#passo-(\d+)$/.exec(location.hash);pos=Math.max(0,Math.min(panes.length-1,hash?Number(hash[1])-1:0));
+      const hash=/^#passo-(\d+)$/.exec(location.hash);pos=location.hash==='#treino' && posTreino>=0 ? posTreino : Math.max(0,Math.min(panes.length-1,hash?Number(hash[1])-1:0));
       panes.forEach((p,i)=>{p.hidden=!continuous&&i!==pos;});
       sheet.classList.toggle('continuo',continuous);read.setAttribute('aria-pressed',String(continuous));
       const revisit=new URL(location.href);revisit.searchParams.set('leitura','1');revisit.hash='passo-'+(pos+1);learner.href=revisit.href;showQR();

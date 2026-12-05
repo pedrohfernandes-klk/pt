@@ -35,7 +35,7 @@ CAPITAL = POR_EXTENSO.capitalize()
 cart = ''
 for pid, num, tit, o, liga, n in CARTOES:
     cart += ('<article class="cartao-p"><p class="num">%s</p><h2>%s</h2><p>%s</p><p class="pag">%s %d passos.</p>'
-             '<a class="btn forte" href="%s/">Abrir o treino<span class="so-leitor">: %s</span></a><p class="est" data-estado="%s" data-n="%d"></p></article>') % (num, tit, o, liga, n, pid, tit, pid, n)
+             '<a class="btn forte" href="%s/">Abrir o treino<span class="so-leitor">: %s</span></a>%s<p class="est" data-estado="%s" data-n="%d"></p></article>') % (num, tit, o, liga, n, pid, tit, quadro_aula(pid, '../'), pid, n)
 
 CORPO = (
     '<main id="conteudo" tabindex="-1"><p class="sobre">Preparação de exame</p>'

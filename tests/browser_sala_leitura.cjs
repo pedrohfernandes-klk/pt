@@ -136,6 +136,23 @@ const origin = 'http://portugues.test/pt/';
     assert.ok(await documento.evaluate(node=>node.open));
     assert.ok((await documento.locator('iframe').getAttribute('src')).endsWith('#page=20'));
     assert.equal(await documento.locator('a').getAttribute('href'),await documento.locator('iframe').getAttribute('src'));
+    const training=JSON.parse(await fs.readFile(path.join(root,'exame/aula/quadros-treinos.json'),'utf8'));
+    for(const [id,quadro] of Object.entries(training)){
+      await page.goto(origin+'exame/treinos/'+quadro.treino+'/');
+      await page.getByRole('link',{name:'Projetar o quadro',exact:false}).click();
+      const moment=page.locator('.momento:visible');
+      await moment.getByRole('heading',{name:quadro.titulo,exact:true}).waitFor();
+      assert.equal(await moment.locator('tbody tr').count(),3,id);
+      const handout=await moment.getByRole('link',{name:'Descarregar este quadro para anotar (PDF)'}).getAttribute('href');
+      assert.equal((await fs.readFile(path.join(root,new URL(handout).pathname.slice(4)))).subarray(0,4).toString(),'%PDF');
+      await moment.getByText('Ler uma resposta possível',{exact:true}).click();
+      assert.equal(await moment.locator('details[open] p').innerText(),quadro.modelo);
+    }
+    await page.goto(origin+'obras/ler/documentos/piranesi.html');
+    assert.ok(await page.locator('.estampa-grande img').evaluate(img=>img.complete && img.naturalWidth>600));
+    await page.emulateMedia({media:'print'});
+    assert.equal(await page.getByRole('button',{name:'Imprimir a gravura em A4'}).isVisible(),false);
+    await page.emulateMedia({media:'screen'});
     await page.goto(origin+'obras/ler/mensagem/parte-3.html');
     assert.ok(await page.locator('[id^="poema-"]').count()>5);
     console.log(cases.length+' aulas verificadas; navegação, sínteses, ligação de regresso e composição responsiva.');

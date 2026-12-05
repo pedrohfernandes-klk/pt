@@ -37,3 +37,5 @@ body.sala{margin:0;background:var(--fundo);color:var(--letra);font:1.04rem/1.53 
 .quadro-exame thead{background:var(--claro);color:var(--letra)}.quadro-exame tbody th{font-weight:600}
 .edicao-exterior iframe{display:block;width:100%;min-height:62vh;border:1px solid var(--traco);background:var(--folha)}
 .edicao-exterior summary{min-height:44px}.edicao-exterior .abrir-edicao{display:inline-block;margin:.6rem 0}
+
+.gravura-treino{display:block;width:100%;height:auto;max-height:54vh;object-fit:contain;object-position:center;background:#f1eee5;margin-bottom:1rem}
