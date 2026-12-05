@@ -35,6 +35,14 @@ jobs:
           for folha in exame/aula/sinteses/*-quadro.pdf; do
             pdftotext "$folha" - | grep -q 'A minha resposta'
           done
+      - name: Conferir a ordem das fases, os grupos e as entradas de preparação
+        run: |
+          cd tests
+          python3 -m unittest \
+            test_provas_cartoes.SeccaoEGerador.test_seccao_um_bloco_por_prova_a_mais_recente_primeiro \
+            test_provas_cartoes.SeccaoEGerador.test_cada_bloco_da_secao_tem_um_nome_proprio \
+            test_provas_cartoes.SeccaoEGerador.test_fases_previstas_estao_disponiveis_para_estudo \
+            test_exame_ligacao_treinos.ExameLigacaoTreinos.test_a_ligacao_resolve_para_uma_pagina_que_existe
       - name: Preparar o navegador
         run: |
           npm install --prefix "$RUNNER_TEMP/pt-aula" --no-audit --no-fund playwright@1.58.2

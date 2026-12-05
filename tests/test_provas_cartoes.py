@@ -61,6 +61,10 @@ SEM_DATAS = re.compile(r'\b(19|20)\d\d-\d\d|\b\d{1,2}/\d{1,2}/20\d\d|janeiro|fev
                        r'setembro|outubro|novembro|dezembro')
 
 
+def arquivo_aulas():
+    return json.loads((ROOT / 'exame/aula/arquivo.json').read_text(encoding='utf-8'))
+
+
 def ler(p):
     return p.read_text('utf-8')
 
@@ -698,11 +702,15 @@ class SeccaoEGerador(unittest.TestCase):
     def test_seccao_um_bloco_por_prova_a_mais_recente_primeiro(self):
         s = ler(SECCAO)
         ordem = re.findall(r'<section class="pv-prova" id="prova-([0-9]{4}-[0-9]f)"', s)
-        self.assertEqual(ordem, [P.pasta for P in PROVAS])
+        arquivo = arquivo_aulas()
+        pastas = [P.pasta for P in PROVAS] + list(arquivo['provas'])
+        self.assertEqual(ordem, sorted(pastas, reverse=True))
         ids = re.findall(r'\bid="([^"]+)"', s)
         self.assertEqual(len(ids), len(set(ids)), 'ids repetidos na secção')
         hrefs = re.findall(r'<li class="pv-grupo"><a href="([^"]+)"', s)
-        self.assertEqual(hrefs, [f'{P.pasta}/{slug}/' for P in PROVAS for slug in P.grupos.values()])
+        esperados = [f'{P.pasta}/{slug}/' for P in PROVAS for slug in P.grupos.values()]
+        esperados += ['../aula/?arquivo='+p+'-'+g for p in sorted(arquivo['provas'], reverse=True) for g in ('i', 'ii', 'iii')]
+        self.assertEqual(hrefs, esperados)
 
     def test_cada_bloco_da_secao_tem_um_nome_proprio(self):
         """Revisão técnica de 30/10/2026: os blocos tinham o mesmo título e o mesmo nome de região («Exame Final Nacional de
@@ -716,7 +724,7 @@ class SeccaoEGerador(unittest.TestCase):
                 self.assertIsNotNone(el, i)
                 partes.append(plano(el.group(2)))
             nomes[m.group(1)] = ' '.join(partes)
-        self.assertEqual(sorted(nomes), sorted(P.pasta for P in PROVAS))
+        self.assertEqual(set(nomes), {P.pasta for P in PROVAS} | set(arquivo_aulas()['provas']))
         self.assertEqual(len(set(nomes.values())), len(nomes), nomes)
         titulos = [plano(x) for x in re.findall(r'<h2\b[^>]*>(.*?)</h2>', s, re.S)]
         self.assertEqual(len(titulos), len(set(titulos)), titulos)
@@ -740,26 +748,19 @@ class SeccaoEGerador(unittest.TestCase):
         self.assertEqual(opcoes.dentro_da_catraca(m, {'falhas': 2, 'certa_mais_longa': 2}), [])
         self.assertTrue(opcoes.dentro_da_catraca(m, {'falhas': 1, 'certa_mais_longa': 2}))
 
-    def test_o_que_vem_a_seguir(self):
-        sec = json.loads(ler(DADOS / 'seccao.json'))
-        feitas = {(P.ano, P.fase) for P in PROVAS}
-        faltam = {}
-        for ano, fase in sec['previstas']:
-            if (ano, fase) not in feitas:
-                faltam.setdefault(ano, []).append(fase)
-        seguir = re.search(r'<section class="pv-seguir".*?</section>', ler(SECCAO), re.S).group(0)
-        rotulos = re.findall(r'<li><b>([^<]+)</b>', seguir)
-        esperado = []
-        for ano in sorted(faltam, reverse=True):
-            fs = sorted(faltam[ano])
-            # 12/11/2026: «1.ª fase» e «2.ª fases» com a referência presa (U+00A0); só esta forma serve.
-            esperado.append(f'{ano}, {fs[0]}.ª\xa0fase' if len(fs) == 1 else f'{ano}, ' + ', '.join(f'{f}.ª' for f in fs[:-1]) + f' e {fs[-1]}.ª\xa0fases')
-        self.assertEqual(rotulos, esperado)
-        for P in PROVAS:
-            # 12/11/2026: nem na forma presa nem na de antes.
-            for espaco in ('\xa0', ' '):
-                self.assertNotIn(f'<b>{P.ano}, {P.fase}.ª{espaco}fase</b>', seguir, 'uma prova publicada não está «em preparação»')
-        self.assertIsNone(SEM_DATAS.search(seguir), 'sem datas prometidas')
+    def test_fases_previstas_estao_disponiveis_para_estudo(self):
+        seccao = ler(SECCAO)
+        arquivo = arquivo_aulas()
+        previstas = json.loads(ler(DADOS / 'seccao.json'))['previstas']
+        for ano, fase in previstas:
+            pasta = f'{ano}-{fase}f'
+            self.assertIn(f'id="prova-{pasta}"', seccao)
+            if pasta in arquivo['provas']:
+                for grupo in ('i','ii','iii'):
+                    aula = pasta+'-'+grupo
+                    self.assertIn(aula, arquivo['aulas'])
+                    self.assertIn(f'href="../aula/?arquivo={aula}"', seccao)
+        self.assertNotIn('class="pv-seguir"', seccao)
 
     def test_chaves_diferentes_entre_provas(self):
         chaves = [P.chave(g) for P in PROVAS for g in P.grupos]

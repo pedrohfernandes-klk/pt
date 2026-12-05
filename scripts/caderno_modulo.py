@@ -146,10 +146,29 @@ def undo(text, numero):
     return labels(text, numero, reverse=True)
 
 
+def reverter_entradas_da_aula(rel, text):
+    if str(rel) == 'exame/provas/index.html' and '<!--arquivo-aulas:inicio-->' in text:
+        before = (ROOT / 'scripts/provas/aviso_arquivo_2025.txt').read_text(encoding='utf-8').rstrip('\n')
+        text = re.sub(r'<!--arquivo-aulas:inicio-->.*?<!--arquivo-aulas:fim-->', lambda _: before, text, count=1, flags=re.S)
+        text = re.sub(r'<!--arquivo-anos:inicio-->.*?<!--arquivo-anos:fim-->', '', text, count=1, flags=re.S)
+    # Reconstitui apenas as entradas da aula e do leitor acrescentadas a páginas históricas.
+    if str(rel).startswith(('obras/', 'exame/')):
+        portas = portas_sala_leitura()
+        if str(rel) in portas:
+            anterior, atual = portas[str(rel)]
+            if atual in text:
+                if text.count(atual) != 1:
+                    raise ValueError(f'{rel}: entrada de leitura ambígua')
+                text = text.replace(atual, anterior, 1)
+    if str(rel).startswith('exame/treinos/'):
+        text = re.sub(r'<p class="entrada-aula-treino"><a class="btn aula-treino".*?</a></p>|<a class="btn aula-treino".*?</a>', '', text, flags=re.S)
+    return text
+
+
 def reverter_percurso_exame(rel, text):
     """Recupera os ficheiros de preparação de exame tal como figuram nos lotes anteriores."""
     from pt_orientacao import sem_orientacao
-    text = sem_orientacao(text)
+    text = sem_orientacao(reverter_entradas_da_aula(rel, text))
     edicoes = json.loads((ROOT / 'scripts/percurso_exame_edicoes.json').read_text(encoding='utf-8'))
     if rel not in edicoes:
         return text
@@ -179,19 +198,7 @@ def undo_for_path(rel, text):
                             'Quem fala: os «barões assinalados» e os Reis', 1)
         text = text.replace('Quem surge visto de fora: a «gente remota»',
                             'Quem cala: as «terras viciosas», a «gente remota»', 1)
-    if str(rel) == 'exame/provas/index.html' and '<!--arquivo-aulas:inicio-->' in text:
-        before = (ROOT / 'scripts/provas/aviso_arquivo_2025.txt').read_text(encoding='utf-8').rstrip('\n')
-        text = re.sub(r'<!--arquivo-aulas:inicio-->.*?<!--arquivo-aulas:fim-->', lambda _: before, text, count=1, flags=re.S)
-        text = re.sub(r'<!--arquivo-anos:inicio-->.*?<!--arquivo-anos:fim-->', '', text, count=1, flags=re.S)
-    # Reconstitui apenas as entradas da aula e do leitor acrescentadas a páginas históricas.
-    if str(rel).startswith(('obras/', 'exame/')):
-        portas = portas_sala_leitura()
-        if str(rel) in portas:
-            anterior, atual = portas[str(rel)]
-            if atual in text:
-                if text.count(atual) != 1:
-                    raise ValueError(f'{rel}: entrada de leitura ambígua')
-                text = text.replace(atual, anterior, 1)
+    text = reverter_entradas_da_aula(rel, text)
     from pt_frente import sem_frente
     text = sem_frente(text)
     from pt_orientacao import sem_orientacao
