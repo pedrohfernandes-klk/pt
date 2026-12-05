@@ -66,7 +66,8 @@ def construir(numero, original, dados):
         if alvo not in texto:
             raise ValueError(f'Sumário em falta no {modulo}')
         texto = texto.replace(alvo, '<!-- fim-pratica -->' + inserir(entradas) + '</nav>', 1)
-    texto = texto.replace('</head>', inserir(estilo) + '</head>', 1)
+    leitor = '<script defer src="../../assets/leitura-unidade.js?v=1"></script>'
+    texto = texto.replace('</head>', inserir(estilo + leitor) + '</head>', 1)
     marca = inserir(f'<span class="marca-caderno" aria-hidden="true">{simbolo}</span>')
     texto = texto.replace('</p><h1>', marca + '</p><h1>', 1)
     abertura = ('<div class="porta-aula"><a class="botao-aula" href="aula/#u1-texto">Projetar aula</a>'
@@ -122,6 +123,9 @@ def construir(numero, original, dados):
                           '<details class="escrita-projetada"><summary>Do excerto à resposta</summary>' +
                           oficina(foco) + '</details>')
         vistas[3] = (vistas[3][0], vistas[3][1] + oficina_unidade(f'{modulo}-{uid}', '../../../'))
+        link_obra = (f'<p><a class="aula-unidade" href="../../../obras/ler/#{modulo}-{uid}">'
+                     'Ler a obra com a turma</a></p>')
+        vistas[0] = (vistas[0][0], vistas[0][1] + link_obra)
         for (chave, _), (titulo_vista, corpo) in zip(FASES, vistas):
             destinos = {'texto': f'{uid}-texto-da-aula', 'leitura': f'{uid}-resposta-escrita'}
             regresso = f' data-regresso="{destinos[chave]}"' if foco and chave in destinos else ''
@@ -139,6 +143,7 @@ def construir(numero, original, dados):
 <link rel="stylesheet" href="../../../assets/appearance.css">
 <link rel="stylesheet" href="../../../assets/aula-caderno.css?v=1">{estilo_foco}
 <script defer src="../../../assets/appearance.js?v=20261025-universal-1"></script>
+<script defer src="../../../assets/leitura-unidade.js?v=1"></script>
 <script defer src="../../../assets/aula-caderno.js?v={2 if focos else 1}"></script></head>
 <body class="aula-projetada" data-module="{modulo}">
 <header class="barra-aula"><div><a class="marca-aula" href="../../../" aria-label="Português · Página inicial">PT</a>

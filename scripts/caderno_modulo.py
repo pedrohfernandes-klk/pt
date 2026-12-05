@@ -164,7 +164,24 @@ def reverter_percurso_exame(rel, text):
     return text
 
 
+from functools import lru_cache
+
+
+@lru_cache(maxsize=1)
+def portas_sala_leitura():
+    return json.loads((ROOT / 'scripts/portas_sala_leitura.json').read_text(encoding='utf-8'))
+
+
 def undo_for_path(rel, text):
+    # Reconstitui apenas as entradas da aula e do leitor acrescentadas a páginas históricas.
+    if str(rel).startswith(('obras/', 'exame/')):
+        portas = portas_sala_leitura()
+        if str(rel) in portas:
+            anterior, atual = portas[str(rel)]
+            if atual in text:
+                if text.count(atual) != 1:
+                    raise ValueError(f'{rel}: entrada de leitura ambígua')
+                text = text.replace(atual, anterior, 1)
     from pt_frente import sem_frente
     text = sem_frente(text)
     from pt_orientacao import sem_orientacao

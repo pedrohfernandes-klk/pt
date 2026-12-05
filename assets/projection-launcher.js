@@ -33,6 +33,9 @@
   var unitLessons = {"m1":[[1,2,5,4,21,19],[6,8,7,20,15,10,11]],"m2":[[1,2,16,14,7,6],[11,15,10,8,9,12,13]],"m3":[[2,3,4,5,9,19],[13,15,11,10,16,17,18]],"m4":[[1,2,4,25,6,15,10],[28,7,20,8,9,26],[14,27,11]],"m5":[[2,4,17,7,9,8],[10,16,11,12,14,13,15]],"m6":[[1,2,14,11,6,4,13],[7,5,8,15,9,12]],"m7":[[1,2,13,34,14,15],[4,35,5,23,7,6,36],[8,9,10,11]],"m8":[[1,3,4,13,5,14,15,6,10],[8,16,11,9,12]],"m9":[[1,14,15,2,3,11,12],[4,10,5,16,7,13]]};
   var reading = null;
   if (lesson) {
+    var readerScript = document.createElement('script');
+    readerScript.src = new URL('assets/leitura-unidade.js?v=1', root).href;
+    document.head.appendChild(readerScript);
     var parts = lesson[1].split('-f');
     var unitIndex = unitLessons[parts[0]].findIndex(function(ids) {return ids.indexOf(Number(parts[1])) !== -1;});
     if (unitIndex !== -1) {

@@ -140,8 +140,10 @@
     const s=data.sessions.find(x=>x.id===key),guide=notes[key];
     if(!s||!guide) throw new Error('A sessão indicada não consta do índice.');
     const src=s.source, moments=[];
+    const unitKeys=['m1-u1','m1-u2','m2-u1','m3-u1','m3-u2','m4-u1','m4-u2','m5-u1','m5-u2','m6-u1','m6-u2','m7-u1','m7-u2','m7-u2','m7-u2','m7-u3','m8-u1','m8-u2','m9-u2'];
     const passages=src.passages||[];
     const links=[link('Abrir a sessão de treino',url('exame/#'+s.id+'/ler')),link('Escolher outra aula',url('exame/aula/'))];
+    if(unitKeys[s.order-1])links.push(link('Ler a obra desta sessão',url('obras/ler/#'+unitKeys[s.order-1])));
     if(src.url && src.url!=='/pt/exame/') links.push(link('Consultar a lição de origem',new URL(src.url,root)));
     if(passages.length) {
       passages.forEach((p,i)=>{
@@ -153,10 +155,11 @@
         moments.push({title:tidy(p.head),label:'Texto e explicação',matter:passage(p),comment});
       });
     } else {
-      const sample=src.excerpt ? block(src.excerpt) : block(s.warmup[0].q);
-      const matter=bundle(el('h3',src.excerpt?tidy(src.title):'Ponto de partida para a turma'),sample);
+      const example=annotations.exemplos?.[key];
+      const sample=example?bundle(...example[1].split('\n').map(block)):block(src.excerpt||s.warmup[0].q);
+      const matter=bundle(el('h3',example?example[0]:src.excerpt?tidy(src.title):'Ponto de partida para a turma'),sample);
       if(!src.excerpt && src.url && src.url!=='/pt/exame/') matter.append(link('Abrir o texto ou a atividade na lição',new URL(src.url,root)));
-      moments.push({title:guide[0],label:'Leitura orientada',matter,comment:bundle(el('h3','Explicação'),block(guide[1]))});
+      moments.push({title:guide[0],label:'Leitura orientada',matter,comment:bundle(el('h3','Explicação'),block(example?example[2]:guide[1]),example?note('Alargar a leitura',block(guide[1])):null)});
     }
     const criter=el('ul');s.writing.criteria.forEach(x=>criter.append(el('li',tidy(x))));
     moments.push({title:'Do texto à resposta',label:'Construção da resposta',matter:bundle(el('h3','Pedido de escrita'),block(s.writing.prompt),note('Ver uma resposta possível',block(s.correction.model))),comment:bundle(el('h3','Como desenvolver o raciocínio'),block(guide[2]),note('Rever a resposta',criter))});

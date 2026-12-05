@@ -1,0 +1,277 @@
+{
+ "m1-u1": {
+  "leituras": [
+   [
+    "Cantigas medievais",
+    "obras/cantigas/",
+    "Guia de leitura"
+   ],
+   [
+    "Ondas do mar de Vigo",
+    "revisao-m147/obras/codax-ondas-vigo.html",
+    "Cantiga integral"
+   ],
+   [
+    "Sedia-m’eu na ermida de Sam Simion",
+    "revisao-m147/obras/mendinho-sedia-meu.html",
+    "Cantiga integral"
+   ],
+   [
+    "Ai flores, ai flores do verde pino",
+    "revisao-m147/obras/dinis-ai-flores.html",
+    "Cantiga integral"
+   ],
+   [
+    "Quer’eu em maneira de proençal",
+    "revisao-m147/obras/dinis-quereu-proencal.html",
+    "Cantiga integral"
+   ],
+   [
+    "Ai dona fea, fostes-vos queixar",
+    "revisao-m147/obras/guilhade-ai-dona-fea.html",
+    "Cantiga integral"
+   ],
+   [
+    "Lourenço jograr, hás mui gram sabor",
+    "revisao-m147/obras/guilhade-lourenco-tencao.html",
+    "Cantiga integral"
+   ],
+   [
+    "Levad’, amigo, que dormides as manhãas frias",
+    "revisao-m147/obras/torneol-levad-amigo.html",
+    "Cantiga integral"
+   ]
+  ],
+  "pergunta": "Como distingues a relação com o mar em Codax e em Mendinho?",
+  "nota": "Em Codax, pergunta quem poderia responder à jovem. Em Mendinho, identifica quem pode sair do lugar em que se encontra. Começa por essas duas situações antes de nomeares o sentimento comum."
+ },
+ "m1-u2": {
+  "leituras": [
+   [
+    "Crónica de D. João I",
+    "obras/cronica/",
+    "Passagens e contexto"
+   ]
+  ],
+  "pergunta": "Como consegue um aviso produzir uma ação coletiva antes de alguém confirmar a notícia?",
+  "nota": "Separa o que o leitor sabe do que os habitantes ouvem. O aviso foi preparado. Para quem está na rua, porém, o grito chega no presente e exige uma resposta imediata."
+ },
+ "m2-u1": {
+  "leituras": [
+   [
+    "Farsa de Inês Pereira",
+    "obras/ler/ines/peca.html",
+    "Texto integral"
+   ]
+  ],
+  "pergunta": "Que relação há entre a primeira imagem de Inês a trabalhar e a vida que imagina para depois do casamento?",
+  "nota": "Põe a costura à vista e lê a queixa de Inês. A pergunta de partida é concreta. Quem decide o que ela faz com o seu tempo? Volta a fazê-la quando o Escudeiro começa a dar ordens."
+ },
+ "m2-u2": {
+  "leituras": [
+   [
+    "Farsa de Inês Pereira",
+    "obras/ler/ines/peca.html",
+    "Texto integral"
+   ]
+  ],
+  "pergunta": "Como pode o gesto final explicar o provérbio sem o voltar a dizer?",
+  "nota": "Imagina a cena sem narrador. Pêro Marques suporta o peso de Inês e ajuda-a a seguir o caminho que ela quer. A ação dá à comparação do provérbio uma forma visível e uma segunda intenção."
+ },
+ "m3-u1": {
+  "leituras": [
+   [
+    "Lírica de Camões",
+    "obras/lirica-camoes/",
+    "Poemas e leituras"
+   ]
+  ],
+  "pergunta": "Como faz a voz de «Alma minha gentil» para continuar a falar com quem perdeu?",
+  "nota": "Lê os verbos dirigidos à amada e distingue as localizações de cada pessoa. As condições introduzidas por «se» obrigam a ouvir o pedido com a incerteza de quem o formula."
+ },
+ "m3-u2": {
+  "leituras": [
+   [
+    "Os Lusíadas",
+    "obras/ler/lusiadas/",
+    "Obra integral · dez cantos"
+   ]
+  ],
+  "pergunta": "Porque termina o canto I com perguntas acerca de um ser humano tão pequeno?",
+  "nota": "Conta as ocorrências de «tanto» e das suas formas flexionadas. Repara como o verso troca o mar pela terra sem oferecer segurança. Só então lê as duas perguntas."
+ },
+ "m4-u1": {
+  "leituras": [
+   [
+    "Sermão de Santo António aos Peixes",
+    "obras/ler/sermao/cap-1.html",
+    "Capítulo I e continuação"
+   ]
+  ],
+  "pergunta": "No capítulo IV, que acrescenta a distinção entre peixes grandes e pequenos à censura de se comerem uns aos outros?",
+  "nota": "Desenha duas setas. Na primeira, qualquer peixe pode ser agente ou vítima. Na segunda, dá um sentido à seta, dos grandes para os pequenos. Essa direção altera a acusação."
+ },
+ "m4-u2": {
+  "leituras": [
+   [
+    "Frei Luís de Sousa",
+    "revisao-m147/obras/garrett-frei-luis-sousa.html",
+    "Peça integral · três atos"
+   ]
+  ],
+  "pergunta": "Como se torna visível, em cena, um segredo que Telmo procura guardar?",
+  "nota": "Lê a fala de Telmo uma vez sem a rubrica e outra desviando o rosto diante do retrato. O sentido da hesitação muda quando o público vê o gesto que a acompanha."
+ },
+ "m4-u3": {
+  "leituras": [
+   [
+    "Frei Luís de Sousa",
+    "revisao-m147/obras/garrett-frei-luis-sousa.html",
+    "Leitura para relacionar com a oficina"
+   ]
+  ],
+  "pergunta": "Num guião sobre uma decisão difícil, como pode o público perceber que alguém mudou de posição?",
+  "nota": "Exemplo criado para esta oficina. Uma personagem afirma que ninguém vai sair, mas afasta a cadeira que bloqueia a porta. Lê primeiro apenas a fala. Repete a cena incluindo o gesto."
+ },
+ "m5-u1": {
+  "leituras": [
+   [
+    "Amor de Perdição",
+    "obras/ler/perdicao/",
+    "Romance integral"
+   ]
+  ],
+  "pergunta": "O que pode o narrador descobrir num livro de entradas de presos e o que fica por narrar?",
+  "nota": "Lê a indicação da idade de Simão ao lado dos dados de identificação. No registo, a idade é um elemento entre outros. Para o narrador e para o leitor, pode tornar-se o princípio de uma interrogação."
+ },
+ "m5-u2": {
+  "leituras": [
+   [
+    "Os Maias",
+    "obras/ler/maias/",
+    "Romance integral · dois volumes"
+   ]
+  ],
+  "pergunta": "No fim de Os Maias, como é que a corrida para o americano altera o sentido da conversa entre Carlos e Ega?",
+  "nota": "Lê o diálogo sobre a inutilidade do esforço e passa imediatamente à ação final. Compara os homens que formulam a regra com os corpos que correm pela rampa. No contexto, o americano é um transporte urbano."
+ },
+ "m6-u1": {
+  "leituras": [
+   [
+    "Os Sonetos Completos",
+    "obras/ler/antero/",
+    "Edição poética de 1886"
+   ],
+   [
+    "O Livro de Cesário Verde",
+    "obras/ler/cesario/parte-2.html#t43",
+    "O Sentimento dum Ocidental"
+   ]
+  ],
+  "pergunta": "Que diferença há entre descrever o palácio visto de fora e revelar o seu interior?",
+  "nota": "Nas quadras, inventaria o que torna o edifício desejável. Nos tercetos, acompanha a ação do cavaleiro e espera pela última exclamação para fechar a leitura."
+ },
+ "m6-u2": {
+  "leituras": [
+   [
+    "O Livro de Cesário Verde",
+    "obras/ler/cesario/parte-2.html#t43",
+    "O Sentimento dum Ocidental"
+   ]
+  ],
+  "pergunta": "Em «Noite Fechada», como se passa da escuta das grades a uma observação social?",
+  "nota": "O som chega ao sujeito que percorre a cidade. Segue a passagem do ruído para a identificação das pessoas encerradas. A audição abre uma pergunta acerca de quem se encontra atrás daquelas grades."
+ },
+ "m7-u1": {
+  "leituras": [
+   [
+    "Fernando Pessoa",
+    "obras/pessoa/",
+    "Poemas e vozes"
+   ]
+  ],
+  "pergunta": "Na segunda estrofe de «Autopsicografia», o que muda quando os leitores passam a sujeitos da frase?",
+  "nota": "Indica a quem pertence cada forma de sentir. Se atribuíres a mesma experiência a todos, volta aos pronomes e verifica que dor é que o texto diz chegar ao leitor."
+ },
+ "m7-u2": {
+  "leituras": [
+   [
+    "Tabacaria",
+    "revisao-m147/obras/campos-tabacaria.html",
+    "Poema integral"
+   ],
+   [
+    "O Guardador de Rebanhos, XX",
+    "revisao-m147/obras/caeiro-guardador-xx.html",
+    "Poema integral"
+   ],
+   [
+    "Fernando Pessoa e os heterónimos",
+    "obras/pessoa/",
+    "Leituras comparadas"
+   ]
+  ],
+  "pergunta": "Porque pode o dia parecer eterno às rosas de Ricardo Reis, embora vivam tão pouco?",
+  "nota": "Traça o arco de um dia e marca nele o nascimento e a morte das rosas. Agora fixa o ponto de vista. Que parte desse arco é acessível às flores?"
+ },
+ "m7-u3": {
+  "leituras": [
+   [
+    "Mensagem",
+    "obras/ler/mensagem/",
+    "Obra integral · 44 poemas"
+   ]
+  ],
+  "pergunta": "Quem age no início de «O Infante» e quem fica visível em «Mar Português»?",
+  "nota": "No primeiro poema, distribui os verbos por três sujeitos. No segundo, repara nas relações de parentesco. Uma travessia pode ser representada tanto por quem parte como por quem sofre a ausência."
+ },
+ "m8-u1": {
+  "leituras": [
+   [
+    "Poesia contemporânea",
+    "obras/poesia-m8/",
+    "Seleção e comentário"
+   ]
+  ],
+  "pergunta": "Se dois poemas falam do tempo, de que precisas para afirmar que o representam de maneiras diferentes?",
+  "nota": "Dá a cada poema uma coluna. Regista em cada uma um verbo, a posição de quem fala e o que acontece entre o início e o fim. A comparação deve nascer do que realmente encontrares nas duas colunas."
+ },
+ "m8-u2": {
+  "leituras": [
+   [
+    "«George», de Maria Judite de Carvalho",
+    "m8/m8-george-tres-idades/",
+    "Percurso pelo conto"
+   ],
+   [
+    "Como ler um conto",
+    "m8/conto-perguntas/",
+    "Perguntas de leitura"
+   ]
+  ],
+  "pergunta": "Como ler os encontros de «George» sem os reduzir ao relato de um regresso?",
+  "nota": "Regista a idade ou a etapa da vida sugerida em cada encontro. Em seguida, pergunta que pormenores aproximam as figuras. O espaço do reencontro pode também dar forma ao modo como a personagem se vê no tempo."
+ },
+ "m9-u1": {
+  "leituras": [
+   [
+    "Memorial do Convento",
+    "obras/memorial/",
+    "Passagens, contexto e comentário"
+   ]
+  ],
+  "pergunta": "Porque fica incompleta a frase «D. João V construiu o convento»?",
+  "nota": "Separa decidir, financiar, transportar e levantar. Depois de identificares quem podia ordenar a obra, procura uma ação que só o esforço de quem trabalha possa explicar."
+ },
+ "m9-u2": {
+  "leituras": [
+   [
+    "Memorial do Convento",
+    "obras/memorial/",
+    "Narrador, personagens e ação coletiva"
+   ]
+  ],
+  "pergunta": "O que se perde ao atribuir a construção da passarola a uma só personagem?",
+  "nota": "Distingue conceber um projeto, dar-lhe forma material e reunir as vontades de que depende o voo. Observa em cada ação o modo como um saber precisa do outro."
+ }
+}
