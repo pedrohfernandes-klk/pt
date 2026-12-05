@@ -38,6 +38,35 @@
   ].join(',');
   const interactive = 'input,select,textarea,button,output,[role="button"],[role="option"],[role="textbox"]';
   const inlineOnly = 'p,li,ol,ul,div,section,figure,table,dl,details,nav,h1,h2,h3,h4';
+  // Nas grelhas, comentários de figuras e painéis, só o texto discursivo recebe
+  // alinhamento de leitura. As células com datas, nomes e referências continuam livres.
+  const supplemental = [
+    'td', 'figcaption p', 'dialog p', '[role="dialog"] p', 'details.info-i .info-i-texto > p',
+    '.quiz > p', '.enunciado', '.q .exp', '.feedback', '.c-expl .fe', '.pass-cena .par',
+    '.texto-obra section p', '.texto-obra.dramatico > p', '.oficina-textual .figura-logica li p', '.ampliar-leitura-legenda'
+  ].join(',');
+  const fixedLines = '.estrofe,.verso,.versos-camoes,.bloco-versos,.pass-verso,.excerto-verso,.excerto-teatro,.dida,.didascalia,.indicacao-cenica,.rubrica-cenica,.texto-obra [id^="poema-"]';
+  const interfaceText = 'nav,button,summary,h1,h2,h3,h4,h5,h6,footer,[role="status"],[role="alert"],.pt-indice-painel,.etiqueta,.kicker,.leitor-rubrica,.fonte,.pass-credito,.credito,.rubrica,.relacao-logica,.cartao-leitura-tipo,.codigo-oficina';
+  function isSentence(el) {
+    const text = el.textContent.trim();
+    return text.split(/\s+/).length >= 7 && /[.!?…]/u.test(text) &&
+      ![...el.children].some(child => child.matches('a,small,code') && child.textContent.trim() === text);
+  }
+  function typeset(el) {
+    if (el.closest(fixedLines + ',' + interfaceText) || el.querySelector('br,' + interactive + ',' + inlineOnly)) return;
+    if (el.matches('.texto-obra.dramatico > p')) {
+      // Na transcrição de Garrett o orador, a rubrica e a fala partilham um parágrafo.
+      // Uma indicação cénica autónoma nunca contém a réplica a seguir ao nome.
+      if (/^(?:Magdalena|Magdadena|Manuel|Telmo|Jorge|Maria|Romeiro|Miranda|Côro|Prior)(?:,[^.?!]*)?\.\s+\S/u.test(el.textContent.trim()))
+        el.classList.add('pt-fala-em-prosa');
+      return;
+    }
+    if (el.matches('.pass-cena .par') && /^\s*(?:\[\d+\]\s*)?\([^)]*\)\s*$/u.test(el.textContent)) {
+      el.classList.add('pt-rubrica-cenica');
+      return;
+    }
+    if (isSentence(el)) el.classList.add('pt-texto-corrido');
+  }
   function eligible(el) {
     if (el.closest(skip) || el.querySelector(interactive) || el.querySelector('br')) return false;
     if (el.matches('li,dd,div') && el.querySelector(inlineOnly)) return false;
@@ -45,7 +74,9 @@
     const words=el.textContent.trim();
     if (!words || (el.children.length===1 && el.firstElementChild.matches('a,button,small') &&
         el.firstElementChild.textContent.trim()===words)) return false;
-    return !el.matches('li, dd') || /[.!?…»]/u.test(words);
+    if (el.closest(fixedLines + ',' + interfaceText)) return false;
+    if (el.matches('li,dd') || el.closest('header, .figura-logica')) return isSentence(el);
+    return !el.matches('p') || words.includes(' ') && (isSentence(el) || /[.!?…]$/u.test(words));
   }
 
   function annotate(p) {
@@ -93,7 +124,10 @@
   }
 
   function visit(root) {
-    if (!root.isConnected || root.closest(skip)) return;
+    if (!root.isConnected) return;
+    if (root.matches(supplemental)) typeset(root);
+    for (const paragraph of root.querySelectorAll(supplemental)) typeset(paragraph);
+    if (root.closest(skip)) return;
     if (root.matches(blocks)) annotate(root);
     for(const p of root.querySelectorAll(blocks)) annotate(p);
   }

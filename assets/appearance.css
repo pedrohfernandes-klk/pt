@@ -257,3 +257,37 @@ p.avaliacao-tarefas,main.grelha>header>p:not([class]),main.grelha .g-nota,main.g
 /* Dentro da explicação: a resposta projetada, as listas e as ligações ficam à esquerda (o retorno da opção escolhida,
    .fe, acompanha a explicação: revisão de 30/10/2026). */
 :is(.casca-folha .c-expl,.jogo .f-rev) :is(.resp-proj,.liga,ul,ol),.metodo-l .m>:is(b,strong){text-align:start;-webkit-hyphens:manual;hyphens:manual}
+
+/* Composição da prosa portuguesa no ecrã, nas janelas de leitura e no papel.
+   O texto estático das obras e oficinas é reconhecido pela edição; os blocos sem
+   marcação de género são classificados por leitura-editorial.js. */
+:root[data-appearance-site="pt"] { --epi-texto-corrido: justify; }
+:root[data-appearance-site="pt"] body :is(
+  .pt-prosa, .pt-texto-corrido, .pt-fala-em-prosa, .prosa-integral, blockquote.prosa, blockquote.prosa > p,
+  .texto-obra:not(.dramatico) > p:not([class]), .texto-obra > section > p:not([class]),
+  .excerto-prosa > p, .pass-prosa:not(.pass-cena) .par,
+  .pass-nota, .guia-escolha, .mod-pergunta, .mod-ambito,
+  .oficina-trabalho > p, .oficina-textual details > p:not(.relacao-logica),
+  .comentario-aula, .nota-aula > p, .indicio-foco > p, .task-instruction,
+  .task-example-text, .passo-aula > p, .writing-task, .c-expl, .c-expl > .fe, .f-rev, .metodo-l > .m,
+  .oficina-imagem .pergunta-documento, figure.excerto > p:not([class]),
+  .leitor-colunas aside > p:not([class])
+):not(:has(input,textarea,select,button)):not(.verso,.estrofe,.dida,.didascalia),
+:root[data-appearance-site="pt"] body[data-pt-frente] main > .p-cab :is(.pt-entry-lead,.p-lead) {
+  text-align: justify !important; text-align-last: start !important;
+  -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 3 3;
+  word-spacing: normal; overflow-wrap: break-word;
+}
+/* Os versos e as indicações cénicas conservam as suas linhas. */
+:root[data-appearance-site="pt"] body :is(.estrofe,.verso,.versos-camoes,.bloco-versos,.pass-verso,
+  .dida,.didascalia,.didascalia-teatro,.indicacao-cenica,.rubrica-cenica,.pt-rubrica-cenica,
+  .excerto-verso,.excerto-teatro),
+:root[data-appearance-site="pt"] body :is(.estrofe,.pass-verso,.excerto-verso,.excerto-teatro) :is(p,.v,.vl,.linha),
+:root[data-appearance-site="pt"] body .texto-obra p:has(>br):not(.prosa-integral),
+:root[data-appearance-site="pt"] body .texto-obra p:has(>.verso,>.linha-verso),
+:root[data-appearance-site="pt"] body .texto-obra [id^="poema-"] p,
+:root[data-appearance-site="pt"] body .texto-obra.dramatico > p:not(.pt-fala-em-prosa),
+:root[data-appearance-site="pt"] body .pass-cena .par:has(.dida:only-child) {
+  text-align: start !important; text-align-last: start !important;
+  -webkit-hyphens: manual; hyphens: manual; word-spacing: normal;
+}

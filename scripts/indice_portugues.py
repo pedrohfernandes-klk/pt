@@ -68,6 +68,8 @@ def construir():
         ('Forca literária', 'apoios/forca/', 'jogo palavras'),
         ('Sala de Corte', 'apoios/sala-de-corte/', 'oficina escrita'),
         ('Ler as obras', 'obras/ler/', 'biblioteca textos integrais autores'),
+        ('Esquemas e documentos', 'obras/percursos/', 'imagens manuscritos diagramas oficinas de escrita'),
+        ('Verbos de comando', 'exame/verbos-de-comando/', 'exame enunciado explicar justificar comparar'),
         ('Guias das obras', 'obras/', 'literatura interpretação'),
         ('Aulas de Português', 'aula/', 'projetar'),
         ('Aulas de exame', 'exame/aula/', 'projetar exame')]:
@@ -90,6 +92,16 @@ def construir():
                 url = urljoin(BASE + mod + '/', a['href'])
                 codigo = a.parent.get('data-passo', '').upper()
                 entrada(titulo, url, rotulo, ' '.join([codigo, tema, texto(a.select_one('.f'))]))
+
+    oficinas = json.loads((ROOT/'scripts/oficinas_textuais.json').read_text(encoding='utf-8'))
+    for codigo, d in oficinas.items():
+        mod, uid = codigo.split('-')
+        destino = f'{mod}/estudo/#{uid}'
+        grupo = 'Oficina · ' + codigo.upper().replace('-', ' · ')
+        entrada(d['titulo'], destino+'-oficina-de-leitura', grupo, d['autor']+' '+d['obra']+' escrita')
+        entrada(d['diagrama']['titulo'], destino+'-diagrama', grupo, d['autor']+' esquema diagrama')
+        for i, imagem in enumerate(d['imagens'], 1):
+            entrada(imagem['legenda'], destino+f'-imagem-{i}', grupo, imagem['credito']+' imagem documento')
 
     for u in pagina('obras/ler/index.html').select('.colecao section[id]'):
         for a in u.select('.links-obra a[href]'):

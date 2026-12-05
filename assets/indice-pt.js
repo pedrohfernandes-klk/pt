@@ -112,7 +112,8 @@
     } else {
       for (let year=1; year<=3; year++) nav.append(link((year+9)+'.º ano',year+'/'));
     }
-    nav.append(link('Obras','obras/ler/'),link('Exame','exame/'),link('Jogos de palavras','apoios/apagao/'));
+    nav.append(link('Obras','obras/ler/'),link('Esquemas e documentos','obras/percursos/'),
+      link('Exame','exame/'),link('Jogos de palavras','apoios/apagao/'));
     host.replaceChildren(nav);
     if(jump) {
       const outline=pageOutline(jump);

@@ -48,16 +48,28 @@ var cadernosPorLicao = {
 };
 
 function montarCadernos(cfg) {
-  var leituras = cadernosPorLicao[cfg.chave];
+  var licao = /\/m[1-9]\/licao-(m[1-9]-f[0-9]+)\/(?:index\.html)?$/.exec(location.pathname);
+  var codigo = licao && licao[1];
+  var unidade = document.body.getAttribute("data-unit-number");
+  var oficina = codigo && /^[1-3]$/.test(unidade) ? "u" + unidade : "";
+  var leituras = cadernosPorLicao[cfg.chave] || [];
   var casca = cfg.casca;
-  if (!Array.isArray(leituras) || !casca || casca.raiz.classList.contains("sobreposta")) return cfg;
+  if ((!leituras.length && !oficina) || !casca || casca.raiz.classList.contains("sobreposta")) return cfg;
 
   var menu = casca.raiz.querySelector("[data-c-painel] .c-menu-in > nav");
   var inserirAntes = menu && (menu.querySelector(':scope > a[href*="/mapa-do-modulo-"]') ||
     menu.querySelector(':scope > a[href*="#"] + a'));
   var finalDaLicao = document.createElement("nav");
   finalDaLicao.className = "prox";
-  finalDaLicao.setAttribute("aria-label", "Leituras de aprofundamento");
+  finalDaLicao.setAttribute("aria-label", oficina ? "Continuar o estudo" : "Leituras de aprofundamento");
+  if (oficina) {
+    var escrita = document.createElement("a");
+    escrita.href = "../estudo/?licao=" + codigo + "#" + oficina + "-oficina-de-leitura";
+    escrita.dataset.oficina = codigo;
+    escrita.textContent = "Trabalhar o excerto da unidade no caderno";
+    finalDaLicao.appendChild(escrita);
+    if (menu && !menu.querySelector("[data-oficina]")) menu.insertBefore(escrita.cloneNode(true), inserirAntes);
+  }
 
   leituras.forEach(function (leitura) {
     var slug = leitura[0];

@@ -43,10 +43,34 @@ function videoLesson(){const v=session.video;return '<h2 class="phase-title">Vê
    no primeiro ecrã), mas a 320×568 o cabeçalho da sessão ocupa o primeiro ecrã e o botão fica abaixo (achado 10 parcial,
    levado ao docente); o parágrafo não promete textos nem tipos que a sessão não tem; o recomeço diz o que faz; na projeção,
    a ligação leva «projetar=1» e marca-se como tratada, para assets/projection-launcher.js não a trocar por «Projetar». */
+function planoDeResposta(writing, imprimir = false) {
+ const plan = writing.plan;
+ if (!Array.isArray(plan?.passos) || !plan.passos.length) return '';
+ const steps = plan.passos.map(([label, hint]) =>
+   '<li><strong>'+e(label)+'</strong><p>'+f(hint)+'</p></li>').join('');
+ const reference = plan.manual ? '<p class="plano-fonte">'+e(plan.manual)+'</p>' : '';
+ const content = '<div class="plano-conteudo"><p class="plano-origem">Apoio de escrita · Português EPI</p>'+
+   '<ol>'+steps+'</ol>'+reference+'</div>';
+ if (imprimir) return '<section class="plano-impresso"><h3>Planear a resposta</h3>'+content+'</section>';
+ return '<details class="plano-resposta"><summary>Planear a resposta</summary>'+content+'</details>';
+}
+function ajudasDeEscrita(s){
+ const origem=s.id+'/escrever';
+ const parametros=new URLSearchParams({sessao:origem});
+ if(projected) parametros.set('projetar','1');
+ const verbos='<a href="'+e(url('exame/verbos-de-comando/?'+parametros))+'">O que pede o verbo do enunciado?</a>';
+ // As oficinas em torno de Reis não correspondem às sessões de Caeiro e de Campos.
+ const referencia=window.PTExamePercurso?.oficinas?.[s.id]?.[0] || '';
+ const unidade=/^\.\.\/(m[1-9])\/estudo\/#(u[1-3])-/.exec(referencia);
+ if(s.order>19 || s.id==='s13' || s.id==='s15' || !unidade) return '<p>'+verbos+'</p>';
+ const uid=s.id==='s03' || s.id==='s19' ? 'u1' : unidade[2];
+ const oficina=url(unidade[1]+'/estudo/?'+parametros+'#'+uid+'-oficina-de-leitura');
+ return '<p>'+verbos+' · <a href="'+e(oficina)+'">Discutir o excerto e escrever no caderno</a></p>';
+}
 function phaseContent(){if(phase===0)return '<h2 class="phase-title">Ativa o que sabes.</h2><p><a class="button primary" data-aquecimento data-epi-projection-ready href="'+e(warmupURL(false))+'">Abrir o aquecimento</a></p><p>Doze cartões, dez minutos. Lê a explicação, mesmo quando acertas.</p><details><summary>Consultar o texto</summary>'+source(session,true)+'</details><button type="button" class="text-button" data-action="another">Fazer os cartões de novo</button>';
  if(phase===1&&session.video)return videoLesson();
  if(phase===1)return '<h2 class="phase-title">Lê com uma pergunta em mente.</h2><p>'+f(session.focus)+'</p>'+source(session)+'<p class="callout">Sublinha no texto duas pistas que poderão sustentar a tua resposta. Na projeção, abre a lição quando precisares do texto completo.</p>'+alternatives();
- if(phase===2)return '<h2 class="phase-title">'+e(session.writing.title)+'</h2><p class="writing-target">'+session.writing.minutes+' minutos. Meta da sessão: '+e(session.writing.target)+'.</p><p class="writing-task">'+f(session.writing.prompt)+'</p>'+list(session.writing.instructions)+'<h3>Antes de entregar</h3>'+list(session.writing.criteria)+'<p class="callout">Responde no caderno ou em papel. Identifica a sessão e deixa espaço para a revisão.</p>';
+ if(phase===2)return '<h2 class="phase-title">'+e(session.writing.title)+'</h2><p class="writing-target">'+session.writing.minutes+' minutos. Meta da sessão: '+e(session.writing.target)+'.</p><p class="writing-task">'+f(session.writing.prompt)+'</p>'+planoDeResposta(session.writing)+list(session.writing.instructions)+'<h3>Antes de entregar</h3>'+list(session.writing.criteria)+'<p class="callout">Responde no caderno ou em papel. Identifica a sessão e deixa espaço para a revisão.</p>'+ajudasDeEscrita(session);
  if(phase===3)return '<h2 class="phase-title">Da resposta à revisão.</h2><p>Compara a tua resposta com os critérios. Identifica primeiro o que funciona e depois o que precisas de alterar.</p><button type="button" class="primary" data-action="reveal" aria-expanded="'+revealed+'" aria-controls="correction">'+(revealed?'Recolher proposta de correção':'Mostrar proposta de correção')+'</button><div id="correction"'+(revealed?'':' hidden')+'>'+(revealed?corrections():'')+'</div>'+(!projected?notes():'');
  return '<h2 class="phase-title">Leva uma melhoria contigo.</h2><p class="writing-task">'+e(session.exit)+'</p>'+checklist()+(!projected?notes()+'<h3>Regista a resposta que fizeste no papel</h3><p class="small">Junta até quatro fotografias legíveis a esta sessão. JPEG, PNG ou WebP, até 8 MiB por imagem. São guardadas com o enunciado e a correção, neste dispositivo.</p><button type="button" data-action="photos">Adicionar fotografias</button><input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp" multiple hidden><div id="session-photos" class="photos"></div>':'<p class="callout">No teu dispositivo, abre o dossiê desta sessão para guardar as fotografias e a versão revista.</p>')+'<div class="dossier-actions"><a class="button primary" href="#inicio">Voltar às sessões</a>'+(!projected?'<a class="button" href="#dossie">Abrir o meu dossiê</a>':'')+'</div>';}
 function alternatives(){if(!session.alternatives||!session.alternatives.length)return '';return '<details class="alternatives"><summary>Outra obra no teu percurso?</summary><p class="small">Escolhe a obra que estudaste. A tarefa mantém a competência, com as adaptações indicadas.</p><ul>'+session.alternatives.map(x=>'<li><b>'+e(x.label)+'</b><p>'+e(x.instruction)+'</p>'+link({label:'Referência e leitura ↗',url:x.url})+'</li>').join('')+'</ul></details>';}
@@ -71,7 +95,7 @@ async function act(action){if(action==='reveal'){revealed=!revealed;renderSessio
  else if(action==='save'){await queueSave();message('Registo guardado neste dispositivo.');}
  else if(action==='photos')document.getElementById('photo-input').click();
  else if(action==='print'||action==='print-correction')printSession(action==='print-correction');}
-function printSession(correction){const s=session;document.getElementById('print-sheet').innerHTML='<p class="print-meta">Português · Preparação de exame · Sessão '+s.order+' · 50 minutos</p><h1>'+e(s.title)+'</h1><p>'+f(s.focus)+'</p>'+source(s)+'<h2>'+e(s.writing.title)+'</h2><p>'+f(s.writing.prompt)+'</p><p>Meta da sessão: '+e(s.writing.target)+'.</p>'+list(s.writing.instructions)+'<h2>Critérios de revisão</h2>'+list(s.writing.criteria)+(correction?'<h2>Proposta de correção</h2><blockquote>'+f(s.correction.model)+'</blockquote>'+list(s.correction.steps.map(x=>x.label+': '+x.detail)):'<div class="answer-lines" aria-hidden="true"></div>');window.print();}
+function printSession(correction){const s=session;document.getElementById('print-sheet').innerHTML='<p class="print-meta">Português · Preparação de exame · Sessão '+s.order+' · 50 minutos</p><h1>'+e(s.title)+'</h1><p>'+f(s.focus)+'</p>'+source(s)+'<h2>'+e(s.writing.title)+'</h2><p>'+f(s.writing.prompt)+'</p><p>Meta da sessão: '+e(s.writing.target)+'.</p>'+(document.querySelector('.plano-resposta[open]')?planoDeResposta(s.writing,true):'')+list(s.writing.instructions)+'<h2>Critérios de revisão</h2>'+list(s.writing.criteria)+(correction?'<h2>Proposta de correção</h2><blockquote>'+f(s.correction.model)+'</blockquote>'+list(s.correction.steps.map(x=>x.label+': '+x.detail)):'<div class="answer-lines" aria-hidden="true"></div>');window.print();}
 async function renderPhotos(){const el=document.getElementById('session-photos');if(!el||projected)return;const token=viewToken,id=session.id;const record=await D.getEntry(id);if(token!==viewToken||!entry||entry.sessionId!==id)return;revoke();entry.photos=record?record.photos:[];el.innerHTML=(entry.photos||[]).map(p=>photoCard(p,session.id,true)).join('');el.querySelectorAll('[data-remove-photo]').forEach(b=>b.addEventListener('click',async()=>{try{if(!confirm('Remover esta fotografia do dossiê deste dispositivo?'))return;await D.removePhoto(session.id,b.dataset.removePhoto);await renderPhotos();message('Fotografia removida.');}catch(err){error(err);}}));}
 function photoCard(p,id,editable){const u=D.photoURL(p);objectURLs.push(u);return '<figure class="photo"><a href="'+e(u)+'" target="_blank" rel="noopener"><img src="'+e(u)+'" alt="Fotografia da resposta: '+e(p.name)+'" loading="lazy"></a><figcaption>'+e(p.name)+' · '+(p.size/1024/1024).toFixed(1)+' MiB</figcaption>'+(editable?'<button type="button" class="text-button danger" data-remove-photo="'+e(p.id)+'">Remover fotografia</button>':'')+'</figure>';}
 function apoioDGE(id) {

@@ -6,11 +6,13 @@ from html import escape
 from pathlib import Path
 
 from caderno_cartoes import citar
+from oficina_textual import OFICINAS as OFICINAS_TEXTUAIS, compor
 from unidades_em_foco import FOCOS, atalhos_foco, escrever, lado_a_lado, oficina, rever
 
 ROOT = Path(__file__).resolve().parents[1]
 MARK = re.compile(r'<!-- aula-caderno -->.*?<!-- /aula-caderno -->', re.S)
-FASES = [('texto', 'Texto'), ('esquema', 'Esquema'), ('quadro', 'Quadro'), ('leitura', 'Interpretação')]
+FASES = [('texto', 'Texto'), ('esquema', 'Esquema'), ('quadro', 'Quadro'),
+         ('leitura', 'Interpretação'), ('oficina', 'Oficina de escrita')]
 
 
 def inserir(fragmento):
@@ -66,6 +68,8 @@ def construir(numero, original, dados):
     texto = MARK.sub('', original)
     titulo = encontrar(r'<h1>(.*?)</h1>', texto)
     estilo = '<link rel="stylesheet" href="../../assets/aula-caderno.css?v=2">'
+    estilo += ('<link rel="stylesheet" href="../../assets/oficina-textual.css">'
+               '<script defer src="../../assets/oficina-textual.js"></script>')
     focos = {uid: foco for chave, foco in FOCOS.items()
              for mod, uid in [chave.split('-')] if mod == modulo}
     if focos:
@@ -86,6 +90,8 @@ def construir(numero, original, dados):
     unidades = re.split(r'(?=<section aria-labelledby="t\d+" class="unit" id="u\d+">)', texto)
     for i, unidade in enumerate(unidades[1:], 1):
         uid = f'u{i}'
+        codigo = f'{modulo}-{uid}'
+        titulo_oficina = escape(OFICINAS_TEXTUAIS[codigo]['titulo'])
         d = dados[f'{modulo}-{uid}']
         tema = encontrar(r'<p class="meta">M\d+ · Unidade \d+ · (.*?)</p>', unidade)
         pergunta = encontrar(r'<h2 id="t\d+">(.*?)</h2>', unidade)
@@ -103,14 +109,16 @@ def construir(numero, original, dados):
         quadro = esquema(d)
         acesso = f'<a class="aula-unidade" href="aula/#{uid}-texto">Projetar esta unidade</a>'
         acesso += (f'<a class="aula-unidade" href="../../obras/ler/#{modulo}-{uid}">Ler as obras desta unidade</a>')
+        acesso += f'<a class="aula-unidade" href="#{uid}-oficina-de-leitura">Oficina de escrita</a>'
         unidade = unidade.replace(f'<h2 id="t{i}">{pergunta}</h2>', f'<h2 id="t{i}">{pergunta}</h2>' + inserir(acesso), 1)
         normal = (f'<section class="quadro-da-aula" id="{uid}-quadro-aula"><h3>{escape(d["titulo"])}</h3>{quadro}'
                   f'<details><summary>{escape(d["conclusao"])}</summary><p>{comentar(d)}</p></details>'
                   f'<a class="aula-unidade" href="aula/#{uid}-esquema">Projetar este esquema</a></section>')
         unidade = unidade.replace('<section aria-labelledby="estudar-', inserir(normal) + '<section aria-labelledby="estudar-', 1)
         escrita = f'data-etapa="exemplo" id="{uid}-exemplo">'
-        estudo = (f'<section class="quadro-da-aula" id="{uid}-oficina-de-leitura"><h3>Da leitura à resposta escrita</h3>'
-                  + oficina_unidade(f'{modulo}-{uid}', '../../') + '</section>')
+        estudo = (f'<section class="quadro-da-aula oficina-da-unidade" id="{uid}-oficina-de-leitura">'
+                  f'<h3>{titulo_oficina}</h3>' + compor(codigo)
+                  + oficina_unidade(codigo, '../../') + '</section>')
         unidade = unidade.replace(escrita, escrita + inserir(estudo), 1)
         foco = focos.get(uid)
         if foco:
@@ -135,12 +143,15 @@ def construir(numero, original, dados):
                           '<details class="escrita-projetada"><summary>Do excerto à resposta</summary>' +
                           oficina(foco) + '</details>')
         vistas[3] = (vistas[3][0], vistas[3][1] + oficina_unidade(f'{modulo}-{uid}', '../../../'))
+        vistas.append((titulo_oficina, compor(codigo, projetada=True)))
         link_obra = (f'<p><a class="aula-unidade" href="../../../obras/ler/#{modulo}-{uid}">'
                      'Ler a obra com a turma</a></p>')
         vistas[0] = (vistas[0][0], vistas[0][1] + link_obra)
         for (chave, _), (titulo_vista, corpo) in zip(FASES, vistas):
             destinos = {'texto': f'{uid}-texto-da-aula', 'leitura': f'{uid}-resposta-escrita'}
             regresso = f' data-regresso="{destinos[chave]}"' if foco and chave in destinos else ''
+            if chave == 'oficina':
+                regresso = f' data-regresso="{uid}-oficina-de-leitura"'
             paineis.append(f'<section class="vista-aula" id="{uid}-{chave}" data-unidade="{uid}"{regresso}>'
                            f'<p class="origem-aula">Unidade {i} · {tema}</p>'
                            f'<h2 tabindex="-1">{titulo_vista}</h2>{corpo}</section>')
@@ -154,6 +165,7 @@ def construir(numero, original, dados):
 <title>{titulo} · Aula projetada · M{numero}</title>
 <link rel="stylesheet" href="../../../assets/appearance.css">
 <link rel="stylesheet" href="../../../assets/aula-caderno.css?v=2">{estilo_foco}
+<link rel="stylesheet" href="../../../assets/oficina-textual.css">
 <script defer src="../../../assets/appearance.js?v=20261025-universal-1"></script>
 <script defer src="../../../assets/leitura-unidade.js?v=1"></script>
 <script defer src="../../../assets/aula-caderno.js?v={2 if focos else 1}"></script></head>

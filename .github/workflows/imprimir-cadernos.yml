@@ -1,0 +1,21 @@
+name: Imprimir cadernos e fichas
+on:
+  push:
+    branches: [work/imprimir-cadernos-20261205]
+    paths: ['scripts/imprimir_cadernos.py','.github/workflows/imprimir-cadernos.yml']
+permissions:
+  contents: write
+jobs:
+  imprimir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install playwright PyMuPDF
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/imprimir_cadernos.py
+      - name: Guardar as treze edições verificadas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u -- 'm*/**/*.pdf'
+          if ! git diff --cached --quiet; then git commit -m "Recompor nove cadernos e quatro leituras para papel"; git push; fi
