@@ -61,7 +61,7 @@
 
   function target() {
     var url = new URL('projetar/', root);
-    url.searchParams.set('pagina', publicRoot + location.pathname.slice(start + publicRoot.length) + location.hash);
+    url.searchParams.set('pagina', publicRoot + location.pathname.slice(start + publicRoot.length) + location.search + location.hash);
     return url.href;
   }
 

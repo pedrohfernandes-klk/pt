@@ -1,0 +1,164 @@
+/* As três tintas dos cartazes de ano, com variantes para papel e projeção. */
+@media screen and (forced-colors: none) {
+  html[data-appearance-site="pt"] {
+    --pt-cartaz-papel: #fffaf0;
+    --pt-cartaz-tinta: #211e19;
+    --pt-cartaz-vermelho: #ad3929;
+    --pt-cartaz-azul: #195b76;
+    --pt-cartaz-mostarda: #e9b52b;
+    --pt-cartaz-ocre: #795300;
+    --pt-cartaz-ativo: var(--pt-cartaz-vermelho);
+    --pt-cartaz-sobre: #fffaf0;
+    --pt-cartaz-velatura: color-mix(in srgb, var(--pt-cartaz-ativo) 11%, var(--pt-cartaz-papel));
+  }
+  html[data-appearance-site="pt"][data-theme="dark"] {
+    --pt-cartaz-papel: #202420;
+    --pt-cartaz-tinta: #f9f3e7;
+    --pt-cartaz-vermelho: #ff886c;
+    --pt-cartaz-azul: #71caed;
+    --pt-cartaz-mostarda: #ffca43;
+    --pt-cartaz-ocre: #ffca43;
+    --pt-cartaz-sobre: #171d1a;
+  }
+  html[data-appearance-site="pt"] body:is([data-module="m4"],[data-module="m5"],[data-module="m6"]),
+  html[data-appearance-site="pt"] body:has(main:is([data-caderno-modulo="4"],[data-caderno-modulo="5"],[data-caderno-modulo="6"])) {
+    --pt-cartaz-ativo: var(--pt-cartaz-azul);
+  }
+  html[data-appearance-site="pt"] body:is([data-module="m7"],[data-module="m8"],[data-module="m9"]),
+  html[data-appearance-site="pt"] body:has(main:is([data-caderno-modulo="7"],[data-caderno-modulo="8"],[data-caderno-modulo="9"])) {
+    --pt-cartaz-ativo: var(--pt-cartaz-ocre);
+  }
+  html[data-appearance-site="pt"] body {
+    --pt-cartaz-velatura: color-mix(in srgb, var(--pt-cartaz-ativo) 11%, var(--pt-cartaz-papel));
+    accent-color: var(--pt-cartaz-ativo);
+  }
+
+  /* Cabeçalho comum, porta de entrada e índices. As capas conservam as suas ilustrações. */
+  html.pt-nav-ativa[data-appearance-site="pt"] body > .pt-orientacao {
+    --pt-verde: var(--pt-cartaz-ativo);
+    --pt-linha-forte: color-mix(in srgb, var(--pt-cartaz-ativo) 60%, var(--pt-papel));
+    --pt-tinta-suave: var(--pt-cartaz-velatura);
+  }
+  html[data-appearance-site="pt"] .pt-orientacao .pt-orientacao-marca {
+    background: var(--pt-cartaz-ativo);
+    color: var(--pt-cartaz-sobre);
+  }
+  html[data-appearance-site="pt"] :is(.p-cab,.map-header,.unit-index,.projection-toolbar) {
+    border-block-start: 4px solid var(--pt-cartaz-ativo);
+  }
+  html[data-appearance-site="pt"] .raiz .ano-c { border-top-color: var(--entry-accent) }
+  html[data-appearance-site="pt"] .raiz .ano-c[data-ano="10"] { --entry-accent: var(--pt-cartaz-vermelho) }
+  html[data-appearance-site="pt"] .raiz .ano-c[data-ano="11"] { --entry-accent: var(--pt-cartaz-azul) }
+  html[data-appearance-site="pt"] .raiz .ano-c[data-ano="12"] { --entry-accent: #ffca43 }
+  html[data-appearance-site="pt"] :is(.map-section,.unidade-pedagogica) > h2,
+  html[data-appearance-site="pt"] :is(.atlas-investigar,.atlas-directory) > h2 {
+    text-decoration-color: var(--pt-cartaz-ativo);
+    border-block-start-color: var(--pt-cartaz-ativo);
+  }
+  html[data-appearance-site="pt"] :is(.unit-index,.map-section,.atlas-directory) a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--pt-cartaz-ativo);
+    text-decoration-thickness: 2px;
+    text-underline-offset: .18em;
+  }
+
+  /* Uma rubrica curta e um filete orientam a leitura sem pintar a prosa. */
+  html[data-appearance-site="pt"] :is(.entrada-caderno .cover .meta,
+    .unit .origem-curta,.palco-aula .rubrica,.pagina-livro .rubrica,
+    .folha .rubrica,.task-page .task-kicker,.casca .cartao .rot.atual,
+    .treino .sobre,.map-kicker,.grupo-topo .grupo-etq) {
+    color: var(--pt-cartaz-ativo);
+  }
+  html[data-appearance-site="pt"] .casca .cartao.escuro .rot.atual { color: #ffca43 }
+  html[data-appearance-site="pt"] :is(.pagina-livro,.sala .folha,.casca .cartao:has(.ler),
+    .vista-aula .excerto-foco,.task-page .task-theme,.treino .cartao-p) {
+    border-block-start: 4px solid var(--pt-cartaz-ativo);
+  }
+  html[data-appearance-site="pt"] :is(.entrada-caderno .index,.task-reader-card .task-part,.unit .quadro-leitura) {
+    border-block-start-color: var(--pt-cartaz-ativo);
+  }
+  html[data-appearance-site="pt"] .panorama .documento-caderno img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+  html[data-appearance-site="pt"] .unit .etapas-nav a {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  html[data-appearance-site="pt"] :is(.entrada-caderno .botao-aula,.treino .btn.forte,
+    main.cz-index .module-entry .cz-button.primary) {
+    color: var(--pt-cartaz-sobre);
+    border-color: var(--pt-cartaz-ativo);
+    background-color: var(--pt-cartaz-ativo);
+  }
+  html[data-appearance-site="pt"] :is(.unit .etapas-nav,.passos-aula,.modos,.unit-index) a[aria-current]:not([aria-current="false"]) {
+    color: var(--pt-cartaz-ativo);
+    background-color: var(--pt-cartaz-velatura);
+    border-bottom-color: var(--pt-cartaz-ativo);
+  }
+  html[data-appearance-site="pt"] :is(.pagina-livro,.etapa-caderno,.task-reader-card,.momento) :is(p,dd) a {
+    text-decoration-color: var(--pt-cartaz-ativo);
+    text-underline-offset: .18em;
+  }
+  html[data-appearance-site="pt"] :is(.pagina-livro,.etapa-caderno,.task-reader-card,.momento) :is(p,dd) a:hover {
+    text-decoration-thickness: 2px;
+  }
+  html[data-appearance-site="pt"] :is(.jogos-da-leitura,.mesa,.apagao) > :is(header,h2,.rotulo) {
+    border-inline-start: 4px solid var(--pt-cartaz-ativo);
+    padding-inline-start: .65rem;
+  }
+
+  /* Exame: a fase ativa, o texto-fonte e o gesto seguinte partilham a cor da fase. */
+  html:root[data-appearance-site="pt"] body.oficina {
+    --of-oxido: var(--pt-cartaz-vermelho);
+    --of-azul: var(--pt-cartaz-azul);
+    --of-amarelo: var(--pt-cartaz-mostarda);
+  }
+  html[data-appearance-site="pt"] body.oficina-exame { --pt-cartaz-ativo: var(--of-fase) }
+  html[data-appearance-site="pt"] body.oficina-exame[data-fase="aquecer"] { --pt-cartaz-ativo: var(--pt-cartaz-ocre) }
+  html[data-appearance-site="pt"] .oficina :is(.of-rosto,.pv-prova) {
+    border-block-start: 4px solid var(--pt-cartaz-vermelho);
+  }
+  html[data-appearance-site="pt"] .oficina :is(.pv-prova,.of-programa,.of-colofao) a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--pt-cartaz-vermelho);
+    text-underline-offset: .2em;
+  }
+  html[data-appearance-site="pt"] .oficina-exame .phase-content .source {
+    background: color-mix(in srgb, var(--of-cartao) 95%, var(--pt-cartaz-ativo));
+    border: 1px solid var(--of-linha);
+    border-block-start: 4px solid var(--pt-cartaz-ativo);
+    padding: clamp(.85rem,2.4vw,1.55rem);
+  }
+  html[data-appearance-site="pt"] .oficina-exame .source > h3 {
+    color: var(--pt-cartaz-ativo);
+    font-weight: 750;
+    letter-spacing: .085em;
+  }
+  html[data-appearance-site="pt"] .oficina-exame .source > blockquote {
+    border-inline-start: 3px solid var(--pt-cartaz-ativo);
+    padding-inline-start: clamp(.75rem,2vw,1.35rem);
+  }
+  html[data-appearance-site="pt"] .oficina-exame .phase-content .callout {
+    border-inline-start: 4px solid var(--pt-cartaz-mostarda);
+    background: color-mix(in srgb, var(--pt-cartaz-mostarda) 16%, var(--of-cartao));
+    color: var(--of-tinta);
+  }
+  html[data-appearance-site="pt"] .oficina-exame .phase-actions .button.primary,
+  html[data-appearance-site="pt"] .oficina-exame .phase-nav a[aria-current="step"] {
+    border-color: var(--pt-cartaz-ativo);
+    background: var(--pt-cartaz-ativo);
+    color: var(--pt-cartaz-sobre);
+  }
+  html[data-appearance-site="pt"] .oficina-exame .phase-nav a[aria-current="step"] :is(small,.fase-n) { color: inherit }
+  html[data-appearance-site="pt"] .oficina-exame .phase-actions .button.primary:hover {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+  html[data-appearance-site="pt"] :is(.casca,.etapa-caderno,.pagina-livro,.mesa,.projection-toolbar,
+    .treino,.oficina,.task-page,.map-shell,.raiz,.pt-module) :is(a,button,summary,input,select,textarea):focus-visible {
+    outline: 3px solid var(--pt-cartaz-ativo);
+    outline-offset: 2px;
+  }
+}

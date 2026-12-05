@@ -71,8 +71,7 @@ class ExamVideo(unittest.TestCase):
         self.assertIn('v.embeddable===false', js)
         self.assertIn('Abrir este trecho no YouTube', js)
         self.assertIn('if(phase===1&&session.video)return videoLesson();', js)
-        # 27/10/2026 (pedido do docente): o relógio da fase passa a ser o relógio do aluno (assets/relogio.js).
-        self.assertIn('EPIRelogio.criar(host,{max:duration(session,phase)/60', js)
+        self.assertNotIn('EPIRelogio.criar(', js)
         css = (ROOT/'assets/exame/exame.css').read_text('utf8')
         self.assertIn('aspect-ratio:16/9',css)
 

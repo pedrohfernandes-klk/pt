@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'..');
 const server=http.createServer((req,res)=>{let file=path.join(root,decodeURIComponent(req.url.split('?')[0]));if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}try{if(fs.statSync(file).isDirectory())file=path.join(file,'index.html');res.setHeader('Content-Type',({'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.woff2':'font/woff2'})[path.extname(file)]||'text/plain');res.end(fs.readFileSync(file));}catch{res.writeHead(404).end();}});
 
 /* 27/10/2026 (redesenho «Oficina da palavra»): garantias novas, sem enfraquecer as anteriores.
-   Relógio como estado do exercício, texto e foco conservados, teclado, contraste medido nos dois temas e papel. */
+   Rascunho e foco conservados, teclado, contraste medido nos dois temas e papel. */
 async function contrast(page){
  return page.evaluate(()=>{
   const lum=c=>{const v=c.match(/[\d.]+/g).slice(0,3).map(Number).map(x=>{x/=255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
@@ -27,25 +27,20 @@ async function oficina(browser,host){
  console.log('PASS contrast >= 4.5 for reading, instruction, choices, actions and notes, light and dark');
  const ctx=await browser.newContext({viewport:{width:1366,height:900}});const page=await ctx.newPage();
  await page.goto(host+'/exame/laboratorio/');await page.evaluate(()=>window.print=()=>{});
- // relógio e rascunho conservados ao revelar apoios; pausa ao mudar de máquina
- // 27/10/2026: o relógio passa a ser o relógio do aluno (assets/relogio.js): #timer, #clock e #reset dão lugar às classes do componente.
+ // Os apoios e a troca de máquina conservam o rascunho.
  await page.locator('[data-machine="2"]').click();
  assert.equal(await page.evaluate(()=>document.activeElement.tagName),'H2');
  await page.locator('#answer').fill('Rascunho a conservar');
- await page.locator('#exercise .relogio-principal').click();await page.waitForTimeout(1300);
+ assert.equal(await page.locator('#exercise .relogio,.pt-tempo-atalho').count(),0);
  await page.locator('#reveal').click();
  assert.equal(await page.evaluate(()=>document.activeElement.textContent),'Pista');
  assert.equal(await page.locator('#answer').inputValue(),'Rascunho a conservar');
- assert.notEqual(await page.locator('#exercise .relogio-mostrador').innerText(),'02:00');
- assert.equal(await page.locator('#exercise .relogio-principal').innerText(),'Pausar');
- await page.locator('[data-machine="0"]').click();await page.waitForTimeout(1300);
+ await page.locator('[data-machine="0"]').click();
  await page.locator('[data-machine="2"]').click();
- const paused=await page.locator('#exercise .relogio-mostrador').innerText();await page.waitForTimeout(1300);
- assert.equal(await page.locator('#exercise .relogio-mostrador').innerText(),paused);
- assert.equal(await page.locator('#exercise .relogio-principal').innerText(),'Continuar');
+ assert.equal(await page.locator('#exercise .relogio,.pt-tempo-atalho').count(),0);
  assert.equal(await page.locator('#answer').inputValue(),'Rascunho a conservar');
  assert(await page.locator('[data-apoio="1"]').isVisible());
- assert.match(await page.locator('#of-aviso').innerText(),/Relógio em pausa: \d\d:\d\d \(pausa 1 de 2\)/);
+ assert.doesNotMatch(await page.locator('#of-aviso').innerText(),/relógio em pausa/i);
  // teclado: a escolha faz-se com Espaço e o foco fica na escolha
  await page.locator('[data-machine="1"]').click();
  await page.locator('[data-answer="3"]').focus();await page.keyboard.press('Space');
@@ -76,7 +71,7 @@ async function oficina(browser,host){
  const bottom=await page.locator('#verify').evaluate(e=>e.getBoundingClientRect().bottom);
  assert(bottom<=768,`verificar fora do primeiro ecrã: ${bottom}`);
  await ctx.close();
- console.log('PASS timer and draft kept on reveal, pause on switch, focus, keyboard, annotations after checking, paper, projection first screen');
+ console.log('PASS draft kept on reveal and when switching exercises, focus, keyboard, annotations after checking, paper, projection first screen');
 }
 async function run(){await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
 try{browser=await chromium.launch({headless:true,...(process.env.PT_BROWSER_CHANNEL?{channel:process.env.PT_BROWSER_CHANNEL}:{})});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());const host=`http://127.0.0.1:${server.address().port}`;
@@ -89,12 +84,20 @@ for(let i=0;i<3;i++)await page.locator('#reveal').click();assert(await page.getB
 await page.locator('#projetar').click();if(machine>=2)assert(await page.locator('#answer').isHidden());assert(await page.locator('#fontes').isHidden());await page.locator('#projetar').click();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.locator('#restart').click();assert(await page.getByRole('heading',{name:'Uma resposta possível',exact:true}).isHidden());
 }}console.log(`PASS 8 exercises at ${width}px: choices, reveal, self-review, print privacy, projection, reset`);
 }
-await page.goto(host+'/exame/laboratorio/?projetar=1');assert.equal(await page.locator('#projetar').getAttribute('aria-pressed'),'true');await page.locator('[data-machine="2"]').click();await page.locator('#exercise .relogio-principal').click();await page.waitForTimeout(1250);assert.notEqual(await page.locator('#exercise .relogio-mostrador').innerText(),'02:00');await page.locator('#exercise .relogio-recomecar').click();assert.equal(await page.locator('#exercise .relogio-mostrador').innerText(),'02:00');assert(await page.getByRole('heading',{name:'Uma resposta possível',exact:true}).isHidden());
+await page.goto(host+'/exame/laboratorio/?projetar=1');
+assert.equal(await page.locator('#projetar').getAttribute('aria-pressed'),'true');
+await page.locator('[data-machine="2"]').click();
+assert.equal(await page.locator('#exercise .relogio').count(),0);
+await page.locator('.pt-tempo-atalho').click();
+await page.locator('.pt-tempo-palco [data-minutos="3"]').click();
+assert.equal(await page.locator('.pt-tempo-digitos').innerText(),'03:00');
+await page.locator('.pt-tempo-voltar').click();
+assert(await page.getByRole('heading',{name:'Uma resposta possível',exact:true}).isHidden());
 if(process.env.PT_SCREENSHOT){await page.screenshot({path:process.env.PT_SCREENSHOT,fullPage:true});}
 await oficina(browser,host);
 await percurso(browser,host);
 await page.goto(host+'/exame/');await page.locator('.session-card').first().waitFor();assert.equal(await page.locator('.session-card').count(),27);assert.equal(await page.locator('a[href="laboratorio/"]').count(),1);
-assert.deepEqual(errors,[]);console.log('PASS timer, direct projection link, preserved 27-session catalogue, no browser errors');
+assert.deepEqual(errors,[]);console.log('PASS projection clock, direct projection link, preserved 27-session catalogue, no browser errors');
 }finally{if(browser)await browser.close();await new Promise(r=>server.close(r));}}
 run().catch(e=>{console.error(e);process.exitCode=1;});
 

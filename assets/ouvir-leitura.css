@@ -1,0 +1,26 @@
+.pt-ouvir.pt-ouvir {
+  display:block; width:fit-content; max-width:100%; margin:.35rem 0 .65rem; padding:0;
+  color:inherit; background:transparent; border:0; text-align:start;
+  font:500 .84rem/1.45 system-ui,sans-serif; text-transform:none; letter-spacing:normal
+}
+.pt-ouvir.pt-ouvir > summary {
+  display:list-item; width:fit-content; min-height:32px; box-sizing:border-box; padding:5px 8px;
+  background:transparent; border:0; border-inline-start:3px solid #ce3936; color:inherit;
+  cursor:pointer; font:700 .84rem/1.45 system-ui,sans-serif
+}
+.pt-ouvir summary::marker { color:inherit }
+.pt-ouvir .pt-ouvir-painel {
+  display:flex; flex-wrap:wrap; align-items:center; gap:5px 9px; margin:.25rem 0 0; padding:6px 9px;
+  border-inline-start:1px solid currentColor
+}
+.pt-ouvir-fonte { flex-basis:100% }
+.pt-ouvir .pt-ouvir-painel button {
+  width:auto; min-width:0; min-height:34px; margin:0; padding:.28rem .65rem; border:1px solid currentColor;
+  background:transparent; color:inherit; cursor:pointer; font:700 .82rem/1.4 system-ui,sans-serif
+}
+.pt-ouvir .pt-ouvir-painel [hidden],.pt-ouvir [role=status]:empty { display:none!important }
+.pt-ouvir .pt-ouvir-painel a { color:inherit; text-decoration:underline; text-underline-offset:.2em }
+.pt-ouvir :is(button,a,summary):focus-visible { outline:2px solid currentColor; outline-offset:2px }
+html[data-theme=dark] .pt-ouvir.pt-ouvir > summary { border-inline-start-color:#ff817a }
+@media(pointer:coarse) { .pt-ouvir.pt-ouvir > summary,.pt-ouvir .pt-ouvir-painel button { min-height:44px } }
+@media print { .pt-ouvir.pt-ouvir { display:none!important } }

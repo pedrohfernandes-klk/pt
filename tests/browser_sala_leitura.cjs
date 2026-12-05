@@ -105,8 +105,15 @@ const origin = 'http://portugues.test/pt/';
     await page.getByRole('dialog').waitFor();
     await page.keyboard.press('Escape');
     await page.goto(origin+'exame/aula/?sessao=s06#passo-1');
-    await page.getByText('Mostrar QR à turma',{exact:true}).click();
-    await page.getByRole('img',{name:'Código QR para abrir esta passagem'}).waitFor();
+    await page.locator('[data-partilhar-momento]').waitFor();
+    await page.locator('.pt-qr-mini svg').waitFor();
+    await page.locator('.pt-qr-mini').click();
+    const qr=page.locator('.pt-qr-dialog[open]');
+    await qr.locator('.pt-qr-grande svg').waitFor();
+    const partilha=new URL(await qr.locator('a').getAttribute('href'));
+    assert.equal(partilha.searchParams.get('sessao'),'s06');
+    assert.equal(partilha.hash,'#passo-1');
+    await qr.getByRole('button',{name:'Fechar',exact:true}).click();
     const focos=[
       ['m1','u1',['«nós» e «todas três»','«quem» e «se»','«verrá bailar»'],['todas três','quem','verrá bailar']],
       ['m4','u1',['O sal não salga','A terra não se deixa salgar','Ou … ou …'],['o sal não salga','a terra se não deixa salgar','Ou']],

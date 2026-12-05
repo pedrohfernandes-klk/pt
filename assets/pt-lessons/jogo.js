@@ -194,6 +194,14 @@ function montar(cfg){
  // mostra só o núcleo e tem «Mostrar resposta» e as setas do teclado; os cartões com «mais» ficam fora da aula e vão para
  // «Para ir mais longe» (opcional, para casa), depois de «A aula acaba aqui»; com núcleo, a ordem dos cartões e das opções é a
  // mesma em todos os ecrãs (projeção e telemóveis), para a turma falar do mesmo cartão
+ var paginaPartilhavel=!!C&&!C.raiz.classList.contains("sobreposta");
+ var urlLicao=new URL(location.href);
+ var numeroPedido=urlLicao.searchParams.get("cartao");
+ var numeroConsulta=paginaPartilhavel&&/^[1-9]\d*$/.test(numeroPedido||"")?Number(numeroPedido):0;
+ var cartaoConsulta=TODOS[numeroConsulta-1];
+ var origens=new WeakMap();
+ function numeroEstavel(item){return TODOS.indexOf(origens.get(item)||item)+1}
+ urlLicao.searchParams.delete("cartao");
  var PROJ=/[?&]projetar=1(&|$)/.test(location.search)||document.documentElement.classList.contains("epi-projection");
  var temMais=TODOS.some(function(x){return x&&x.mais})&&TODOS.some(function(x){return x&&!x.mais&&x.t!=="ler"}),emMais=false;if(temMais)cfg.aula=true;
  var st=(PROJ?null:ler(K))||{};
@@ -292,7 +300,22 @@ function montar(cfg){
   var h='<div class="resp-proj"><b>Resposta:</b> '+respostaDe(x)+'</div>'+fb(x,null,true),c=$(".cartao",el),fr=document.createElement("div");fr.className="f-rev ok";fr.innerHTML=h;if(c)c.appendChild(fr);
   ultimaFolha={estado:"ok",titulo:"Resposta",html:h,botao:{t:i+1<IT.length?"Seguinte":"Ver o fim",attrs:{"data-seguinte":""},onclick:function(){proximo()}}};
   if(C){C.acoes([voltaBtn()]);C.folha.abrir(ultimaFolha)}topo();foto()}
- function mostrar(){var x=IT[i];estado={};revendo=false;el.innerHTML='<div class="jogo'+(jaFeita?" feita":"")+'"><div class="cartao'+(x.escuro?" escuro":"")+'"><p class="rot atual">'+forma(fase(x))+'<span>'+esc(rotulo(x))+'</span></p>'+(x.cita&&x.t!=="ler"?'<p class="cita">'+citar(x.cita)+'</p>':"")+corpo(x)+'</div></div>';
+ function desenharCartao(x){
+  var numero=numeroEstavel(x);
+  var atributo=paginaPartilhavel&&numero?' data-partilhar-cartao="'+numero+'"':'';
+  el.innerHTML='<div class="jogo'+(jaFeita?" feita":"")+'"><div class="cartao'+(x.escuro?" escuro":"")+'"'+atributo+'><p class="rot atual">'+forma(fase(x))+'<span>'+esc(rotulo(x))+'</span></p>'+(x.cita&&x.t!=="ler"?'<p class="cita">'+citar(x.cita)+'</p>':"")+corpo(x)+'</div></div>';
+ }
+ function consultarCartao(x){
+  desenharCartao(x);
+  if(x.t!=="ler")$$("button,input,textarea,select",el).forEach(function(control){control.disabled=true});
+  ligarExtras();
+  C.modo("Cartão partilhado");
+  C.num(numeroConsulta,TODOS.length);
+  C.como(null);
+  C.acoes([{t:"Abrir a lição",cls:"prim",href:urlLicao.href}]);
+  focoCartao();
+ }
+ function mostrar(){var x=IT[i];estado={};revendo=false;desenharCartao(x);
   if(C){C.folha.fechar();C.rolarTopo();C.como(chaveComo(x))}topo();acoesDe(x);
   var chs=$$(".levar .ch",el);if(chs.length){var lv=$(".levar",el),cur=document.createElement("span");cur.className="cursor";lv.appendChild(cur);if(somOn()&&!reduz())chs.forEach(function(_,k){if(k<200)setTimeout(function(){tocar("tecla")},k*45)})}
   ligarExtras();if(x.t!=="ler")ligar(x);
@@ -313,7 +336,14 @@ function montar(cfg){
   topo();foto()}
  // revisão (11/10/2026, utilizador de teste: «depois de fazer o quiz não dá para voltar à parte inicial?»): cada cartão feito fica
  // fotografado; «←» mostra o anterior só para ler; no fim, «Rever desde o início» percorre todos; nada se responde duas vezes
- function foto(){var c=$(".cartao",el);if(c)snaps[i]=c.outerHTML}
+ function foto(){
+  var c=$(".cartao",el);
+  if(!c)return;
+  var copia=c.cloneNode(true);
+  $$(".pt-lapis",copia).forEach(function(barra){barra.remove()});
+  $$(".pt-lapis-activo",copia).forEach(function(zona){zona.classList.remove("pt-lapis-activo")});
+  snaps[i]=copia.outerHTML;
+ }
  function rever(k){if(k<0||!snaps[k])return;revendo=true;var sf=naFim&&$(".cartao.fim [data-cartaz]",el);if(sf)slotFim=sf;var ult=naFim?snaps.length-1:i-1;
   el.innerHTML='<div class="jogo rev'+(jaFeita?" feita":"")+'">'+snaps[k].replace(/ (vira|sai|lampejo-ok|lampejo-mau|lampejo-meio)/g,"")+'</div>';
   $$(".rev .cartao button,.rev .cartao select,.rev .cartao input",el).forEach(function(b){b.disabled=true;b.tabIndex=-1});
@@ -382,7 +412,7 @@ function montar(cfg){
  function deckMais(){var out=[],txt=null,usado=false;TODOS.forEach(function(x){if(x.t==="ler"&&!x.mais&&/class="pr[" ]/.test(x.html||"")){txt=x;usado=false;return}if(!x.mais)return;if(x.t!=="ler"&&txt&&!usado){out.push(txt);usado=true}out.push(x)});return out}
  function irMais(){emMais=true;soErrados=false;IT=deckMais();usarP2=false;reiniciar()}
  /* 12/10/2026: na repetição dos errados, cada pergunta vai precedida do último cartão «ler» que a antecedia no baralho (uma vez só) */
- function comLeitura(E){var lst=[],vistos={};E.forEach(function(x){var k=IT.indexOf(x);for(var j=k-1;j>=0;j--){if(IT[j].t==="ler"){if(!vistos[j]){vistos[j]=1;lst.push(IT[j])}break}}lst.push(variante(x))});return lst}
+ function comLeitura(E){var lst=[],vistos={};E.forEach(function(x){var k=IT.indexOf(x);for(var j=k-1;j>=0;j--){if(IT[j].t==="ler"){if(!vistos[j]){vistos[j]=1;lst.push(IT[j])}break}}var copia=variante(x);origens.set(copia,origens.get(x)||x);lst.push(copia)});return lst}
  function ligarFim(){if(atualizarPercurso)atualizarPercurso();var E=errados.slice();
   var br=$("[data-rever]",el);if(br)br.onclick=function(){rever(0)};
   var ba=$("[data-aprendeste]",el);if(ba)ba.onclick=function(){var u=ba.nextElementSibling;u.hidden=!u.hidden};
@@ -390,6 +420,11 @@ function montar(cfg){
   var be=$("[data-errados]",el);if(be)be.onclick=function(){soErrados=true;emMais=false;IT=comLeitura(E);usarP2=false;reiniciar()};var bm=$("[data-mais]",el);if(bm)bm.onclick=irMais;if(window.EPICartaz)try{EPICartaz.montar(el)}catch(x){}
   if(cfg.aoDepois)try{cfg.aoDepois(el)}catch(x){}} /* 12/10/2026: aoDepois corre quando o «depois» já está no DOM (antes corria só ao montar) */
  function reiniciar(){ultimaFolha=null;slotFim=null;conquistou=false;if(C)C.folha.fechar();if(!soErrados&&!emMais)novoBaralho();i=0;certas=0;seq=0;melhorSeq=0;xp=0;hist=[];errados=[];acesas={};snaps=[];revendo=false;naFim=false;fimHTML="";mostrar()}
+ if(cartaoConsulta){
+  consultarCartao(cartaoConsulta);
+  if(atualizarPercurso)atualizarPercurso();
+  return {reiniciar:function(){location.assign(urlLicao.href)},casca:C};
+ }
  if(st.lida&&cfg.mostrarAnterior!==false){el.innerHTML='<div class="jogo feita"><div class="cartao fim">'+(imagem?'<img class="fim-img'+(imagemCor?" cor":"")+'" src="'+imagem+'" alt="">':'')+'<p class="rot">'+forma("leva")+'<span>Já feita</span></p><p class="grande">'+(st.melhor||0)+' de '+(st.totalMelhor||Math.max(st.total||0,st.melhor||0)||nFazer())+'</p><p>Já respondeste a esta lição ('+st.tentativas+' vez'+(st.tentativas===1?"":"es")+'). O melhor fica guardado.</p>'+(cfg.depois?'<div class="depois">'+cfg.depois+'</div>':'')+'</div></div>';if(C){C.num(0,0);C.modo(null);C.barra([],-1,null,false);C.como(null);C.acoes([{t:"Nova tentativa",cls:"sec",esq:true,attrs:{"data-repetir":""},onclick:function(){emMais=false;reiniciar()}},temMais?{t:"Para ir mais longe",cls:"sec",attrs:{"data-mais":""},onclick:irMais}:null,cfg.percurso?{t:cfg.percursoRotulo||"Percurso",cls:"sec",href:cfg.percurso,attrs:{"data-ao-percurso":""}}:null,acaoSeguinte()])}if(cfg.aoDepois)try{cfg.aoDepois(el)}catch(x){}}
  else mostrar();
  if(atualizarPercurso)atualizarPercurso();

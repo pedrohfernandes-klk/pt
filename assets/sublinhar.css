@@ -1,0 +1,115 @@
+/* Três tintas de leitura derivadas dos cartazes dos anos. */
+:root {
+  --lapis-ouro: #b27500;
+  --lapis-azul: #007aa0;
+  --lapis-coral: #d44028;
+  --lapis-papel: #fcf8ed;
+  --lapis-tinta: #201f1b;
+  --lapis-filete: #99958a;
+}
+:root[data-theme="dark"], .cartao.escuro {
+  --lapis-ouro: #ffcb36;
+  --lapis-azul: #51c9f3;
+  --lapis-coral: #ff7963;
+  --lapis-papel: #242621;
+  --lapis-tinta: #fbf5e5;
+  --lapis-filete: #8d8e80;
+}
+
+::highlight(pt-lapis-ouro), ::highlight(pt-lapis-preview-ouro) {
+  text-decoration: underline solid var(--lapis-ouro) max(3px,.12em);
+}
+::highlight(pt-lapis-azul), ::highlight(pt-lapis-preview-azul) {
+  text-decoration: underline solid var(--lapis-azul) max(3px,.12em);
+}
+::highlight(pt-lapis-coral), ::highlight(pt-lapis-preview-coral) {
+  text-decoration: underline solid var(--lapis-coral) max(3px,.12em);
+}
+
+.pt-lapis.pt-lapis {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin: .55rem 0 .85rem;
+  padding: 2px;
+  border: 1px solid var(--lapis-filete);
+  border-inline-start: 3px solid var(--lapis-tinta);
+  background: var(--lapis-papel);
+  color: var(--lapis-tinta);
+  font: 700 .8rem/1.2 Arial, Helvetica, sans-serif;
+  letter-spacing: normal;
+  text-transform: none;
+  user-select: none;
+}
+.pt-lapis > span { padding-inline: .5rem .3rem; }
+.pt-lapis button {
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  width: auto;
+  min-width: 40px;
+  min-height: 36px;
+  margin: 0;
+  padding: .3rem .45rem;
+  border: 1px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--lapis-tinta);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  cursor: pointer;
+}
+.pt-lapis button[hidden] { display: none; }
+.pt-lapis [data-cor="ouro"] { --traco: var(--lapis-ouro); }
+.pt-lapis [data-cor="azul"] { --traco: var(--lapis-azul); }
+.pt-lapis [data-cor="coral"] { --traco: var(--lapis-coral); }
+.pt-lapis button[data-cor]::after {
+  content: "";
+  width: 25px;
+  height: 6px;
+  background: var(--traco);
+  transform: skewX(-17deg) rotate(-5deg);
+}
+.pt-lapis button[aria-pressed="true"] {
+  border-color: var(--lapis-tinta);
+  box-shadow: inset 0 -2px var(--lapis-tinta);
+}
+.pt-lapis button:not([data-cor]) {
+  margin-inline-start: 2px;
+  border-inline-start-color: var(--lapis-filete);
+}
+@media (hover:hover) {
+  .pt-lapis button:hover { border-color: var(--lapis-tinta); }
+}
+.pt-lapis button:focus-visible {
+  outline: 2px solid var(--lapis-tinta);
+  outline-offset: 1px;
+  z-index: 1;
+}
+.pt-lapis-activo { cursor: crosshair; touch-action: pan-y pinch-zoom; }
+.pt-lapis-activo :is(p,blockquote,.verso,.fonte,.passagem,.estrofe) { touch-action: pan-y pinch-zoom; }
+@media (pointer:coarse) {
+  .pt-lapis button { min-width: 44px; min-height: 44px; }
+}
+@media (forced-colors:active) {
+  .pt-lapis.pt-lapis { --lapis-tinta: CanvasText; --lapis-papel: Canvas; --lapis-filete: CanvasText; }
+  .pt-lapis button[data-cor]::after { forced-color-adjust: none; }
+  .pt-lapis button[aria-pressed="true"] { border: 2px solid Highlight; }
+  ::highlight(pt-lapis-ouro), ::highlight(pt-lapis-preview-ouro) { text-decoration: underline solid CanvasText 3px; }
+  ::highlight(pt-lapis-azul), ::highlight(pt-lapis-preview-azul) { text-decoration: underline dashed CanvasText 3px; }
+  ::highlight(pt-lapis-coral), ::highlight(pt-lapis-preview-coral) { text-decoration: underline double CanvasText 3px; }
+}
+@media print {
+  .pt-lapis.pt-lapis { display: none!important; }
+  ::highlight(pt-lapis-ouro), ::highlight(pt-lapis-preview-ouro),
+  ::highlight(pt-lapis-azul), ::highlight(pt-lapis-preview-azul),
+  ::highlight(pt-lapis-coral), ::highlight(pt-lapis-preview-coral) { text-decoration: none!important; }
+}

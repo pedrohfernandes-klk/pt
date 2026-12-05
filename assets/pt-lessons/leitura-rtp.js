@@ -1,15 +1,72 @@
-/* Leitura RTP opcional: nenhum pedido de media antes da ação do utilizador. */
-(function(){'use strict';
- function button(){var b=document.createElement('button');b.type='button';b.setAttribute('data-rtp-load','');b.textContent='Carregar leitura (RTP)';return b}
- document.addEventListener('click',function(e){
-  var b=e.target.closest('[data-rtp-load],[data-rtp-close]');if(!b)return;var box=b.closest('[data-rtp-leitura]');if(!box)return;
-  if(b.hasAttribute('data-rtp-close')){var old=box.querySelector('video');if(old){old.pause();old.removeAttribute('src');old.load()}var again=button();box.replaceChildren(again);again.focus();return}
-  var url;try{url=new URL(box.getAttribute('data-rtp-src'))}catch(x){return}
-  if(url.protocol!=='https:'||url.hostname!=='cdn-ondemand.rtp.pt'||url.pathname.indexOf('/nas2.share/portaleducacao-videos/')!==0||!url.pathname.endsWith('.mp4'))return;
-  var v=document.createElement('video');v.controls=true;v.preload='none';v.playsInline=true;v.setAttribute('aria-label',box.getAttribute('data-rtp-title')||'Leitura de poesia');v.src=url.href;
-  var close=document.createElement('button');close.type='button';close.setAttribute('data-rtp-close','');close.textContent='Fechar leitor';
-  v.addEventListener('error',function(){if(!v.isConnected||box.querySelector('[data-rtp-error]'))return;var p=document.createElement('p');p.setAttribute('data-rtp-error','');p.setAttribute('role','status');p.textContent='Não foi possível reproduzir aqui. Abre a fonte da RTP ou faz a tarefa com a alternativa sem vídeo.';box.appendChild(p)});
-  box.replaceChildren(v,close);close.focus();
-  var observer=new MutationObserver(function(){if(!v.isConnected){if(v.getAttribute("src")){v.pause();v.removeAttribute("src");v.load()}observer.disconnect()}});observer.observe(document.body,{childList:true,subtree:true});
- });
+/* A gravação é pedida à RTP apenas quando o aluno abre o leitor. */
+(() => {
+  'use strict';
+  let playing = null;
+  function button(attribute, text) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute(attribute, '');
+    b.textContent = text;
+    return b;
+  }
+  function release(video) {
+    if (playing === video) playing = null;
+    if (video.hasAttribute('src')) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+  }
+  function open(box) {
+    let url;
+    try { url = new URL(box.dataset.rtpSrc); } catch { return; }
+    if (url.protocol !== 'https:' || url.hostname !== 'cdn-ondemand.rtp.pt' ||
+        !url.pathname.startsWith('/nas2.share/portaleducacao-videos/') || !url.pathname.endsWith('.mp4')) return;
+    const video = document.createElement('video');
+    video.controls = true;
+    video.preload = 'none';
+    video.playsInline = true;
+    video.setAttribute('aria-label', box.dataset.rtpTitle || 'Leitura de poesia');
+    const back = button('data-rtp-back', 'Recuar 10 s');
+    back.disabled = true;
+    back.addEventListener('click', () => { video.currentTime = Math.max(0, video.currentTime - 10); });
+    video.addEventListener('timeupdate', () => { back.disabled = !(video.currentTime > 0); });
+    const close = button('data-rtp-close', 'Fechar leitor');
+    close.addEventListener('click', () => {
+      release(video);
+      const again = button('data-rtp-load', 'Ouvir a leitura da RTP');
+      box.replaceChildren(again);
+      again.focus();
+    });
+    video.addEventListener('error', () => {
+      if (!video.isConnected || !video.hasAttribute('src') || box.querySelector('[data-rtp-error]')) return;
+      const p = document.createElement('p');
+      p.dataset.rtpError = '';
+      p.setAttribute('role', 'status');
+      p.textContent = 'A gravação não abriu. Podes usar a ligação à RTP Ensina abaixo.';
+      box.append(p);
+    });
+    box.replaceChildren(video, back, close);
+    video.focus();
+    video.src = url.href;
+    video.play().catch(() => { /* Os controlos nativos permitem repetir a tentativa. */ });
+    const observer = new MutationObserver(() => {
+      if (video.isConnected) return;
+      release(video);
+      observer.disconnect();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+  document.addEventListener('click', e => {
+    const load = e.target.closest('[data-rtp-load]');
+    const box = load?.closest('[data-rtp-leitura]');
+    if (box) open(box);
+  });
+  document.addEventListener('play', e => {
+    if (!(e.target instanceof HTMLMediaElement)) return;
+    if (playing && playing !== e.target) playing.pause();
+    playing = e.target.closest('[data-rtp-leitura]') ? e.target : null;
+  }, true);
+  document.addEventListener('pt:inicio-escuta', () => { if (playing) playing.pause(); });
+  window.addEventListener('pagehide', () => { if (playing) playing.pause(); });
 })();

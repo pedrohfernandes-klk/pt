@@ -286,14 +286,6 @@
     }
     return lesson;
   }
-  function classQR(target) {
-    const qr=window.qrcodegen.QrCode.encodeText(target,window.qrcodegen.QrCode.Ecc.MEDIUM);
-    const ns='http://www.w3.org/2000/svg',size=qr.size+8;
-    const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 '+size+' '+size);svg.setAttribute('role','img');svg.setAttribute('aria-label','Código QR para abrir esta passagem');
-    const paper=document.createElementNS(ns,'rect');paper.setAttribute('width',size);paper.setAttribute('height',size);paper.setAttribute('fill','white');svg.append(paper);
-    const modules=[];for(let row=0;row<qr.size;row++)for(let col=0;col<qr.size;col++)if(qr.getModule(col,row))modules.push('M'+(col+4)+','+(row+4)+'h1v1h-1z');
-    const path=document.createElementNS(ns,'path');path.setAttribute('d',modules.join(''));path.setAttribute('fill','black');svg.append(path);return svg;
-  }
   function display({title,origin,links,moments}) {
     if(!moments.length) throw new Error('Esta aula ainda não tem passagens.');
     document.title=title+' · Aula · Português';
@@ -303,9 +295,7 @@
     pdf.download='';
     const learner=link('Ligação para este momento',location.href);
     const handout=el('nav',null,'recursos');handout.setAttribute('aria-label','Reencontrar a aula');handout.append(learner,pdf);
-    const qrbox=el('div',null,'qr-turma'),qrpane=note('Mostrar QR à turma',qrbox);
-    function showQR(){if(qrpane.open && window.qrcodegen)qrbox.replaceChildren(classQR(learner.href));}
-    if(window.qrcodegen){handout.append(qrpane);qrpane.addEventListener('toggle',showQR);}
+    learner.dataset.partilharMomento='';
     sheet.append(el('p',origin,'rubrica'),el('h1',title));
     const controls=el('nav',null,'comandos');controls.setAttribute('aria-label','Conduzir a aula');
     const select=el('select');select.setAttribute('aria-label','Passagem ou momento da aula');
@@ -330,7 +320,7 @@
       const hash=/^#passo-(\d+)$/.exec(location.hash);pos=location.hash==='#treino' && posTreino>=0 ? posTreino : Math.max(0,Math.min(panes.length-1,hash?Number(hash[1])-1:0));
       panes.forEach((p,i)=>{p.hidden=!continuous&&i!==pos;});
       sheet.classList.toggle('continuo',continuous);read.setAttribute('aria-pressed',String(continuous));
-      const revisit=new URL(location.href);revisit.searchParams.set('leitura','1');revisit.hash='passo-'+(pos+1);learner.href=revisit.href;showQR();
+      const revisit=new URL(location.href);revisit.searchParams.set('leitura','1');revisit.hash='passo-'+(pos+1);learner.href=revisit.href;learner.dataset.partilhaAtual=revisit.href;
       sheet.querySelectorAll('[data-regressar-ao-passo]').forEach(a=>{
         const target=new URL(a.href);
         target.searchParams.set('passo',a.dataset.regressarAoPasso||String(pos+1));

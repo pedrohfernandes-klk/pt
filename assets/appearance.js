@@ -167,8 +167,13 @@
   'use strict';
   if (!doc.currentScript || doc.documentElement.dataset.appearanceSite !== 'pt') return;
   var assets = new URL('./', doc.currentScript.src);
-  ['indice-pt.js','leitura-editorial.js','ampliar-leitura.js','vinhetas.js'].forEach(function (name) {
+  var identidade = doc.createElement('link');
+  identidade.rel = 'stylesheet';
+  identidade.href = new URL('identidade-leitura.css', assets).href;
+  doc.head.appendChild(identidade);
+  ['indice-pt.js','leitura-editorial.js','ampliar-leitura.js','vinhetas.js','sublinhar.js','partilha-percursos.js','partilhar-qr.js','ouvir-leitura.js','tempo-projecao.js'].forEach(function (name) {
     var script = doc.createElement('script');
+    if (name === 'partilha-percursos.js' || name === 'partilhar-qr.js') script.async = false;
     script.src = new URL(name, assets).href;
     doc.head.appendChild(script);
   });
