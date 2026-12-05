@@ -1,0 +1,16 @@
+.bloco-versos{margin-block:0 1.25em}
+.linha-poema{display:block;padding-left:1.1em;text-indent:-1.1em}
+.linha-poema.recuado{margin-left:1.45em}
+.nota-leitura,.indice-poemas{margin-block:1rem}
+.nota-leitura summary,.indice-poemas summary{cursor:pointer;font-weight:650}
+.pagina-livro .nota-leitura h3{font-size:1.2em}
+.texto-obra section[id]{scroll-margin-block-start:2rem}
+.pesquisa-versos{margin:1.3rem 0}
+.pesquisa-versos label{display:block;font-weight:650}
+.pesquisa-versos input{display:block;width:min(100%,36rem);margin-block:.4rem;border:1px solid currentColor;padding:.65rem .8rem;font:inherit;color:inherit;background:transparent}
+.pesquisa-versos p{min-height:1.5em;margin:.25rem 0}
+.poema-camoes{margin-top:2rem;padding-top:1.25rem;border-top:1px solid currentColor}
+.pagina-livro .versos-camoes{margin:1rem 0;padding:0;border:0;line-height:1.6}
+.versos-camoes table{width:auto;max-width:100%}.versos-camoes td{padding:.1rem}
+.grupo-versos li[hidden],.grupo-versos[hidden]{display:none}
+@media print{.nota-leitura:not([open]),.indice-poemas{display:none}}

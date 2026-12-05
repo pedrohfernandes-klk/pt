@@ -24,12 +24,23 @@
         const doc=frame.contentDocument;
         if(!doc||!doc.location.href.startsWith(root.href))return;
         if(doc.location.href!=='about:blank')openPage.href=doc.location.href;
+        function followPage(){
+          if(!dialog.open)return;
+          openPage.href=doc.location.href;
+          const i=source.leituras.findIndex(row=>new URL(row[1],root).href===doc.location.href);
+          if(i>=0){list.value=String(i);annotate(source.leituras[i]);}
+        }
+        followPage();frame.contentWindow.addEventListener('hashchange',followPage);
+        doc.querySelectorAll('a[href]').forEach(a=>{
+          if(a.origin!==root.origin && /^https?:/.test(a.protocol)){a.target='_blank';a.rel='noopener';}
+        });
         if(doc.body.classList.contains('sala')){
           const style=doc.createElement('style');style.textContent='.barra, .salto{display:none!important}.sala main{margin:0 auto;padding:0}.sala .pagina-livro{border:0;padding:1rem 1.25rem}.sala h1{font-size:clamp(1.7rem,5vw,2.5rem)}';doc.head.append(style);
         }
       }catch{/* External source destinations retain their own presentation. */}
     });
-    function choose(){const row=source.leituras[Number(list.value)];openPage.href=new URL(row[1],root).href;frame.title=row[0]+' · '+row[2];frame.src=openPage.href;}
+    function annotate(row){question.textContent=row[3]||source.pergunta;guide.textContent=row[4]||source.nota;}
+    function choose(){const row=source.leituras[Number(list.value)];annotate(row);openPage.href=new URL(row[1],root).href;frame.title=row[0]+' · '+row[2];frame.src=openPage.href;}
     list.addEventListener('change',choose);
     return choose;
   }
@@ -50,7 +61,11 @@
       if(!dialog)choose=build();
       previousFocus=a;list.replaceChildren();
       source.leituras.forEach((row,i)=>{const o=el('option',row[0]+' · '+row[2]);o.value=i;list.append(o);});
-      question.textContent=source.pergunta;guide.textContent=source.nota;
+      const query=new URLSearchParams(location.search);
+      const lesson=query.get('licao')||query.get('sessao')||location.pathname.match(/licao-(m\d+-f\d+)/)?.[1]||location.hash.match(/^#(s\d{2})(?:\/|$)/)?.[1];
+      const preferred=source.selecao?.[lesson];
+      const match=source.leituras.findIndex(row=>row[1]===preferred);
+      list.selectedIndex=match>=0?match:0;
       dialog.showModal();choose();
     }catch{location.assign(dest.href);}
   });
