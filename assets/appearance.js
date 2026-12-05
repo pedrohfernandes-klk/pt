@@ -96,7 +96,7 @@
     }
     if (button.parentNode !== slot) {
       slot.appendChild(button);
-      doc.dispatchEvent(new CustomEvent('pt:controlo-aparencia', {detail:slot}));
+      if (win.CustomEvent) doc.dispatchEvent(new win.CustomEvent('pt:controlo-aparencia'));
     }
     render();
     return button;
