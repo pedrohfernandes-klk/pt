@@ -12,7 +12,11 @@ const origin = 'http://portugues.test/pt/';
     const sessions = JSON.parse(await fs.readFile(path.join(root,'assets/exame/sessoes.json'),'utf8')).sessions;
     const cases = catalog.map(x=>['aula/?'+(x.unit?'licao':'prova')+'='+encodeURIComponent(x.id),x.id])
       .concat(sessions.map(s=>['exame/aula/?sessao='+s.id,s.id]));
-    assert.equal(cases.length,158);
+    const archive=JSON.parse(await fs.readFile(path.join(root,'exame/aula/arquivo.json'),'utf8'));
+    const teacher=JSON.parse(await fs.readFile(path.join(root,'aula/notas-docentes.json'),'utf8'));
+    cases.push(...Object.keys(archive.aulas).map(id=>['exame/aula/?arquivo='+id,id]));
+    assert.equal(cases.length,176);
+    assert.equal(Object.keys(teacher).length,125);
     const context=await b.newContext({viewport:{width:1280,height:720},reducedMotion:'reduce'});
     await context.route('**/*',async r=>{
       if(!r.request().url().startsWith(origin))return r.abort();
@@ -33,13 +37,33 @@ const origin = 'http://portugues.test/pt/';
         await page.waitForURL(/#passo-2$/);
         const learner=await page.getByRole('link',{name:'Ligação para este momento'}).getAttribute('href');
         assert.ok(learner.includes('leitura=1')&&learner.endsWith('#passo-2'),id);
-        if(route.includes('prova=')||route.includes('sessao=')){
+        if(teacher[id]){
+          await page.getByRole('link',{name:'Ir à passagem comentada'}).click();
+          const focus=page.locator('.momento:visible');
+          await focus.getByRole('heading',{name:teacher[id][1],exact:true}).waitFor();
+          await focus.getByText('Ver uma resposta escrita',{exact:true}).click();
+          assert.equal(await focus.locator('details[open] p').first().innerText(),teacher[id][3]);
+        }
+        if(route.includes('prova=')||route.includes('sessao=')||route.includes('arquivo=')){
           const compare=page.getByRole('link',{name:'Comparar duas respostas'});
           await compare.click();
           const last=page.locator('.momento:visible');
           await last.getByRole('heading',{name:'Segunda versão',exact:true}).waitFor();
           await last.getByText('Abrir o comentário',{exact:true}).click();
           assert.ok(await last.locator('details[open] p').innerText(),id);
+        }
+        if(archive.aulas[id]){
+          const item=archive.aulas[id];
+          await page.locator('.comandos select').selectOption('0');
+          const source=page.locator('.momento:visible').getByRole('link',{name:'Abrir o enunciado',exact:false});
+          assert.ok((await source.getAttribute('href')).endsWith('#page='+item.page));
+          await page.locator('.comandos select').selectOption('2');
+          await page.getByText('Abrir a orientação de correção',{exact:true}).click();
+          assert.equal(await page.locator('.momento:visible details[open] p').innerText(),item.check);
+          if(item.composicao){
+            await page.locator('.comandos select').selectOption('3');
+            assert.equal(await page.locator('.momento:visible .materia p').count(),item.composicao.length);
+          }
         }
         const pdf=await page.getByRole('link',{name:'Síntese para anotar (PDF)'}).getAttribute('href');
         const bytes=await fs.readFile(path.join(root,new URL(pdf).pathname.slice(4)));

@@ -49,3 +49,5 @@ body.oficina .of-colofao{margin-top:56px;padding:20px 0 0;border-top:3px solid v
 html.epi-projection .pv-estado{display:none}
 /* Na impressão: exame.css esconde main (conta com um #print-sheet que esta página não tem); aqui, a secção imprime-se. */
 @media print{body.oficina main#provas{display:block!important}body.oficina .site-foot{display:flex!important}.pv-grupo a{border:1pt solid #000}.pv-estado{display:none}.pv-grupos{grid-template-columns:minmax(0,1fr)}}
+
+.anos-arquivo{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0}.anos-arquivo a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.3em .85em;border:1px solid currentColor;font-weight:650}

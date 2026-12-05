@@ -88,6 +88,38 @@ def gerar(path,title,label,parts,base,finish,comparison=None,comparison_link=Non
         pagina_docente(pdf,teacher,label,base)
     pdf.save()
 
+def gerar_arquivo():
+    data=json.loads((ROOT/'exame/aula/arquivo.json').read_text(encoding='utf-8'))
+    for key,item in data['aulas'].items():
+        phase=data['provas'][key.rsplit('-',1)[0]]
+        label=f"PROVA 639 · {phase['ano']} · {phase['fase']}.ª FASE · GRUPO {item['group']}"
+        href=PUBLIC+'exame/aula/?arquivo='+key
+        path=ROOT/'exame/aula/sinteses'/f'{key}.pdf'
+        path.parent.mkdir(parents=True,exist_ok=True)
+        pdf=Canvas(str(path),pagesize=A4,invariant=1,pageCompression=1)
+        pdf.setTitle(item['title']+' · Síntese para anotar')
+        pdf.setAuthor('Português · EPI')
+        pages=[
+            (item['title'],[('O que vamos ler',item['focus']),('Questão para a turma',item['q']),('Ler e interpretar',item['guide'])],1,'Indício que quero conservar da aula'),
+            ('Comparar duas respostas',[('Primeira versão',item['first']),('Segunda versão',item['revised']),('O que mudou',item['why']),('Rever com os critérios',item['check'])],2,'A minha resposta depois da discussão'),
+        ]
+        if 'composicao' in item:
+            headings=[f"Abertura · {item['palavras']} palavras no texto completo",'Desenvolvimento','Desenvolvimento','Conclusão']
+            pages.append(('Uma composição por inteiro',list(zip(headings,item['composicao'])),4,'Uma escolha de escrita que quero experimentar'))
+        for title,sections,step,prompt in pages:
+            y=H-M
+            linha(pdf,M,y,LARGURA,'#145a50')
+            y=par(pdf,M,y-12,label,LARGURA,9,'Helvetica-Bold','#145a50')-10
+            y=par(pdf,M,y,title,LARGURA,20,'Times-Bold',entrelinha=24)-14
+            for heading,body in sections:
+                y=par(pdf,M,y,heading,LARGURA,10,'Helvetica-Bold','#145a50')-4
+                y=par(pdf,M,y,body,LARGURA,12,'Times-Roman',entrelinha=15)-10
+            pautar(pdf,y,23*mm,prompt)
+            par(pdf,M,18*mm,'Reencontrar esta passagem e o quadro na aula',LARGURA,9,'Helvetica-Bold','#145a50')
+            pdf.linkURL(href+f'#passo-{step}',(M,13*mm,M+220,20*mm),relative=0)
+            pdf.showPage()
+        pdf.save()
+
 def main():
     cache={}
     if len(sys.argv)>1:
@@ -113,6 +145,7 @@ def main():
         parts=[('Ler com a turma',guide[0],guide[1],href+'#passo-1'),
                ('Construir a resposta',texto(s['writing']['prompt']),guide[2],href+f'#passo-{step}')]
         gerar(ROOT/'exame/aula/sinteses'/f'{key}.pdf',texto(s['title']),'PREPARAÇÃO DE EXAME · '+key.upper(),parts,href,'A minha resposta e o indício em que se apoia',comparisons[key],href+f'#passo-{step+2}')
+    gerar_arquivo()
     print(f'{len(data)} sínteses de lição ou grupo e {len(sessions)} sínteses de exame.')
 
 if __name__=='__main__': main()

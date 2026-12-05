@@ -19,3 +19,5 @@ body.sala{margin:0;background:var(--fundo);color:var(--letra);font:1.04rem/1.53 
 @media(max-width:750px){.comandos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.comandos select{grid-column:1/-1;grid-row:1}.sala .barra{gap:.55rem;flex-wrap:nowrap}.barra .marca{padding:.45rem}.barra a{font-size:.82rem}}
 
 .recursos .nota{border:0;padding:0}.qr-turma svg{width:min(230px,75vw);height:auto;display:block}.recursos:has(details[open]){align-items:flex-start}
+
+.documento-prova iframe{display:block;width:100%;height:min(68vh,740px);border:1px solid var(--traco);background:var(--folha)}.materia>a{display:inline-block;margin:.35rem 0}.materia blockquote{margin:1rem 0;padding:.6rem 1rem;border-inline-start:3px solid var(--tinta);font-style:italic}.materia .documento-prova{margin-top:.7rem}

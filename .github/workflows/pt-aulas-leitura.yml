@@ -1,0 +1,32 @@
+name: Português — cadernos, leitura e aulas projetadas
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'aula/**'
+      - 'obras/ler/**'
+      - 'exame/aula/**'
+      - 'assets/sala-leitura*'
+      - 'assets/leitura-unidade*'
+      - 'tests/browser_sala_leitura.cjs'
+      - '.github/workflows/pt-aulas-leitura.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sala:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar o navegador
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pt-aula" --no-audit --no-fund playwright@1.58.2
+          "$RUNNER_TEMP/pt-aula/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Conferir cadernos, lições, provas e recuperação de leitura
+        run: |
+          export PLAYWRIGHT_MODULE="$RUNNER_TEMP/pt-aula/node_modules/playwright"
+          node tests/browser_sala_leitura.cjs
+          node tests/browser_aula_caderno.cjs

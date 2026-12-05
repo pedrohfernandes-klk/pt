@@ -1,0 +1,442 @@
+{
+  "fonte": "https://eduqa.pt/arquivo-de-provas-e-exames/",
+  "provas": {
+    "2023-1f": {
+      "ano": 2023,
+      "fase": 1,
+      "enunciado": "https://www.examesnacionais.com.pt/exames-nacionais/12ano/2023-1fase/Portugues_639.pdf",
+      "criterios": "https://www.examesnacionais.com.pt/exames-nacionais/12ano/2023-1fase/Portugues_639_Criterios.pdf",
+      "edicao": "O enunciado abre na edição de entrelinha 1,5, versão 1. O PDF de critérios aqui consultado está identificado como versão de trabalho do IAVE. O arquivo do EduQA disponibiliza as edições definitivas."
+    },
+    "2023-2f": {
+      "ano": 2023,
+      "fase": 2,
+      "enunciado": "https://www.examesnacionais.com.pt/exames-nacionais/12ano/2023-2fase/Portugues_639.pdf",
+      "criterios": "https://www.examesnacionais.com.pt/exames-nacionais/12ano/2023-2fase/Portugues_639_Criterios.pdf",
+      "edicao": "Os números das páginas correspondem à versão 1. O PDF de critérios aqui consultado está identificado como versão de trabalho do IAVE. O arquivo do EduQA disponibiliza as edições definitivas."
+    },
+    "2024-1f": {
+      "ano": 2024,
+      "fase": 1,
+      "enunciado": "https://www.examesnacionais.com.pt/exames-nacionais/12ano/2024-1fase/Portugues_639.pdf",
+      "criterios": "https://www.examesnacionais.com.pt/exames-nacionais/12ano/2024-1fase/Portugues_639_Criterios.pdf",
+      "edicao": "Os números das páginas correspondem à versão 1. O PDF de critérios aqui consultado está identificado como versão de trabalho do IAVE. O arquivo do EduQA disponibiliza as edições definitivas."
+    },
+    "2024-2f": {
+      "ano": 2024,
+      "fase": 2,
+      "enunciado": "https://www.examesnacionais.com.pt/exames-nacionais/12ano/2024-2fase/Portugues_639.pdf",
+      "criterios": "https://www.examesnacionais.com.pt/exames-nacionais/12ano/2024-2fase/Portugues_639_Criterios.pdf",
+      "edicao": "Os números das páginas correspondem à versão 1. O PDF de critérios aqui consultado está identificado como versão de trabalho do IAVE. O arquivo do EduQA disponibiliza as edições definitivas."
+    },
+    "2025-1f": {
+      "ano": 2025,
+      "fase": 1,
+      "enunciado": "https://www.examesnacionais.com.pt/exames-nacionais/12ano/2025-1fase/Portugues_639.pdf",
+      "criterios": "https://www.examesnacionais.com.pt/exames-nacionais/12ano/2025-1fase/Portugues_639_Criterios.pdf",
+      "edicao": "Os números das páginas correspondem à versão 1. O PDF de critérios aqui consultado está identificado como versão de trabalho do IAVE. O arquivo do EduQA disponibiliza as edições definitivas."
+    },
+    "2025-2f": {
+      "ano": 2025,
+      "fase": 2,
+      "enunciado": "https://www.examesnacionais.com.pt/exames-nacionais/12ano/2025-2fase/Portugues_639.pdf",
+      "criterios": "https://www.examesnacionais.com.pt/exames-nacionais/12ano/2025-2fase/Portugues_639_Criterios.pdf",
+      "edicao": "Os números das páginas correspondem à versão 1. O PDF de critérios aqui consultado está identificado como versão de trabalho do IAVE. O arquivo do EduQA disponibiliza as edições definitivas."
+    }
+  },
+  "aulas": {
+    "2023-1f-i": {
+      "group": "I",
+      "item": "1",
+      "page": 3,
+      "criteriaPage": 4,
+      "title": "A mão de Marcenda e a mão de Baltasar",
+      "focus": "Nos excertos de dois romances de Saramago, acompanha a refeição de Marcenda e o trabalho de Baltasar na passarola. Identifica uma ação e uma ajuda que cada episódio torna visíveis.",
+      "q": "Como se pode comparar a atitude das duas personagens sem as reduzir à mesma limitação física?",
+      "guide": "Desenha duas colunas no quadro. Na primeira linha regista o que cada personagem faz perante a limitação. Na segunda, observa de que ajuda depende e que soluções encontra. O espigão e o gancho explicam como Baltasar participa no trabalho. A sua autonomia tem limites que a passagem também mostra.",
+      "first": "Ambas as personagens têm problemas com a mão esquerda e precisam da ajuda de outras pessoas.",
+      "revised": "Marcenda deixa a mão pousada e precisa que lhe preparem os alimentos. Baltasar procura meios de continuar a construir a passarola: adapta as ferramentas à sua condição e reserva a ajuda de Blimunda para gestos de maior precisão.",
+      "why": "A primeira versão reconhece a situação comum. A segunda põe as atitudes em relação e dá à autonomia de Baltasar um alcance preciso. Pede à turma que encontre a passagem que sustenta cada verbo.",
+      "check": "Confronta a comparação com os dois eixos do item. A resposta precisa de aproximar as duas personagens em cada eixo e de respeitar o que cada excerto mostra.",
+      "obra": "obras/ler/contemporaneos/memorial.html",
+      "rotuloObra": "Aprofundar a leitura de Memorial do Convento"
+    },
+    "2023-2f-i": {
+      "group": "I",
+      "item": "1",
+      "page": 2,
+      "criteriaPage": 4,
+      "title": "O rei que escolhe abdicar",
+      "focus": "Em «Abdicação», de Fernando Pessoa, segue os objetos de poder à medida que o sujeito se desfaz deles. Regressa ao chamamento da noite que abre o poema quando chegares ao fim.",
+      "q": "Que diferença há entre perder a coroa e decidir deixá-la?",
+      "guide": "Começa pelo advérbio «voluntariamente». Depois acompanha a deslocação dos objetos para fora do corpo. No fim, o desaparecimento desejado ultrapassa a renúncia ao poder. O regresso à noite dá um destino ao gesto inicial.",
+      "first": "O sujeito poético está triste porque deixou de ser rei e perdeu a sua coroa.",
+      "revised": "O sujeito apresenta a abdicação como uma escolha. Ao entregar a espada e abandonar as insígnias, desiste das lutas que marcaram a sua existência. O regresso à noite prolonga essa renúncia num desejo de apagamento.",
+      "why": "O verbo «perdeu» muda a causa da ação. A versão desenvolvida identifica quem decide abdicar e distingue a entrega dos objetos do destino a que o rei aspira.",
+      "check": "Acompanha duas etapas da atitude do rei. Uma resposta que enumere os objetos precisa ainda de explicar o alcance da renúncia e o desejo final de apagamento.",
+      "trecho": "Que voluntariamente abandonei / O meu trono de sonhos e cansaços."
+    },
+    "2024-1f-i": {
+      "group": "I",
+      "item": "1",
+      "page": 3,
+      "criteriaPage": 4,
+      "title": "O trabalho de parecer atormentado",
+      "focus": "Na passagem de Coração, Cabeça e Estômago, de Camilo Castelo Branco, aproxima os cuidados com o cabelo da tentativa de alterar um rosto saudável. Que história quer o protagonista que o seu aspeto conte por ele?",
+      "q": "Como se fabrica uma imagem de sofrimento e de génio?",
+      "guide": "Divide o quadro entre o aspeto de partida e os sinais que a personagem produz. A saúde visível obriga-a a fabricar uma aparência doentia. Até o desalinho que devia exprimir espontaneamente o tumulto interior exige método e despesa.",
+      "first": "O protagonista quer estar bem vestido e impressionar as outras pessoas.",
+      "revised": "A personagem procura esconder a saúde do rosto para parecer abatida. Ao compor cuidadosamente o cabelo desalinhado, quer também que os outros reconheçam nela a inquietação própria de um génio romântico.",
+      "why": "«Impressionar» indica uma intenção vaga. A segunda versão identifica duas componentes da imagem construída e mostra a contradição entre o efeito espontâneo e o trabalho de o produzir.",
+      "check": "Verifica se a resposta identifica a aparência física desejada e a impressão psicológica ou intelectual que o protagonista quer causar. A ligação entre ambas dá precisão à explicação.",
+      "trecho": "A anarquia dos meus cabelos custava-me dinheiro e muito trabalho."
+    },
+    "2024-2f-i": {
+      "group": "I",
+      "item": "1",
+      "page": 3,
+      "criteriaPage": 4,
+      "title": "Quantas escovas cabem num retrato de Jacinto?",
+      "focus": "No começo da passagem de A Cidade e as Serras, de Eça de Queirós, observa os materiais da mesa e dos utensílios. Depois acompanha a duração e o número de gestos da rotina de Jacinto.",
+      "q": "Que características diferentes do modo de vida de Jacinto se tornam visíveis na mesma cena?",
+      "guide": "Confronta o material de um objeto com o uso que Jacinto lhe dá. A prata ou o cristal permitem falar de luxo. A sucessão de escovas e o tempo despendido a usá-las sustentam outra observação sobre o cuidado minucioso com o corpo.",
+      "first": "Jacinto é rico porque tem muitas escovas e vive numa casa cheia de objetos caros.",
+      "revised": "O cristal da mesa e os materiais preciosos dos utensílios revelam a opulência que impressiona o narrador. O tempo gasto a pentear-se com escovas de vários formatos evidencia, por sua vez, o requinte excessivo dos cuidados de higiene.",
+      "why": "Na primeira versão quase tudo volta à riqueza. A segunda distribui os pormenores por características distintas e explica por que motivo cada pormenor interessa.",
+      "check": "Os critérios admitem diferentes pares de características pertinentes. Confirma que as duas escolhidas têm apoio no excerto e que ambas dizem respeito ao modo de vida observado.",
+      "trecho": "toda de cristal (por causa dos micróbios)"
+    },
+    "2025-1f-i": {
+      "group": "I",
+      "item": "1",
+      "page": 3,
+      "criteriaPage": 4,
+      "title": "D. Duarte e as mudanças da Fortuna",
+      "focus": "Em Os Lusíadas, canto IV, estância 51, lê primeiro os pares de ideias contrárias. Volta depois às perguntas e à referência final ao reino e ao rei.",
+      "q": "Como passa o narrador de uma ideia sobre a vida em geral para um juízo sobre este reinado?",
+      "guide": "Traça no quadro duas escalas. Na mais ampla, o bem e o mal alternam sob o efeito da Fortuna. Na mais próxima, observa como o narrador aplica essa instabilidade a D. Duarte. A pergunta pede a opinião do narrador, pelo que interessa explicar como ele enquadra o reinado.",
+      "first": "D. Duarte foi um mau rei porque no seu tempo aconteceram desgraças.",
+      "revised": "O narrador lê o reinado de D. Duarte como um exemplo particularmente severo das mudanças da Fortuna. Ao lembrar que a prosperidade e a adversidade alternam, atribui os reveses à instabilidade da sorte.",
+      "why": "A primeira frase transforma infortúnio em culpa política. A segunda identifica a interpretação do narrador e mostra o movimento entre a experiência comum e aquele caso histórico.",
+      "check": "Confere dois aspetos pertinentes da estância. Atribuir culpa ao rei exigiria uma acusação que a passagem não faz.",
+      "obra": "obras/ler/lusiadas/canto-4.html#e51",
+      "trecho": "Quem viu sempre um estado deleitoso?"
+    },
+    "2025-2f-i": {
+      "group": "I",
+      "item": "1",
+      "page": 2,
+      "criteriaPage": 4,
+      "title": "De que se ri Alberto Caeiro?",
+      "focus": "No poema XXXIX de O Guardador de Rebanhos, lê as perguntas iniciais em voz alta. Observa o que teríamos de ver para que o sujeito acreditasse num mistério escondido nas coisas.",
+      "q": "Que resposta às perguntas já se ouve no riso do sujeito?",
+      "guide": "Escreve no quadro o que se vê e o que os outros homens acrescentam pelo pensamento. O riso nasce da distância entre esses dois gestos. A imagem do regato ajuda a ouvir o riso como uma manifestação tão natural como o som da água.",
+      "first": "Caeiro ri-se porque acha a natureza bonita e gosta de observar os rios.",
+      "revised": "As perguntas desafiam a ideia de um mistério que nunca se deixa ver. O sujeito ri-se do empenho dos homens em descobrir sentidos ocultos onde, para ele, os sentidos bastam para conhecer as coisas.",
+      "why": "O gosto pela natureza é demasiado geral para explicar este riso. A segunda leitura relaciona as perguntas, a posição dos outros homens e a confiança de Caeiro na perceção.",
+      "check": "Explica tanto o que as perguntas põem em causa como a diferença entre a atitude do sujeito e a dos homens que procuram significados escondidos.",
+      "obra": "obras/ler/pessoa/guardador.html#poema-15",
+      "trecho": "Que sabe o rio disso e que sabe a árvore?"
+    },
+    "2023-1f-ii": {
+      "group": "II",
+      "item": "7",
+      "page": 9,
+      "criteriaPage": 13,
+      "title": "Quem fala, quando e de onde?",
+      "focus": "No texto de David Sobral, o item pede uma expressão em que estejam presentes as três coordenadas da enunciação. Localiza no excerto os termos que dependem de quem fala, do momento e do lugar.",
+      "q": "Porque é que uma referência à origem do Universo não constitui, por si só, um deítico espacial?",
+      "guide": "Muda de cenário. Duas pessoas em duas cidades podem dizer «aqui» e apontar para lugares diferentes. Faz a mesma experiência com «hoje» em dias diferentes e com «nos» dito por grupos distintos. Na frase da prova, as três coordenadas surgem juntas.",
+      "first": "Basta a frase mencionar um lugar antigo, uma pessoa e uma data para ter os três tipos de dêixis.",
+      "revised": "«Nos» remete para o grupo que inclui quem fala, «hoje» ancora a afirmação no momento da enunciação e «aqui» situa os participantes no espaço a partir do qual falam.",
+      "why": "O teste é perguntar o que muda quando muda a situação de enunciação. Uma data fixa ou um lugar nomeado podem manter a mesma referência para qualquer falante.",
+      "check": "Na versão 1, a chave indica A para o item 7. A explicação escrita é um exercício da aula. Na prova de escolha múltipla, regista-se a opção pedida.",
+      "trecho": "nos · hoje · aqui"
+    },
+    "2023-2f-ii": {
+      "group": "II",
+      "item": "5",
+      "page": 7,
+      "criteriaPage": 14,
+      "title": "O visitante que nunca chegou",
+      "focus": "Na reflexão de Alberto Manguel sobre a leitura, um visitante de outra época contempla as cidades de hoje. Procura o início da hipótese antes de classificar o valor das formas no condicional.",
+      "q": "O visitante observa realmente os leitores ou só existe dentro de uma hipótese?",
+      "guide": "Lê em sequência a condição imaginada e duas coisas que o visitante veria. Se riscares mentalmente a condição, os verbos parecem prever uma viagem. Se a repuseres, tornam-se consequências de uma experiência imaginária que o autor usa para estranhar os nossos hábitos.",
+      "first": "O condicional indica uma previsão sobre o que alguém observará numa viagem futura.",
+      "revised": "O visitante existe dentro da hipótese construída pelo autor. As ações expressas no condicional mostram como ele julgaria os nossos hábitos de leitura nessa situação imaginada.",
+      "why": "A terminação verbal só dá parte da resposta. O enquadramento do parágrafo é decisivo para distinguir uma previsão de uma visita que o autor inventa para desenvolver o argumento.",
+      "check": "Na versão 1, a chave dá D para o item 5. Na aula, pede aos alunos que localizem a condição da qual dependem os verbos.",
+      "trecho": "Se um visitante do passado chegasse hoje às nossas cidades civilizadas"
+    },
+    "2024-1f-ii": {
+      "group": "II",
+      "item": "2",
+      "page": 6,
+      "criteriaPage": 13,
+      "title": "Quando uma pergunta faz avançar um argumento",
+      "focus": "Nos parágrafos centrais do texto de Roger Scruton sobre a beleza, repara em como as perguntas sobre o gosto ligam as ideias do autor. Lê o parágrafo seguinte para descobrir a questão que ele passa a discutir.",
+      "q": "O que fazem estas perguntas ao leitor?",
+      "guide": "Escolhe uma delas e transforma-a numa afirmação. Perde-se o intervalo em que o leitor tem de ponderar o problema. A sucessão de perguntas leva-o da experiência pessoal do gosto à possibilidade de comparar e discutir juízos sobre a beleza.",
+      "first": "Como o autor faz perguntas, o principal objetivo da passagem é confessar que desconhece a resposta.",
+      "revised": "As interrogações levam o leitor a examinar as consequências de tratar o gosto como uma preferência puramente pessoal. Assim, preparam o problema que a argumentação desenvolve a seguir.",
+      "why": "Uma frase interrogativa pode servir vários propósitos. Aqui, a ligação entre parágrafos ajuda a identificar o convite à reflexão, que um simples pedido de informação não explicaria.",
+      "check": "No item 2 da versão 1, a opção é B. Confirma o valor argumentativo no contexto e distingue-o do sinal de pontuação que ajudou a detetá-lo.",
+      "trecho": "como pode o gosto de uma pessoa servir de critério para aferir o de outra?"
+    },
+    "2024-2f-ii": {
+      "group": "II",
+      "item": "5",
+      "page": 7,
+      "criteriaPage": 14,
+      "title": "«Devemos» exprime que tipo de modalidade?",
+      "focus": "No começo do texto sobre o uso do tempo, sublinha a voz que transmite uma regra de produtividade. Experimenta substituir «devemos» por «temos de» e por «é provável que».",
+      "q": "Que paráfrase conserva a pressão exercida sobre a maneira de viver o tempo?",
+      "guide": "O primeiro teste transforma a passagem numa obrigação, o segundo numa previsão. Volta ao início do parágrafo: a regra aparece como algo que se ouve repetidamente. Também é possível reconhecer o valor da forma verbal sem atribuir essa regra ao autor como convicção sua.",
+      "first": "A modalidade é epistémica porque «dever» pode indicar que uma coisa é provável.",
+      "revised": "Neste contexto, «devemos» apresenta uma exigência sobre como usar o tempo. A paráfrase «temos de» conserva esse valor deôntico de obrigação.",
+      "why": "Uma forma como «deve estar em casa» poderia exprimir probabilidade. A frase da prova pertence a um contexto que apresenta uma norma de comportamento.",
+      "check": "No item 5 da versão 1, a chave assinala C. Na correção oral, identifica a palavra relevante, a paráfrase e o efeito que se mantém.",
+      "trecho": "devemos esticar e levar ao limite"
+    },
+    "2025-1f-ii": {
+      "group": "II",
+      "item": "7",
+      "page": 8,
+      "criteriaPage": 13,
+      "title": "Uma frase verdadeira em que ocasião?",
+      "focus": "A passagem sobre Camões apresenta a poesia através da imagem da navegação. Repara no presente do indicativo e pergunta se a afirmação descreve um acontecimento com princípio e fim.",
+      "q": "Quando o orador diz o que a poesia «é», refere-se a um episódio, a uma repetição ou a uma propriedade geral?",
+      "guide": "Compara três frases inventadas. «O poeta abriu o mapa» situa um acontecimento. «Abre o mapa todas as manhãs» exprime um hábito. «Um mapa orienta quem viaja» caracteriza algo em geral. Volta à imagem da poesia e escolhe a comparação que lhe faz justiça.",
+      "first": "A frase é habitual porque a poesia orienta os leitores muitas vezes.",
+      "revised": "A comparação atribui à poesia uma capacidade de orientação apresentada como válida para além de uma ocasião particular. Por isso, a situação é genérica.",
+      "why": "Contar repetições pressuporia ocasiões distintas. Aqui, a voz do discurso formula uma propriedade da poesia e deixa em aberto o momento em que ela se manifesta.",
+      "check": "No item 7 da versão 1, a chave dá D. Na justificação oral, explica por que motivo o valor geral se conserva quando muda o momento da leitura.",
+      "trecho": "A poesia é um guia náutico perpétuo"
+    },
+    "2025-2f-ii": {
+      "group": "II",
+      "item": "5",
+      "page": 7,
+      "criteriaPage": 13,
+      "title": "Dois valores nos mesmos verbos",
+      "focus": "No texto sobre a Gruta de Camões, os verbos relativos às deslocações e aos refúgios da personagem aparecem no pretérito imperfeito. Pergunta primeiro se se vê o fim de uma ação e depois se se reconhece uma prática que se repetia.",
+      "q": "Como pode uma passagem ser simultaneamente imperfetiva e habitual?",
+      "guide": "Escreve no quadro duas perguntas diferentes. «Vemos a ação do princípio ao fim?» e «Apresenta-se como costume?» ajudam a distinguir a perspetiva temporal do modo como as ocorrências se repetem. Experimenta substituir o imperfeito por um acontecimento único datado.",
+      "first": "A frase está no passado e, por isso, apresenta um episódio único já terminado.",
+      "revised": "O imperfeito deixa por delimitar o fim de cada ação. A descrição das deslocações e dos refúgios de Camões sugere ainda um comportamento habitual durante aquele período.",
+      "why": "Tempo passado não equivale automaticamente a valor perfetivo. A segunda explicação descreve a maneira de mostrar a ação e a repetição que o contexto permite inferir.",
+      "check": "No item 5 da versão 1, a opção correta é C. Para conduzir a discussão, usa uma pergunta para cada um dos dois valores.",
+      "trecho": "deambulava por aquelas bandas e se refugiava"
+    },
+    "2023-1f-iii": {
+      "group": "III",
+      "item": "Composição",
+      "page": 10,
+      "criteriaPage": 14,
+      "title": "O ecrã que aproxima também pode interromper",
+      "focus": "David Sobral levanta um problema sobre os efeitos da tecnologia nas relações humanas. A composição pede uma posição pessoal, dois argumentos apoiados em exemplos e uma conclusão, entre 200 e 350 palavras.",
+      "q": "Em que circunstâncias o mesmo aparelho aproxima duas pessoas e afasta outras duas?",
+      "guide": "Começa por delimitar quem está presente e quem está longe. Numa videochamada, o ecrã pode permitir uma conversa que a distância impediria. Num encontro presencial, pode interromper a atenção que a outra pessoa esperava. A tese tem de explicar em que condição um efeito dá lugar ao outro.",
+      "first": "A tecnologia tem vantagens e desvantagens. Umas vezes ajuda e outras prejudica.",
+      "revised": "O ecrã aproxima quando cria uma ocasião de conversa que não existiria. Torna-se um obstáculo quando ocupa precisamente o tempo que duas pessoas tinham reservado para se escutarem.",
+      "why": "A segunda formulação oferece um critério para escolher e desenvolver os dois exemplos. Cada exemplo deve permitir perceber como a relação mudou.",
+      "check": "No fim, verifica se os dois argumentos são distintos e se cada exemplo demonstra o argumento que acompanha. Na conclusão, retoma a posição sobre as relações humanas.",
+      "composicao": [
+        "Uma família reúne-se à mesa. O telemóvel toca e alguém o vira para que todos possam ver o avô, que vive noutro país. Meia hora depois, à mesma mesa, cada pessoa percorre um ecrã diferente. O aparelho é o mesmo. O que mudou foi o lugar que lhe demos na conversa. Parece-me que o efeito da tecnologia depende sobretudo da atenção que ela torna possível ou que nos leva a retirar a alguém.",
+        "Em primeiro lugar, a comunicação à distância permite participar na vida de outra pessoa de uma maneira que uma notícia ocasional dificilmente conseguiria. Um avô que acompanha os primeiros ensaios musicais da neta pode reconhecer o progresso quando voltar a ouvi-la. Há ali uma história partilhada, feita de pequenas ocasiões que a distância teria apagado.",
+        "Por outro lado, uma ligação permanente a quem está longe pode tornar precária a atenção devida a quem está perto. Se, enquanto um amigo nos conta por que razão deixou um curso, paramos três vezes para responder a notificações, talvez ainda saibamos repetir os factos. Já será mais difícil reparar na hesitação com que ele chegou ao assunto.",
+        "Assim, o número de contactos diz pouco sobre a qualidade de uma relação. Importa perceber se a tecnologia nos ajudou a escutar alguém ou se nos serviu de saída precisamente quando essa pessoa precisava de ser ouvida."
+      ],
+      "palavras": 223,
+      "anotacoes": [
+        [
+          "A tese nasce da mesma mesa",
+          "A videochamada e as notificações mantêm o aparelho constante. A atenção entre as pessoas é a variável que permite avaliar as duas situações."
+        ],
+        [
+          "O que demonstram os dois exemplos?",
+          "O ensaio musical mostra a continuidade de uma relação à distância. A conversa interrompida mostra a perda de um sinal emocional mesmo quando os factos foram ouvidos."
+        ],
+        [
+          "Para rever a conclusão",
+          "A pergunta final desloca o critério do número de contactos para a qualidade da escuta. Procura no início a ideia que permite esta chegada."
+        ]
+      ]
+    },
+    "2023-2f-iii": {
+      "group": "III",
+      "item": "Composição",
+      "page": 8,
+      "criteriaPage": 14,
+      "title": "Uma árvore que se abre como um livro",
+      "focus": "Observa a imagem da página 8 antes de escreveres. Da árvore ao livro aberto e do livro à paisagem marítima, acompanha as mudanças de escala e de cor. A composição pede uma apreciação crítica entre 200 e 350 palavras.",
+      "q": "Como se passa daquilo que se vê a um juízo sobre a eficácia da imagem?",
+      "guide": "Projeta a imagem e começa por tapar o centro. Depois revela o livro e o mar. Compara o que prendia o olhar antes e depois. A integração do livro no tronco, o contraste das cores e a abertura de um horizonte são três aspetos que se podem avaliar separadamente.",
+      "first": "Há uma árvore, um livro e um barco. Gostei muito porque a imagem é bonita.",
+      "revised": "O livro parece abrir uma passagem no próprio tronco. O azul que surge no centro atrai o olhar para longe da árvore e torna visível a sensação de viajar sem sair do lugar.",
+      "why": "A enumeração identifica os elementos. A segunda versão estabelece uma relação espacial e explica como a cor orienta o olhar. Falta ainda desenvolver outros aspetos para construir o texto completo.",
+      "check": "Procura uma descrição seletiva, um juízo sustentado em pelo menos três aspetos relevantes e uma conclusão coerente. A tua avaliação pode divergir da proposta da aula.",
+      "composicao": [
+        "O primeiro movimento do meu olhar foi descer da copa de uma árvore até às suas raízes. O segundo levou-me, sem sair do mesmo sítio, para o mar. Entre os dois movimentos há um livro aberto no tronco. É nessa passagem inesperada, de uma matéria que podemos tocar para uma distância que apenas podemos imaginar, que reside a força da imagem.",
+        "A colocação do livro parece-me especialmente feliz. Se estivesse pousado ao lado da árvore, poderíamos limitar-nos a associar a madeira ao papel. Inserido no próprio tronco, o livro dá a impressão de abrir uma entrada onde esperávamos encontrar uma superfície fechada. A leitura ganha assim um lugar preciso na composição.",
+        "Também a cor orienta a descoberta. Os castanhos e os verdes ocupam a maior parte da imagem, mas basta uma pequena extensão de azul para que o olhar procure o horizonte. Por fim, a embarcação reduzida à escala daquela abertura modifica a dimensão da viagem: o livro cabe no tronco, mas o mar que nele vemos parece prolongar-se para lá da página.",
+        "A imagem convence-me porque confia ao observador a experiência que sugere. Antes de formularmos uma ideia sobre os livros, já percorremos com os olhos a distância entre uma raiz e um barco. É essa viagem breve que dá consistência à associação entre leitura e descoberta."
+      ],
+      "palavras": 218,
+      "anotacoes": [
+        [
+          "Por onde entra o olhar?",
+          "Os dois movimentos iniciais dão ao leitor um percurso visível, da copa às raízes e do livro ao horizonte."
+        ],
+        [
+          "Localizar três juízos",
+          "A colocação no tronco, o contraste cromático e a escala do barco recebem comentários próprios. O que a imagem faz ao observador liga os três."
+        ],
+        [
+          "Experimentar outra avaliação",
+          "Seria possível achar a associação entre ler e viajar demasiado previsível. Para defender essa leitura, seria preciso explicar por que motivo as escolhas visuais não chegam a renová-la."
+        ]
+      ]
+    },
+    "2024-1f-iii": {
+      "group": "III",
+      "item": "Composição",
+      "page": 8,
+      "criteriaPage": 14,
+      "title": "Mostrar-se e esconder-se nas redes sociais",
+      "focus": "O tema põe em relação duas formas de presença nas redes sociais. A composição pede uma posição pessoal e dois argumentos, cada um ilustrado com um exemplo, entre 200 e 350 palavras.",
+      "q": "É igualmente discutível mostrar uma parte de si e esconder a identidade?",
+      "guide": "Distingue seleção, privacidade e engano. Um portefólio mostra uma seleção declarada de trabalhos. Um testemunho anónimo pode proteger quem fala. Uma conta que fabrica credenciais ganha a confiança dos outros por uma via diferente. Qual destas diferenças deve orientar o juízo?",
+      "first": "Nas redes ninguém é realmente quem parece, por isso temos de ter cuidado.",
+      "revised": "Uma pessoa pode escolher o que mostra sem enganar quem a lê. A questão torna-se mais grave quando constrói uma falsa credencial para obter uma confiança que de outro modo lhe seria recusada.",
+      "why": "A primeira frase generaliza sobre todos os utilizadores. A segunda define um critério de avaliação que se pode testar em situações diferentes, incluindo as que justificam o anonimato.",
+      "check": "Confere se a posição incide nas duas formas de comunicação evocadas e se o segundo argumento acrescenta algo ao primeiro. A conclusão deve resultar dos exemplos que escolheste.",
+      "composicao": [
+        "Uma atriz publica uma fotografia tirada durante um ensaio. Um trabalhador descreve anonimamente uma falha de segurança na empresa. Ambos escolheram o que mostrar de si numa rede social, mas seria injusto avaliar as duas decisões apenas pela quantidade de informação que revelam. A meu ver, a questão decisiva é a relação entre a imagem apresentada e a confiança pedida a quem a recebe.",
+        "Em primeiro lugar, escolher o que se mostra pode ser uma forma honesta de apresentar um trabalho. Se uma estudante de fotografia publica cinco imagens com a indicação de que constituem uma seleção de um projeto mais vasto, ninguém espera encontrar ali todos os ensaios falhados. O problema surgiria se apresentasse como suas fotografias feitas por outra pessoa. O engano estaria na autoria reclamada, embora o número de imagens fosse exatamente o mesmo.",
+        "Por outro lado, reservar a identidade pode criar condições para uma intervenção pública responsável. Um trabalhador que receie represálias pode precisar de anonimato para denunciar um perigo. A sua reserva merece respeito, e o relato continua sujeito a verificação através dos factos comunicados.",
+        "Julgo, portanto, que a exposição e a reserva admitem usos muito diferentes. É razoável pedir que as afirmações possam ser verificadas. Exigir que toda a gente se mostre por inteiro para merecer confiança acabaria por excluir da conversa precisamente algumas das pessoas que mais importa ouvir."
+      ],
+      "palavras": 226,
+      "anotacoes": [
+        [
+          "A pergunta de partida",
+          "Os exemplos da atriz e do trabalhador fazem surgir uma diferença concreta entre apresentar-se em público e proteger a identidade."
+        ],
+        [
+          "Que trabalho faz cada parágrafo?",
+          "O portefólio põe à prova o critério de honestidade. O testemunho anónimo permite testar a mesma tese num caso em que a reserva é necessária."
+        ],
+        [
+          "Como termina o argumento?",
+          "A conclusão distingue a verificação de uma afirmação da exposição total de quem a fez. Esse critério vale para os dois exemplos."
+        ]
+      ]
+    },
+    "2024-2f-iii": {
+      "group": "III",
+      "item": "Composição",
+      "page": 8,
+      "criteriaPage": 14,
+      "title": "De quanto precisamos para viver bem?",
+      "focus": "A prova pede uma posição sobre a possibilidade de alcançar a felicidade e apresenta o contraste entre simplicidade e acumulação de riqueza. Desenvolve dois argumentos com exemplos num texto de 200 a 350 palavras.",
+      "q": "Que diferença há entre possuir o suficiente e precisar de exibir sempre mais?",
+      "guide": "Desenha dois cenários em que o dinheiro tem efeitos diferentes. No primeiro, permite habitar uma casa segura. No segundo, financia uma compra feita só para ultrapassar a de outra pessoa. Pede à turma que procure o mecanismo de cada efeito antes de formular a tese.",
+      "first": "O dinheiro não traz felicidade, porque as coisas mais importantes da vida não se compram.",
+      "revised": "A segurança material pode libertar-nos de uma preocupação constante. Já a riqueza medida pela admiração alheia torna a satisfação instável, porque a comparação recomeça a cada nova aquisição.",
+      "why": "A segunda versão distingue condições de vida e competição pelo prestígio. Dessa diferença nascem dois parágrafos com funções próprias.",
+      "check": "Confirma o valor demonstrativo de cada exemplo. Uma generalização sobre a pobreza ou a riqueza torna-se frágil se ignorar as condições materiais de que parte.",
+      "composicao": [
+        "É fácil elogiar a simplicidade quando a renda está paga. Também é fácil confundir o instante agradável de uma compra com uma resposta duradoura à pergunta sobre como viver bem. Creio que os bens materiais contribuem para a felicidade enquanto nos dão segurança e liberdade de escolha. O seu valor diminui quando passamos a medi-lo sobretudo pela impressão que causam nos outros.",
+        "Uma primeira razão prende-se com o tempo. Para quem faz diariamente duas horas de transportes, conseguir pagar uma casa mais perto do trabalho pode devolver uma parte considerável do dia. Esse ganho permite acompanhar um filho, visitar um amigo ou simplesmente dormir o suficiente. Aqui, a melhoria material tem consequências que vão muito além do conforto de uma morada nova.",
+        "Já a corrida ao prestígio deixa a satisfação dependente de uma comparação que nunca se encerra. Imagine-se alguém que compra um telemóvel acima das suas possibilidades para ter o melhor aparelho do grupo. Basta que um colega compre o modelo seguinte para que desapareça boa parte da satisfação, embora o primeiro aparelho conserve todas as suas qualidades.",
+        "Por isso, associo a felicidade à possibilidade de reconhecer para que serve aquilo que procuramos. Uma aquisição pode valer muito pelo tempo ou pela tranquilidade que restitui. Quando serve apenas para vencer uma comparação, entrega aos outros a medida da nossa própria vida."
+      ],
+      "palavras": 222,
+      "anotacoes": [
+        [
+          "Um limite para a tese",
+          "A referência à renda impede que a simplicidade seja apresentada como uma escolha igualmente disponível para toda a gente."
+        ],
+        [
+          "Duas relações de causa",
+          "A mudança de casa devolve tempo. A compra por prestígio entrega a satisfação à escolha seguinte de outra pessoa. Os efeitos concretos sustentam o juízo."
+        ],
+        [
+          "Uma revisão possível",
+          "Assinala o ponto em que o texto explica a utilidade de uma compra. A conclusão recupera esse critério para avaliar as duas situações."
+        ]
+      ]
+    },
+    "2025-1f-iii": {
+      "group": "III",
+      "item": "Composição",
+      "page": 8,
+      "criteriaPage": 14,
+      "title": "Quem muda quem?",
+      "focus": "O enunciado aproxima a ação do indivíduo sobre a sociedade da influência da sociedade na formação do indivíduo. Defende uma posição sobre essa relação, com dois argumentos e dois exemplos, entre 200 e 350 palavras.",
+      "q": "Como se mostra uma influência recíproca sem dizer duas vezes que todos se influenciam?",
+      "guide": "Desenha duas setas em direções opostas. Numa, inscreve uma regra ou instituição que altere as escolhas de uma pessoa. Na outra, coloca a iniciativa de alguém e o processo pelo qual outras pessoas a adotam. Cada seta obriga a explicar uma mudança concreta.",
+      "first": "A sociedade forma o indivíduo, e o indivíduo forma a sociedade. Ambos são importantes.",
+      "revised": "Uma escola que abre a biblioteca depois das aulas altera quem pode estudar. Se essa mudança nasceu da proposta de uma aluna e da adesão dos colegas, o mesmo caso permite observar a influência no sentido inverso.",
+      "why": "A versão desenvolvida localiza quem age, o que muda e por que via. Para redigir o texto completo, convém alargar o segundo argumento com um exemplo que resista por si mesmo.",
+      "check": "Revê a tese, os dois argumentos, o exemplo associado a cada um e a conclusão. Os critérios atendem também à organização e à correção linguística.",
+      "composicao": [
+        "Uma pessoa pode ter uma ideia nova e nunca chegar a pô-la em prática. Outra pessoa, com a mesma ideia e à mesma idade, encontra uma oficina aberta onde alguém lhe empresta as primeiras ferramentas. Este contraste ajuda a perceber por que razão considero incompleta qualquer explicação que atribua toda a iniciativa ao indivíduo ou toda a mudança à sociedade.",
+        "Em primeiro lugar, as instituições alteram o conjunto de escolhas que cada pessoa consegue realmente fazer. Um jovem pode querer aprender fotografia há vários anos, mas só experimentar o trabalho de laboratório quando uma escola lhe dá acesso ao espaço e aos materiais. A existência desse equipamento não determina o seu futuro. Torna, contudo, praticável uma escolha que antes existia apenas como desejo.",
+        "Em sentido inverso, algumas práticas coletivas começaram por ser a iniciativa insistente de uma pessoa. Imagine-se uma moradora que regista os obstáculos encontrados no percurso entre a sua rua e a estação. Quando outros vizinhos juntam os seus registos e os discutem numa reunião pública, uma experiência individual transforma-se numa proposta de alteração do passeio. A iniciativa teve uma autora, mas ganhou eficácia à medida que outros a puderam fazer sua.",
+        "Por conseguinte, a relação funciona nos dois sentidos. Para compreender uma mudança, interessa perguntar tanto de que condições dispôs a primeira pessoa que agiu como por que motivo as restantes decidiram acompanhá-la."
+      ],
+      "palavras": 226,
+      "anotacoes": [
+        [
+          "Dois sentidos de influência",
+          "O início apresenta o contraste que será explicado pelo acesso a uma oficina. No terceiro parágrafo, a direção inverte-se."
+        ],
+        [
+          "Uma condição e uma iniciativa",
+          "A escola altera aquilo que o jovem pode fazer. Uma moradora identifica um problema e outras pessoas ampliam o efeito do seu trabalho."
+        ],
+        [
+          "O alcance da conclusão",
+          "As duas perguntas finais permitem aplicar a posição a outros casos. Conservam tanto o papel da primeira iniciativa como o da ação coletiva."
+        ]
+      ]
+    },
+    "2025-2f-iii": {
+      "group": "III",
+      "item": "Composição",
+      "page": 8,
+      "criteriaPage": 14,
+      "title": "Quem pede esmola em «Reflorestação»?",
+      "focus": "No cartoon de Victor Solís, observa a posição da árvore no passeio, o gesto do transeunte e a cor das folhas. A prova pede uma apreciação crítica da composição entre 200 e 350 palavras.",
+      "q": "Como pode um gesto de aparente generosidade tornar irónico o título?",
+      "guide": "Olha primeiro para a posição do ramo e do chapéu. Só depois identifica o que o homem deixa cair. A desproporção entre a fragilidade da árvore, a dimensão da cidade e o gesto mínimo dá força ao título. Distingue a descrição da esmola da avaliação da solução que ela representa.",
+      "first": "O desenho fala do ambiente e mostra que devemos plantar mais árvores.",
+      "revised": "Ao receber folhas como quem recebe moedas, a árvore ocupa o lugar de quem pede esmola. O título torna a cena incómoda: a cidade parece acreditar que devolver algumas folhas equivale a recuperar uma floresta.",
+      "why": "O primeiro comentário poderia acompanhar quase qualquer cartaz ambiental. O segundo depende do chapéu, da esmola e do título. Para o texto completo, acrescenta uma avaliação do contraste cromático e do espaço da cidade.",
+      "check": "Confere se descreveste a cena e sustentaste a apreciação em pelo menos três aspetos da imagem. A conclusão deve dizer o que a composição consegue comunicar e porquê.",
+      "composicao": [
+        "À primeira vista, estamos numa rua de uma cidade e os transeuntes parecem ocupados com os seus destinos. É preciso demorar o olhar junto ao passeio para que a cena mude de natureza. Uma árvore quase despida estende um ramo, há um chapéu no chão e um homem deixa cair folhas verdes. Victor Solís dá a este encontro o título «Reflorestação». A escolha parece-me tão importante para o efeito do cartoon como o próprio desenho.",
+        "Desde logo, a posição do ramo e a presença do chapéu tornam reconhecível um gesto humano de pedir esmola. A árvore adquire assim uma vulnerabilidade que uma simples vista de vegetação degradada dificilmente comunicaria com a mesma força. Em seguida, as folhas verdes destacam-se no ambiente cinzento da rua. O olhar vai ter precisamente ao que falta à árvore, embora aquelas folhas soltas já não possam voltar a crescer nos ramos.",
+        "Por fim, a escala da promessa contida no título entra em conflito com a pequenez da dádiva. Reflorestar implica criar condições para que as árvores vivam. Oferecer folhas caídas pode tranquilizar a consciência de quem passa, mas deixa intacta a situação de quem as recebe.",
+        "A ironia convence porque permite reconhecer alguma generosidade no gesto do homem e, ao mesmo tempo, medir a sua insuficiência. Saímos da imagem com uma pergunta difícil de evitar: o que fizemos pela árvore depois de lhe dar a esmola?"
+      ],
+      "palavras": 231,
+      "anotacoes": [
+        [
+          "Uma descrição que prepara o juízo",
+          "O primeiro parágrafo dá tempo ao leitor para reconhecer a esmola antes de confrontar o gesto com o título."
+        ],
+        [
+          "Três aspetos em diálogo",
+          "A postura evoca o pedido de esmola, a cor leva o olhar às folhas e o título põe à prova a dimensão da dádiva. Cada escolha visual recebe uma interpretação."
+        ],
+        [
+          "Que nuance acrescenta o fim?",
+          "A conclusão admite que o gesto possa ser generoso e pergunta pelo seu efeito. A crítica recai sobre a distância entre intenção e transformação."
+        ]
+      ]
+    }
+  }
+}

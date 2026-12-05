@@ -4,7 +4,7 @@
   const url = path => new URL(path, root).href;
   const query = new URLSearchParams(location.search);
   const exam = document.body.dataset.ambiente === 'exame';
-  const key = query.get(exam ? 'sessao' : 'licao') || (!exam && query.get('prova'));
+  const key = query.get(exam ? 'sessao' : 'licao') || (exam ? query.get('arquivo') : query.get('prova'));
   if (!key) return;
   const index = document.querySelector('#indice');
   const stage = document.querySelector('#aula');
@@ -174,7 +174,52 @@
     const comment=bundle(el('h3',question),note('Abrir o comentário',block(reason)));
     return {title:'Comparar duas respostas',matter,comment};
   }
+  function sourcePage(href,label,pageNo) {
+    const target=href+'#page='+pageNo;
+    const external=link(label+' · p. '+pageNo+' (PDF)',target);
+    external.target='_blank';external.rel='noopener';
+    const preview=el('details',null,'nota documento-prova');
+    preview.append(el('summary','Mostrar esta página ao lado do comentário'));
+    preview.addEventListener('toggle',()=>{
+      if(!preview.open||preview.querySelector('iframe'))return;
+      const frame=el('iframe');frame.title=label+' · página '+pageNo;frame.src=target;
+      preview.append(frame);
+    });
+    return bundle(external,preview);
+  }
+  async function archiveLesson(){
+    const archive=await get(url('exame/aula/arquivo.json'),true);
+    const item=archive.aulas[key];
+    if(!item) throw new Error('Grupo desconhecido.');
+    const phase=key.split('-').slice(0,2).join('-'),docs=archive.provas[phase];
+    const origin='Prova 639 · '+docs.ano+' · '+docs.fase+'.ª fase · Grupo '+item.group;
+    const pages=sourcePage(docs.enunciado,'Abrir o enunciado',item.page);
+    const entry=bundle(el('h3',item.group==='III'?'Proposta de escrita':'Item '+item.item+' · versão 1'),block(item.focus));
+    if(item.trecho) {
+      const excerpt=el('blockquote',item.trecho);
+      entry.append(excerpt);
+    }
+    if(item.obra)entry.append(link(item.rotuloObra||'Ler a passagem na edição do site',url(item.obra)));
+    const passagePage=item.group==='I'?2:item.group==='II'?(phase==='2023-1f'?7:6):item.page;
+    if(passagePage!==item.page){
+      const readText=link('Ler o texto de partida · p. '+passagePage+' (PDF)',docs.enunciado+'#page='+passagePage);readText.target='_blank';readText.rel='noopener';entry.append(readText);
+    }
+    entry.append(pages);
+    const moments=[{title:item.title,matter:entry,comment:bundle(el('h3',item.q),block(item.guide))}];
+    moments.push(comparison([item.q,item.first,item.revised,item.why]));
+    const feedback=bundle(el('h3','Confrontar com os critérios'),note('Abrir a orientação de correção',block(item.check)));
+    feedback.append(link('Critérios de classificação · p. '+item.criteriaPage+' (PDF)',docs.criterios+'#page='+item.criteriaPage));
+    if(docs.edicao)feedback.append(note('Edição dos documentos',bundle(block(docs.edicao),link('Consultar o arquivo do EduQA',archive.fonte))));
+    const writing=bundle(el('h3',item.group==='II'?'Justificar a escolha em voz alta':'Rever a escrita no papel'),block(item.group==='III'?'Relê um parágrafo. Sublinha a ideia que defendes, assinala o exemplo e explica como ele sustenta essa ideia.':item.group==='II'?'Escolhe a opção no enunciado da versão 1. Antes de abrires a chave, explica ao colega que indício te permitiu decidir.':'Sublinha na tua resposta as expressões que se apoiam em pormenores das passagens. Liga cada uma à parte do pedido a que responde.'));
+    moments.push({title:'O que conta na correção',matter:writing,comment:feedback});
+    if(item.composicao){
+      const full=bundle(...item.composicao.map(block));
+      moments.push({title:'Uma composição por inteiro',matter:bundle(el('h3','Resposta possível · '+item.palavras+' palavras'),full),comment:bundle(el('h3','Como progride o texto?'),...item.anotacoes.map(([heading,body])=>note(heading,block(body))))});
+    }
+    return {title:item.title,origin,links:[link('Outros grupos desta fase',url('exame/provas/#prova-'+phase)),link('Todas as aulas de exame',url('exame/aula/')),link('Arquivo de provas do EduQA',archive.fonte)],moments};
+  }
   async function prepare() {
+    if(exam && query.has('arquivo'))return archiveLesson();
     const lesson=await (exam?session():deck());
     if (exam || query.has('prova')) {
       const pairs=await get(url('exame/aula/comparar.json'),true);
