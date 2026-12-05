@@ -1,0 +1,50 @@
+name: Recolher fac-símiles de domínio público
+on:
+  push:
+    branches: [work/imagens-oficinas-20261205]
+    paths: ['.github/workflows/recolher-documentos.yml', '.github/documentos-publicos.json']
+permissions:
+  contents: write
+jobs:
+  imagens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow
+      - name: Preparar cópias locais das fontes selecionadas
+        run: |
+          python - <<'PY'
+          import json, pathlib, urllib.request, time, io, re
+          from urllib.parse import urlparse
+          from PIL import Image, ImageOps
+          rows=json.loads(pathlib.Path('.github/documentos-publicos.json').read_text())
+          results=[]
+          for source,name in rows:
+              assert urlparse(source).hostname in {'upload.wikimedia.org','raw.githubusercontent.com','commons.wikimedia.org'}
+              assert re.fullmatch(r'assets/iconografia/[A-Za-z0-9_-]+\.webp',name)
+              path=pathlib.Path(name)
+              path.parent.mkdir(parents=True,exist_ok=True)
+              if path.exists(): continue
+              for attempt in range(3):
+                  try:
+                      req=urllib.request.Request(source,headers={'User-Agent':'PortuguesEPI/1.0 (educational public domain collection; github.com/pedrohfernandes-klk/pt)'})
+                      with urllib.request.urlopen(req,timeout=40) as response:
+                          data=response.read(50000001)
+                      assert len(data)<=50000000
+                      img=ImageOps.exif_transpose(Image.open(io.BytesIO(data))).convert('RGB')
+                      print(name,'original',img.size,flush=True)
+                      img.thumbnail((2200,2400))
+                      img.save(path,quality=88,method=5)
+                      results.append([name,path.stat().st_size,img.size])
+                      break
+                  except Exception as exc:
+                      print(name,repr(exc),flush=True)
+                      if attempt<2: time.sleep(4+attempt*3)
+          print(results)
+          PY
+      - name: Guardar imagens no ramo de recolha
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if test -d assets/iconografia; then git add assets/iconografia; fi
+          if ! git diff --cached --quiet; then git commit -m "Recolhe fac-símiles para edição e ampliação"; git push; fi
