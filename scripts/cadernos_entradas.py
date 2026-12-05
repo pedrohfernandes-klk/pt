@@ -38,6 +38,13 @@ def aplicar_entrada(rel, texto):
 
 def reverter_entrada(rel, texto):
     texto = sem_frente(texto)
+    if str(rel) == 'index.html':
+        # Os três fac-símiles foram sobrepostos aos cartazes depois do percurso.
+        for imagem, sinal in (('codax-pergaminho-vindel.jpg', 'Aa'),
+                              ('os-maias-1888.jpg', '“ ”'), ('mensagem-1934.jpg', '≠')):
+            moldura = '<span class="ano-art" aria-hidden="true">'
+            facsimile = f'<img alt="" src="img/fontes/{imagem}" decoding="async"><i>{sinal}</i>'
+            texto = texto.replace(moldura + facsimile + '</span>', moldura + sinal + '</span>', 1)
     if 'id="cadernos-de-modulo"' not in texto:
         return texto
     return _transformar(rel, transformar(rel, texto, reverter=True), True)

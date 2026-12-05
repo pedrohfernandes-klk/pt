@@ -1,0 +1,86 @@
+{
+ "assets/exame/app.js": [
+  [
+   "function consultaDeLeitura(s)",
+   [
+    [
+     "function consultaDeLeitura(s) {\n const comTexto = s.source.passages?.length || s.source.excerpt;\n const legenda = comTexto ? 'Reler o texto da sessão' : 'Consultar a leitura de apoio';\n return '<details class=\"entry-details\" data-consulta-texto><summary>'+legenda+'</summary>'+source(s)+'</details>';\n}\n",
+     ""
+    ],
+    [
+     " if(phase===2)return '<h2 class=\"phase-title\">'+e(session.writing.title)+'</h2><p class=\"writing-target\">'+session.writing.minutes+' minutos. Meta da sessão: '+e(session.writing.target)+'.</p><p class=\"writing-task\">'+f(session.writing.prompt)+'</p>'+consultaDeLeitura(session)+planoDeResposta(session.writing)+list(session.writing.instructions)+'<h3>Antes de entregar</h3>'+list(session.writing.criteria)+'<p class=\"callout\">Responde no caderno ou em papel. Identifica a sessão e deixa espaço para a revisão.</p>'+ajudasDeEscrita(session);\n if(phase===3)return '<h2 class=\"phase-title\">Da resposta à revisão.</h2><p>Compara a tua resposta com os critérios. Identifica primeiro o que funciona e depois o que precisas de alterar.</p>'+consultaDeLeitura(session)+'<button type=\"button\" class=\"primary\" data-action=\"reveal\" aria-expanded=\"'+revealed+'\" aria-controls=\"correction\">'+(revealed?'Recolher proposta de correção':'Mostrar proposta de correção')+'</button><div id=\"correction\"'+(revealed?'':' hidden')+'>'+(revealed?corrections():'')+'</div>'+(!projected?notes():'');\n",
+     " if(phase===2)return '<h2 class=\"phase-title\">'+e(session.writing.title)+'</h2><p class=\"writing-target\">'+session.writing.minutes+' minutos. Meta da sessão: '+e(session.writing.target)+'.</p><p class=\"writing-task\">'+f(session.writing.prompt)+'</p>'+planoDeResposta(session.writing)+list(session.writing.instructions)+'<h3>Antes de entregar</h3>'+list(session.writing.criteria)+'<p class=\"callout\">Responde no caderno ou em papel. Identifica a sessão e deixa espaço para a revisão.</p>'+ajudasDeEscrita(session);\n if(phase===3)return '<h2 class=\"phase-title\">Da resposta à revisão.</h2><p>Compara a tua resposta com os critérios. Identifica primeiro o que funciona e depois o que precisas de alterar.</p><button type=\"button\" class=\"primary\" data-action=\"reveal\" aria-expanded=\"'+revealed+'\" aria-controls=\"correction\">'+(revealed?'Recolher proposta de correção':'Mostrar proposta de correção')+'</button><div id=\"correction\"'+(revealed?'':' hidden')+'>'+(revealed?corrections():'')+'</div>'+(!projected?notes():'');\n"
+    ],
+    [
+     "async function act(action){if(action==='reveal'){\n const consultaAberta = app.querySelector('[data-consulta-texto]').open;\n revealed = !revealed;\n renderSession();\n app.querySelector('[data-consulta-texto]').open = consultaAberta;\n app.querySelector('[data-action=\"reveal\"]').focus({preventScroll:true});\n}\n",
+     "async function act(action){if(action==='reveal'){revealed=!revealed;renderSession();}\n"
+    ],
+    [
+     " if (!diagnostico) {\n   const caderno = new URLSearchParams(location.search).get('caderno');\n   app.querySelectorAll('.pe-rota a:not([href^=\"#\"])').forEach(ligacao => {\n     const destino = new URL(ligacao.href);\n     if (projected) destino.searchParams.set('projetar', '1');\n     if (/^m[1-9]$/.test(caderno)) destino.searchParams.set('caderno', caderno);\n     if (destino.search) ligacao.href = destino.href;\n   });\n }\n",
+     ""
+    ]
+   ]
+  ],
+  [
+   "function planoDeResposta(",
+   [
+    [
+     "function planoDeResposta(writing, imprimir = false) {\n const plan = writing.plan;\n if (!Array.isArray(plan?.passos) || !plan.passos.length) return '';\n const steps = plan.passos.map(([label, hint]) =>\n   '<li><strong>'+e(label)+'</strong><p>'+f(hint)+'</p></li>').join('');\n const reference = plan.manual ? '<p class=\"plano-fonte\">'+e(plan.manual)+'</p>' : '';\n const content = '<div class=\"plano-conteudo\"><p class=\"plano-origem\">Apoio de escrita · Português EPI</p>'+\n   '<ol>'+steps+'</ol>'+reference+'</div>';\n if (imprimir) return '<section class=\"plano-impresso\"><h3>Planear a resposta</h3>'+content+'</section>';\n return '<details class=\"plano-resposta\"><summary>Planear a resposta</summary>'+content+'</details>';\n}\nfunction ajudasDeEscrita(s){\n const origem=s.id+'/escrever';\n const parametros=new URLSearchParams({sessao:origem});\n if(projected) parametros.set('projetar','1');\n const verbos='<a href=\"'+e(url('exame/verbos-de-comando/?'+parametros))+'\">O que pede o verbo do enunciado?</a>';\n // As oficinas em torno de Reis não correspondem às sessões de Caeiro e de Campos.\n const referencia=window.PTExamePercurso?.oficinas?.[s.id]?.[0] || '';\n const unidade=/^\\.\\.\\/(m[1-9])\\/estudo\\/#(u[1-3])-/.exec(referencia);\n if(s.order>19 || s.id==='s13' || s.id==='s15' || !unidade) return '<p>'+verbos+'</p>';\n const uid=s.id==='s03' || s.id==='s19' ? 'u1' : unidade[2];\n const oficina=url(unidade[1]+'/estudo/?'+parametros+'#'+uid+'-oficina-de-leitura');\n return '<p>'+verbos+' · <a href=\"'+e(oficina)+'\">Discutir o excerto e escrever no caderno</a></p>';\n}\n",
+     ""
+    ],
+    [
+     " if(phase===2)return '<h2 class=\"phase-title\">'+e(session.writing.title)+'</h2><p class=\"writing-target\">'+session.writing.minutes+' minutos. Meta da sessão: '+e(session.writing.target)+'.</p><p class=\"writing-task\">'+f(session.writing.prompt)+'</p>'+planoDeResposta(session.writing)+list(session.writing.instructions)+'<h3>Antes de entregar</h3>'+list(session.writing.criteria)+'<p class=\"callout\">Responde no caderno ou em papel. Identifica a sessão e deixa espaço para a revisão.</p>'+ajudasDeEscrita(session);\n",
+     " if(phase===2)return '<h2 class=\"phase-title\">'+e(session.writing.title)+'</h2><p class=\"writing-target\">'+session.writing.minutes+' minutos. Meta da sessão: '+e(session.writing.target)+'.</p><p class=\"writing-task\">'+f(session.writing.prompt)+'</p>'+list(session.writing.instructions)+'<h3>Antes de entregar</h3>'+list(session.writing.criteria)+'<p class=\"callout\">Responde no caderno ou em papel. Identifica a sessão e deixa espaço para a revisão.</p>';\n"
+    ],
+    [
+     "function printSession(correction){const s=session;document.getElementById('print-sheet').innerHTML='<p class=\"print-meta\">Português · Preparação de exame · Sessão '+s.order+' · 50 minutos</p><h1>'+e(s.title)+'</h1><p>'+f(s.focus)+'</p>'+source(s)+'<h2>'+e(s.writing.title)+'</h2><p>'+f(s.writing.prompt)+'</p><p>Meta da sessão: '+e(s.writing.target)+'.</p>'+(document.querySelector('.plano-resposta[open]')?planoDeResposta(s.writing,true):'')+list(s.writing.instructions)+'<h2>Critérios de revisão</h2>'+list(s.writing.criteria)+(correction?'<h2>Proposta de correção</h2><blockquote>'+f(s.correction.model)+'</blockquote>'+list(s.correction.steps.map(x=>x.label+': '+x.detail)):'<div class=\"answer-lines\" aria-hidden=\"true\"></div>');window.print();}\n",
+     "function printSession(correction){const s=session;document.getElementById('print-sheet').innerHTML='<p class=\"print-meta\">Português · Preparação de exame · Sessão '+s.order+' · 50 minutos</p><h1>'+e(s.title)+'</h1><p>'+f(s.focus)+'</p>'+source(s)+'<h2>'+e(s.writing.title)+'</h2><p>'+f(s.writing.prompt)+'</p><p>Meta da sessão: '+e(s.writing.target)+'.</p>'+list(s.writing.instructions)+'<h2>Critérios de revisão</h2>'+list(s.writing.criteria)+(correction?'<h2>Proposta de correção</h2><blockquote>'+f(s.correction.model)+'</blockquote>'+list(s.correction.steps.map(x=>x.label+': '+x.detail)):'<div class=\"answer-lines\" aria-hidden=\"true\"></div>');window.print();}\n"
+    ]
+   ]
+  ]
+ ],
+ "exame/index.html": [
+  [
+   [
+    "app.js?v=20261205-etapas",
+    "<nav aria-label=\"Navegação da preparação\"><a href=\"#inicio\">Percurso</a><a href=\"provas/\">Provas em cartões</a><a href=\"treinos/\">Treinos</a>"
+   ],
+   [
+    [
+     "<nav aria-label=\"Navegação da preparação\"><a href=\"#inicio\">Percurso</a><a href=\"provas/\">Provas em cartões</a><a href=\"treinos/\">Treinos</a>",
+     "<nav aria-label=\"Navegação da preparação\"><a href=\"#inicio\">Percurso</a>"
+    ]
+   ]
+  ],
+  [
+   "app.js?v=20261205-etapas",
+   [
+    [
+     "<script defer src=\"../assets/exame/percurso.js?v=20261205-etapas\">",
+     "<script defer src=\"../assets/exame/percurso.js?v=20261204-oficinas\">"
+    ],
+    [
+     "<script defer src=\"../assets/exame/app.js?v=20261205-etapas\">",
+     "<script defer src=\"../assets/exame/app.js?v=20261205-planear\">"
+    ],
+    [
+     "<link rel=\"stylesheet\" href=\"../assets/exame/percurso.css?v=20261205-etapas\">",
+     "<link rel=\"stylesheet\" href=\"../assets/exame/percurso.css?v=20261203\">"
+    ]
+   ]
+  ],
+  [
+   "app.js?v=20261205-planear",
+   [
+    [
+     "<link rel=\"stylesheet\" href=\"../assets/exame/exame.css?v=20261205-planear\">",
+     "<link rel=\"stylesheet\" href=\"../assets/exame/exame.css?v=20261029-provas-1\">"
+    ],
+    [
+     "<script defer src=\"../assets/exame/app.js?v=20261205-planear\">",
+     "<script defer src=\"../assets/exame/app.js?v=20261204-regresso\">"
+    ]
+   ]
+  ]
+ ]
+}

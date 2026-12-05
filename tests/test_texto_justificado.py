@@ -287,7 +287,9 @@ class TextoJustificado(unittest.TestCase):
                 continue
             dados = texto.replace('\\"', '"').replace('\\/', '/')
             for m in re.finditer(r'<blockquote([^>]*)>(.*?)</blockquote>', dados, re.S):
-                ps = [re.sub(r'<[^>]+>', '', p) for p in re.findall(r'<p[^>]*>(.*?)</p>', m.group(2), re.S)]
+                ps = [re.sub(r'<[^>]+>', '', linha)
+                      for p in re.findall(r'<p[^>]*>(.*?)</p>', m.group(2), re.S)
+                      for linha in re.split(r'<br\s*/?>', p, flags=re.I)]
                 if ps and max(len(p) for p in ps) >= 100:
                     with self.subTest(pagina=rel, inicio=ps[0][:40]):
                         self.assertIn('prosa', m.group(1))

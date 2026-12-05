@@ -167,6 +167,8 @@ def reverter_entradas_da_aula(rel, text):
 
 def reverter_percurso_exame(rel, text):
     """Recupera os ficheiros de preparação de exame tal como figuram nos lotes anteriores."""
+    from exame_dezembro import reverter_edicoes_de_dezembro
+    text = reverter_edicoes_de_dezembro(rel, text)
     from pt_orientacao import sem_orientacao
     text = sem_orientacao(reverter_entradas_da_aula(rel, text))
     edicoes = json.loads((ROOT / 'scripts/percurso_exame_edicoes.json').read_text(encoding='utf-8'))

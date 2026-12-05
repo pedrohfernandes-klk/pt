@@ -12,10 +12,21 @@ class Pagina(HTMLParser):
         super().__init__()
         self.ids = []
         self.ligacoes = []
+        self.formas = []
+        self.unidade = None
         self.feed(caminho.read_text(encoding='utf-8'))
 
     def handle_starttag(self, tag, attrs):
         atributos = dict(attrs)
+        ident = atributos.get('id', '')
+        if tag == 'section' and ident in ('u1', 'u2', 'u3'):
+            self.unidade = ident
+        if tag == 'section' and atributos.get('data-unidade'):
+            self.unidade = atributos['data-unidade']
+        if tag == 'blockquote':
+            for classe in atributos.get('class', '').split():
+                if classe in ('excerto-prosa', 'excerto-verso', 'excerto-teatro'):
+                    self.formas.append((self.unidade, classe.removeprefix('excerto-')))
         if 'id' in atributos:
             self.ids.append(atributos['id'])
         if tag == 'a' and 'href' in atributos:
@@ -36,6 +47,9 @@ class OficinasTextuais(unittest.TestCase):
                 self.assertEqual(caderno.ids.count(uid + '-diagrama'), 1)
                 self.assertEqual(aula.ids.count(uid + '-oficina'), 1)
                 self.assertIn('aula/#' + uid + '-oficina', caderno.ligacoes)
+                # Cada excerto conserva a forma literária indicada na fonte, nas duas vistas.
+                for pagina in (caderno, aula):
+                    self.assertIn((uid, item['forma']), pagina.formas)
                 self.assertTrue(item['materia']['paginas'])
                 self.assertTrue(item['imagens'])
                 for doc in item['imagens']:
