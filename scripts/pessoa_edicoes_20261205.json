@@ -1,0 +1,36 @@
+{
+  "m7/m7-fingidor-maquina/index.html": [
+    [
+      "<p><a href=\\\"https://www.casafernandopessoa.pt/fernando-pessoa/biografia/\\\">Ver o retrato de 1929 na galeria da Casa Fernando Pessoa</a></p><p>Na fotografia, Pessoa leva um copo à boca. Que pormenores consegues observar? Ao leres o poema, que palavras te permitem interpretar a dor de que fala?</p>",
+      "<figure class=\\\"fig-rev \\\"><div class=\\\"fr-moldura com-i\\\"><img src=\\\"https://pedrohfernandes-klk.github.io/pt/img/fontes/pessoa-1929-copo.jpg\\\" alt=\\\"A fotografia mais conhecida do poeta, seis anos antes de morrer.\\\" loading=\\\"lazy\\\" decoding=\\\"async\\\" style=\\\"object-position:50% 20%\\\"><details class=\\\"info-i\\\" name=\\\"info-i\\\"><summary aria-label=\\\"Créditos da imagem\\\"><span aria-hidden=\\\"true\\\">i</span></summary><p class=\\\"info-i-texto\\\">Autor não identificado (fotografia de 1929). Domínio público. <a href=\\\"https://commons.wikimedia.org/wiki/File:Pessoacopo.jpg\\\" rel=\\\"noopener\\\">commons.wikimedia.org</a></p></details></div><figcaption><span class=\\\"fr-leg\\\">Fernando Pessoa em 1929: o fingidor, fotografado.</span></figcaption></figure>",
+      1
+    ]
+  ],
+  "m7/olhar-pessoa/index.html": [
+    [
+      "{\"tipo\":\"unica\",\"rot\":\"Legenda\",\"pergunta\":\"Que legenda identifica a pessoa e descreve o que a fotografia permite observar?\",\"opcoes\":[[\"Fernando Pessoa procura esconder a sua inquietação debaixo do chapéu.\",\"cuidado\",\"A inquietação é uma interpretação. Que elemento da fotografia permitiria verificá-la?\"],[\"Fernando Pessoa usa chapéu de aba larga, óculos e gravata escura.\",\"certo\",\"O nome identifica a pessoa e os três elementos do vestuário podem ser conferidos na fotografia.\"],[\"Fernando Pessoa prepara mentalmente o poema que vai escrever.\",\"cuidado\",\"O retrato mostra um rosto e uma postura. O pensamento atribuído ao poeta precisaria de outra fonte.\"]]}",
+      "{\"tipo\":\"unica\",\"rot\":\"Doze palavras\",\"pergunta\":\"Qual destas legendas faria Fernão Lopes: quem, quando e o que se vê, sem opinião?\",\"opcoes\":[[\"Uma cena dramática e muito bem pintada, de cortar a respiração.\",\"cuidado\",\"«Dramática», «bem pintada»: é opinião, e não diz quem pintou nem o que se vê.\"],[\"Sousa Azevedo pinta, por volta de 1860, a morte do conde Andeiro.\",\"certo\",\"Autor, data e o que se vê, sem uma palavra de opinião: olho de cronista.\"],[\"O grande Sousa Azevedo mostra uma noite terrível e inesquecível.\",\"cuidado\",\"«Grande», «terrível», «inesquecível» são opiniões; e falta o episódio.\"]]}",
+      1
+    ],
+    [
+      "Na carta a Adolfo Casais Monteiro, a que heterónimo associa Pessoa o «dia triunfal» de 8 de março de 1914?",
+      "Esta fotografia é de 1914. Segundo a carta de Pessoa a Casais Monteiro, a 8 de março desse ano nasceu…",
+      1
+    ],
+    [
+      "Fernando Pessoa, retrato de cerca de 1914. Reprodução assinalada com a Marca de Domínio Público no Wikimedia Commons.",
+      "Fernando Pessoa, fotografia de 1914. Domínio público. Wikimedia Commons.",
+      1
+    ],
+    [
+      "Fernando Pessoa, retrato de cerca de 1914 · reprodução em domínio público segundo o Wikimedia Commons",
+      "Fernando Pessoa, fotografia de 1914 · domínio público",
+      1
+    ],
+    [
+      "Pessoa, cerca de 1914",
+      "Pessoa, 1914",
+      6
+    ]
+  ]
+}

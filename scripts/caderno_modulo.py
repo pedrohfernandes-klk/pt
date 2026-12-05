@@ -194,6 +194,14 @@ def portas_sala_leitura():
 
 
 def undo_for_path(rel, text):
+    if str(rel) in ('m7/m7-fingidor-maquina/index.html', 'm7/olhar-pessoa/index.html'):
+        dados = json.loads((ROOT / 'scripts/pessoa_edicoes_20261205.json').read_text(encoding='utf-8'))
+        trocas = dados[str(rel)]
+        if any(atual in text for atual, _, _ in trocas):
+            for atual, anterior, total in trocas:
+                if text.count(atual) != total:
+                    raise ValueError(f'{rel}: edição de Pessoa divergente')
+                text = text.replace(atual, anterior)
     if str(rel) == 'mapa/index.html':
         from indice_portugues import mapa_anterior
         return mapa_anterior(text)
