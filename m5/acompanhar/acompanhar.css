@@ -1,0 +1,13 @@
+html:has(.sala-m5){scroll-padding-top:4.7rem}
+.sala-m5 .m5-painel,.sala-m5 .m5-fim{max-width:76ch;margin:1.6rem auto;padding:clamp(1rem,3vw,1.7rem)}
+.sala-m5 .m5-painel{border:1px solid var(--traco);border-radius:.7rem;background:var(--folha)}
+.m5-painel h2{margin:.25rem 0 .55rem;line-height:1.12;font-size:clamp(1.55rem,4vw,2.4rem)}
+.m5-painel p{margin:.6rem 0}.m5-painel details{margin:.65rem 0;padding:.6rem .8rem;border:1px solid var(--traco);border-radius:.45rem}
+.m5-painel summary{cursor:pointer;color:var(--tinta);font-weight:700}
+.m5-painel .m5-fala,.m5-dip>div{background:var(--claro);margin:.9rem 0;border-radius:.45rem;padding:.7rem .95rem;text-align:left}
+.m5-painel .m5-fala blockquote{margin:0;font:1.28rem/1.45 Georgia,serif}.m5-fala figcaption,.m5-nota{font-size:.86rem}
+.m5-dip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.5rem}.m5-dip>div{margin:0}.m5-dip>div p:not(.rubrica){font:1.2rem/1.4 Georgia,serif}
+.m5-passos{padding-inline-start:1.35rem}.m5-passos li{margin:.56rem 0}.m5-ordens ol{padding-inline-start:1.1rem}
+.m5-painel .yt button[hidden],.m5-painel [hidden]{display:none}
+.m5-som button{padding:.5rem .65rem;min-height:44px;background:var(--claro);color:var(--letra);border:1px solid var(--traco);border-radius:.3rem;cursor:pointer;font:inherit;margin:.15rem}
+@media print{.m5-som,.m5-painel .yt{display:none!important}.sala-m5 .m5-painel{break-inside:avoid}}
