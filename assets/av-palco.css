@@ -1,0 +1,36 @@
+/* Leitura audiovisual: controlos juntos do texto, ecrã largo na projeção. */
+.av-barra{position:sticky;inset-block-start:0;z-index:12;display:flex;align-items:center;justify-content:space-between;gap:.45rem 1rem;flex-wrap:wrap;padding:.55rem max(1rem,env(safe-area-inset-left));background:var(--folha,#fbfaf5);border-block:1px solid var(--traco,#b7bdb5);color:var(--letra,#263328)}
+.av-barra strong{font-size:.92em;letter-spacing:.025em}
+.av-comandos{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;min-width:0}
+.av-barra button,.av-barra select,.av-player-abrir,.av-player-fechar{min-block-size:44px;max-inline-size:min(100%,32ch);background:var(--folha,#fff);color:var(--tinta,#14584a);border:1px solid currentColor;border-radius:.42rem;padding:.45rem .72rem;font:inherit;cursor:pointer}
+.av-barra button[aria-pressed=true]{background:var(--tinta,#14584a);color:var(--folha,#fff)}
+.av-barra [hidden],.av-player-abrir[hidden],.av-painel-oculto{display:none!important}
+.av-bloco .av-guia{border-inline-start:3px solid var(--tinta,currentColor);padding:.5rem .85rem;background:var(--claro,#e8eee8)}
+.av-bloco,.m5-painel,#acompanhar-a-peca{scroll-margin-block-start:7.5rem}
+.av-leitura .yt,.sala-m5 .yt,.acompanhar-farsa .yt,.av-vimeo{padding:.75rem!important;border:1px solid var(--traco,#b7bdb5)!important;border-radius:.52rem;background:var(--claro,#eef1eb)}
+.yt .yt-abrir,.av-player-abrir{max-inline-size:none}
+.av-vimeo-quadro{inline-size:100%;aspect-ratio:16/9;background:#080d0c;margin:.55rem 0}.av-vimeo-quadro iframe{display:block;width:100%;height:100%;border:0}
+@media(min-width:54rem){.av-barra{padding-inline:clamp(1rem,4vw,4rem)}}
+body[data-av-projecao="1"]{font-size:clamp(1.05rem,2.1vw,1.58rem)}
+body[data-av-projecao="1"] .pagina-livro{max-width:min(100%,100rem);width:auto;margin-inline:auto;padding-inline:clamp(.85rem,3.8vw,3rem)}
+body[data-av-projecao="1"] .av-leitura .av-bloco,body[data-av-projecao="1"] .m5-painel,body[data-av-projecao="1"] #acompanhar-a-peca{max-width:100%;margin-block:1rem}
+body[data-av-projecao="1"] .frontispicio{display:none!important}
+body[data-av-projecao="1"] .av-bloco h2,body[data-av-projecao="1"] .m5-painel h2,body[data-av-projecao="1"] #acompanhar-a-peca h2{font-size:clamp(1.65rem,3.15vw,3rem)}
+body[data-av-projecao="1"] .yt-quadro,body[data-av-projecao="1"] .av-vimeo-quadro{width:min(100%,120svh);margin-inline:auto}
+body[data-av-projecao="1"] .yt-abrir{font-size:1em}
+body[data-av-projecao="1"] .yt-cred{font-size:.75em}
+@media(max-width:34rem){.av-barra strong{display:none}.av-barra select{max-inline-size:22ch}}
+@media print{.av-barra,.av-vimeo{display:none!important}.av-painel-oculto{display:block!important}}
+
+.av-barra :focus-visible,.av-vimeo :focus-visible,.yt :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.av-leitura details>summary,.sala-m5 details>summary,.acompanhar-farsa details>summary{min-block-size:44px;padding-block:.5rem;cursor:pointer}
+.av-leitura .yt .yt-abrir,.sala-m5 .yt .yt-abrir,.acompanhar-farsa .yt .yt-abrir,.av-player-abrir{border-radius:.35rem;font-family:inherit}
+.av-vimeo .yt-cred{margin:.5rem 0 0;font-size:.85em}
+.av-player-abrir{width:100%;text-align:left;max-inline-size:none}
+.av-vimeo-quadro{aspect-ratio:49/36}
+.av-barra select{overflow:hidden;text-overflow:ellipsis}
+body[data-av-projecao="1"] .av-leitura details>summary,body[data-av-projecao="1"] .sala-m5 summary,body[data-av-projecao="1"] .acompanhar-farsa summary{font-size:clamp(1.05rem,2vw,1.45rem)}
+body[data-av-projecao="1"] .yt .yt-quadro,body[data-av-projecao="1"] .av-vimeo-quadro{width:min(100%,118svh);margin-inline:auto;scroll-margin-block-start:5rem}
+body[data-av-projecao="1"] .av-vimeo-quadro{width:min(100%,90svh)}
+body[data-av-projecao="1"] .yt .yt-abrir{font-size:clamp(1.02rem,1.8vw,1.3rem)}
+body[data-av-projecao="1"] #texto.teatro-vicentino{scroll-margin-block-start:6rem}
