@@ -34,3 +34,5 @@ body[data-av-projecao="1"] .yt .yt-quadro,body[data-av-projecao="1"] .av-vimeo-q
 body[data-av-projecao="1"] .av-vimeo-quadro{width:min(100%,90svh)}
 body[data-av-projecao="1"] .yt .yt-abrir{font-size:clamp(1.02rem,1.8vw,1.3rem)}
 body[data-av-projecao="1"] #texto.teatro-vicentino{scroll-margin-block-start:6rem}
+
+.yt .yt-abrir[hidden]{display:none!important}
