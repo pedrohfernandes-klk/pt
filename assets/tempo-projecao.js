@@ -11,6 +11,13 @@
   const css = document.createElement('link');
   css.rel = 'stylesheet';
   css.href = new URL('tempo-projecao.css', script.src);
+  const defaultVolume = 25;
+  // Corte passa-alto, passa-baixo, ganho de base, ondulação, frequência e panorâmica.
+  const beds = {
+    rain: [[160,1850,.43,.045,.080,-.18],[780,3100,.18,.027,.063,.20]],
+    sea:  [[105,1050,.46,.25,.083,-.22],[310,1780,.25,.11,.119,.23]],
+    wind: [[135,850,.33,.13,.057,-.22],[490,2200,.19,.085,.097,.22]]
+  };
   let configure;
 
   function install() {
@@ -55,9 +62,9 @@
             </fieldset>
             <fieldset class="pt-tempo-audio"><legend>Som</legend>
               <div class="pt-tempo-lote">
-                <button type="button" class="pt-tempo-sinais" aria-pressed="true" title="Sinais ao iniciar, a dez segundos do fim e ao terminar">Sinais</button>
-                <label>Ambiente<select><option value="off">Desligado</option><option value="rain">Chuva</option><option value="sea">Mar</option></select></label>
-                <label class="pt-tempo-volume">Volume<input type="range" min="0" max="100" step="5" value="35"></label>
+                <button type="button" class="pt-tempo-sinais" aria-pressed="true" title="Sons suaves ao iniciar, a dez segundos do fim e ao terminar">Sinais</button>
+                <label>Ambiente<select><option value="off">Desligado</option><option value="rain">Chuva miúda</option><option value="sea">Mar calmo</option><option value="wind">Vento nas folhas</option></select></label>
+                <label class="pt-tempo-volume">Volume<input type="range" min="0" max="100" step="5" value="${defaultVolume}"></label>
               </div>
             </fieldset>
           </div>
@@ -99,7 +106,8 @@
     const signals = $('.pt-tempo-sinais'), ambience = $('select'), volume = $('input[type=range]');
     const storage = 'pt-tempo-projecao-v1';
     let total = 300000, remaining = total, end = 0, mode = 'ready', warned = false, midway = false, interval = 0, clearSignal = 0;
-    let useSignals = true, scene = 'off', level = 35, audio = null, master = null, bed = null;
+    let useSignals = true, scene = 'off', level = defaultVolume, audio = null, master = null, signalBus = null, bed = null;
+    const buffers = new Map();
     function save() {
       try { sessionStorage.setItem(storage, JSON.stringify({total,remaining,end,mode,warned,midway,useSignals,scene,level})); } catch {}
     }
@@ -116,8 +124,8 @@
         warned=state.warned===true || (mode==='running' && remaining<=10000);
         midway=state.midway===true || (mode==='running' && remaining<=total/2);
         useSignals=state.useSignals!==false;
-        scene=['rain','sea'].includes(state.scene)?state.scene:'off';
-        level=Number.isFinite(state.level)?Math.max(0,Math.min(100,state.level)):35;
+        scene=Object.hasOwn(beds,state.scene)?state.scene:'off';
+        level=Number.isFinite(state.level)?Math.max(0,Math.min(100,state.level)):defaultVolume;
       }
     } catch {}
     ambience.value=scene; volume.value=level;
@@ -128,113 +136,105 @@
       if (!Audio || (!useSignals && scene==='off')) return;
       try {
         if (!audio) {
-          audio=new Audio(); master=audio.createGain(); master.gain.value=level/100; master.connect(audio.destination);
+          audio=new Audio();
+          master=audio.createGain();master.gain.value=level/100;master.connect(audio.destination);
+          signalBus=audio.createGain();signalBus.gain.value=useSignals?1:0;signalBus.connect(master);
         }
         if (audio.state==='suspended') audio.resume().catch(()=>{});
-      } catch { audio=null; master=null; }
+      } catch { audio=null; master=null; signalBus=null; }
     }
-    function cue(kind) {
+    function cue(kind, silent=false) {
       clearTimeout(clearSignal);
       mini.dataset.sinal=dialog.dataset.sinal=kind;
       const marco={start:'inicio',half:'meio',near:'final',end:'fim'}[kind];
       dialog.dispatchEvent(new CustomEvent('pt:marco-tempo',{bubbles:true,detail:{marco}}));
       clearSignal=setTimeout(()=>{delete dialog.dataset.sinal;delete mini.dataset.sinal;},800);
-      if (!useSignals || !audio || audio.state==='closed' || !master) return;
-      const onset=audio.currentTime+.018;
-      // Quatro gestos distintos: levantar, pousar, duas pancadas, deixar ressoar.
-      // Cada entrada indica atraso, frequência, duração e amplitude antes do volume da sala.
-      const strokes={
-        start:[[0,333,.27,.15],[.19,419,.38,.16]],
-        half:[[0,354,.25,.12]],
-        near:[[0,483,.16,.17],[.24,483,.22,.14]],
-        end:[[0,298,.55,.16]]
+      if (silent || kind==='half' || !useSignals || !audio || audio.state==='closed' || !signalBus) return;
+
+      // Tons com entrada lenta, sem pancadas ou bipes. O último dá tempo para voltar à aula.
+      const voices={
+        start:[[0,329.63,.19,.72,.10],[.12,440,.24,.78,.045]],
+        near:[[0,392,.15,.58,.11]],
+        end:[[0,293.66,.19,1.35,.15],[.085,440,.28,1.47,.085],[.14,587.33,.32,1.24,.036]]
       };
-      function voice(type,hz,delay,attack,length,peak,colour,pan=0,cents=0) {
+      const onset=audio.currentTime+.02;
+      for (const [delay,hz,attack,length,peak] of voices[kind]) {
         const t=onset+delay;
         const tone=audio.createOscillator(), envelope=audio.createGain();
-        tone.type=type;tone.frequency.value=hz;
-        tone.detune.setValueAtTime(cents,t);
-        tone.detune.linearRampToValueAtTime(0,t+length*.8);
+        tone.type='sine';tone.frequency.value=hz;
         envelope.gain.setValueAtTime(0,t);
         envelope.gain.linearRampToValueAtTime(peak,t+attack);
-        envelope.gain.exponentialRampToValueAtTime(.00005,t+length-.012);
+        envelope.gain.exponentialRampToValueAtTime(peak*.26,t+length*.70);
         envelope.gain.linearRampToValueAtTime(0,t+length);
-        tone.connect(envelope);
-        let output=envelope;
-        const nodes=[tone,envelope];
-        if(colour) {
-          const filter=audio.createBiquadFilter();filter.type='lowpass';filter.Q.value=.55;
-          filter.frequency.setValueAtTime(colour,t);
-          filter.frequency.exponentialRampToValueAtTime(colour*.65,t+length);
-          output.connect(filter);output=filter;nodes.push(filter);
-        }
-        if(pan && audio.createStereoPanner) {
-          const position=audio.createStereoPanner();position.pan.value=pan;
-          output.connect(position);output=position;nodes.push(position);
-        }
-        output.connect(master);
-        tone.onended=()=>nodes.forEach(node=>node.disconnect());
+        tone.connect(envelope).connect(signalBus);
+        tone.onended=()=>{tone.disconnect();envelope.disconnect();};
         tone.start(t);tone.stop(t+length+.005);
-      }
-      for (const [delay,hz,length,peak] of strokes[kind]) {
-        voice('sine',hz,delay,.013,length,peak,0);
-        // A pancada de madeira tem um parcial curto e ligeiramente inarmónico.
-        voice('sine',hz*(kind==='half'?1.81:2.37),delay,.005,.073,peak*.21,0,0,19);
-        // A reflexão chega de lado; a pancada central fica intacta em mono.
-        voice('triangle',hz,delay+.078,.028,length*.88,peak*.16,1120,kind==='near'?-.27:.26,-8);
-      }
-      if(kind==='end') {
-        // Um arco sem voz floresce depois do ataque e deixa a sala voltar ao silêncio.
-        voice('triangle',298,.11,.29,1.56,.082,1270,-.18,-5);
-        voice('sine',447.9,.18,.38,1.72,.048,0,.24,7);
       }
     }
     function fadeBed() {
       if (!bed || !audio) return;
-      const old=bed; bed=null;
+      const old=bed;bed=null;
       const t=audio.currentTime;
-      old.bus.gain.cancelScheduledValues(t);
-      old.bus.gain.setTargetAtTime(0,t,.10);
-      for (const source of old.sources) source.stop(t+.55);
+      const gain=old.bus.gain;
+      if (gain.cancelAndHoldAtTime) gain.cancelAndHoldAtTime(t);
+      else gain.cancelScheduledValues(t);
+      gain.setTargetAtTime(0,t,.17);
       old.sources[0].addEventListener('ended',()=>old.nodes.forEach(node=>node.disconnect()),{once:true});
+      for (const source of old.sources) source.stop(t+1.05);
+    }
+    function texture(name,layer) {
+      const key=name+layer;
+      if (buffers.has(key)) return buffers.get(key);
+      const rate=audio.sampleRate;
+      const frames=Math.floor(rate*(layer?17.3:13.7));
+      const overlap=Math.floor(rate*.22);
+      const buffer=audio.createBuffer(1,frames,rate);
+      const data=buffer.getChannelData(0);
+      let body=0,air=0,drops=0;
+      // Pré-aquece os filtros e usa uma extensão da textura para fechar a costura do loop.
+      for (let i=-overlap;i<frames+overlap;i++) {
+        const white=Math.random()*2-1;
+        body+=(white-body)*.035;
+        air+=(white-air)*.19;
+        if (name==='rain' && Math.random()<.0011) drops+=.23*(1-drops);
+        drops*=.997;
+        if (i<0) continue;
+        const sample=name==='rain' ? air*.71+body*.23+white*(.045+drops)
+          : name==='sea' ? body*1.65+air*.24
+          : body*1.12+air*(layer?.43:.19);
+        if (i<frames) data[i]=sample;
+        else {
+          const n=i-frames;
+          const weight=.5-.5*Math.cos(Math.PI*n/(overlap-1));
+          data[n]=data[n]*weight+sample*(1-weight);
+        }
+      }
+      buffers.set(key,buffer);
+      return buffer;
     }
     function playBed() {
       fadeBed();
       if (!audio || !master || scene==='off' || mode!=='running') return;
+      const layers=beds[scene];
+      const textures=layers.map((_,layer)=>texture(scene,layer));
       const bus=audio.createGain();
       bus.gain.value=0;bus.connect(master);
-      const sources=[],nodes=[bus];
-      const ocean=scene==='sea';
-      for (let layer=0;layer<2;layer++) {
-        const sampleRate=audio.sampleRate;
-        const frames=Math.floor(sampleRate*(5.3+layer*2.7));
-        const data=audio.createBuffer(1,frames,sampleRate);
-        const channel=data.getChannelData(0);
-        let brown=0,drop=0;
-        for (let i=0;i<frames;i++) {
-          const white=Math.random()*2-1;
-          brown=(brown+.025*white)/1.025;
-          if (!ocean && Math.random()<.00033) drop=.55+Math.random()*.45;
-          drop*=.996;
-          channel[i]=ocean ? brown*3.2+white*.12 : white*(.21+drop*.52)+brown*.58;
-        }
-        const source=audio.createBufferSource(), filter=audio.createBiquadFilter(), swell=audio.createGain();
-        source.buffer=data;source.loop=true;
-        filter.type=ocean?'lowpass':layer?'highpass':'lowpass';
-        filter.frequency.value=ocean?900+layer*800:layer?2150:3400;
-        filter.Q.value=.5;
-        swell.gain.value=ocean?.47:.52;
-        const lfo=audio.createOscillator(), amount=audio.createGain();
-        lfo.frequency.value=ocean?.091+layer*.061:.17+layer*.10;
-        amount.gain.value=ocean?.42:.13;
+      const sources=[],nodes=[bus], t=audio.currentTime+.015;
+      layers.forEach(([low,high,base,depth,rate,balance],layer)=>{
+        const source=audio.createBufferSource(), body=audio.createBiquadFilter(), air=audio.createBiquadFilter();
+        const swell=audio.createGain(), lfo=audio.createOscillator(), amount=audio.createGain();
+        source.buffer=textures[layer];source.loop=true;
+        body.type='highpass';body.frequency.value=low;body.Q.value=.55;
+        air.type='lowpass';air.frequency.value=high;air.Q.value=.55;
+        swell.gain.value=base;lfo.frequency.value=rate;amount.gain.value=depth;
         lfo.connect(amount).connect(swell.gain);
+        source.connect(body).connect(air).connect(swell);
         const pan=audio.createStereoPanner?.();
-        source.connect(filter).connect(swell);
-        if (pan) {pan.pan.value=layer?.43:-.43;swell.connect(pan).connect(bus);nodes.push(pan);} else swell.connect(bus);
-        lfo.start();source.start(0,layer*.7);
-        sources.push(source,lfo);nodes.push(source,lfo,amount,filter,swell);
-      }
-      bus.gain.setTargetAtTime(ocean?.72:.42,audio.currentTime,.32);
+        if (pan) {pan.pan.value=balance;swell.connect(pan).connect(bus);nodes.push(pan);} else swell.connect(bus);
+        lfo.start(t);source.start(t,layer*4.3);
+        sources.push(source,lfo);nodes.push(source,lfo,amount,body,air,swell);
+      });
+      bus.gain.setTargetAtTime(.74,t,.58);
       bed={bus,nodes,sources};
     }
     const clockText = ms => {
@@ -281,11 +281,12 @@
         tick();if (mode==='done') return;
         mode='paused';clearInterval(interval);interval=0;fadeBed();
       } else {
+        const resuming=mode==='paused';
         unlock();if (mode==='done') {remaining=total;midway=false;}
         warned=remaining<=10000 || (mode==='paused' && warned);
         mode='running';end=Date.now()+remaining;
         form.hidden=true;personal.setAttribute('aria-expanded','false');
-        cue('start');playBed();interval=setInterval(tick,200);
+        cue('start',resuming);playBed();interval=setInterval(tick,200);
       }
       render();save();
     };
@@ -307,7 +308,12 @@
     for (const b of presetButtons) b.onclick=()=>{
       prepare(+b.dataset.minutos*60000); form.hidden=true;personal.setAttribute('aria-expanded','false');
     };
-    signals.onclick=()=>{useSignals=!useSignals;if(mode==='running' && useSignals)unlock();render();save();};
+    signals.onclick=()=>{
+      useSignals=!useSignals;
+      if (mode==='running' && useSignals) unlock();
+      if (signalBus) signalBus.gain.setTargetAtTime(useSignals?1:0,audio.currentTime,.04);
+      render();save();
+    };
     ambience.onchange=()=>{scene=ambience.value;if(mode==='running'){unlock();playBed();}save();};
     volume.oninput=()=>{level=+volume.value;if(master)master.gain.setTargetAtTime(level/100,audio.currentTime,.04);save();};
     mini.onclick=()=>{
@@ -325,7 +331,7 @@
     });
     window.addEventListener('pagehide',()=>{
       tick();save();clearInterval(interval);interval=0;fadeBed();
-      if(audio){audio.close().catch(()=>{});audio=null;master=null;}
+      if(audio){audio.close().catch(()=>{});audio=null;master=null;signalBus=null;buffers.clear();}
     });
     window.addEventListener('pageshow',()=>{
       if(mode==='running' && !interval){tick();if(mode==='running')interval=setInterval(tick,200);}
