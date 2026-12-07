@@ -16,7 +16,8 @@
   const beds = {
     rain: [[160,1850,.43,.045,.080,-.18],[780,3100,.18,.027,.063,.20]],
     sea:  [[105,1050,.46,.25,.083,-.22],[310,1780,.25,.11,.119,.23]],
-    wind: [[135,850,.33,.13,.057,-.22],[490,2200,.19,.085,.097,.22]]
+    wind: [[135,850,.33,.13,.057,-.22],[490,2200,.19,.085,.097,.22]],
+    forest: [[130,940,.32,.095,.055,-.22],[460,2040,.21,.057,.091,.22],[850,4100,.40,0,0,.05]]
   };
   let configure;
 
@@ -63,7 +64,7 @@
             <fieldset class="pt-tempo-audio"><legend>Som</legend>
               <div class="pt-tempo-lote">
                 <button type="button" class="pt-tempo-sinais" aria-pressed="true" title="Sons suaves ao iniciar, a dez segundos do fim e ao terminar">Sinais</button>
-                <label>Ambiente<select><option value="off">Desligado</option><option value="rain">Chuva miúda</option><option value="sea">Mar calmo</option><option value="wind">Vento nas folhas</option></select></label>
+                <label>Ambiente<select><option value="off">Desligado</option><option value="rain">Chuva miúda</option><option value="sea">Mar calmo</option><option value="wind">Vento nas folhas</option><option value="forest">Floresta calma</option></select></label>
                 <label class="pt-tempo-volume">Volume<input type="range" min="0" max="100" step="5" value="${defaultVolume}"></label>
               </div>
             </fieldset>
@@ -212,30 +213,72 @@
       buffers.set(key,buffer);
       return buffer;
     }
+    function forestBirds() {
+      if (buffers.has('forestBirds')) return buffers.get('forestBirds');
+      const rate=audio.sampleRate;
+      const buffer=audio.createBuffer(1,Math.floor(rate*58.4),rate);
+      const data=buffer.getChannelData(0), tau=2*Math.PI;
+      // Pequenos grupos de chamadas, separados por intervalos largos e irregulares.
+      // Cada grupo tem uma distância e um contorno melódico próprios.
+      const phrases=[
+        [2.4,1840,.095,[0,.23,.55]],
+        [10.8,2250,.065,[0,.28]],
+        [19.9,1570,.078,[0,.19,.49]],
+        [33.7,2100,.091,[0,.33,.64]],
+        [42.6,2380,.050,[0,.24]],
+        [53.1,1720,.070,[0,.27,.68]]
+      ];
+      phrases.forEach(([at,pitch,level,notes],group)=>notes.forEach((offset,note)=>{
+        const start=Math.floor((at+offset)*rate);
+        const length=Math.floor(rate*(.095+((group+note*2)%4)*.022));
+        const reflection=Math.floor(rate*(.051+(group%3)*.008));
+        const contour=(group+note)%3;
+        let phase=0;
+        for (let i=0;i<length;i++) {
+          const u=i/length;
+          const bend=contour===0 ? 240*u-620*u*u
+            : contour===1 ? 390*Math.sin(Math.PI*u)-195*u : -395*u+160*u*u;
+          const freq=pitch+note*72+bend+21*Math.sin(tau*(3.3*u));
+          phase+=tau*freq/rate;
+          const attack=Math.min(1,u/.18), release=Math.min(1,(1-u)/.44);
+          const gain=level*(1-.13*note)*attack*attack*release*release;
+          const sample=gain*(.88*Math.sin(phase)+.10*Math.sin(2*phase+.3*Math.sin(tau*u)));
+          data[start+i]+=sample;
+          data[start+i+reflection]+=sample*.14;
+        }
+      }));
+      buffers.set('forestBirds',buffer);
+      return buffer;
+    }
     function playBed() {
       fadeBed();
       if (!audio || !master || scene==='off' || mode!=='running') return;
       const layers=beds[scene];
-      const textures=layers.map((_,layer)=>texture(scene,layer));
+      const textures=layers.map((_,layer)=>layer===2?forestBirds():texture(scene,layer));
       const bus=audio.createGain();
       bus.gain.value=0;bus.connect(master);
-      const sources=[],nodes=[bus], t=audio.currentTime+.015;
+      const sources=[],modulators=[],nodes=[bus], t=audio.currentTime+.015;
       layers.forEach(([low,high,base,depth,rate,balance],layer)=>{
         const source=audio.createBufferSource(), body=audio.createBiquadFilter(), air=audio.createBiquadFilter();
-        const swell=audio.createGain(), lfo=audio.createOscillator(), amount=audio.createGain();
+        const swell=audio.createGain();
         source.buffer=textures[layer];source.loop=true;
         body.type='highpass';body.frequency.value=low;body.Q.value=.55;
         air.type='lowpass';air.frequency.value=high;air.Q.value=.55;
-        swell.gain.value=base;lfo.frequency.value=rate;amount.gain.value=depth;
-        lfo.connect(amount).connect(swell.gain);
+        swell.gain.value=base;
+        if (depth) {
+          const lfo=audio.createOscillator(), amount=audio.createGain();
+          lfo.frequency.value=rate;amount.gain.value=depth;
+          lfo.connect(amount).connect(swell.gain);
+          lfo.start(t);modulators.push(lfo);nodes.push(lfo,amount);
+        }
         source.connect(body).connect(air).connect(swell);
         const pan=audio.createStereoPanner?.();
         if (pan) {pan.pan.value=balance;swell.connect(pan).connect(bus);nodes.push(pan);} else swell.connect(bus);
-        lfo.start(t);source.start(t,layer*4.3);
-        sources.push(source,lfo);nodes.push(source,lfo,amount,body,air,swell);
+        source.start(t,layer===2?0:layer*4.3);
+        sources.push(source);nodes.push(source,body,air,swell);
       });
       bus.gain.setTargetAtTime(.74,t,.58);
-      bed={bus,nodes,sources};
+      bed={bus,nodes,sources:sources.concat(modulators)};
     }
     const clockText = ms => {
       const s=Math.ceil(ms/1000);
