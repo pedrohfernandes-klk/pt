@@ -12,11 +12,13 @@
   bar.setAttribute('aria-label','Controlos audiovisuais');
   bar.innerHTML='<strong>Leitura audiovisual</strong><div class="av-comandos"><select aria-label="Passagem para projetar" hidden></select><button type="button" class="av-alternar" aria-pressed="false">Modo de projeção</button><button type="button" class="av-ecrã" hidden>Ecrã inteiro</button></div>';
   main.before(bar);
+  function barSize(){document.body.style.setProperty("--av-bar-size",bar.offsetHeight+"px");}
+  if(typeof ResizeObserver==="function") new ResizeObserver(barSize).observe(bar);
   const picker=bar.querySelector('select'), toggle=bar.querySelector('.av-alternar'), full=bar.querySelector('.av-ecrã');
   for(const panel of panels) {
     const option=document.createElement('option');
     option.value=panel.id;
-    option.textContent=panel.id==='texto'?'Texto da peça':panel.querySelector('h2')?.textContent.trim() || panel.id;
+    option.textContent=panel.dataset.avTitulo || (panel.id==='texto'?'Texto da peça':panel.querySelector('h2')?.textContent.trim() || panel.id);
     picker.append(option);
   }
   let on=false;
@@ -55,6 +57,7 @@
       if(on) url.searchParams.set('projetar','1'); else url.searchParams.delete('projetar');
       history.replaceState(null,'',url);
     }
+    barSize();
     focusPanel(selected(),on && rewrite);
   }
   toggle.addEventListener('click',()=>setMode(!on));

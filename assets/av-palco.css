@@ -36,3 +36,8 @@ body[data-av-projecao="1"] .yt .yt-abrir{font-size:clamp(1.02rem,1.8vw,1.3rem)}
 body[data-av-projecao="1"] #texto.teatro-vicentino{scroll-margin-block-start:6rem}
 
 .yt .yt-abrir[hidden]{display:none!important}
+
+/* Reserva a altura real da barra quando os controlos precisam de duas linhas. */
+body[data-av-projecao="1"] :is(.av-bloco,.m5-painel,#acompanhar-a-peca,#texto.teatro-vicentino,.yt .yt-quadro,.av-vimeo-quadro){scroll-margin-block-start:calc(var(--av-bar-size,7rem) + .75rem)}
+body[data-av-projecao="1"] .av-barra strong{font-size:.82rem;text-transform:uppercase;letter-spacing:.07em}
+body[data-av-projecao="1"] .av-barra button,body[data-av-projecao="1"] .av-barra select{font-size:clamp(.95rem,1.5vw,1.2rem)}
