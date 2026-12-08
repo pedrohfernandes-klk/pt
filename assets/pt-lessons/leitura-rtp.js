@@ -21,7 +21,8 @@
     let url;
     try { url = new URL(box.dataset.rtpSrc); } catch { return; }
     if (url.protocol !== 'https:' || url.hostname !== 'cdn-ondemand.rtp.pt' ||
-        !url.pathname.startsWith('/nas2.share/portaleducacao-videos/') || !url.pathname.endsWith('.mp4')) return;
+        !/^\/nas2\.share\/(?:portaleducacao-videos|mcm\/mp4)\/.+\.mp4$/.test(url.pathname)) return;
+    const again = box.querySelector('[data-rtp-load]');
     const video = document.createElement('video');
     video.controls = true;
     video.preload = 'none';
@@ -34,9 +35,8 @@
     const close = button('data-rtp-close', 'Fechar leitor');
     close.addEventListener('click', () => {
       release(video);
-      const again = button('data-rtp-load', 'Ouvir a leitura da RTP');
       box.replaceChildren(again);
-      again.focus();
+      if (again.checkVisibility ? again.checkVisibility() : again.offsetWidth) again.focus({preventScroll: true});
     });
     video.addEventListener('error', () => {
       if (!video.isConnected || !video.hasAttribute('src') || box.querySelector('[data-rtp-error]')) return;

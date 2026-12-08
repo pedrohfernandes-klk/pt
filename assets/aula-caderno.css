@@ -1,4 +1,6 @@
 /* Cores e tipografia dos três cartazes de ano. A tinta da capa pertence ao seu papel. */
+body[data-module] .estampa > a { display: block; max-width: 100%; }
+body[data-module] .estampa > a img { display: block; max-width: 100%; height: auto; }
 body[data-module] {
   --ano-papel:#eee8da; --ano-tinta:#171715; --ano-cor:#973e27;
   --folha:#fbfaf7; --pagina:#f3f2ed; --preto:#201e1c; --cinza:#514e48; --filete:#b9b4a9;

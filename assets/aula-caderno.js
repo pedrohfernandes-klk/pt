@@ -54,7 +54,7 @@
   });
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-        event.target.closest('select,input,textarea,[contenteditable="true"]')) return;
+        event.target.closest('select,input,textarea,video,audio,iframe,[contenteditable="true"]')) return;
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();
       move(event.key === 'ArrowRight' ? 1 : -1);

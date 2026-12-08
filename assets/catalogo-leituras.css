@@ -1,0 +1,117 @@
+.catalogo-obras [hidden] { display: none !important; }
+.catalogo-obras .barra {
+  padding-inline: max(1rem, calc((100% - 64rem) / 2));
+  flex-wrap: wrap;
+}
+.catalogo-obras .barra > a { display: inline-flex; min-height: 44px; align-items: center; }
+.catalogo-obras .barra > [data-appearance-control] { margin-inline-start: auto; }
+.catalogo-obras main {
+  max-width: 70rem;
+  padding-inline: clamp(1rem, 3.8vw, 3rem);
+  margin: 0 auto 4rem;
+}
+.catalogo-obras .pagina-livro { padding: 0; border: 0; background: transparent; }
+.catalogo-entrada {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.1rem 2rem;
+  padding: clamp(1.7rem, 4vw, 3.5rem) 0 clamp(1.4rem, 3vw, 2.4rem);
+}
+.catalogo-obras .catalogo-entrada .rubrica,
+.catalogo-obras .catalogo-modulo,
+.catalogo-unidade {
+  display: block;
+  font: 700 .76rem/1.35 Arial, Helvetica, sans-serif;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+.catalogo-obras .catalogo-entrada h1 {
+  font: 500 clamp(3rem, 7vw, 5.4rem)/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.055em;
+  margin: .25rem 0 .7rem;
+}
+.sala.catalogo-obras .catalogo-entrada .catalogo-lead {
+  max-width: 57ch; margin: 0; font-size: 1.06rem; text-align: start;
+}
+.catalogo-percursos {
+  display: inline-flex; justify-self: start; align-items: center; gap: .6rem;
+  min-height: 44px; font-size: .92rem; font-weight: 700;
+}
+#catalogo-filtros {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(9rem, 13rem) auto;
+  align-items: end;
+  gap: .85rem;
+  background: var(--folha);
+  border-block: 1px solid var(--traco);
+  border-top: 3px solid var(--tinta);
+  padding: clamp(1rem, 2.5vw, 1.55rem);
+}
+.catalogo-campo { display: grid; min-width: 0; gap: .35rem; }
+.catalogo-campo label { font-size: .87rem; font-weight: 700; }
+#catalogo-filtros :is(input, select, button) {
+  box-sizing: border-box;
+  min-height: 46px; border: 1px solid var(--traco); border-radius: 0;
+  font: inherit; color: var(--letra); background: var(--folha);
+}
+#catalogo-filtros :is(input, select) { width: 100%; padding: .5rem .7rem; }
+#catalogo-filtros input::placeholder { color: var(--letra); opacity: .7; }
+#catalogo-filtros button { padding: .5rem .85rem; color: var(--tinta); font-weight: 700; }
+#catalogo-filtros button:not(:disabled):hover { background: var(--claro); }
+#catalogo-contagem { margin: .7rem 0 0; font-size: .91rem; }
+#catalogo-vazio { background: var(--folha); padding: 1rem 1.25rem; margin-top: 1rem; }
+#catalogo-vazio h2 { margin: 0; font-size: 1.55rem; }
+#catalogo-vazio p { margin: .4rem 0 0; }
+.sala.catalogo-obras .pagina-livro .colecao {
+  display: block; margin-top: clamp(1.8rem, 3.7vw, 3.1rem);
+}
+.catalogo-obras .catalogo-modulo { margin: 0; }
+.catalogo-obras .colecao > h2 {
+  margin: .2rem 0 .8rem; font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  letter-spacing: -.035em;
+}
+.catalogo-unidades {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem; align-items: start;
+}
+.catalogo-unidades > section {
+  background: var(--folha); border: 1px solid var(--traco);
+  padding: clamp(1rem, 2.2vw, 1.5rem); min-width: 0;
+}
+.catalogo-unidades > section:target { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.catalogo-unidades h3 {
+  font: 500 1.42rem/1.2 Georgia, "Times New Roman", serif;
+  margin: .22rem 0 .7rem; letter-spacing: -.02em;
+}
+.catalogo-unidades .links-obra { margin: 0; padding: 0; list-style: none; }
+.catalogo-unidades li { padding: 0; border-top: 1px solid var(--traco); }
+.catalogo-unidades li a {
+  display: block; min-height: 46px; padding: .62rem .15rem;
+  color: var(--letra); text-decoration: none; font-weight: 700; line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+.catalogo-unidades li a:is(:hover, :focus-visible) { background: var(--claro); color: var(--tinta); }
+.catalogo-unidades li a small { display: block; font-size: .82rem; font-weight: 400; margin-top: .12rem; }
+.catalogo-unidades > section > p { margin: .5rem 0 0; }
+.catalogo-unidades > section > p a {
+  display: inline-flex; align-items: center; min-height: 44px; font-size: .91rem; font-weight: 700;
+}
+@media (max-width: 44rem) {
+  .catalogo-entrada, .catalogo-unidades { grid-template-columns: minmax(0, 1fr); }
+  .catalogo-entrada { gap: .45rem; }
+  #catalogo-filtros { grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; }
+  #catalogo-filtros > :first-child { grid-column: 1 / -1; }
+  .catalogo-obras .barra { gap: .35rem .7rem; }
+}
+@media (max-width: 22rem) {
+  .catalogo-obras .barra { gap: .18rem .4rem; }
+  #catalogo-filtros button { padding-inline: .5rem; }
+}
+@media print {
+  #catalogo-filtros, #catalogo-contagem, .catalogo-percursos { display: none; }
+  .catalogo-entrada, .catalogo-unidades { display: block; }
+  .catalogo-unidades > section { margin-bottom: .6rem; }
+  .catalogo-obras .colecao h2, .catalogo-unidades h3 { break-after: avoid; }
+}

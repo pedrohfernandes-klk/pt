@@ -57,7 +57,7 @@ const origin = 'http://portugues.test/pt/';
         for (let n=1; n<=units; n++) {
           const uid='u'+n;
           await page.locator('#unidade-aula').selectOption(uid);
-          for (const phase of ['texto','esquema','quadro','leitura']) {
+          for (const phase of ['texto','esquema','quadro','video','leitura']) {
             await page.locator('[data-fase="'+phase+'"]').click();
             const panel = page.locator('#'+uid+'-'+phase);
             await panel.waitFor({state:'visible'});
@@ -68,6 +68,18 @@ const origin = 'http://portugues.test/pt/';
               if(process.env.AULA_CAPTURE && m===1 && n===1) await page.screenshot({path:path.join(process.env.AULA_CAPTURE,'aula-'+width+'.png')});
             }
             if (phase==='quadro') assert(await panel.locator('tbody tr').count()>0);
+            if (phase==='video') {
+              assert.equal(await page.locator('#sair-aula').getAttribute('href'),'../#'+uid+'-videos');
+              const ficha=panel.locator('.ficha-video').first();
+              const summary=ficha.locator(':scope > summary');
+              if (await summary.count()) await summary.click();
+              assert(await ficha.locator('.fonte-video a').isVisible());
+              assert.equal(await panel.locator('video,iframe').count(),0);
+              await ficha.locator('[data-rtp-load],[data-yt-abrir]').click();
+              await ficha.locator('video,iframe').waitFor();
+              await page.locator('[data-fase="leitura"]').click();
+              await ficha.locator('video,iframe').waitFor({state:'detached'});
+            }
             if (phase==='leitura') {
               const write=panel.getByRole('link',{name:'Experimentar a escrita'});
               assert.equal(await write.evaluate(el=>el.href),notebook+'#'+uid+'-escrita');
@@ -133,7 +145,7 @@ const origin = 'http://portugues.test/pt/';
         }
       }
       assert.deepEqual(errors,[]);
-      console.log(width+' px · 9 módulos · 20 unidades · 80 vistas');
+      console.log(width+' px · 9 módulos · 20 unidades · 100 vistas');
       await page.close();
     }
   } finally { await b.close(); }

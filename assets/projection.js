@@ -24,6 +24,7 @@ function notebookSlide(u){
   }
   var fase=u.hash.endsWith('-quadro-aula')?'-esquema':'-texto';
   if(u.hash.endsWith('-oficina-de-leitura'))fase='-oficina';
+  if(u.hash.endsWith('-videos'))fase='-video';
   return {inClass:Boolean(match[2]),learner:learner,screen:base+'aula/#'+uid+fase};
 }
 function studentPage(u){var book=notebookSlide(u);if(book&&book.inClass)return canonical(book.learner);var learner=new URL(u.href),m=learner.pathname.match(/^\/pt\/(m[1-9])\/painel-(m[1-9]-f\d+)\/?$/);if(m&&m[2].split('-')[0]===m[1])learner.pathname='/pt/'+m[1]+'/licao-'+m[2]+'/';return learner;}

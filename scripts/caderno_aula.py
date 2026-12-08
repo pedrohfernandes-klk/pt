@@ -8,11 +8,12 @@ from pathlib import Path
 from caderno_cartoes import citar
 from oficina_textual import OFICINAS as OFICINAS_TEXTUAIS, compor
 from unidades_em_foco import FOCOS, atalhos_foco, escrever, lado_a_lado, oficina, rever
+from videos_caderno import recursos_video, ver_e_ouvir
 
 ROOT = Path(__file__).resolve().parents[1]
 MARK = re.compile(r'<!-- aula-caderno -->.*?<!-- /aula-caderno -->', re.S)
 FASES = [('texto', 'Texto'), ('esquema', 'Esquema'), ('quadro', 'Quadro'),
-         ('leitura', 'Interpretação'), ('oficina', 'Oficina de escrita')]
+         ('leitura', 'Interpretação'), ('video', 'Vídeo'), ('oficina', 'Oficina de escrita')]
 
 
 def inserir(fragmento):
@@ -80,7 +81,7 @@ def construir(numero, original, dados):
             raise ValueError(f'Sumário em falta no {modulo}')
         texto = texto.replace(alvo, '<!-- fim-pratica -->' + inserir(entradas) + '</nav>', 1)
     leitor = '<script defer src="../../assets/leitura-unidade.js?v=1"></script>'
-    texto = texto.replace('</head>', inserir(estilo + leitor) + '</head>', 1)
+    texto = texto.replace('</head>', inserir(estilo + leitor + recursos_video('../../', modulo)) + '</head>', 1)
     marca = inserir(f'<span class="marca-caderno" aria-hidden="true">{simbolo}</span>')
     texto = texto.replace('</p><h1>', marca + '</p><h1>', 1)
     abertura = ('<div class="porta-aula"><a class="botao-aula" href="aula/#u1-texto">Projetar aula</a>'
@@ -110,11 +111,12 @@ def construir(numero, original, dados):
         acesso = f'<a class="aula-unidade" href="aula/#{uid}-texto">Projetar esta unidade</a>'
         acesso += (f'<a class="aula-unidade" href="../../obras/ler/#{modulo}-{uid}">Ler as obras desta unidade</a>')
         acesso += f'<a class="aula-unidade" href="#{uid}-oficina-de-leitura">Oficina de escrita</a>'
+        acesso += f'<a class="aula-unidade" href="#{uid}-videos">Ver e ouvir</a>'
         unidade = unidade.replace(f'<h2 id="t{i}">{pergunta}</h2>', f'<h2 id="t{i}">{pergunta}</h2>' + inserir(acesso), 1)
         normal = (f'<section class="quadro-da-aula" id="{uid}-quadro-aula"><h3>{escape(d["titulo"])}</h3>{quadro}'
                   f'<details><summary>{escape(d["conclusao"])}</summary><p>{comentar(d)}</p></details>'
                   f'<a class="aula-unidade" href="aula/#{uid}-esquema">Projetar este esquema</a></section>')
-        unidade = unidade.replace('<section aria-labelledby="estudar-', inserir(normal) + '<section aria-labelledby="estudar-', 1)
+        unidade = unidade.replace('<section aria-labelledby="estudar-', inserir(normal + ver_e_ouvir(codigo)) + '<section aria-labelledby="estudar-', 1)
         escrita = f'data-etapa="exemplo" id="{uid}-exemplo">'
         estudo = (f'<section class="quadro-da-aula oficina-da-unidade" id="{uid}-oficina-de-leitura">'
                   f'<h3>{titulo_oficina}</h3>' + compor(codigo)
@@ -143,6 +145,7 @@ def construir(numero, original, dados):
                           '<details class="escrita-projetada"><summary>Do excerto à resposta</summary>' +
                           oficina(foco) + '</details>')
         vistas[3] = (vistas[3][0], vistas[3][1] + oficina_unidade(f'{modulo}-{uid}', '../../../'))
+        vistas.append(('Ver e ouvir', ver_e_ouvir(codigo, projetada=True)))
         vistas.append((titulo_oficina, compor(codigo, projetada=True)))
         link_obra = (f'<p><a class="aula-unidade" href="../../../obras/ler/#{modulo}-{uid}">'
                      'Ler a obra com a turma</a></p>')
@@ -157,6 +160,8 @@ def construir(numero, original, dados):
             regresso = f' data-regresso="{destinos[chave]}"' if foco and chave in destinos else ''
             if chave == 'oficina':
                 regresso = f' data-regresso="{uid}-oficina-de-leitura"'
+            elif chave == 'video':
+                regresso = f' data-regresso="{uid}-videos"'
             paineis.append(f'<section class="vista-aula" id="{uid}-{chave}" data-unidade="{uid}"{regresso}>'
                            f'<p class="origem-aula">Unidade {i} · {tema}</p>'
                            f'<h2 tabindex="-1">{titulo_vista}</h2>{corpo}</section>')
@@ -175,7 +180,7 @@ def construir(numero, original, dados):
 <link rel="stylesheet" href="../../../assets/oficina-textual.css">
 <script defer src="../../../assets/appearance.js?v=20261025-universal-1"></script>
 <script defer src="../../../assets/leitura-unidade.js?v=1"></script>
-<script defer src="../../../assets/aula-caderno.js?v={2 if focos else 1}"></script>{estilo_documento}</head>
+<script defer src="../../../assets/aula-caderno.js?v=3"></script>{estilo_documento}{recursos_video('../../../', modulo)}</head>
 <body class="aula-projetada" data-module="{modulo}">
 <header class="barra-aula"><div><a class="marca-aula" href="../../../" aria-label="Português · Página inicial">PT</a>
 <div class="identidade-aula"><p>{ano}.º ano · M{numero}</p><h1>{titulo}</h1></div></div>
