@@ -1,6 +1,35 @@
 {
  "assets/exame/app.js": [
   [
+   "function perguntaRespondida(s)",
+   [
+    [
+     "Podes escrever ou colar aqui a tua revisão. Também podes juntar uma fotografia da resposta.",
+     "Podes escrever aqui a revisão ou fotografar a versão que fizeste no papel."
+    ],
+    [
+     "Escreve em papel, nas notas do telemóvel ou noutro suporte à tua escolha. Identifica a sessão para poderes rever a resposta.",
+     "Responde no caderno ou em papel. Identifica a sessão e deixa espaço para a revisão."
+    ],
+    [
+     "Regista a tua resposta</h3>",
+     "Regista a resposta que fizeste no papel</h3>"
+    ],
+    [
+     "Escolhe um item, escreve a resposta e depois confere os critérios.",
+     "Escolhe um item, responde no papel e só depois confere os critérios."
+    ],
+    [
+     "function perguntaRespondida(s) {\n return '<details class=\"entry-details\" data-enunciado-revisao><summary>Reler a pergunta a que respondi</summary><p>'+f(s.writing.prompt)+'</p><p><strong>Antes de comparar com a proposta:</strong> identifica o que o enunciado te pede e aponta a frase da tua resposta que cumpre esse pedido.</p></details>';\n}\n",
+     ""
+    ],
+    [
+     "'+perguntaRespondida(session)+consultaDeLeitura(session)",
+     "'+consultaDeLeitura(session)"
+    ]
+   ]
+  ],
+  [
    "function consultaDeLeitura(s)",
    [
     [

@@ -177,3 +177,17 @@
  .caderno-exemplo-extra{margin:7pt 0;border-top:1pt solid #45655e;padding:5pt 0;break-inside:avoid}
  .caderno-exemplo-extra p{font:10.4pt/1.35 Arial,sans-serif}
 }
+
+/* A passagem e as duas leituras partilham a hierarquia dos cartazes do ano. */
+.pt-comparar{margin:1.2rem 0 1.8rem;border:1px solid currentColor;border-top-width:4px;padding:clamp(.85rem,2.4vw,1.5rem);scroll-margin-top:calc(var(--pt-nav-h,4rem) + 1rem)}
+.pt-comparar h3{margin:0 0 .7rem;font:800 clamp(1.3rem,3vw,2rem)/1.12 Arial,Helvetica,sans-serif;letter-spacing:-.03em}
+.pt-comparar figure{margin:.7rem 0 1rem;padding:.65rem .85rem;border-inline-start:3px solid currentColor;background:color-mix(in srgb,currentColor 6%,transparent)}
+.pt-comparar blockquote{margin:0;font:1.15em/1.48 Georgia,serif}.pt-comparar figcaption{font:.83em/1.4 Arial,sans-serif;margin-top:.4rem}
+.pt-comparar .pt-escolha,.pt-comparar .pt-experimenta{margin:.45rem 0;padding:0;border:1px solid currentColor;background:transparent;color:inherit;border-radius:0}
+.pt-comparar summary{padding:.68rem .8rem;min-height:44px;cursor:pointer;line-height:1.45;text-align:start}
+.pt-comparar .pt-escolha summary{display:flex;align-items:baseline;gap:.65rem;font-weight:600;list-style:none}
+.pt-comparar .pt-escolha summary::-webkit-details-marker{display:none}
+.pt-escolha summary span{flex:none;font:700 .85rem/1.5 Arial,sans-serif;border:1px solid currentColor;min-width:1.55rem;text-align:center}
+.pt-comparar details[open] summary{box-shadow:inset 4px 0 currentColor}
+.pt-comparar details p{margin:.2rem .85rem .85rem}.pt-comparar summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media print{.pt-comparar{border:0;border-top:1pt solid;padding:.4rem 0;break-inside:avoid}.pt-comparar summary{min-height:0}}
