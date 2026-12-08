@@ -1,0 +1,63 @@
+@font-face {
+  font-family: "Cartaz PT"; src: url("../fontes/bebas-neue.woff2") format("woff2");
+  font-weight: 400; font-display: swap;
+}
+.ex-portal { color: var(--of-tinta); padding-block: .4rem 1.6rem; }
+.ex-portal [hidden] { display: none !important; }
+.ex-cabeca {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 19rem);
+  gap: clamp(.8rem, 2.5vw, 2.3rem); align-items: end;
+  padding: clamp(1.05rem, 4vw, 3rem) 0 clamp(1.2rem, 3vw, 2.5rem);
+  border-top: 5px solid currentColor;
+}
+.ex-portal .ex-rubrica { margin: 0 0 .45rem; color: var(--of-suave); font: 700 .78rem/1.3 var(--of-sans); letter-spacing: .12em; text-transform: uppercase; }
+.ex-portal .ex-cabeca h1 { margin: 0; color: inherit; font: 400 clamp(3.2rem,6.6vw,6.25rem)/.97 "Cartaz PT",Impact,sans-serif; letter-spacing: -.025em; }
+.ex-portal .ex-cabeca h1 em { font: italic 550 .83em/1 var(--of-serif); letter-spacing: -.07em; color: var(--of-oxido); }
+.ex-busca label { display: block; margin: 0 0 .35rem; font-size: .86rem; font-weight: 700; }
+.ex-busca input { width: 100%; min-height: 46px; padding: .55rem .75rem; border: 1px solid var(--of-borda); border-radius: 0; background: var(--of-cartao); color: inherit; font: inherit; }
+.ex-resultados { margin: 0 0 1.2rem; padding: .75rem 1rem; border: 1px solid var(--of-borda); background: var(--of-cartao); }
+.ex-resultados p { margin: 0; font-weight: 700; }
+.ex-resultados ul { margin: .25rem 0 0; padding: 0; list-style: none; columns: 2; column-gap: 2rem; }
+.ex-resultados li { break-inside: avoid; }
+.ex-resultados a,.ex-ferramentas a { display: inline-flex; align-items: center; min-height: 44px; }
+.ex-portas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.ex-porta {
+  --cor-capa: var(--of-azul-fundo); --tinta-capa: var(--of-azul);
+  display: flex; flex-direction: column; min-width: 0; padding: clamp(.9rem,2.4vw,1.8rem);
+  background: var(--cor-capa); color: var(--of-tinta);
+  border: 1px solid color-mix(in srgb, var(--tinta-capa) 38%, transparent);
+  border-top: .35rem solid var(--tinta-capa);
+}
+.ex-literatura { --cor-capa: var(--of-oxido-fundo); --tinta-capa: var(--of-oxido); }
+.ex-escrita { --cor-capa: var(--of-amarelo-fundo); --tinta-capa: var(--of-tinta); }
+.ex-provas { --cor-capa: var(--of-verde-fundo); --tinta-capa: var(--of-verde); }
+.ex-portal .ex-porta h2 { margin: 0; font: 600 clamp(1.5rem,3vw,2.55rem)/1.08 var(--of-serif); letter-spacing: -.044em; }
+.ex-portal .ex-porta h2 a { display: flex; justify-content: space-between; gap: .25rem; align-items: baseline; color: inherit; text-decoration: none; }
+.ex-portal .ex-porta h2 a::after { content: "↗"; color: var(--tinta-capa); font: 500 .65em var(--of-sans); }
+.ex-portal .ex-porta p { max-width: 44ch; margin: .55rem 0 .7rem; font-size: 1rem; line-height: 1.4; }
+.ex-atalhos { display: flex; flex-wrap: wrap; column-gap: .95rem; align-items: center; margin-top: auto; border-top: 1px solid var(--of-borda); }
+.ex-portal .ex-atalhos a { display: inline-flex; min-height: 44px; align-items: center; color: inherit; font-size: .88rem; font-weight: 650; }
+.ex-portal a { text-underline-offset: .21em; text-decoration-thickness: 1px; }
+.ex-portal a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.ex-portal :is(a,input,summary):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.ex-ferramentas { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: .9rem; border-block: 1px solid var(--of-borda); font-size: .95rem; }
+.ex-retomar { margin: 1rem 0; }
+.ex-portal .pe-fonte { margin-bottom: 0; padding: .55rem .9rem; }
+@media (max-width: 44rem) {
+  .ex-cabeca { grid-template-columns: 1fr; gap: .85rem; }
+  .ex-portal .ex-cabeca h1 { font-size: clamp(3rem,9vw,4.2rem); }
+  .ex-portas { gap: .55rem; }
+  .ex-porta { padding: .85rem; }
+  .ex-portal .ex-porta p { font-size: .88rem; }
+  .ex-atalhos { column-gap: .7rem; }
+  .ex-portal .ex-atalhos a { font-size: .84rem; }
+}
+@media (max-width: 32rem) {
+  .ex-porta { padding: .65rem; }
+  .ex-portal .ex-porta h2 { font-size: clamp(1.23rem,5.1vw,1.55rem); }
+  .ex-portal .ex-porta h2 a { min-height: 48px; align-items: center; }
+  .ex-portal .ex-porta h2 a::after { display: none; }
+  .ex-portal .ex-porta p { display: none; }
+  .ex-atalhos { margin-top: .25rem; gap: 0 .6rem; }
+  .ex-resultados ul { columns: 1; }
+}

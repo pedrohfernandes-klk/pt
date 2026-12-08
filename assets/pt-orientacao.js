@@ -93,20 +93,6 @@
     window.matchMedia('(min-width: 640px)').addEventListener('change',()=>requestAnimationFrame(retainTheme));
   }
 
-  // A ação principal do diagnóstico antecede a explicação do percurso.
-  if(examMain) {
-    const app=document.getElementById('app');
-    const orderGuide=()=>{
-      const guide=app?.querySelector('.pe-guia');
-      const action=guide?.querySelector('.pe-acao');
-      const path=guide?.querySelector('.pe-rota');
-      if(!action||!path||guide.dataset.ptEditorial) return;
-      guide.dataset.ptEditorial='1';
-      path.before(action);
-    };
-    if(app&&'MutationObserver' in window) new MutationObserver(orderGuide).observe(app,{childList:true});
-    orderGuide();
-  }
   function extras(entries) {
     for(const [text,href] of entries) menuList.append(link(text,href));
   }
@@ -231,7 +217,7 @@
       const notebookHref=(from?to(from+'/estudo/#exame'):to('#cadernos-de-modulo'));
       const items=[
         [from?'Caderno':'Cadernos',notebookHref,false],
-        ['Percurso',primaryExam+'#inicio',local==='exame/'&&(!hash||hash==='#inicio'||hash==='#diagnostico')],
+        ['Entrada',primaryExam+'#inicio',local==='exame/'&&(!hash||hash==='#inicio'||hash==='#diagnostico')],
         ['Sessões',primaryExam+'#sessoes',Boolean(session||warmup||hash==='#sessoes')],
         ['Treinos',examURL('exame/treinos/'),lesson],
         ['Provas',examURL('exame/provas/'),paper]
