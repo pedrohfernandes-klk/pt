@@ -1,0 +1,39 @@
+.pt-intro-excerto .pt-lente-termo {
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: var(--intro-acento, currentColor);
+  text-underline-offset: .18em;
+  text-decoration-thickness: .09em;
+}
+.pt-intro-excerto .pt-lente-termo:hover,
+.pt-intro-excerto .pt-lente-termo:focus-visible {
+  text-decoration-style: solid;
+}
+.pt-intro-excerto .pt-lente-termo:focus-visible,
+.pt-intro .pt-lente summary:focus-visible,
+.pt-intro .pt-lente-notas [tabindex]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.pt-intro details.pt-lente {
+  margin: -.25rem 0 1.15rem;
+  border-block-end: 1px solid var(--intro-filete, currentColor);
+}
+.pt-intro .pt-lente > summary,
+.pt-intro .pt-lente .pt-lente-notas summary {
+  min-height: 2.5rem;
+  box-sizing: border-box;
+  padding-block: .6rem;
+}
+.pt-intro .pt-lente-notas {
+  padding: .2rem .15rem .75rem 1rem;
+}
+.pt-intro .pt-lente-notas h5 {
+  margin: .25rem 0;
+  font: 650 .94rem/1.35 system-ui, sans-serif;
+}
+.pt-intro .pt-lente-notas p { margin: .25rem 0 .6rem; }
+.pt-intro .pt-lente-notas [tabindex] { scroll-margin-block: 4.5rem; }

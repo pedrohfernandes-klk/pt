@@ -6,11 +6,13 @@ from html import escape
 from pathlib import Path
 import mapas_leitura
 import estudo_breve
+import lentes_leitura
 
 SITE = Path(__file__).resolve().parents[1]
 FONTES = SITE / "scripts" / "introducoes"
 RELACOES = json.loads((FONTES / "relacoes.json").read_text(encoding="utf-8"))
 LEITURAS = json.loads((FONTES / "leituras.json").read_text(encoding="utf-8"))
+GUIA_PDF = {1:18, 2:17, 3:17, 4:25, 5:17, 6:17, 7:25, 8:16, 9:17}
 MARCA = re.compile(r"<!-- inicio-introducao:[\w-]+ -->.*?<!-- fim-introducao -->", re.S)
 
 
@@ -34,15 +36,8 @@ def fonte(dados):
     return '<p class="pt-intro-fonte">' + texto(valor) + "</p>" if valor else ""
 
 
-def leitura(dados):
-    citacao = dados.get("texto", "")
-    passagem = ""
-    if citacao:
-        linhas = citacao.splitlines()
-        passagem = ('<figure class="pt-intro-excerto"><blockquote>' +
-                    "<br>".join(texto(linha) for linha in linhas) + "</blockquote>" +
-                    ("<figcaption>" + texto(dados["autor"]) + "</figcaption>" if dados.get("autor") else "") +
-                    "</figure>")
+def leitura(dados, chave=None):
+    passagem = lentes_leitura.excerto(chave, dados)
     notas = "".join(paragrafo(x) for x in dados.get("aprofundar", []) if isinstance(x,str))
     return (passagem + paragrafo(dados["observacao"]) + notas +
             '<div class="pt-intro-questao"><h4>Experimenta responder</h4>' + paragrafo(dados["pergunta"]) +
@@ -101,7 +96,7 @@ def unidade(modulo, numero, entradas, estudos):
             f'<a href="#{chave}-dialogo">Comparação</a><a href="#{item}-estudo-breve">Prática breve</a></nav>' +
             '<div class="pt-intro-colunas"><div class="pt-intro-corpo">' +
             "".join(paragrafo(p) for p in dados["paragrafos"]) +
-            f'</div><div class="pt-intro-leitura" id="{chave}-excerto">' + leitura(dados) + "</div></div>" +
+            f'</div><div class="pt-intro-leitura" id="{chave}-excerto">' + leitura(dados, item) + "</div></div>" +
             estudo_breve.unidade(item, dados) + f'<div id="{chave}-mapa">' + mapas_leitura.unidade(item) + '</div>' +
             dialogo(item, entradas) + oficina(estudos) +
             '<nav class="pt-intro-ligacoes" aria-label="Continuar o estudo">' +
@@ -122,12 +117,14 @@ def gerar(modulo, dados, estudos, caderno, antes):
     raiz = "../../" if caderno else "../"
     estilo = '<link rel="stylesheet" href="' + raiz + 'assets/introducoes-estudo.css">'
     alvo = '<!-- aula-caderno --><link' if caderno else "</head>"
-    s = inserir(s, alvo, "estilo", estilo + (mapas_leitura.recursos(raiz) + estudo_breve.recursos(raiz) +
+    s = inserir(s, alvo, "estilo", estilo + (mapas_leitura.recursos(raiz) + estudo_breve.recursos(raiz) + lentes_leitura.recursos(raiz) +
                 f'<script defer src="{raiz}assets/introducoes-estudo.js"></script>' if caderno else ""))
     chave = f"m{modulo}"
     if caderno:
         # A introdução por extenso já está no índice do módulo. O caderno abre pela matéria.
-        html = ('<p class="pt-intro-remissao"><a href="../#por-onde-comecar">Introdução ao módulo</a></p>')
+        html = ('<nav class="pt-intro-remissao" aria-label="Introdução e edição em papel">' +
+                '<a href="../#por-onde-comecar">Introdução ao módulo</a>' +
+                f'<a href="PT-M{modulo}-estudo.pdf#page={GUIA_PDF[modulo]}">Abrir o guia de estudo em PDF</a></nav>')
         s = inserir(s, "<!-- inicio-intencoes -->", "remissao", html)
     else:
         s = inserir(s, '<div class="module-opening">', "modulo", abertura(dados[chave]))

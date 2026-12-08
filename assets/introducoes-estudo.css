@@ -71,7 +71,7 @@
 .pt-intro-ligacoes a, .pt-intro-resumo a { display: inline-flex; align-items: center; min-height: 2.65rem; }
 .pt-intro-resumo { margin: 1rem 0 .25rem; }
 .pt-intro-resumo p { margin-bottom: 0; }
-.pt-intro-remissao { margin: .45rem 0; }
+.pt-intro-remissao { display:flex; flex-wrap:wrap; gap:.3rem 1.25rem; margin:.45rem 0; }
 .pt-intro details.pt-intro-dialogo { margin: 1.2rem 0; border-block: 1px solid var(--intro-filete); padding-block: .35rem; }
 .pt-intro details.pt-intro-dialogo > summary span { display:block; font-size:.75rem; line-height:1.55; letter-spacing:.03em; }
 .pt-intro .pt-intro-par { display:grid; gap:1rem; margin:.8rem 0 1.15rem; }
