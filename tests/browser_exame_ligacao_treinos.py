@@ -12,9 +12,14 @@ def verificar(page, host):
     erros = []
     page.on('pageerror', lambda erro: erros.append(str(erro)))
     page.goto(f'{host}/exame/')
-    iniciar = page.get_by_role('link', name='Começar pelas três perguntas')
+    iniciar = page.get_by_role('link', name='Fazer um diagnóstico')
     iniciar.wait_for()
-    assert page.locator('main h1').inner_text() == 'Por onde começo?'
+    assert page.locator('.ex-portas h2 a').count() == 4
+    campo = page.get_by_label('Procurar matéria', exact=True)
+    campo.fill('camoes')
+    assert page.locator('#ex-resultados a').count() >= 1
+    campo.fill('')
+    assert not page.locator('#ex-resultados').is_visible()
     assert page.locator('.session-card').count() == 0
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     iniciar.focus()
@@ -32,15 +37,15 @@ def verificar(page, host):
     assert page.locator('.session-card').count() == 27
     page.locator('#search').fill('Cesário')
     assert page.locator('.session-card').count() == 1
-    page.locator('.pt-orientacao').get_by_role('link', name='Percurso', exact=True).click()
-    treino = page.get_by_role('link', name='Fazer um treino específico')
+    page.locator('.pt-orientacao').get_by_role('link', name='Entrada', exact=True).click()
+    treino = page.get_by_role('link', name='Todos os treinos')
     treino.focus()
     assert treino.evaluate('a => a.matches(":focus")')
     page.keyboard.press('Enter')
     page.get_by_role('heading', level=1, name='Oito treinos de exame').wait_for()
     assert page.locator('.cartao-p').count() == 8
-    page.locator('.pt-orientacao').get_by_role('link', name='Percurso', exact=True).click()
-    page.get_by_role('link', name='Resolver uma prova em cartões').click()
+    page.locator('.pt-orientacao').get_by_role('link', name='Entrada', exact=True).click()
+    page.get_by_role('link', name='Arquivo de provas').click()
     page.get_by_role('heading', level=1, name='Provas em cartões').wait_for()
     assert not erros, erros
 
