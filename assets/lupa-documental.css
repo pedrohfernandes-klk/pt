@@ -1,0 +1,46 @@
+/* Os recortes usam o mesmo fac-símile que a reprodução integral. */
+.lupa-documental {
+  margin-block: 1.6em;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--filete, currentColor);
+  border-top: 3px solid currentColor;
+  color: inherit;
+  scroll-margin-block-start: 5rem;
+}
+.lupa-documental h3 { margin: 0 0 .4em; font-family: inherit; font-size: 1.35em; line-height: 1.15; }
+.lupa-documental p { margin: .55em 0; max-width: 70ch; }
+.lupa-documental details { margin: 0; padding: 0; border: 0; border-top: 1px solid var(--filete, currentColor); background: transparent; color: inherit; box-shadow: none; border-radius: 0; }
+.lupa-documental summary { cursor: pointer; min-height: 2.75rem; align-content: center; padding: .55em .2em; font: inherit; font-weight: 700; color: inherit; }
+.lupa-documental summary:focus-visible, .lupa-documental a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.lupa-documental .lupa-recorte {
+  width: 100%; max-width: 48rem; aspect-ratio: var(--proporcao);
+  background-repeat: no-repeat; background-size: var(--escala) auto;
+  background-position: var(--posicao); margin: .5em 0;
+}
+.lupa-documental details[open] > .lupa-recorte { background-image: var(--facsimile); }
+.lupa-documental .lupa-fonte { display: block; margin-top: .9em; font-size: .9em; }
+.lupa-documental .lupa-tarefa { margin-block: 1em .65em; }
+@media print {
+  .lupa-documental { margin: 1em 0; padding: .8em; break-inside: avoid; }
+  .lupa-documental .lupa-recorte, .lupa-documental .lupa-resposta, .lupa-documental .lupa-fonte { display: none; }
+  .lupa-documental details::details-content { content-visibility: visible; }
+}
+
+.prova-textual dl { margin: .8em 0; }
+.prova-textual dt { font-weight: 700; margin-top: .8em; }
+.prova-textual dd { margin: .2em 0 .7em; max-width: 70ch; }
+/* Em ecrãs estreitos, a assinatura e a obra mantêm tamanho de leitura. */
+@media screen and (max-width: 42rem) {
+  .lupa-documental details[open] > .lupa-linha {
+    background-image: none; aspect-ratio: auto;
+  }
+  .lupa-documental .lupa-linha::before, .lupa-documental .lupa-linha::after {
+    content: ""; display: block; background-image: var(--facsimile); background-repeat: no-repeat;
+  }
+  .lupa-documental .lupa-linha::before {
+    aspect-ratio: var(--nome-formato); background-size: var(--nome-escala) auto; background-position: var(--nome-pos);
+  }
+  .lupa-documental .lupa-linha::after {
+    aspect-ratio: var(--obra-formato); background-size: var(--obra-escala) auto; background-position: var(--obra-pos);
+  }
+}
