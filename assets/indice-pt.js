@@ -232,17 +232,6 @@
   }
 
   function init() {
-    const lesson = /^m([1-9])\/licao-m\1-f\d+\/$/.exec(local);
-    const unit = Number(document.body.dataset.unitNumber);
-    if (lesson && Number.isInteger(unit) && unit >= 1 && unit <= ([4,7].includes(Number(lesson[1])) ? 3 : 2)) {
-      const nav = document.querySelector('[data-c-painel] nav');
-      if (nav) {
-        const path = 'm'+lesson[1]+'/estudo/#u'+unit+'-comparar';
-        const exercise = link('Comparar duas leituras · Unidade '+unit,path);
-        const crumbs = nav.querySelector('.c-migalhas');
-        if (crumbs) crumbs.after(exercise); else nav.prepend(exercise);
-      }
-    }
     const inline=document.querySelector('[data-pesquisa-indice]');
     if (inline) { panel(inline,false); return; }
     const trigger=link('Índice','mapa/','pt-indice-abrir');

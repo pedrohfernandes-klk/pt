@@ -69,6 +69,13 @@ function montarCadernos(cfg) {
     escrita.textContent = "Trabalhar o excerto da unidade no caderno";
     finalDaLicao.appendChild(escrita);
     if (menu && !menu.querySelector("[data-oficina]")) menu.insertBefore(escrita.cloneNode(true), inserirAntes);
+    var comparar = document.createElement("a");
+    comparar.href = "../estudo/?licao=" + codigo + "#" + oficina + "-comparar";
+    comparar.textContent = "Comparar duas leituras · Unidade " + unidade;
+    finalDaLicao.appendChild(comparar);
+    if (menu && !menu.querySelector('a[href$="#' + oficina + '-comparar"]')) {
+      menu.insertBefore(comparar.cloneNode(true), inserirAntes);
+    }
   }
 
   leituras.forEach(function (leitura) {
