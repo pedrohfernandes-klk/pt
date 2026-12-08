@@ -1,0 +1,89 @@
+.pt-intro, .pt-intro-resumo, .pt-intro-remissao {
+  --intro-ink: var(--ink, currentColor);
+  --intro-filete: color-mix(in srgb, currentColor 28%, transparent);
+  --intro-acento: var(--accent, var(--acento, currentColor));
+  color: inherit;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.pt-intro { scroll-margin-block-start: 4.5rem; }
+.pt-intro.pt-intro-modulo, .pt-intro.pt-intro-unidade {
+  margin: clamp(1.2rem, 3vw, 2.4rem) 0;
+  padding: clamp(1rem, 2.2vw, 1.8rem) 0;
+  border-block: 1px solid var(--intro-filete);
+  text-align: left;
+}
+.pt-intro h2, .pt-intro h3, .pt-intro h4, .pt-intro h5 {
+  color: inherit;
+  margin: 0 0 .7rem;
+  text-transform: none;
+  overflow-wrap: break-word;
+}
+.pt-intro.pt-intro-modulo h2, .pt-intro.pt-intro-unidade h3 {
+  font: 600 clamp(1.55rem, 3.2vw, 2.55rem)/1.07 Georgia, "Times New Roman", serif;
+  letter-spacing: -.037em;
+  text-wrap: balance;
+  max-width: 37ch;
+}
+.pt-intro p, .pt-intro-resumo p {
+  font: 400 1.03rem/1.65 Georgia, "Times New Roman", serif;
+  max-width: 72ch;
+  letter-spacing: 0;
+  margin: 0 0 .85em;
+  color: inherit;
+  text-transform: none;
+}
+.pt-intro p:last-child { margin-bottom: 0; }
+.pt-intro summary, .pt-intro-ligacoes a, .pt-intro-resumo a, .pt-intro-remissao a {
+  cursor: pointer;
+  font: 650 .94rem/1.35 system-ui, sans-serif;
+  color: inherit;
+  text-underline-offset: .24em;
+}
+.pt-intro summary { padding: .65rem .15rem; }
+.pt-intro summary::marker { color: var(--intro-acento); }
+.pt-intro details { background: transparent; color: inherit; margin: .25rem 0 0; padding: 0; border: 0; }
+.pt-intro details[open] > summary { margin-bottom: .45rem; }
+.pt-intro-detalhe { max-width: 75ch; }
+.pt-intro-excerto {
+  border: 0;
+  border-inline-start: .22rem solid var(--intro-acento);
+  margin: .15rem 0 1rem;
+  padding: .25rem 0 .25rem 1rem;
+}
+.pt-intro-excerto blockquote {
+  background: transparent;
+  color: inherit;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  font: italic 1.3rem/1.45 Georgia, "Times New Roman", serif;
+}
+.pt-intro-excerto figcaption, .pt-intro .pt-intro-fonte {
+  display: block;
+  margin: .65rem 0 0;
+  font: 450 .8rem/1.45 system-ui, sans-serif;
+  letter-spacing: .01em;
+}
+.pt-intro-questao, .pt-intro-oficina { border-top: 1px solid var(--intro-filete); padding-top: .9rem; margin-top: 1rem; }
+.pt-intro-questao h4, .pt-intro-oficina h4, .pt-intro-oficina h5 { font: 700 1rem/1.25 system-ui,sans-serif; }
+.pt-intro-ligacoes { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 1.2rem 0 0; }
+.pt-intro-ligacoes a, .pt-intro-resumo a { display: inline-flex; align-items: center; min-height: 2.65rem; }
+.pt-intro-resumo { margin: 1rem 0 .25rem; }
+.pt-intro-resumo p { margin-bottom: 0; }
+.pt-intro-remissao { margin: .45rem 0; }
+.pt-intro :is(summary, a):focus-visible, .pt-intro-resumo a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (min-width: 56rem) {
+  .pt-intro-colunas { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(1.6rem, 4vw, 3.5rem); align-items: start; }
+  .pt-intro p, .pt-intro-resumo p { text-align: justify; hyphens: auto; }
+}
+@media (max-width: 55.99rem) {
+  .pt-intro-leitura { margin-top: 1.25rem; }
+}
+@media print {
+  .pt-intro.pt-intro-modulo, .pt-intro.pt-intro-unidade { margin: 0 0 1rem; padding: .5rem 0; }
+  .pt-intro-colunas { display: block; }
+  .pt-intro h3, .pt-intro h4 { break-after: avoid; }
+  .pt-intro-excerto { break-inside: avoid; }
+  .pt-intro-ligacoes, .pt-intro-remissao { display: none; }
+}
