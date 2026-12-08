@@ -88,3 +88,39 @@ body.oficina-exame .ex-enunciado p { margin: 0; max-width: 65ch; color: var(--of
   body.oficina-exame[data-fase] .phase-nav a { min-height: 44px; }
 }
 @media print { .ex-recursos,.ex-anotar { display: none; } }
+
+.ex-dificuldades {
+  margin: .9rem 0 0;
+  background: var(--of-cartao);
+  border-block: 1px solid var(--of-borda);
+}
+.ex-dificuldades summary {
+  padding: .8rem 1rem; min-height: 46px; cursor: pointer;
+  color: var(--of-tinta); font-weight: 700;
+}
+.ex-dificuldades nav {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: .45rem 1.15rem; padding: 0 1rem 1rem;
+}
+.ex-dificuldades a {
+  display: block; padding: .75rem .15rem; border-top: 1px solid var(--of-borda);
+  color: var(--of-tinta); text-decoration: none; overflow-wrap: anywhere;
+}
+.ex-dificuldades a strong { display: block; color: var(--of-azul); text-decoration: underline; text-underline-offset: .15em; }
+.ex-dificuldades a span { display: block; margin-top: .18rem; font-size: .92em; line-height: 1.42; }
+.ex-dificuldades a:is(:hover,:focus-visible) { background: var(--of-azul-fundo); }
+.ex-verificacao { border-top: 1px solid var(--of-borda); margin-top: .8rem; padding-top: 1rem; }
+.ex-verificacao > .eyebrow { margin: 0 0 .4rem; }
+.oficina-exame .question .feedback.ex-tentar {
+  margin: .6rem 0 .85rem; padding: .85rem 1rem; border-inline-start: 3px solid var(--of-azul);
+  color: var(--of-tinta); background: var(--of-azul-fundo);
+}
+.oficina-exame .ex-tentar p { margin: .35rem 0 0; }
+.ex-tentar .ex-voltar-escolha { font-weight: 650; }
+.oficina-exame .feedback:focus-visible { outline: 2px solid var(--of-azul); outline-offset: 3px; }
+@media(max-width: 48rem) {
+  .ex-dificuldades nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 34rem) {
+  .ex-dificuldades nav { grid-template-columns: 1fr; }
+}

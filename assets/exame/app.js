@@ -33,11 +33,34 @@ function passage(p){const notes=[];let corpo='',n=0;
 const semGlosa=t=>String(t).replace(/\{([^|{}]+)\|[^{}]+\}/g,'$1');
 function passageSemNotas(p){return passage(Object.assign({},p,Array.isArray(p.stanzas)?{stanzas:p.stanzas.map(st=>st.map(semGlosa))}:{},Array.isArray(p.paragraphs)?{paragraphs:p.paragraphs.map(q=>Object.assign({},q,{text:semGlosa(q.text)}))}:{}));}
 function source(s,aquecer){const ps=Array.isArray(s.source.passages)?s.source.passages:null;return '<section class="source'+(ps?' source-textos':'')+'"><h3>'+f(s.source.title)+'</h3><p class="context">'+e(s.source.context)+'</p>'+(ps?'<div class="passagens">'+ps.map(aquecer?passageSemNotas:passage).join('')+'</div>'+(aquecer?'<p class="small">As notas de vocabulário aparecem na fase Ler.</p>':''):s.source.excerpt?'<blockquote>'+e(s.source.excerpt)+'</blockquote>':'')+'<cite>'+e(s.source.author)+'</cite><p class="note">'+e(s.source.note)+'</p><div class="source-links">'+(s.source.original?'':link({label:'Abrir a lição ↗',url:s.source.url}))+(s.resources||[]).map(link).join('')+'</div></section>';}
-function question(q){const selected=entry&&entry.answers[q.id],answered=!!selected&&Number.isInteger(selected.choice)&&selected.choice>=0&&selected.choice<q.options.length;
- return '<section class="question" data-question="'+e(q.id)+'"><h3>'+f(q.q)+'</h3><div class="choices">'+random(q.options.map((text,index)=>({text,index}))).map(o=>'<button type="button" class="choice'+(answered&&o.index===q.answer?' correct':answered&&o.index===selected.choice?' incorrect':'')+'" data-choice="'+o.index+'"'+(answered?' disabled':'')+'>'+f(o.text)+'</button>').join('')+'</div>'+(answered?'<p class="feedback"><b>'+(selected.choice===q.answer?'Certo.':'Revê esta escolha.')+'</b> '+f(q.feedback)+'</p>':'')+'</section>';}
+function question(q, displayedOrder) {
+ const saved=entry?.answers?.[q.id];
+ const answered=Number.isInteger(saved?.choice) && saved.choice>=0 && saved.choice<q.options.length;
+ const retry=answered && saved.awaitingRetry===true && !!q.retryHints?.[saved.choice];
+ const finished=answered && !retry;
+ const order=Array.isArray(displayedOrder) ? displayedOrder : random(q.options.map((_,index)=>index));
+ const choices=order.map(index=>{
+   const chosen=answered && index===saved.choice;
+   const style=finished && index===q.answer ? ' correct' : chosen ? ' incorrect' : '';
+   const disabled=finished || (retry && chosen);
+   return '<button type="button" class="choice'+style+'" data-choice="'+index+'"'+(disabled?' disabled':'')+'>'+f(q.options[index])+'</button>';
+ }).join('');
+ let feedback='';
+ if(retry) {
+   feedback='<div class="feedback ex-tentar" tabindex="-1"><strong>Pista para a segunda tentativa</strong><p>'+
+     f(q.retryHints[saved.choice])+'</p><p class="ex-voltar-escolha">Relê as opções e escolhe de novo.</p></div>';
+ } else if(finished) {
+   const second=Array.isArray(saved.attempts) && saved.attempts.length===2;
+   const success=saved.choice===q.answer;
+   const title=success ? (second?'Certo na segunda tentativa.':'Certo.') : 'Revê esta escolha.';
+   const expected=!success && second ? '<p><b>Resposta esperada</b> · '+f(q.options[q.answer])+'</p>' : '';
+   feedback='<div class="feedback" tabindex="-1"><b>'+title+'</b> '+f(q.feedback)+expected+'</div>';
+ }
+ return '<section class="question" data-question="'+e(q.id)+'"><h3>'+f(q.q)+'</h3>'+(retry?feedback:'')+'<div class="choices">'+choices+'</div>'+(finished?feedback:'')+'</section>';
+}
 function notes(){if(projected)return '';return '<section data-private><label class="field-label" for="notes">O que preciso de rever?</label><textarea id="notes" data-note="notes" maxlength="20000" placeholder="Regista uma dúvida, uma descoberta ou uma indicação do docente.">'+e(entry.notes)+'</textarea><label class="field-label" for="revised">A minha versão revista · opcional</label><textarea id="revised" data-note="revisedText" maxlength="60000" placeholder="Podes escrever ou colar aqui a tua revisão. Também podes juntar uma fotografia da resposta.">'+e(entry.revisedText)+'</textarea><div class="save-row"><button type="button" data-action="save">Guardar no dossiê</button><span class="save-status" data-save-status>As notas e fotografias ficam neste dispositivo.</span></div></section>';}
 function checklist(){return '<div class="checklist">'+session.writing.criteria.map((text,i)=>'<label><input type="checkbox" data-check="'+i+'"'+(entry.checklist['c'+i]?' checked':'')+'>'+f(text)+'</label>').join('')+'</div>';}
-function corrections(){const c=session.correction;return '<p class="small">Proposta comentada para estudar e discutir. Outras respostas fundamentadas podem ser válidas.</p><h3>'+e(c.kind||'Orientação de correção')+'</h3><blockquote class="model">'+f(c.model)+'</blockquote><ol class="correction-steps">'+c.steps.map(x=>'<li><b>'+e(x.label)+'</b>'+e(x.detail)+'</li>').join('')+'</ol><h3>O que evitar</h3>'+list(c.pitfalls)+'<h3>Experimenta corrigir</h3>'+question(c.check)+'<h3>Revê a tua resposta</h3>'+checklist();}
+function corrections(){const c=session.correction;return '<p class="small">Proposta comentada para estudar e discutir. Outras respostas fundamentadas podem ser válidas.</p><h3>'+e(c.kind||'Orientação de correção')+'</h3><blockquote class="model">'+f(c.model)+'</blockquote><ol class="correction-steps">'+c.steps.map(x=>'<li><b>'+e(x.label)+'</b>'+e(x.detail)+'</li>').join('')+'</ol><h3>O que evitar</h3>'+list(c.pitfalls)+'<h3>Revê a tua resposta</h3>'+checklist();}
 function videoLesson(){const v=session.video;return '<h2 class="phase-title">Vê, pausa, põe à prova.</h2><p>'+e(v.intro)+'</p><p class="small">'+e(v.title)+' · '+e(v.author)+' · '+link({label:'Abrir vídeo completo ↗',url:v.url})+'</p><div class="video-clips">'+v.clips.map((c,i)=>'<section class="video-clip"><h3>'+e(c.label)+'</h3><p>'+e(c.observe)+'</p>'+(v.embeddable===false?'<p>'+link({label:'Abrir este trecho no YouTube ↗',url:v.url+'&t='+c.start+'s'})+'</p>':'<div class="video-player" data-video-slot="'+i+'"><button type="button" data-video="'+i+'">Carregar este trecho</button></div>')+'</section>').join('')+'</div>'+(v.playbackNote?'<p class="small">'+e(v.playbackNote)+'</p>':'')+'<details class="video-fallback"'+(v.embeddable===false?' open':'')+'><summary>Sem vídeo? Trabalhar a mesma ideia em texto</summary><p>'+e(v.fallback)+'</p></details><p class="small">'+e(v.note)+'</p><h3>Compreender e aplicar</h3>'+v.questions.map(question).join('')+'<h3>Dois casos para experimentar</h3>'+source(session);}
 /* 07/11/2026 (achados 10, 40, 47 e 1): a ação principal vem logo a seguir ao título; resolvido a 390×844 (o botão fica
    no primeiro ecrã), mas a 320×568 o cabeçalho da sessão ocupa o primeiro ecrã e o botão fica abaixo (achado 10 parcial,
@@ -79,7 +102,8 @@ function paginaDeCorrecao(s) {
  const criterio=pistas?.length ? '<ul>'+pistas.map(([titulo,detalhe])=>'<li><strong>'+e(titulo)+'</strong> '+f(detalhe)+'</li>').join('')+'</ul>' : list(s.writing.criteria);
  return '<header class="ex-enunciado" data-enunciado-revisao><h2 class="phase-title">A pergunta</h2><p>'+f(s.writing.prompt)+'</p></header>'+
    '<div class="ex-conferir"><section><h3>Confere a tua resposta</h3>'+criterio+'</section>'+consultaDeLeitura(s)+'</div>'+
-   '<section class="ex-modelo">'+modelo+'<div id="correction" hidden>'+corrections()+'</div></section>'+anotar;
+   '<section class="ex-modelo">'+modelo+'<div id="correction" hidden>'+corrections()+'</div></section>'+
+   '<div class="ex-verificacao"><p class="eyebrow">Pergunta de verificação</p>'+question(s.correction.check)+'</div>'+anotar;
 }
 function phaseContent(){if(phase===0)return '<h2 class="phase-title">Ativa o que sabes.</h2><p><a class="button primary" data-aquecimento data-epi-projection-ready href="'+e(warmupURL(false))+'">Abrir o aquecimento</a></p><p>Doze cartões, dez minutos. Lê a explicação, mesmo quando acertas.</p><details><summary>Consultar o texto</summary>'+source(session,true)+'</details><button type="button" class="text-button" data-action="another">Fazer os cartões de novo</button>';
  if(phase===1&&session.video)return videoLesson();
@@ -96,7 +120,33 @@ function bindSession(){bindQuestionButtons();
  app.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>act(b.dataset.action).catch(error)));
  app.querySelectorAll('[data-note]').forEach(el=>el.addEventListener('input',()=>{entry[el.dataset.note]=el.value;scheduleSave();}));
  app.querySelectorAll('[data-check]').forEach(el=>el.addEventListener('change',()=>{entry.checklist['c'+el.dataset.check]=el.checked;queueSave();}));const file=document.getElementById('photo-input');if(file)file.addEventListener('change',async()=>{const id=session.id,snapshot=structuredClone(session),token=viewToken,files=Array.from(file.files);try{await flush();const saved=await D.addPhotos(id,files,snapshot);if(token===viewToken){entry=saved;await renderPhotos();}message('Fotografias guardadas com esta sessão.');}catch(err){error(err);}finally{file.value='';}});}
-function bindQuestionButtons(){/* Rebind only the replaced question; unaffected controls keep their handlers. */app.querySelectorAll('[data-choice]:not(:disabled)').forEach(b=>{if(b.dataset.bound)return;b.dataset.bound='1';b.addEventListener('click',()=>{const qid=b.closest('[data-question]').dataset.question,q=currentQuestions().find(x=>x.id===qid);if(!q||entry.answers[qid])return;entry.answers[qid]={choice:Number(b.dataset.choice),correct:Number(b.dataset.choice)===q.answer};b.closest('[data-question]').outerHTML=question(q);bindQuestionButtons();queueSave();});});}
+function bindQuestionButtons() {
+ app.querySelectorAll('[data-choice]:not(:disabled)').forEach(button=>{
+   if(button.dataset.bound) return;
+   button.dataset.bound='1';
+   button.addEventListener('click',()=>{
+     if(!entry || !session || entry.sessionId!==session.id) return;
+     const panel=button.closest('[data-question]');
+     const q=currentQuestions().find(item=>item.id===panel.dataset.question);
+     if(!q) return;
+     const saved=entry.answers[q.id];
+     const choice=Number(button.dataset.choice);
+     if(saved && (!saved.awaitingRetry || saved.choice===choice)) return;
+     const correct=choice===q.answer;
+     const result={choice,correct};
+     if(Array.isArray(q.retryHints)) {
+       result.attempts=saved ? [saved.choice,choice] : [choice];
+       result.awaitingRetry=!saved && !correct && !!q.retryHints[choice];
+     }
+     entry.answers[q.id]=result;
+     const order=Array.from(panel.querySelectorAll('[data-choice]'), option=>Number(option.dataset.choice));
+     panel.outerHTML=question(q,order);
+     bindQuestionButtons();
+     app.querySelector('[data-question="'+CSS.escape(q.id)+'"] .feedback')?.focus({preventScroll:false});
+     queueSave();
+   });
+ });
+}
 async function act(action){if(action==='reveal'){
  revealed = !revealed;
  const botao=app.querySelector('[data-action="reveal"]');
@@ -203,6 +253,38 @@ async function dossier(token){document.title='O meu dossiê · Português';if(pr
  app.querySelector('#import').addEventListener('click',()=>app.querySelector('#import-file').click());app.querySelector('#import-file').addEventListener('change',async ev=>{const file=ev.target.files[0];if(!file)return;try{const n=await D.importHTML(file);message(n+' registo(s) recuperado(s). Os registos mais recentes foram conservados.');await renderEntries(token);}catch(err){error(err);}finally{ev.target.value='';}});await renderEntries(token);}
 async function renderEntries(token){const rows=await D.listEntries();if(token!==viewToken)return;revoke();const holder=document.getElementById('entries');if(!holder)return;holder.innerHTML=rows.length?rows.map(r=>'<article class="dossier-entry"><p class="eyebrow">'+e(new Date(r.updatedAt).toLocaleDateString('pt-PT'))+' · '+(r.photos||[]).length+' fotografia(s)</p><h2>'+e(r.title)+'</h2><a href="#'+e(r.sessionId)+'/fechar">Retomar sessão e editar →</a><details class="entry-details"><summary>Enunciado e proposta de correção guardados</summary><p>'+f(r.session.writing&&r.session.writing.prompt)+'</p>'+list(r.session.writing&&r.session.writing.criteria)+'<blockquote class="model">'+f(r.session.correction&&r.session.correction.model)+'</blockquote></details>'+(r.notes?'<h3>Notas</h3><p>'+e(r.notes)+'</p>':'')+(r.revisedText?'<h3>Versão revista</h3><p>'+e(r.revisedText)+'</p>':'')+'<div class="photos">'+(r.photos||[]).map(p=>photoCard(p,r.sessionId,false)).join('')+'</div><button type="button" class="text-button danger" data-delete="'+e(r.sessionId)+'">Eliminar este registo</button></article>').join(''):'<p class="empty">O dossiê começa na primeira sessão que guardares. Podes juntar as fotografias na fase «Fechar».</p>';holder.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',async()=>{if(!confirm('Eliminar este registo e as fotografias deste dispositivo? Exporta uma cópia se quiseres conservá-los.'))return;try{await D.deleteEntry(b.dataset.delete);await renderEntries(token);}catch(err){error(err);}}));}
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);}
-async function route(){const token=++viewToken;try{await flush();if(token!==viewToken)return;delete document.body.dataset.fase;revoke();session=null;entry=null;revealed=false;const parts=location.hash.slice(1).split('/');if(parts[0]==='dossie'){await dossier(token);return;}if(parts[0]==='cobertura'){coverage();return;}const s=data.sessions.find(x=>x.id===parts[0]);if(!s){if(parts[0]==='sessoes'){catalogue(parts[1]);window.scrollTo({top:0,behavior:'auto'});app.focus({preventScroll:true});}else abrirGuia(parts[0]==='diagnostico');return;}session=s;phase=Math.max(0,phaseKeys.indexOf(parts[1]));try{entry=projected?blank(s):(await D.getEntry(s.id)||blank(s));}catch(err){entry=blank(s);error(err);}if(token!==viewToken)return;renderSession();window.scrollTo({top:0,behavior:'auto'});}catch(err){error(err);}}
+async function route() {
+ const token=++viewToken;
+ try {
+   await flush();
+   if(token!==viewToken) return;
+   delete document.body.dataset.fase;
+   revoke(); session=null; entry=null; revealed=false;
+   const [page,step]=location.hash.slice(1).split('/');
+   if(page==='dossie') { await dossier(token); return; }
+   if(page==='cobertura') { coverage(); return; }
+   const next=data.sessions.find(s=>s.id===page);
+   if(!next) {
+     if(page==='sessoes') {
+       catalogue(step);
+       window.scrollTo({top:0,behavior:'auto'});
+       app.focus({preventScroll:true});
+     } else abrirGuia(page==='diagnostico');
+     return;
+   }
+   let record;
+   try {
+     record=projected ? blank(next) : (await D.getEntry(next.id) || blank(next));
+   } catch(err) {
+     record=blank(next);
+     if(token===viewToken) error(err);
+   }
+   if(token!==viewToken) return;
+   session=next; entry=record;
+   phase=Math.max(0,phaseKeys.indexOf(step));
+   renderSession();
+   window.scrollTo({top:0,behavior:'auto'});
+ } catch(err) { error(err); }
+}
 const dataURL=new URL('sessoes.json',asset);dataURL.search=new URL(asset).search;fetch(dataURL).then(r=>{if(!r.ok)throw Error('Não foi possível carregar as sessões. Recarrega a página.');return r.json();}).then(value=>{data=value;if(!Array.isArray(data.sessions)||!data.sessions.length)throw Error('As sessões não estão disponíveis.');window.addEventListener('hashchange',route);window.addEventListener('pagehide',()=>{if(saveTimeout)queueSave();});route();}).catch(err=>{message(err.message,true);});
 }());

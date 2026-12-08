@@ -279,7 +279,14 @@
           ],
           "answer": 0,
           "feedback": "Em Codax, o mar ouve: é a quem se pergunta. Em Mendinho, o mar cerca. A mesma espera do amigo, dois mares.",
-          "recycledFrom": "/pt/m1/licao-m1-f19/"
+          "recycledFrom": "/pt/m1/licao-m1-f19/",
+          "retryHints": [
+            null,
+            "Em Codax, a frase termina com uma pergunta. O poema regista alguma resposta das ondas? Compara esse silêncio com o verbo «cercarom» em Mendinho.",
+            "Distingue perigo de desfecho. A água pode cercar alguém sem que o verso diga o que aconteceu depois. Que gesto faz a jovem de Codax diante do mar?",
+            "Escreve o nome de cada trovador ao lado de uma expressão: «cercarom-mi» e «se vistes». Em qual delas o mar é tratado como alguém capaz de ouvir?",
+            "Experimenta retirar as ondas de ambas as cantigas. A quem se dirigiria a pergunta de Codax? Que elemento cercaria a voz de Mendinho?"
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -471,7 +478,11 @@
           ],
           "answer": 1,
           "feedback": "Falso: o grito é a afirmação de uma personagem, e combinada. Produz a reação; não confirma o que anuncia.",
-          "recycledFrom": "/pt/m1/licao-m1-f20/"
+          "recycledFrom": "/pt/m1/licao-m1-f20/",
+          "retryHints": [
+            "Se uma personagem gritar que um acontecimento está em curso, o grito basta para confirmar o acontecimento? Procura quem combinou o alarme e observa o seu efeito na multidão.",
+            null
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -615,7 +626,13 @@
           ],
           "answer": 1,
           "feedback": "Inês, sozinha a lavrar, queixa-se do encerramento: é a prova do desejo de liberdade, no início.",
-          "recycledFrom": "/pt/m2/licao-m2-f08/"
+          "recycledFrom": "/pt/m2/licao-m2-f08/",
+          "retryHints": [
+            "Localiza a fala no tempo da peça. Já ocorreram os casamentos quando Inês, sozinha em casa, se queixa do que tem de fazer?",
+            null,
+            "Repara em «hei-de estar». A primeira pessoa ajuda-te a identificar quem se queixa. Quem está a falar sobre a sua própria vida?",
+            "Compara os dois momentos de clausura. A fala citada surge enquanto Inês está a lavrar ou quando o Escudeiro já impôs as suas regras?"
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -860,7 +877,12 @@
             "Jovem e despreocupada."
           ],
           "answer": 0,
-          "feedback": "O adjetivo valoriza a pessoa evocada e participa na sua idealização; deve ser lido no contexto elegíaco."
+          "feedback": "O adjetivo valoriza a pessoa evocada e participa na sua idealização; deve ser lido no contexto elegíaco.",
+          "retryHints": [
+            null,
+            "Procura no soneto uma conversa em que a pessoa evocada desse provas de boas maneiras. Que sentimento leva a voz a dirigir-se a quem já partiu?",
+            "Uma ideia de juventude ou de alegria explicaria o tom de lamento de quem fala? Experimenta ler o adjetivo junto de «alma»."
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -1121,7 +1143,14 @@
           ],
           "answer": 0,
           "feedback": "Antítese mar/terra: dois espaços, o mesmo medo; e a anáfora «tanta/tanto» acumula.",
-          "recycledFrom": "/pt/m3/licao-m3-f13/"
+          "recycledFrom": "/pt/m3/licao-m3-f13/",
+          "retryHints": [
+            null,
+            "Lê apenas as duas expressões apresentadas na pergunta. Que palavras designam os espaços em que ocorrem a tormenta e a guerra?",
+            "Para haver apóstrofe, a voz teria de se dirigir a alguém. Observa se estes dois versos interpelam um destinatário ou colocam dois espaços frente a frente.",
+            "Uma gradação faria crescer ou decrescer uma intensidade. Os dois versos ordenam graus de perigo ou mudam o lugar em que o perigo ocorre?",
+            "Que gesto ou atributo humano receberiam o mar ou a terra nestas expressões? Volta aos nomes colocados logo no início de cada verso."
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -1328,7 +1357,12 @@
           ],
           "answer": 0,
           "feedback": "As duas responsabilidades: «o sal não salga» (os pregadores) ou «a terra se não deixa salgar» (os ouvintes). O texto nomeia os dois.",
-          "recycledFrom": "/pt/m4/licao-m4-f25/"
+          "recycledFrom": "/pt/m4/licao-m4-f25/",
+          "retryHints": [
+            null,
+            "Restaura a primeira metade da alternativa introduzida por «ou». Quem tem a função de salgar e em que circunstância poderia falhar?",
+            "Pergunta por que um pregador fala de sal quando quer discutir a conduta das pessoas que o escutam. A que dois grupos se pode aplicar a imagem?"
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -1532,7 +1566,12 @@
             "Prova, por si só, que todas as personagens conheciam o plano."
           ],
           "answer": 0,
-          "feedback": "A didascália orienta a representação. A informação que cada personagem possui tem de ser verificada nas falas e ações."
+          "feedback": "A didascália orienta a representação. A informação que cada personagem possui tem de ser verificada nas falas e ações.",
+          "retryHints": [
+            null,
+            "Imagina a representação. Madalena teria de pronunciar os nomes das tochas e das labaredas para que a plateia os visse? Distingue a voz da personagem da indicação de cena.",
+            "O público pode ver um incêndio acontecer. Que indício adicional precisarias de encontrar para provar que uma personagem o tinha previsto?"
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -1731,7 +1770,13 @@
           ],
           "answer": 0,
           "feedback": "Natural de Lisboa, assistente em Viseu: «assistente» é residente; a prisão foi em Viseu.",
-          "recycledFrom": "/pt/m5/licao-m5-f02/"
+          "recycledFrom": "/pt/m5/licao-m5-f02/",
+          "retryHints": [
+            null,
+            "A primeira expressão do registo começa por «natural da cidade de». Que topónimo vem imediatamente depois? Coimbra aparece no excerto?",
+            "Localiza «Porto» no registo. Em seguida, une cada um dos dois nomes de cidade efetivamente presentes à expressão que o introduz.",
+            "Lê o registo como duas linhas de uma ficha: naturalidade e residência no momento da prisão. Transcreve para cada linha o nome que o texto apresenta."
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -1902,7 +1947,13 @@
           ],
           "answer": 0,
           "feedback": "Azulejos com «um grande ramo de girasoes», no lugar do brasão «que nunca chegara a ser collocado».",
-          "recycledFrom": "/pt/m5/licao-m5-f10/"
+          "recycledFrom": "/pt/m5/licao-m5-f10/",
+          "retryHints": [
+            null,
+            "Repara no tempo verbal de «nunca chegara a ser». Um objeto que falta na fachada poderia ser o sinal visível que deu nome à casa?",
+            "O cipreste e o cedro pertencem ao jardim. Volta à descrição exterior e procura a imagem que um visitante veria no lugar reservado ao brasão.",
+            "Separa os elementos do telhado do pormenor que representa flores. Qual deles poderia motivar precisamente a palavra «Ramalhete»?"
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -2144,7 +2195,13 @@
           ],
           "answer": 0,
           "feedback": "«Sonho que sou um cavalleiro andante» (v. 1): o sujeito sonha-se o próprio cavaleiro, não o vê de fora.",
-          "recycledFrom": "/pt/m6/licao-m6-f01/"
+          "recycledFrom": "/pt/m6/licao-m6-f01/",
+          "retryHints": [
+            null,
+            "Que verbo inicia o soneto? Uma recordação recuperaria um acontecimento passado. Vê em que situação a voz imagina a viagem.",
+            "Se o sujeito apenas visse passar o cavaleiro, que verbo esperarias depois de «sonho que»? Compara-o com o verbo que o poeta escreveu.",
+            "Identifica o sujeito da forma «sou». Há, no primeiro verso, duas pessoas distintas, uma a dormir e outra a despertá-la?"
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -2451,7 +2508,13 @@
           ],
           "answer": 0,
           "feedback": "«Toca-se as grades, nas cadeias»: a noite fecha-se e a cidade ganha grades.",
-          "recycledFrom": "/pt/m6/licao-m6-f07/"
+          "recycledFrom": "/pt/m6/licao-m6-f07/",
+          "retryHints": [
+            null,
+            "A pergunta pede o início de «Noite Fechada». Relê a primeira indicação sonora e identifica a instituição a que pertence o objeto ouvido.",
+            "As montras podem surgir num passeio pela cidade. Que objeto concreto aparece logo na abertura desta parte e que limites sugere?",
+            "Verifica se as primeiras palavras descrevem luz ou se fazem ouvir um sinal. Que lugar da cidade é imediatamente nomeado?"
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -2719,7 +2782,13 @@
           ],
           "answer": 2,
           "feedback": "«Que chega a fingir que é dor / A dor que deveras sente»: finge uma dor que é verdadeira.",
-          "recycledFrom": "/pt/m7/licao-m7-f02/"
+          "recycledFrom": "/pt/m7/licao-m7-f02/",
+          "retryHints": [
+            "Lê «deveras» junto de «sente». Que valor teria esse advérbio se o poeta partisse de uma completa ausência de dor?",
+            "Localiza a estrofe em que surgem os leitores. A pergunta pede a ação do poeta. Quem é o sujeito de «sente» nos versos sobre o fingimento?",
+            null,
+            "A relação entre a razão e o coração surge noutra imagem do poema. Para este item, volta à primeira estrofe e procura o complemento de «fingir»."
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -2958,7 +3027,12 @@
           ],
           "answer": 0,
           "feedback": "«Porque o Tejo não é o rio que corre pela minha aldeia»: o critério muda, da fama para a relação. Não há dúvida sobre os rios nem igualdade entre eles.",
-          "recycledFrom": "/pt/m7/licao-m7-f35/"
+          "recycledFrom": "/pt/m7/licao-m7-f35/",
+          "retryHints": [
+            null,
+            "O sujeito consegue distinguir o Tejo do rio que passa pela aldeia? Lê o possessivo «minha» e pergunta o que muda quando o lugar pertence à sua experiência.",
+            "Procura um verso em que se afirme que os rios têm o mesmo tamanho ou aspeto. O que justifica então a preferência pelo da aldeia?"
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -3181,7 +3255,13 @@
           ],
           "answer": 0,
           "feedback": "Volucres: passageiras, que duram pouco; é por isso que Reis as ama.",
-          "recycledFrom": "/pt/m7/licao-m7-f23/"
+          "recycledFrom": "/pt/m7/licao-m7-f23/",
+          "retryHints": [
+            null,
+            "O poema acompanha o que sucede às rosas ao longo do dia. Esse movimento põe em evidência a sua cor ou o tempo que permanecem abertas?",
+            "Que marca do poema confirma a presença de aves atraídas pelo perfume? Volta às indicações temporais que acompanham a vida das flores.",
+            "Se as rosas viessem de um passado distante, esperarias um sinal dessa antiguidade. Que duração sugerem as referências ao dia?"
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -3410,7 +3490,12 @@
           ],
           "answer": 0,
           "feedback": "Três alcances: o que é, o que será, o que pode querer ser. Repete «nada», mas os verbos alargam a negação.",
-          "recycledFrom": "/pt/m7/licao-m7-f36/"
+          "recycledFrom": "/pt/m7/licao-m7-f36/",
+          "retryHints": [
+            null,
+            "Lê os verbos que acompanham a negação. Em que verso encontras uma afirmação de que o sujeito concretizará os sonhos?",
+            "Experimenta completar três linhas: aquilo que sou, aquilo que serei e aquilo que posso querer ser. Mesmo com uma palavra repetida, que alcance muda de linha para linha?"
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -3720,7 +3805,13 @@
           ],
           "answer": 2,
           "feedback": "Deus quer (vontade), o homem sonha (desejo), a obra nasce (realização): projeto divino e humano.",
-          "recycledFrom": "/pt/m7/licao-m7-f08/"
+          "recycledFrom": "/pt/m7/licao-m7-f08/",
+          "retryHints": [
+            "Distribui as ações pelos três sujeitos do verso. A vontade divina já tem um verbo próprio. Que acontecimento fica para a terceira parte?",
+            "Localiza o verbo que corresponde ao desejo humano. Depois dele surge um novo sujeito gramatical. O que passa a existir?",
+            null,
+            "Procura um sinal de hesitação em «nasce». O verbo apresenta uma incerteza sobre o futuro ou a chegada de algo que as ações anteriores prepararam?"
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -3862,7 +3953,12 @@
             "Uma comparação que considera toda a poesia contemporânea igual."
           ],
           "answer": 0,
-          "feedback": "O eixo comum permite comparar; as marcas de cada poema permitem reconhecer as diferenças."
+          "feedback": "O eixo comum permite comparar; as marcas de cada poema permitem reconhecer as diferenças.",
+          "retryHints": [
+            null,
+            "Imagina dois poetas com a mesma data de nascimento. Que saberias já sobre a imagem, a voz ou o tema de cada um dos poemas?",
+            "Escolhe uma expressão de cada poema. Conseguirias explicar por que motivo as duas vozes tratam um tema de maneira diferente se assumisses à partida que são iguais?"
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -4003,7 +4099,13 @@
           ],
           "answer": 1,
           "feedback": "Em «George», uma mulher encontra-se com as outras idades de si mesma; a carta aos filhos e a travessia do mar pela paz não pertencem a este conto.",
-          "recycledFrom": "/pt/m8/licao-m8-f08/"
+          "recycledFrom": "/pt/m8/licao-m8-f08/",
+          "retryHints": [
+            "Procura na passagem uma carta e identifica a pessoa a quem estaria endereçada. Quem aparece, de facto, diante da mulher nas diferentes idades?",
+            null,
+            "Compara o espaço desta suposta travessia com a situação narrada. Que relação temporal, entre juventude, presente e velhice, une as figuras?",
+            "Que pormenor da narrativa tornaria a chave decisiva? Volta ao encontro e pergunta o que as figuras revelam acerca da identidade de George."
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -4152,7 +4254,14 @@
           ],
           "answer": 1,
           "feedback": "Reinado de D. João V e tempo da Inquisição: início do século XVIII; o século XX é o da escrita.",
-          "recycledFrom": "/pt/m9/licao-m9-f01/"
+          "recycledFrom": "/pt/m9/licao-m9-f01/",
+          "retryHints": [
+            "Situa a construção de Mafra no reinado identificado na sessão. Em que século se encontra esse reinado na linha do tempo?",
+            null,
+            "Distingue o momento em que Saramago escreve do tempo em que o rei manda construir o convento. A pergunta pede qual dos dois?",
+            "Repara nas duas indicações exigidas: qual o século e em que parte dele se situa a ação. Usa o reinado de D. João V para conferir ambas.",
+            "Volta ao nome do rei associado à construção. Esta data colocaria a ação antes ou depois do reinado referido no texto de apoio?"
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -4286,7 +4395,12 @@
             "Todos os exemplos, mesmo secundários"
           ],
           "answer": 1,
-          "feedback": "A síntese mantém a informação essencial e as relações que a organizam; não acrescenta uma avaliação pessoal."
+          "feedback": "A síntese mantém a informação essencial e as relações que a organizam; não acrescenta uma avaliação pessoal.",
+          "retryHints": [
+            "Sublinha uma ideia que venha do texto e rodeia um juízo teu sobre ela. Qual dessas informações teria de sobreviver se outro leitor pedisse uma síntese fiel?",
+            null,
+            "Imagina que tens de explicar a ideia principal numa só frase. Que exemplo poderias retirar mantendo a relação entre as informações essenciais?"
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -4414,7 +4528,12 @@
             "provas"
           ],
           "answer": 2,
-          "feedback": "«Provas» completa o verbo e pode ser retomado por «as»: os leitores procuram-nas."
+          "feedback": "«Provas» completa o verbo e pode ser retomado por «as»: os leitores procuram-nas.",
+          "retryHints": [
+            "Faz a pergunta «quem procura?» e assinala a parte da frase que lhe responde. A seguir, pergunta o que é procurado.",
+            "«Procuram» muda de forma se trocares «os leitores» por «o leitor». Que palavra da frase completa esse verbo e admite a substituição por um pronome?",
+            null
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -4543,7 +4662,12 @@
             "A presença do verbo «viu»"
           ],
           "answer": 1,
-          "feedback": "Sem contexto, «ela» pode remeter para referentes diferentes. A revisão deve explicitar quem entrou."
+          "feedback": "Sem contexto, «ela» pode remeter para referentes diferentes. A revisão deve explicitar quem entrou.",
+          "retryHints": [
+            "Experimenta ler a frase curta de duas maneiras, primeiro imaginando que entrou Inês e depois que entrou a mãe. Acrescentar ou cortar palavras, por si só, resolveria a dúvida?",
+            null,
+            "O verbo «viu» indica a ação inicial. A incerteza surge no momento de saber quem praticou a outra ação. Qual é a palavra responsável pela retoma?"
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -4671,7 +4795,12 @@
             "As obras são importantes e bonitas"
           ],
           "answer": 1,
-          "feedback": "«Duas obras confrontam escolhas e regras» define um eixo que pode ser explicado com exemplos, em vez de anunciar um tema sem limites."
+          "feedback": "«Duas obras confrontam escolhas e regras» define um eixo que pode ser explicado com exemplos, em vez de anunciar um tema sem limites.",
+          "retryHints": [
+            "Que limites concretos teria uma exposição sobre «tudo»? Tenta prever o primeiro exemplo ou a ligação entre parágrafos a partir desse início.",
+            null,
+            "As palavras «importantes» e «bonitas» exprimem uma apreciação. Qual seria o aspeto preciso que o leitor poderia esperar ver explicado em seguida?"
+          ]
         },
         "kind": "Resposta exemplificativa"
       },
@@ -4799,7 +4928,12 @@
             "A abundância de informação só favorece a autonomia quando há leitura crítica"
           ],
           "answer": 2,
-          "feedback": "Uma tese estabelece uma posição que pode ser defendida, questionada e precisada com argumentos."
+          "feedback": "Uma tese estabelece uma posição que pode ser defendida, questionada e precisada com argumentos.",
+          "retryHints": [
+            "Imagina uma pessoa a discordar desta frase. Há uma posição sobre os efeitos da informação que possa realmente ser defendida com argumentos?",
+            "Contar as fontes disponíveis é possível. Que frase iria além dessa constatação e estabeleceria uma relação discutível entre informação e autonomia?",
+            null
+          ]
         },
         "kind": "Resposta exemplificativa"
       },
@@ -4927,7 +5061,12 @@
             "A ausência de qualquer referência ao objeto"
           ],
           "answer": 1,
-          "feedback": "Uma apreciação seleciona características, analisa-as e sustenta uma avaliação; não se limita a contar o conteúdo."
+          "feedback": "Uma apreciação seleciona características, analisa-as e sustenta uma avaliação; não se limita a contar o conteúdo.",
+          "retryHints": [
+            "Experimenta dar o mesmo título curto a um resumo e a uma apreciação. Que operação continuarias a ter de procurar no corpo do segundo texto?",
+            null,
+            "Se não se reconhecesse nenhum traço do objeto apreciado, como poderia o leitor avaliar as razões do teu juízo?"
+          ]
         },
         "kind": "Resposta exemplificativa"
       },
@@ -5055,7 +5194,12 @@
             "Escrevi o mais possível?"
           ],
           "answer": 1,
-          "feedback": "A revisão começa pela adequação ao pedido e pelo conteúdo. Uma frase correta não compensa uma resposta a outra pergunta."
+          "feedback": "A revisão começa pela adequação ao pedido e pelo conteúdo. Uma frase correta não compensa uma resposta a outra pergunta.",
+          "retryHints": [
+            "Uma resposta pode usar vocabulário difícil e analisar a personagem errada. Que verificação permitiria detetar primeiro esse problema?",
+            null,
+            "Se duplicasses o número de palavras de uma resposta que se desvia do enunciado, que problema ficaria por resolver?"
+          ]
         },
         "kind": "Orientação de correção"
       },
@@ -5183,7 +5327,12 @@
             "Repetir o conselho no fim da resposta."
           ],
           "answer": 1,
-          "feedback": "O conselho passa a indicar uma ação e uma forma de verificar o seu resultado."
+          "feedback": "O conselho passa a indicar uma ação e uma forma de verificar o seu resultado.",
+          "retryHints": [
+            "«Muito» aumenta a intensidade do conselho. Qual seria, contudo, a ação observável que permitiria a alguém verificar se aprendeu?",
+            null,
+            "Repetir no fim ajuda a recordar a frase. Como saberias, perante um exercício novo, se a pessoa consegue aplicar o que estudou?"
+          ]
         }
       },
       "exit": "Regista uma dificuldade concreta e a próxima ação de revisão. Podes juntar fotografias das respostas ao dossiê desta sessão.",

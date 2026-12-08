@@ -202,9 +202,8 @@
     if (target?.closest('.unit')) remember(currentPanel);
     showResume();
     if (scroll && target) {
-      const destination = target === currentPanel ? unit : target;
-      destination.scrollIntoView({block:'start'});
-      const focus = target === currentPanel ? unit.querySelector('.etapas-nav [aria-current]') : target;
+      target.scrollIntoView({block:'start'});
+      const focus = target;
       if (!focus.hasAttribute('tabindex') && !focus.matches('a,button,summary,input,select')) focus.tabIndex = -1;
       focus.focus({preventScroll:true});
     }

@@ -117,6 +117,8 @@ def inserir(s, anterior, nome, html):
 
 def gerar(modulo, dados, estudos, caderno, antes):
     s = MARCA.sub("", antes)
+    if caderno:
+        s = s.replace('assets/caderno-v3.js?v=2', 'assets/caderno-v3.js?v=3')
     raiz = "../../" if caderno else "../"
     estilo = '<link rel="stylesheet" href="' + raiz + 'assets/introducoes-estudo.css">'
     alvo = '<!-- aula-caderno --><link' if caderno else "</head>"
