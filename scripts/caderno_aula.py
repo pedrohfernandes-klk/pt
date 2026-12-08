@@ -146,7 +146,12 @@ def construir(numero, original, dados):
         vistas.append((titulo_oficina, compor(codigo, projetada=True)))
         link_obra = (f'<p><a class="aula-unidade" href="../../../obras/ler/#{modulo}-{uid}">'
                      'Ler a obra com a turma</a></p>')
-        vistas[0] = (vistas[0][0], vistas[0][1] + link_obra)
+        fonte_projetavel = re.search(r'<!-- fonte-projetavel -->(.*?)<!-- /fonte-projetavel -->', unidade, re.S)
+        documento = ''
+        if fonte_projetavel:
+            documento = fonte_projetavel[1].replace('href="../../', 'href="../../../')
+            documento = documento.replace("url('../../", "url('../../../")
+        vistas[0] = (vistas[0][0], vistas[0][1] + documento + link_obra)
         for (chave, _), (titulo_vista, corpo) in zip(FASES, vistas):
             destinos = {'texto': f'{uid}-texto-da-aula', 'leitura': f'{uid}-resposta-escrita'}
             regresso = f' data-regresso="{destinos[chave]}"' if foco and chave in destinos else ''
@@ -159,6 +164,8 @@ def construir(numero, original, dados):
         raise ValueError(f'Unidades em falta no {modulo}')
     fases = ''.join(f'<a href="#u1-{chave}" data-fase="{chave}">{rotulo}</a>' for chave, rotulo in FASES)
     estilo_foco = '<link rel="stylesheet" href="../../../assets/unidades-em-foco.css?v=1">' if focos else ''
+    estilo_documento = ('<link rel="stylesheet" href="../../../assets/lupa-documental.css">'
+                        if '<!-- fonte-projetavel -->' in texto else '')
     aula = f'''<!doctype html>
 <html lang="pt-PT" data-appearance-site="pt">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -168,7 +175,7 @@ def construir(numero, original, dados):
 <link rel="stylesheet" href="../../../assets/oficina-textual.css">
 <script defer src="../../../assets/appearance.js?v=20261025-universal-1"></script>
 <script defer src="../../../assets/leitura-unidade.js?v=1"></script>
-<script defer src="../../../assets/aula-caderno.js?v={2 if focos else 1}"></script></head>
+<script defer src="../../../assets/aula-caderno.js?v={2 if focos else 1}"></script>{estilo_documento}</head>
 <body class="aula-projetada" data-module="{modulo}">
 <header class="barra-aula"><div><a class="marca-aula" href="../../../" aria-label="Português · Página inicial">PT</a>
 <div class="identidade-aula"><p>{ano}.º ano · M{numero}</p><h1>{titulo}</h1></div></div>
