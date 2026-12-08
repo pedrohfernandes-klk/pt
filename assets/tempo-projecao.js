@@ -17,7 +17,10 @@
     rain: [[160,1850,.43,.045,.080,-.18],[780,3100,.18,.027,.063,.20]],
     sea:  [[105,1050,.46,.25,.083,-.22],[310,1780,.25,.11,.119,.23]],
     wind: [[135,850,.33,.13,.057,-.22],[490,2200,.19,.085,.097,.22]],
-    forest: [[130,940,.32,.095,.055,-.22],[460,2040,.21,.057,.091,.22],[850,4100,.40,0,0,.05]]
+    forest: [[130,940,.32,.095,.055,-.22],[460,2040,.21,.057,.091,.22],[850,4100,.40,0,0,.05]],
+    stream: [[240,1750,.31,.033,.077,-.19],[650,2700,.19,.021,.101,.21]],
+    hearth: [[85,870,.38,.032,.038,-.16],[530,1800,.13,.025,.063,.17]],
+    brown: [[42,580,.47,0,0,-.08],[70,780,.20,0,0,.08]]
   };
   let configure;
 
@@ -64,8 +67,10 @@
             <fieldset class="pt-tempo-audio"><legend>Som</legend>
               <div class="pt-tempo-lote">
                 <button type="button" class="pt-tempo-sinais" aria-pressed="true" title="Sons suaves ao iniciar, a dez segundos do fim e ao terminar">Sinais</button>
-                <label>Ambiente<select><option value="off">Desligado</option><option value="rain">Chuva miúda</option><option value="sea">Mar calmo</option><option value="wind">Vento nas folhas</option><option value="forest">Floresta calma</option></select></label>
-                <label class="pt-tempo-volume">Volume<input type="range" min="0" max="100" step="5" value="${defaultVolume}"></label>
+                <label>Ambiente<select><option value="off">Sem ambiente</option><optgroup label="Natureza"><option value="rain">Chuva miúda</option><option value="sea">Mar calmo</option><option value="wind">Vento nas folhas</option><option value="forest">Floresta calma</option><option value="stream">Ribeiro suave</option></optgroup><optgroup label="Concentração"><option value="hearth">Lareira branda</option><option value="brown">Ruído castanho contínuo</option></optgroup></select></label>
+                <label class="pt-tempo-volume"><span>Volume <output aria-hidden="true">${defaultVolume}%</output></span><input aria-label="Volume do som" type="range" min="0" max="100" step="1" value="${defaultVolume}"></label>
+                <button type="button" class="pt-tempo-mudo" aria-pressed="false" title="Silenciar ambientes e sinais sem perder o volume escolhido">Silenciar tudo</button>
+                <button type="button" class="pt-tempo-amostra" hidden>Ouvir 5 s</button>
               </div>
             </fieldset>
           </div>
@@ -75,6 +80,9 @@
     if(toolbar) toolbar.insertBefore(mini,toolbar.querySelector('#fullscreen'));
     else document.body.append(mini);
     document.body.append(dialog);
+    const atmosfera=document.createElement('script');
+    atmosfera.src=new URL('tempo-atmosfera.js',script.src).href;
+    document.head.append(atmosfera);
     // Nas lições projetadas, o atalho fica acima dos comandos de navegação do cartão.
     let positionFrame=0;
     function placeMini() {
@@ -104,13 +112,17 @@
     const presetButtons = [...dialog.querySelectorAll('[data-minutos]')];
     const primary = $('.pt-tempo-principal'), reset = $('.pt-tempo-repor');
     const elapsed = $('.pt-tempo-digitos'), bar = $('.pt-tempo-linha i');
-    const signals = $('.pt-tempo-sinais'), ambience = $('select'), volume = $('input[type=range]');
+    const signals = $('.pt-tempo-sinais'), ambience = $('.pt-tempo-audio select');
+    const volume = $('.pt-tempo-volume input'), volumeText = $('.pt-tempo-volume output');
+    const mute = $('.pt-tempo-mudo');
+    const preview = $('.pt-tempo-amostra');
     const storage = 'pt-tempo-projecao-v1';
     let total = 300000, remaining = total, end = 0, mode = 'ready', warned = false, midway = false, interval = 0, clearSignal = 0;
-    let useSignals = true, scene = 'off', level = defaultVolume, audio = null, master = null, signalBus = null, bed = null;
+    let useSignals = true, muted = false, scene = 'off', level = defaultVolume, audio = null, master = null, signalBus = null, bed = null;
     const buffers = new Map();
+    let previewTimer=0;
     function save() {
-      try { sessionStorage.setItem(storage, JSON.stringify({total,remaining,end,mode,warned,midway,useSignals,scene,level})); } catch {}
+      try { sessionStorage.setItem(storage, JSON.stringify({total,remaining,end,mode,warned,midway,useSignals,scene,level,muted})); } catch {}
     }
     try {
       const state = JSON.parse(sessionStorage.getItem(storage));
@@ -125,16 +137,27 @@
         warned=state.warned===true || (mode==='running' && remaining<=10000);
         midway=state.midway===true || (mode==='running' && remaining<=total/2);
         useSignals=state.useSignals!==false;
+        // Uma contagem recuperada após navegação espera um novo gesto antes de voltar a soar.
+        muted=state.muted===true || mode==='running';
         scene=Object.hasOwn(beds,state.scene)?state.scene:'off';
         level=Number.isFinite(state.level)?Math.max(0,Math.min(100,state.level)):defaultVolume;
       }
     } catch {}
     ambience.value=scene; volume.value=level;
+    function showLevel() {
+      mute.setAttribute('aria-pressed',String(muted));
+      volumeText.textContent=level+'%';
+      volume.setAttribute('aria-valuetext',level+(muted?' por cento, som silenciado':' por cento'));
+      preview.hidden=scene==='off' || mode==='running';
+      preview.disabled=muted || !level;
+      preview.textContent=previewTimer?'Parar amostra':'Ouvir 5 s';
+    }
+    showLevel();
 
     // O contexto é criado num gesto do professor. Fontes de ambiente são locais e distintas dos sinais.
     function unlock() {
       const Audio = window.AudioContext || window.webkitAudioContext;
-      if (!Audio || (!useSignals && scene==='off')) return;
+      if (!Audio || muted || level===0 || (!useSignals && scene==='off')) return;
       try {
         if (!audio) {
           audio=new Audio();
@@ -150,7 +173,7 @@
       const marco={start:'inicio',half:'meio',near:'final',end:'fim'}[kind];
       dialog.dispatchEvent(new CustomEvent('pt:marco-tempo',{bubbles:true,detail:{marco}}));
       clearSignal=setTimeout(()=>{delete dialog.dataset.sinal;delete mini.dataset.sinal;},800);
-      if (silent || kind==='half' || !useSignals || !audio || audio.state==='closed' || !signalBus) return;
+      if (silent || kind==='half' || muted || level===0 || !useSignals || !audio || audio.state==='closed' || !signalBus) return;
 
       // Tons com entrada lenta, sem pancadas ou bipes. O último dá tempo para voltar à aula.
       const voices={
@@ -183,6 +206,12 @@
       old.sources[0].addEventListener('ended',()=>old.nodes.forEach(node=>node.disconnect()),{once:true});
       for (const source of old.sources) source.stop(t+1.05);
     }
+    function keepBuffer(key,buffer) {
+      // As texturas repetem-se localmente. Limita a memória se a turma experimentar todas.
+      if (buffers.size>=7) buffers.delete(buffers.keys().next().value);
+      buffers.set(key,buffer);
+      return buffer;
+    }
     function texture(name,layer) {
       const key=name+layer;
       if (buffers.has(key)) return buffers.get(key);
@@ -191,7 +220,7 @@
       const overlap=Math.floor(rate*.22);
       const buffer=audio.createBuffer(1,frames,rate);
       const data=buffer.getChannelData(0);
-      let body=0,air=0,drops=0;
+      let body=0,air=0,drops=0,low=0,glow=0,bubble=0,phase=0,pitch=0;
       // Pré-aquece os filtros e usa uma extensão da textura para fechar a costura do loop.
       for (let i=-overlap;i<frames+overlap;i++) {
         const white=Math.random()*2-1;
@@ -200,9 +229,26 @@
         if (name==='rain' && Math.random()<.0011) drops+=.23*(1-drops);
         drops*=.997;
         if (i<0) continue;
-        const sample=name==='rain' ? air*.71+body*.23+white*(.045+drops)
-          : name==='sea' ? body*1.65+air*.24
-          : body*1.12+air*(layer?.43:.19);
+        let sample=body*1.12+air*(layer?.43:.19);
+        if (name==='rain') sample=air*.71+body*.23+white*(.045+drops);
+        if (name==='sea') sample=body*1.65+air*.24;
+        if (name==='brown') {
+          low=low*.9994+white*.017;
+          sample=low*1.7;
+        }
+        if (name==='hearth') {
+          low+=(white-low)*.012;
+          if (Math.random()<2.6/rate) glow=.26+Math.random()*.32;
+          glow*=.9987;
+          sample=low*2.7+air*(.21+glow*1.8);
+        }
+        if (name==='stream') {
+          if (Math.random()<9/rate) { bubble=.32; pitch=(layer?710:390)+Math.random()*180; }
+          bubble*=.9991;
+          pitch*=.99985;
+          phase=(phase+2*Math.PI*pitch/rate)%(2*Math.PI);
+          sample=air*.6+body*.52+bubble*Math.sin(phase)*.36;
+        }
         if (i<frames) data[i]=sample;
         else {
           const n=i-frames;
@@ -210,8 +256,7 @@
           data[n]=data[n]*weight+sample*(1-weight);
         }
       }
-      buffers.set(key,buffer);
-      return buffer;
+      return keepBuffer(key,buffer);
     }
     function forestBirds() {
       if (buffers.has('forestBirds')) return buffers.get('forestBirds');
@@ -247,12 +292,11 @@
           data[start+i+reflection]+=sample*.14;
         }
       }));
-      buffers.set('forestBirds',buffer);
-      return buffer;
+      return keepBuffer('forestBirds',buffer);
     }
-    function playBed() {
+    function playBed(audition=false) {
       fadeBed();
-      if (!audio || !master || scene==='off' || mode!=='running') return;
+      if (!audio || !master || muted || level===0 || scene==='off' || (!audition && mode!=='running')) return;
       const layers=beds[scene];
       const textures=layers.map((_,layer)=>layer===2?forestBirds():texture(scene,layer));
       const bus=audio.createGain();
@@ -280,6 +324,21 @@
       bus.gain.setTargetAtTime(.74,t,.58);
       bed={bus,nodes,sources:sources.concat(modulators)};
     }
+    function stopPreview() {
+      if (!previewTimer) return;
+      clearTimeout(previewTimer);
+      previewTimer=0;
+      fadeBed();
+      showLevel();
+    }
+    preview.onclick=()=>{
+      if (previewTimer) {stopPreview();return;}
+      unlock();
+      if (!audio || preview.disabled) return;
+      playBed(true);
+      previewTimer=setTimeout(stopPreview,5000);
+      showLevel();
+    };
     const clockText = ms => {
       const s=Math.ceil(ms/1000);
       return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
@@ -296,6 +355,7 @@
       if ($('.pt-tempo-estado').textContent!==state) $('.pt-tempo-estado').textContent=state;
       const action={ready:'Iniciar',running:'Pausa',paused:'Retomar',done:'Iniciar de novo'}[mode];
       if (primary.textContent!==action) primary.textContent=action;
+      preview.hidden=scene==='off' || mode==='running';
       reset.hidden=mode==='ready' || mode==='done';
       signals.setAttribute('aria-pressed',String(useSignals));
       $('.pt-tempo-duracao').disabled=mode==='running';
@@ -314,12 +374,14 @@
       render();
     }
     function prepare(ms) {
+      stopPreview();
       clearInterval(interval);interval=0;fadeBed();
       total=remaining=ms;end=0;mode='ready';warned=false;midway=false;
       clearTimeout(clearSignal);delete dialog.dataset.sinal;delete mini.dataset.sinal;
       render();save();
     }
     primary.onclick=()=>{
+      stopPreview();
       if (mode==='running') {
         tick();if (mode==='done') return;
         mode='paused';clearInterval(interval);interval=0;fadeBed();
@@ -331,7 +393,7 @@
         form.hidden=true;personal.setAttribute('aria-expanded','false');
         cue('start',resuming);playBed();interval=setInterval(tick,200);
       }
-      render();save();
+      showLevel();render();save();
     };
     reset.onclick=()=>{prepare(total);primary.focus();};
     personal.onclick=()=>{
@@ -357,23 +419,38 @@
       if (signalBus) signalBus.gain.setTargetAtTime(useSignals?1:0,audio.currentTime,.04);
       render();save();
     };
-    ambience.onchange=()=>{scene=ambience.value;if(mode==='running'){unlock();playBed();}save();};
-    volume.oninput=()=>{level=+volume.value;if(master)master.gain.setTargetAtTime(level/100,audio.currentTime,.04);save();};
+    ambience.onchange=()=>{stopPreview();scene=ambience.value;if(mode==='running'){unlock();playBed();}showLevel();save();};
+    function applyLevel() {
+      showLevel();
+      const audible=!muted && level>0;
+      if (audible && mode==='running') unlock();
+      if (master) {
+        const t=audio.currentTime;
+        const gain=master.gain;
+        if (gain.cancelAndHoldAtTime) gain.cancelAndHoldAtTime(t);
+        else { const value=gain.value;gain.cancelScheduledValues(t);gain.setValueAtTime(value,t); }
+        gain.linearRampToValueAtTime(audible?level/100:0,t+.035);
+      }
+      if (!audible) {stopPreview();fadeBed();}
+      else if (!bed && mode==='running' && scene!=='off') playBed();
+      save();
+    }
+    volume.oninput=()=>{level=Number(volume.value);applyLevel();};
+    mute.onclick=()=>{muted=!muted;applyLevel();};
     mini.onclick=()=>{
       const host=document.fullscreenElement || document.body;
       if (!host.contains(dialog)) host.append(dialog);
       tick();dialog.showModal();primary.focus();
-      if (mode==='running' && !bed && scene!=='off') {unlock();playBed();}
     };
     $('.pt-tempo-voltar').onclick=()=>dialog.close();
-    dialog.addEventListener('close',()=>{mini.focus({preventScroll:true});scheduleMini();});
+    dialog.addEventListener('close',()=>{stopPreview();mini.focus({preventScroll:true});scheduleMini();});
     dialog.addEventListener('keydown',e=>{ if (e.key!=='Escape') e.stopPropagation(); });
     document.addEventListener('fullscreenchange',()=>{
       const host=document.fullscreenElement || document.body;
       if (!host.contains(mini)) host.append(mini);
     });
     window.addEventListener('pagehide',()=>{
-      tick();save();clearInterval(interval);interval=0;fadeBed();
+      stopPreview();tick();save();clearInterval(interval);interval=0;fadeBed();
       if(audio){audio.close().catch(()=>{});audio=null;master=null;signalBus=null;buffers.clear();}
     });
     window.addEventListener('pageshow',()=>{

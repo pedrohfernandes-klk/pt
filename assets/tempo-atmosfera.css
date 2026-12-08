@@ -1,0 +1,103 @@
+/* A moldura e o vidro formam um fundo silencioso. O mostrador mantém a sua própria camada. */
+dialog.pt-tempo-palco:has(.pt-tempo-vidro) { isolation: isolate; }
+.pt-tempo-palco > .pt-tempo-superficie { position: relative; z-index: 1; }
+.pt-tempo-palco .pt-tempo-vidro {
+  position: fixed; inset: clamp(5px,1vh,12px) 0 0; z-index: 0; overflow: hidden; contain: strict;
+  pointer-events: none; user-select: none;
+  background: #142329;
+}
+.pt-tempo-palco[data-janela="off"] .pt-tempo-vidro { display: none; }
+.pt-tempo-vidro > div { position: absolute; inset: 0; }
+.pt-janela-ceu {
+  background:
+    radial-gradient(ellipse at 91% 47%, rgba(216,179,128,.34), transparent 25%),
+    radial-gradient(ellipse at 12% 40%, rgba(113,169,174,.22), transparent 35%),
+    linear-gradient(175deg, #102126 3%, #254149 34%, #587477 54%, #334d50 65%, #1a2a2a 88%);
+}
+.pt-tempo-vidro .pt-janela-margem {
+  position: absolute; display: block; inset: 32% 0 auto; width: 100%; max-width: none; height: 45%;
+  opacity: .8;
+}
+.pt-tempo-vidro .pt-janela-bruma {
+  inset: 27% -11% 22%; opacity: .53;
+  background:
+    radial-gradient(ellipse 32% 22% at 20% 58%, rgba(203,221,214,.56), transparent 95%),
+    radial-gradient(ellipse 32% 13% at 80% 47%, rgba(226,219,192,.39), transparent 94%),
+    radial-gradient(ellipse 57% 12% at 69% 65%, rgba(150,187,190,.34), transparent 96%);
+  animation: pt-janela-nevoeiro 47s ease-in-out infinite alternate;
+}
+.pt-tempo-vidro .pt-janela-reflexo {
+  inset: 28% -8% 30% 56%; opacity: 0;
+  background: radial-gradient(ellipse 50% 11% at 77% 52%, rgba(246,202,139,.65), transparent 97%);
+  animation: pt-janela-luz-distante 83s ease-in-out infinite;
+}
+.pt-janela-caixilho {
+  background:
+    linear-gradient(90deg, transparent 7.9%, rgba(12,26,29,.28) 8%, rgba(192,213,205,.18) 8.13%, transparent 8.28%,
+      transparent 91.4%, rgba(21,34,32,.43) 91.55%, rgba(210,209,182,.24) 91.67%, transparent 91.84%),
+    linear-gradient(105deg, rgba(220,236,227,.025) 2%, transparent 17%, transparent 81%, rgba(218,225,199,.045) 88%, transparent 94%);
+}
+.pt-janela-gota {
+  display: block; position: absolute; width: var(--diametro); height: calc(var(--diametro) * 1.65);
+  border-radius: 61% 45% 58% 48% / 73% 63% 41% 37%;
+  background:
+    radial-gradient(ellipse at 68% 28%, rgba(225,244,238,.64), transparent 45%),
+    linear-gradient(157deg, rgba(205,223,212,.18), rgba(11,28,32,.5) 65%, rgba(215,228,216,.71) 100%);
+  box-shadow: .6px 1.1px 1px rgba(8,19,19,.58);
+  opacity: .72;
+}
+.pt-janela-desliza { animation: pt-janela-escorrer var(--demora) linear var(--atraso) infinite; }
+.pt-janela-desliza::before {
+  content: ""; position: absolute; left: 49%; bottom: 76%; width: 1px; height: var(--percurso);
+  background: linear-gradient(transparent, rgba(216,236,229,.35));
+  transform-origin: bottom; transform: scaleY(.5);
+}
+.pt-janela-penumbra {
+  background:
+    linear-gradient(to bottom, rgba(12,22,22,.55), transparent 27%, transparent 48%, rgba(14,24,24,.82) 75%, #101b1c 100%),
+    radial-gradient(ellipse 43% 41% at 50% 42%, rgba(14,27,30,.76), rgba(14,27,30,.29) 72%, transparent),
+    linear-gradient(90deg, rgba(14,28,30,.36), transparent 21%, transparent 77%, rgba(18,31,32,.25));
+}
+.pt-tempo-palco:not([data-janela="off"]) .pt-tempo-superficie header { border-color: rgba(215,230,218,.32); }
+.pt-tempo-palco:not([data-janela="off"]) .pt-tempo-estado { color: #ceeeea; }
+.pt-tempo-palco[data-estado="done"]:not([data-janela="off"]) .pt-tempo-estado { color: var(--tempo-ouro); }
+.pt-tempo-palco:not([data-janela="off"]) .pt-tempo-digitos { text-shadow: 0 2px 6px rgba(13,25,26,.36); }
+.pt-tempo-palco .pt-tempo-janela label { display: grid; gap: .18rem; font: 600 .75rem/1.2 system-ui,sans-serif; color: var(--tempo-papel); }
+.pt-tempo-palco .pt-tempo-janela select { max-width: 100%; }
+@keyframes pt-janela-nevoeiro {
+  0% { transform: translate(-2%,2%) scaleX(1.02); opacity: .37; }
+  52% { opacity: .74; }
+  100% { transform: translate(4%,-3%) scaleX(1.07); opacity: .39; }
+}
+@keyframes pt-janela-escorrer {
+  0%, 15% { transform: translate(0,0); opacity: .54; }
+  49% { transform: translate(.6px,calc(var(--percurso) * .27)); opacity: .7; }
+  64% { transform: translate(.6px,calc(var(--percurso) * .27)); opacity: .7; }
+  85% { transform: translate(1px,var(--percurso)); opacity: .64; }
+  95%,100% { transform: translate(1px,var(--percurso)); opacity: 0; }
+}
+@keyframes pt-janela-luz-distante {
+  0%, 53%, 74%, 100% { opacity: 0; transform: translateX(0); }
+  63% { opacity: .46; transform: translateX(-3%); }
+}
+.pt-tempo-palco:not([open]) .pt-tempo-vidro *,
+.pt-tempo-palco[data-estado="paused"] .pt-tempo-vidro *,
+.pt-tempo-palco[data-estado="done"] .pt-tempo-vidro *,
+.pt-tempo-palco[data-janela-visivel="false"] .pt-tempo-vidro * { animation-play-state: paused; }
+.pt-tempo-palco[data-janela="imovel"] .pt-tempo-vidro * { animation: none; }
+.pt-tempo-palco[data-janela="imovel"] .pt-tempo-vinheta,
+.pt-tempo-palco[data-janela="off"] .pt-tempo-vinheta { display: none; }
+@media (max-width: 620px) {
+  .pt-tempo-vidro .pt-janela-margem { inset-block-start: 17%; height: 44%; }
+  .pt-tempo-vidro .pt-janela-bruma { inset-block: 15% 43%; }
+  .pt-janela-penumbra { background: linear-gradient(180deg,rgba(13,25,26,.63),rgba(14,27,29,.33) 29%,rgba(14,25,26,.9) 54%,#101b1c 86%); }
+  .pt-janela-gota:nth-child(3n) { display:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-tempo-palco .pt-tempo-vidro * { animation: none !important; }
+  .pt-tempo-palco .pt-tempo-vinheta { display: none; }
+}
+@media (forced-colors: active), print {
+  .pt-tempo-vidro, .pt-tempo-janela { display: none !important; }
+  .pt-tempo-palco .pt-tempo-digitos { text-shadow: none; }
+}

@@ -2,28 +2,30 @@
 (() => {
   'use strict';
   document.documentElement.classList.add('video-disponivel');
-  let ativo = null;
-  function fechar() {
-    if (!ativo) return;
-    const anterior = document.activeElement;
-    const leitor = ativo;
-    ativo = null;
+  function leitoresAbertos() {
+    return Array.from(document.querySelectorAll('.video-caderno video, .video-caderno .yt-quadro iframe'),
+      media => media.closest('[data-rtp-leitura], [data-yt]'));
+  }
+  function fechar(leitor) {
+    leitor.dataset.fechoAutomatico = '';
     leitor.querySelector('[data-rtp-close], [data-yt-fechar]')?.click();
-    if (anterior?.isConnected && anterior.getClientRects().length) anterior.focus({preventScroll: true});
+    delete leitor.dataset.fechoAutomatico;
   }
   function verificarVisibilidade() {
-    if (!ativo) return;
-    if (!ativo.isConnected || ativo.closest('details:not([open])') ||
-        !ativo.getClientRects().length) fechar();
+    leitoresAbertos().filter(leitor =>
+      leitor.closest('details:not([open])') || !leitor.getClientRects().length).forEach(fechar);
   }
   document.addEventListener('click', event => {
+    const sumario = event.target.closest('.video-caderno summary');
+    if (sumario?.parentElement.open) {
+      leitoresAbertos().filter(leitor => sumario.parentElement.contains(leitor)).forEach(fechar);
+    }
     const botao = event.target.closest('[data-rtp-load], [data-yt-abrir]');
     if (!botao?.closest('.video-caderno')) return;
     const proximo = botao.closest('[data-rtp-leitura], [data-yt]');
-    if (ativo !== proximo) fechar();
-    ativo = proximo;
+    leitoresAbertos().filter(leitor => leitor !== proximo).forEach(fechar);
   }, true);
   document.addEventListener('toggle', verificarVisibilidade, true);
-  window.addEventListener('hashchange', () => requestAnimationFrame(verificarVisibilidade));
-  window.addEventListener('pagehide', fechar);
+  window.addEventListener('hashchange', () => leitoresAbertos().forEach(fechar));
+  window.addEventListener('pagehide', () => leitoresAbertos().forEach(fechar));
 })();

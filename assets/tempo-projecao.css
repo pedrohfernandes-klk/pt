@@ -62,6 +62,12 @@ dialog.pt-tempo-palco:not([open]) { display:none!important }
 .pt-tempo-ajustes fieldset:disabled { opacity:.55 }
 .pt-tempo-lote label,.pt-tempo-form label { display:grid; gap:.18rem; font:600 .75rem/1.2 system-ui,sans-serif; color:var(--tempo-papel) }
 .pt-tempo-lote input[type="range"] {display:block; width:clamp(70px,8vw,115px); margin:0; min-height:44px; accent-color:var(--tempo-ouro)}
+.pt-tempo-audio .pt-tempo-lote { column-gap:.65rem; row-gap:.55rem; }
+.pt-tempo-audio .pt-tempo-volume > span { display:flex; justify-content:space-between; gap:.6rem; }
+.pt-tempo-volume output { font:inherit; font-variant-numeric:tabular-nums; color:var(--tempo-ouro); }
+.pt-tempo-audio select { max-width:min(100%,21ch); }
+.pt-tempo-audio .pt-tempo-mudo[aria-pressed="true"]::before { content:"✓ "; }
+.pt-tempo-audio :focus-visible { outline:2px solid var(--tempo-ouro); outline-offset:3px; }
 .pt-tempo-form { margin-top:.5rem }
 .pt-tempo-form input[type="number"] { width:5rem }
 @keyframes pt-tempo-sinal { 0% { transform:scaleX(0);opacity:.2 } 44% { transform:scaleX(1);opacity:.95 } 100% { transform:scaleX(1);opacity:0 } }

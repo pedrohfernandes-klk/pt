@@ -36,7 +36,8 @@
     close.addEventListener('click', () => {
       release(video);
       box.replaceChildren(again);
-      if (again.checkVisibility ? again.checkVisibility() : again.offsetWidth) again.focus({preventScroll: true});
+      if (!box.hasAttribute('data-fecho-automatico') &&
+          (again.checkVisibility ? again.checkVisibility() : again.offsetWidth)) again.focus({preventScroll: true});
     });
     video.addEventListener('error', () => {
       if (!video.isConnected || !video.hasAttribute('src') || box.querySelector('[data-rtp-error]')) return;

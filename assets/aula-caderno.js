@@ -33,7 +33,12 @@
     function mostrar(quantos) {
       visiveis = Math.max(1, Math.min(quantos, nos.length));
       const foco = document.activeElement;
-      nos.forEach((no, i) => { no.hidden = i >= visiveis; });
+      mapa.classList.toggle('mapa-incompleto', visiveis < nos.length);
+      mapa.style.setProperty('--ml-revelados', String(visiveis));
+      nos.forEach((no, i) => {
+        no.hidden = i >= visiveis;
+        no.classList.toggle('ultimo-revelado', i === visiveis - 1);
+      });
       tarefa.hidden = visiveis < nos.length;
       recuar.disabled = visiveis === 1;
       revelar.disabled = visiveis === nos.length;
@@ -43,7 +48,7 @@
       if (foco === recuar && recuar.disabled) revelar.focus({preventScroll:true});
     }
     comandos.append(recuar, posicao, revelar, tudo);
-    mapa.querySelector('.ml-nos').before(comandos);
+    mapa.querySelector('figcaption').after(comandos);
     comandos.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;

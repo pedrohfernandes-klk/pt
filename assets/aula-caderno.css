@@ -205,6 +205,13 @@ body[data-module] a.ligacao-leitura:focus-visible {
 .ml-proj .comandos-mapa button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .ml-proj .comandos-mapa span { font: 500 .85em/1.3 system-ui, sans-serif; }
 .ml-proj .ml-nos > [hidden], .ml-proj .ml-verificar[hidden] { display: none !important; }
+.mapa-leitura.ml-proj.mapa-incompleto .ml-ramos,
+.mapa-leitura.ml-proj.mapa-incompleto .ultimo-revelado::after { display: none; }
+@media screen and (min-width: 680px) {
+  .mapa-leitura.ml-proj.mapa-incompleto .ml-nos {
+    grid-template-columns: repeat(var(--ml-revelados), minmax(0, 1fr));
+  }
+}
 @media print {
   .ml-proj .comandos-mapa { display: none; }
   .ml-proj .ml-nos > [hidden], .ml-proj .ml-verificar[hidden] { display: block !important; }

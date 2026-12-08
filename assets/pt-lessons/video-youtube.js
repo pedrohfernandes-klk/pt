@@ -15,7 +15,11 @@
  document.addEventListener('click',function(e){
   var b=e.target.closest('[data-yt-abrir],[data-yt-fechar]');if(!b)return;var box=b.closest('[data-yt]');if(!box)return;
   var abrir=box.querySelector('[data-yt-abrir]');
-  if(b.hasAttribute('data-yt-fechar')){var q=box.querySelector('.yt-quadro');if(q)q.remove();b.remove();if(abrir){abrir.hidden=false;abrir.focus()}return}
+  if(b.hasAttribute('data-yt-fechar')){
+    var q=box.querySelector('.yt-quadro');if(q)q.remove();b.remove();
+    if(abrir){abrir.hidden=false;if(!box.hasAttribute('data-fecho-automatico'))abrir.focus({preventScroll:true})}
+    return;
+  }
   var id=box.getAttribute('data-yt');if(!ID.test(id||''))return;
   var ini=seg(box.getAttribute('data-ini')),fim=seg(box.getAttribute('data-fim'));
   var u='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&cc_load_policy=1&hl=pt-PT'+(ini!=null?'&start='+ini:'')+(fim!=null&&(ini==null||fim>ini)?'&end='+fim:'');
