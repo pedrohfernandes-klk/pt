@@ -1,0 +1,167 @@
+{
+  "m1-u1": {
+    "titulo": "Ler o Pergaminho Vindel",
+    "tarefa": "Amplia a reprodução até distinguires as pautas por cima das palavras. No esquema, escolhe o momento cuja repetição tornarias audível com a mesma melodia.",
+    "alt": "Colunas de escrita manuscrita com iniciais de cor e pautas musicais sobre os versos.",
+    "previa": "img/fontes/codax-pergaminho-vindel.jpg",
+    "ampliada": "assets/iconografia/codax-pergaminho-vindel-ampliada.webp",
+    "largura": 420,
+    "altura": 304,
+    "credito": "Pergaminho Vindel, cantigas de Martim Codax. The Morgan Library & Museum, MS M.979. · Domínio público",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Martim_Codax_Cantigas_de_Amigo.jpg"
+  },
+  "m1-u2": {
+    "titulo": "Observar o retrato de D. João I",
+    "tarefa": "Localiza a coroa na gravura feita a partir da estátua tumular. Em qual dos momentos do esquema a personagem ainda precisa de aparecer em pessoa para que o povo a reconheça viva?",
+    "alt": "Rosto coroado de D. João I, de frente, com um largo colar trabalhado.",
+    "previa": "assets/iconografia/previas/joao-jacente.webp",
+    "ampliada": "assets/iconografia/joao-jacente.webp",
+    "largura": 649,
+    "altura": 780,
+    "credito": "Gravura segundo a estátua jacente de D. João I, reproduzida em The Story of Portugal, de H. Morse Stephens, p. 116. Project Gutenberg. · Domínio público",
+    "fonte": "https://www.gutenberg.org/files/45581/45581-h/45581-h.htm#page_116"
+  },
+  "m2-u1": {
+    "titulo": "Ensaiar a cena a partir do frontispício",
+    "tarefa": "Escolhe duas figuras da estampa e observa a direção dos rostos. Como posicionarias o ator que faz de Pêro para tornar visível a indicação sobre as costas? A estampa serve de ponto de partida para a tua encenação.",
+    "alt": "Folha impressa com o título Auto de Ines Pereira, quatro figuras e texto em caracteres góticos.",
+    "previa": "assets/iconografia/previas/ines-frontispicio.webp",
+    "ampliada": "assets/iconografia/ines-frontispicio.webp",
+    "largura": 609,
+    "altura": 780,
+    "credito": "Frontispício do Auto de Inês Pereira. Reprodução em José Marques da Cruz, História da Literatura, 1939, p. 215. Wikimedia Commons. · Domínio público",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Auto_de_In%C3%AAs_Pereira_de_Gil_Vicente.jpg"
+  },
+  "m2-u2": {
+    "titulo": "Marcar a posição do público",
+    "tarefa": "Amplia a estampa que apresenta a peça e escolhe onde ficaria a plateia relativamente às figuras. Assinala para que lado virarias o Moço no aparte e para que lado o virarias ao responder ao Escudeiro.",
+    "alt": "Folha impressa com o título Auto de Ines Pereira, quatro figuras e texto em caracteres góticos.",
+    "previa": "assets/iconografia/previas/ines-frontispicio.webp",
+    "ampliada": "assets/iconografia/ines-frontispicio.webp",
+    "largura": 609,
+    "altura": 780,
+    "credito": "Frontispício do Auto de Inês Pereira. Reprodução em José Marques da Cruz, História da Literatura, 1939, p. 215. Wikimedia Commons. · Domínio público",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Auto_de_In%C3%AAs_Pereira_de_Gil_Vicente.jpg"
+  },
+  "m3-u1": {
+    "titulo": "Localizar as oposições no soneto impresso",
+    "tarefa": "No segundo soneto da página, procura o verso de «choro e rio» e o verso de «abarco» e «aperto». Verifica se o mesmo sujeito permanece de um verso para o outro.",
+    "alt": "Página da edição de 1843 com dois sonetos de Camões. O segundo, numerado IX, começa por «Tanto de meu estado me acho incerto».",
+    "previa": "assets/iconografia/previas/camoes-soneto-1843.webp",
+    "ampliada": "assets/iconografia/camoes-soneto-1843.webp",
+    "largura": 462,
+    "altura": 780,
+    "credito": "Luís de Camões, Obras completas, vol. II, 1843, p. 5. Fac-símile disponível na Wikisource. · Domínio público",
+    "fonte": "https://pt.wikisource.org/wiki/P%C3%A1gina:Obras_completas_de_Luis_de_Cam%C3%B5es_II_(1843).djvu/79"
+  },
+  "m3-u2": {
+    "titulo": "Distinguir a assinatura da voz narrativa",
+    "tarefa": "Amplia a folha de rosto de 1572 e localiza o nome do autor. Depois regressa ao episódio do recado. Qual é a palavra no verso que te permite atribuir um juízo à voz que narra?",
+    "alt": "Folha de rosto de Os Lusíadas de 1572, com o título ao centro de uma moldura ornamental.",
+    "previa": "img/fontes/lusiadas-1572-rosto.jpg",
+    "ampliada": "assets/iconografia/lusiadas-1572-rosto-ampliada.webp",
+    "largura": 389,
+    "altura": 565,
+    "credito": "Luís de Camões, Os Lusíadas, Lisboa, 1572. Reprodução da Academia Brasileira de Letras, via Wikimedia Commons. · Domínio público",
+    "fonte": "https://commons.wikimedia.org/wiki/File:BookFrontOsLusiadas1572.jpg"
+  },
+  "m4-u1": {
+    "titulo": "Comparar os destinatários do sermão",
+    "tarefa": "Procura o destinatário da dedicatória no frontispício. No esquema, indica a que ramo pertencem os ouvintes cuja conduta Vieira procura modificar. Dedicatória impressa e situação de pregação identificam públicos diferentes.",
+    "alt": "Folha de rosto seiscentista com o título dos sermões, o nome de Vieira e a dedicatória ao príncipe.",
+    "previa": "assets/iconografia/previas/sermoes-vieira-1679.webp",
+    "ampliada": "assets/iconografia/sermoes-vieira-1679.webp",
+    "largura": 549,
+    "altura": 780,
+    "credito": "António Vieira, Sermões, primeira parte. Impressão de João da Costa, Lisboa, 1679. · Domínio público",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Serm%C3%B5es_do_Padre_Ant%C3%B3nio_Vieira_da_Companhia_de_Jesus,_1679.jpg"
+  },
+  "m4-u2": {
+    "titulo": "Ler a lista de personagens",
+    "tarefa": "Encontra «O Romeiro» na lista da primeira edição. Explica o que essa designação deixa ainda por descobrir e qual dos três momentos do esquema depende de lhe atribuir um nome.",
+    "alt": "Lista de personagens da primeira edição de Frei Luís de Sousa. Entre os nomes da família aparece «O Romeiro».",
+    "previa": "img/fontes/frei-luis-personagens-1844.jpg",
+    "ampliada": "assets/iconografia/frei-luis-personagens-1844-ampliada.webp",
+    "largura": 598,
+    "altura": 900,
+    "credito": "Almeida Garrett, Frei Luiz de Sousa, primeira edição, 1844. Biblioteca Nacional de Portugal. · Domínio público",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Frei_Luiz_de_Sousa,_Dramatis_person%C3%A6_(1844).png"
+  },
+  "m4-u3": {
+    "titulo": "Ler a legenda de uma reportagem",
+    "tarefa": "Na fotografia de 1911, a legenda identifica duas mulheres e regista a participação eleitoral de Carolina Beatriz Ângelo. Que diferença faz nomear uma pessoa concreta quando avalias quem fica abrangido por uma regra?",
+    "alt": "Fotografia a preto e branco de Carolina Beatriz Ângelo e Ana de Castro Osório, lado a lado, de chapéu.",
+    "previa": "assets/iconografia/previas/carolina-voto-1911.webp",
+    "ampliada": "assets/iconografia/carolina-voto-1911.webp",
+    "largura": 550,
+    "altura": 780,
+    "credito": "Joshua Benoliel, Carolina Beatriz Ângelo e Ana de Castro Osório. Ilustração Portuguesa, n.º 276, 5 de junho de 1911, p. 714. Arquivo Nacional da Torre do Tombo. · Domínio público",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Carolina_Beatriz_%C3%82ngelo_e_Ana_de_Castro_Os%C3%B3rio.jpg"
+  },
+  "m5-u1": {
+    "titulo": "Separar o escritor da personagem",
+    "tarefa": "Observa a identificação do retratado no crédito da fotografia. A quem pertence esse nome? Relê o momento da prisão e indica com precisão a quem pertence a experiência narrada.",
+    "alt": "Camilo Castelo Branco de bigode, com um casaco escuro de gola larga, vira o rosto de lado para a câmara.",
+    "previa": "assets/iconografia/camilo-1882.webp",
+    "ampliada": "assets/iconografia/camilo-1882.webp",
+    "largura": 440,
+    "altura": 620,
+    "credito": "União – Photographia da Casa Real, Porto. Retrato de Camilo Castelo Branco, 7 de março de 1882. · Domínio público",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Camilo_Castelo_Branco_(1882)_-_Uni%C3%A3o_%E2%80%93_Photographia_da_Casa_Real-Porto.png"
+  },
+  "m6-u2": {
+    "titulo": "Seguir o olhar até às varinas",
+    "tarefa": "Amplia a fotografia do mercado até encontrares a mulher com o cesto à cabeça. Compara o gesto que recorta essa figura na multidão com o gesto das papoilas em «De Tarde». Que ação atrai o olhar em cada caso?",
+    "alt": "Mercado de peixe ao ar livre. Várias pessoas juntam-se junto ao pavilhão; à esquerda, uma mulher leva um cesto à cabeça.",
+    "previa": "img/fontes/varinas-ribeira-nova-1900.jpg",
+    "ampliada": "assets/iconografia/varinas-ribeira-nova-1900-ampliada.webp",
+    "largura": 640,
+    "altura": 465,
+    "credito": "José Artur Leitão Bárcia, Mercado de peixe na Ribeira Nova, cerca de 1900. Arquivo Municipal de Lisboa. · Domínio público",
+    "fonte": "https://commons.wikimedia.org/wiki/File:BAR000276_-_Mercado_de_peixe_na_Ribeira_Nova.jpg"
+  },
+  "m7-u2": {
+    "titulo": "Distinguir as assinaturas em Orpheu",
+    "tarefa": "Localiza «Fernando Pessoa» e «Álvaro de Campos» no sumário. Que informação se obtém pela assinatura e que afirmação acerca do modo de sentir exige que leias um poema?",
+    "alt": "Página de apresentação de Orpheu, com o título da revista, a identificação do número e o sumário.",
+    "previa": "assets/iconografia/previas/orpheu-sumario-1915.webp",
+    "ampliada": "assets/iconografia/orpheu-sumario-1915.webp",
+    "largura": 511,
+    "altura": 780,
+    "credito": "Orpheu, n.º 1, Lisboa, 1915. Reprodução da primeira página por Pmms2005, Wikimedia Commons. · Domínio público",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Orpheu1915.jpg"
+  },
+  "m7-u3": {
+    "titulo": "Ler a capa de Mensagem",
+    "tarefa": "Distingue o nome da obra e o nome do escritor. Abre o poema «D. Afonso Henriques» e identifica o lugar do rei no discurso. Está na posição de quem escreve o livro ou na de quem é interpelado?",
+    "alt": "Capa da primeira edição de Mensagem, com o título e o nome de Fernando Pessoa.",
+    "previa": "assets/iconografia/previas/mensagem-primeira-edicao.webp",
+    "ampliada": "assets/iconografia/mensagem-primeira-edicao.webp",
+    "largura": 525,
+    "altura": 780,
+    "credito": "Fernando Pessoa, Mensagem. Lisboa, Parceria António Maria Pereira, 1934. Reprodução via Wikimedia Commons. · Domínio público",
+    "fonte": "https://commons.wikimedia.org/wiki/File:1edicao_Mensagem_1934.jpg"
+  },
+  "m9-u1": {
+    "titulo": "Relacionar a planta de Mafra com o trabalho narrado",
+    "tarefa": "Percorre com o olhar uma das alas da planta até ao centro. Indica uma decisão de construção visível no traçado e uma ação de trabalhadores que seria preciso contar para saber como essa parte se ergueu.",
+    "alt": "Planta simétrica do conjunto de Mafra, com a igreja a meio da fachada e pátios e dependências distribuídos pelos dois lados.",
+    "previa": "assets/iconografia/previas/mafra-planta-1908.webp",
+    "ampliada": "assets/iconografia/mafra-planta-1908.webp",
+    "largura": 680,
+    "altura": 756,
+    "credito": "Desenhador não identificado. Planta reproduzida por Walter Crum Watson em Portuguese Architecture, Londres, 1908. · Domínio público",
+    "fonte": "https://www.gutenberg.org/files/29370/29370-h/29370-h.htm#Page_264"
+  },
+  "m9-u2": {
+    "titulo": "Mudar a escala diante da fachada de Mafra",
+    "tarefa": "Amplia as janelas até conseguires isolar uma das filas. Volta à vista geral. Em qual dessas escalas consegues descobrir o nome de quem transportou a pedra? Explica o que a narração acrescenta à fotografia.",
+    "alt": "Desenho de uma embarcação voadora associada ao projeto de Bartolomeu de Gusmão.",
+    "previa": "assets/iconografia/previas/passarola-gravura-1709.webp",
+    "ampliada": "assets/iconografia/passarola-gravura-1709.webp",
+    "largura": 680,
+    "altura": 542,
+    "credito": "Representação da passarola divulgada no Wienerisches Diarium, 1709. Reprodução via Wikimedia Commons. · Domínio público",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Passarola.png"
+  }
+}

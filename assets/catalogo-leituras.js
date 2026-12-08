@@ -16,7 +16,8 @@
       .replace(/\bmodulo\s*(\d+)/g, ' m$1 ')
       .replace(/\bunidade\s*(\d+)/g, ' u$1 ')
       .replace(/\bm\s*(\d+)\s*[-/. ]?\s*u\s*(\d+)\b/g, ' m$1 u$2 ')
-      .replace(/\b(10|11|12)\.?[º°o](?=\s|$)/g, '$1 ')
+      .replace(/\b(10|11|12)\s*(?:\.?[º°o]\s*)?ano\b/g, ' ano$1 ')
+      .replace(/\b(10|11|12)\.?[º°o](?=\s|$)/g, ' ano$1 ')
       .replace(/[^a-z0-9]+/g, ' ')
       .trim();
   }
@@ -25,7 +26,7 @@
   const groups = Array.from(document.querySelectorAll('.colecao'), section => {
     const year = section.dataset.ano;
     const units = Array.from(section.querySelectorAll('.catalogo-unidades > section'), unit => {
-      const context = [unit.id, year, 'ano', unit.querySelector('h3').textContent];
+      const context = [unit.id, year + '.º ano', unit.querySelector('h3').textContent];
       const entries = Array.from(unit.querySelectorAll('.links-obra li'), entry => {
         const anchor = entry.querySelector('a');
         const text = [...anchor.childNodes].map(node => node.textContent).join(' ');

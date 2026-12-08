@@ -1,0 +1,472 @@
+{
+  "m1-u1": {
+    "forma": "ciclo",
+    "titulo": "A pergunta volta ao princípio",
+    "contexto": "A jovem dirige-se às ondas e procura notícias de quem partiu.",
+    "nos": [
+      [
+        "Interlocutor",
+        "Ondas",
+        "A jovem trata o mar como alguém que pode ter visto o amigo."
+      ],
+      [
+        "Pergunta",
+        "Onde está?",
+        "O possível encontro das ondas com o amado pertence ao passado."
+      ],
+      [
+        "Refrão",
+        "Quando virá?",
+        "O regresso desejado pertence ao futuro. A estrofe seguinte reabre a espera."
+      ]
+    ],
+    "tarefa": "Lê os três momentos e volta ao primeiro. O que continua sem solução?",
+    "resposta": "A identidade do destinatário é clara desde o início. O paradeiro do amado e a data do seu regresso continuam por saber.",
+    "paginas": "Livro de apoio ao exame, pp. 16–17."
+  },
+  "m1-u2": {
+    "forma": "percurso",
+    "titulo": "Como se confirma uma notícia",
+    "contexto": "Uma multidão em Lisboa quer saber se o Mestre de Avis está vivo.",
+    "nos": [
+      [
+        "Ouve-se",
+        "Alarme",
+        "A notícia desencadeia a corrida ao paço."
+      ],
+      [
+        "Exige-se",
+        "Prova",
+        "A multidão quer que lhe mostrem o Mestre."
+      ],
+      [
+        "Vê-se",
+        "Presença",
+        "A aparição à janela permite confirmar que está vivo."
+      ]
+    ],
+    "tarefa": "Em que ponto muda o tipo de prova ao alcance da multidão?",
+    "resposta": "O relato ouvido põe as pessoas em movimento. Ver o Mestre substitui a informação transmitida por outros pela possibilidade de cada pessoa testemunhar a sua presença.",
+    "paginas": "Livro de apoio ao exame, pp. 28–29."
+  },
+  "m2-u1": {
+    "forma": "palco",
+    "titulo": "O que a página entrega ao palco",
+    "contexto": "Pêro Marques visita Inês. A sua maneira de ocupar a sala entra na caracterização.",
+    "nos": [
+      [
+        "No papel",
+        "Didascália",
+        "A indicação de cena regista como Pêro se senta."
+      ],
+      [
+        "No palco",
+        "Corpo do ator",
+        "O ator volta as costas às mulheres. O público vê a posição em vez de ouvir a indicação."
+      ]
+    ],
+    "tarefa": "Em que lado colocarias a frase «Assentou-se com as costas pera elas» se a peça estivesse a ser representada?",
+    "resposta": "A frase pertence às instruções escritas. Na representação, é o ator a tornar visível a posição com que o visitante revela o seu embaraço.",
+    "paginas": "Livro de apoio ao exame, pp. 40–41 e 48–49."
+  },
+  "m2-u2": {
+    "forma": "leque",
+    "titulo": "Duas escutas para a mesma cena",
+    "contexto": "Uma ordem do Escudeiro e o comentário do Moço chegam de formas diferentes a quem está presente.",
+    "nos": [
+      [
+        "O Escudeiro",
+        "Exige cerimónia",
+        "A ordem sobre o barrete mostra como quer ser tratado."
+      ],
+      [
+        "O público",
+        "Ouve o Moço",
+        "A comparação com um rei expõe o exagero das pretensões do amo."
+      ]
+    ],
+    "tarefa": "Escolhe a direção do rosto do Moço ao dizer «Como a rei!». Quem precisa de receber o comentário?",
+    "resposta": "Voltado para a plateia, o Moço deixa o público partilhar a troça. Manter o Escudeiro ocupado com o seu próprio aparato torna visível a diferença de informação.",
+    "paginas": "Livro de apoio ao exame, pp. 38–39 e 44–45.",
+    "origem": "O Escudeiro quer ser servido como um grande senhor."
+  },
+  "m3-u1": {
+    "forma": "espelho",
+    "titulo": "Dois movimentos do mesmo sujeito",
+    "contexto": "No soneto de Camões, os verbos contrários pertencem à mesma primeira pessoa.",
+    "nos": [
+      [
+        "O gesto abre-se",
+        "«o mundo todo abarco»",
+        "A palavra «todo» alarga ao máximo o alcance dos braços."
+      ],
+      [
+        "O gesto fecha-se",
+        "«e nada aperto»",
+        "Os braços fecham-se sem conseguir reter coisa alguma."
+      ]
+    ],
+    "tarefa": "O que perdes se distribuíres as duas metades por duas personagens?",
+    "resposta": "Perdes a contradição interior. É a mesma voz que se imagina capaz de abarcar o mundo e incapaz de reter seja o que for.",
+    "paginas": "Livro de apoio ao exame, pp. 66–67."
+  },
+  "m3-u2": {
+    "forma": "leque",
+    "titulo": "Quem conhece o perigo escondido?",
+    "contexto": "Num episódio de Os Lusíadas, um recado chega aos portugueses com aparência de amizade.",
+    "nos": [
+      [
+        "À superfície",
+        "Amizade",
+        "O teor do recado permite recebê-lo como sinal de boa vontade."
+      ],
+      [
+        "Na voz do narrador",
+        "Ameaça",
+        "A imagem do veneno revela ao leitor uma intenção que os destinatários podem ignorar."
+      ]
+    ],
+    "tarefa": "Por que palavra passa a fronteira entre a versão do recado e o conhecimento do leitor?",
+    "resposta": "«Mas» abre a oposição. A imagem do veneno escondido leva o leitor a desconfiar de um recado que se apresenta como amigo.",
+    "paginas": "Livro de apoio ao exame, pp. 92–93.",
+    "origem": "O recado levado aos portugueses"
+  },
+  "m4-u1": {
+    "forma": "leque",
+    "titulo": "Uma pergunta, duas responsabilidades",
+    "contexto": "Vieira procura a causa de a pregação falhar. O sal e a terra dão forma visível a essa pergunta.",
+    "nos": [
+      [
+        "Quem prega",
+        "O sal",
+        "Pode faltar eficácia à palavra ou ao exemplo do pregador."
+      ],
+      [
+        "Quem ouve",
+        "A terra",
+        "O ouvinte pode resistir à mudança que lhe é pedida."
+      ]
+    ],
+    "tarefa": "Retira por um momento um dos ramos. A quem ficaria atribuída toda a responsabilidade?",
+    "resposta": "Se eliminas a terra, toda a falha parece ser do pregador. Se eliminas o sal, toda a falha parece ser do auditório. A disjunção exige que ambos examinem a sua conduta.",
+    "paginas": "Livro de apoio ao exame, pp. 102–103.",
+    "origem": "Por que falha a pregação?"
+  },
+  "m4-u2": {
+    "forma": "percurso",
+    "titulo": "O regresso chega a Maria",
+    "contexto": "Em Frei Luís de Sousa, a identidade do Romeiro tem consequências para pessoas que nem sequer estão presentes quando ele se dá a conhecer.",
+    "nos": [
+      [
+        "Reconhecimento",
+        "D. João vive",
+        "O regresso do primeiro marido de Madalena altera o sentido do passado."
+      ],
+      [
+        "Consequência",
+        "O segundo casamento",
+        "A união que Madalena e Manuel julgavam legítima torna-se problemática."
+      ],
+      [
+        "Consequência",
+        "Maria",
+        "A filha arrisca perder o lugar social e familiar que sempre conheceu."
+      ]
+    ],
+    "tarefa": "Relê a fala de Manuel e faz a pausa indicada. A quem acabam por atingir as consequências que ele enumera?",
+    "resposta": "Ao nomear as perdas de família e de nome, Manuel passa do efeito sobre o casal ao que o reconhecimento significa para a filha.",
+    "paginas": "Livro de apoio ao exame, pp. 122–123 e 130–131."
+  },
+  "m4-u3": {
+    "forma": "percurso",
+    "titulo": "Do princípio ao teste de uma regra",
+    "contexto": "A assembleia do abrigo é uma aplicação da argumentação estudada em Vieira.",
+    "nos": [
+      [
+        "Propor",
+        "Finalidade",
+        "Diz que efeito queres alcançar com a regra."
+      ],
+      [
+        "Pôr à prova",
+        "Caso concreto",
+        "Escolhe uma pessoa à porta do abrigo e aplica-lhe a formulação exata."
+      ],
+      [
+        "Emendar",
+        "Nova redação",
+        "Se o efeito contradiz a finalidade, altera a condição e volta a testar."
+      ]
+    ],
+    "tarefa": "Uma regra deixa à porta precisamente quem devia acolher. Que elo é preciso rever?",
+    "resposta": "Compara a condição enunciada com o caso que ficou excluído. Reformula essa condição e repete o teste com o mesmo caso para verificares se a mudança tem o efeito pretendido.",
+    "paginas": "Aplicação à assembleia do abrigo a partir das pp. 102–103 do livro de apoio ao exame."
+  },
+  "m5-u1": {
+    "forma": "tempo",
+    "titulo": "A ordem de uma vida e a ordem de um romance",
+    "contexto": "Na introdução de Amor de Perdição, o leitor recebe muito cedo a notícia do destino de Simão.",
+    "nos": [
+      [
+        "Primeiro, na leitura",
+        "O preso",
+        "A referência à prisão anuncia as consequências antes de conhecermos todo o percurso."
+      ],
+      [
+        "Depois, na narrativa",
+        "Os amantes",
+        "Recuamos para acompanhar as circunstâncias e as escolhas de Simão e Teresa."
+      ],
+      [
+        "Ao reler",
+        "O desfecho",
+        "Uma ação que as personagens vivem como presente ganha para o leitor o peso do fim já conhecido."
+      ]
+    ],
+    "tarefa": "O que queres descobrir quando já sabes como acaba a história?",
+    "resposta": "A atenção passa do resultado para o processo. Importa perceber por que motivos cada escolha aproximou as personagens do desfecho anunciado.",
+    "paginas": "Livro de apoio ao exame, pp. 165–167."
+  },
+  "m5-u2": {
+    "forma": "espelho",
+    "titulo": "O consultório preparado e o consultório em uso",
+    "contexto": "Em Os Maias, um espaço oferece duas medidas da ambição de Carlos.",
+    "nos": [
+      [
+        "O que se prepara",
+        "Projeto profissional",
+        "A preparação do consultório torna visível a expectativa de começar uma carreira."
+      ],
+      [
+        "O que se verifica",
+        "Ausência de doentes",
+        "O espaço pronto permanece sem o mínimo de atividade que lhe daria sentido."
+      ]
+    ],
+    "tarefa": "Qual das duas medidas permite avaliar se o projeto começou a concretizar-se?",
+    "resposta": "A preparação comprova uma intenção. Para avaliar o trabalho médico efetivamente realizado seria preciso observar a chegada e o atendimento dos doentes.",
+    "paginas": "Livro de apoio ao exame, pp. 192–199."
+  },
+  "m6-u1": {
+    "forma": "percurso",
+    "titulo": "A promessa ouvida, o vazio descoberto",
+    "contexto": "Em «O Palácio da Ventura», de Antero de Quental, a leitura acompanha um cavaleiro até ao limiar de uma revelação.",
+    "nos": [
+      [
+        "Antes de entrar",
+        "Aparência",
+        "O palácio favorece a expectativa de encontrar a felicidade procurada."
+      ],
+      [
+        "No limiar",
+        "Ruído",
+        "O fragor da abertura parece dar grandeza à revelação iminente."
+      ],
+      [
+        "Lá dentro",
+        "Silêncio",
+        "O que se encontra obriga a repensar o sentido da busca."
+      ]
+    ],
+    "tarefa": "Em que momento o leitor ainda pode partilhar a esperança do cavaleiro?",
+    "resposta": "O som da abertura prolonga a hipótese de encontrar o que ele desejava. Só a visão do interior transforma essa aproximação em desengano.",
+    "paginas": "Livro de apoio ao exame, pp. 216–217."
+  },
+  "m6-u2": {
+    "forma": "percurso",
+    "titulo": "Como se compõe a lembrança de uma tarde",
+    "contexto": "Em «De Tarde», de Cesário Verde, um gesto faz o olhar atravessar o quadro do piquenique.",
+    "nos": [
+      [
+        "Na paisagem",
+        "Papoilas",
+        "O vermelho começa por pertencer às flores."
+      ],
+      [
+        "No gesto",
+        "Colheita",
+        "A mulher escolhe-as e desloca-as."
+      ],
+      [
+        "Na figura",
+        "Peito",
+        "A cor ganha um novo fundo e passa a concentrar a recordação do observador."
+      ]
+    ],
+    "tarefa": "Se o poema guardasse apenas a cor e omitisse o gesto, o que deixarias de poder seguir?",
+    "resposta": "Saberias que havia vermelho, mas perderias a trajetória pela qual ele passa da paisagem para a figura humana e organiza a memória da tarde.",
+    "paginas": "Livro de apoio ao exame, pp. 228–229 e 232–233."
+  },
+  "m7-u1": {
+    "forma": "percurso",
+    "titulo": "O percurso da dor em «Autopsicografia»",
+    "contexto": "Três posições diferentes ligam uma experiência íntima ao ato de ler.",
+    "nos": [
+      [
+        "Pessoa que sente",
+        "Dor vivida",
+        "A experiência fornece matéria a quem escreve."
+      ],
+      [
+        "Poeta que compõe",
+        "Dor figurada",
+        "As escolhas de palavras e ritmo dão à emoção uma forma partilhável."
+      ],
+      [
+        "Pessoa que lê",
+        "Dor na leitura",
+        "Quem recebe os versos pode experimentar uma emoção própria."
+      ]
+    ],
+    "tarefa": "Onde colocas a expressão «a que eles não têm»?",
+    "resposta": "No terceiro momento. O pronome remete para os leitores. A experiência que a leitura lhes dá dispensa terem vivido a dor inicial do poeta.",
+    "paginas": "Livro de apoio ao exame, pp. 240–241."
+  },
+  "m7-u2": {
+    "forma": "leque",
+    "titulo": "Três maneiras de começar a olhar",
+    "contexto": "Uma flor num jardim oferece um ponto de partida imaginado para comparar três atitudes poéticas.",
+    "nos": [
+      [
+        "Caeiro",
+        "Ver",
+        "Tenta deixar que a cor e a forma se ofereçam aos sentidos."
+      ],
+      [
+        "Reis",
+        "Meditar",
+        "Nas rosas dos jardins de Adónis, a brevidade da flor ajuda a pensar como viver."
+      ],
+      [
+        "Campos",
+        "Sentir",
+        "Pergunta que intensidade ou que recordação a perceção desperta no sujeito."
+      ]
+    ],
+    "tarefa": "Em qual dos três ramos podes apontar uma rosa concreta num poema reproduzido no livro?",
+    "resposta": "No de Ricardo Reis. A ode evoca rosas que nascem e morrem no mesmo dia. O jardim usado para comparar as outras atitudes é uma experiência de leitura proposta aqui.",
+    "paginas": "Livro de apoio ao exame, pp. 248–251 e 258–259.",
+    "origem": "Perante a mesma flor"
+  },
+  "m7-u3": {
+    "forma": "tempo",
+    "titulo": "Quem recebe a vigília em «D. Afonso Henriques»?",
+    "contexto": "O poema de Mensagem aproxima dois tempos através de uma forma de tratamento.",
+    "nos": [
+      [
+        "Passado recordado",
+        "«foste cavaleiro»",
+        "A voz atribui ao fundador uma experiência e uma autoridade."
+      ],
+      [
+        "Presente partilhado",
+        "«a vigília é nossa»",
+        "A comunidade que fala recebe no presente a responsabilidade de velar."
+      ],
+      [
+        "Ação a preparar",
+        "Pedido de força",
+        "O exemplo do primeiro rei interessa a quem precisa de agir agora."
+      ]
+    ],
+    "tarefa": "Diz o que muda entre os dois primeiros momentos se substituíres «nossa» por «tua».",
+    "resposta": "Com «tua», a vigília continuaria entregue ao rei. O possessivo do poema transfere a tarefa para a comunidade que o invoca.",
+    "paginas": "Livro de apoio ao exame, pp. 276–279 e 285."
+  },
+  "m8-u1": {
+    "forma": "escala",
+    "titulo": "Da menor unidade sonora ao ciclo das estações",
+    "contexto": "Em «A sílaba», de Eugénio de Andrade, muda a medida de tempo a que o leitor tem de atender.",
+    "nos": [
+      [
+        "Um som",
+        "A sílaba",
+        "O que se procura cabe num breve movimento da voz."
+      ],
+      [
+        "Horas",
+        "A manhã",
+        "O tempo da busca faz sentir o cuidado com a escolha."
+      ],
+      [
+        "Estações",
+        "Janeiro e verão",
+        "O sujeito deseja que a palavra o proteja perante o que o tempo traz."
+      ]
+    ],
+    "tarefa": "Em qual das três escalas começa a aparecer a importância que a palavra tem para quem procura?",
+    "resposta": "O som isolado poderia parecer insignificante. A manhã gasta na busca revela já o seu valor, que as referências às estações alargam ao tempo de uma vida.",
+    "paginas": "Livro de apoio ao exame, pp. 306–308."
+  },
+  "m8-u2": {
+    "forma": "tempo",
+    "titulo": "Três idades, três modos de presença",
+    "contexto": "Na viagem de George, uma mesma vida entra na narrativa como lembrança, experiência presente e hipótese.",
+    "nos": [
+      [
+        "Memória",
+        "Gi, aos 18 anos",
+        "A jovem que desejava partir pertence à história vivida."
+      ],
+      [
+        "Presente",
+        "George, aos 45",
+        "A pintora adulta regressa à terra da família."
+      ],
+      [
+        "Imaginação",
+        "Georgina, aos 70",
+        "A velha dá voz a uma possibilidade que inquieta a viajante."
+      ]
+    ],
+    "tarefa": "Qual das três figuras não serve como testemunha de um facto já ocorrido?",
+    "resposta": "Georgina representa uma velhice antecipada. A sua conversa torna o receio presente para George, embora o futuro imaginado continue por acontecer.",
+    "paginas": "Livro de apoio ao exame, pp. 292–294."
+  },
+  "m9-u1": {
+    "forma": "leque",
+    "titulo": "Como se ergue uma obra?",
+    "contexto": "Em Memorial do Convento, dois projetos dependem de várias pessoas e distribuem de forma diferente o poder de decidir.",
+    "nos": [
+      [
+        "Mafra",
+        "O convento",
+        "A promessa régia mobiliza o trabalho de uma multidão."
+      ],
+      [
+        "O projeto do padre",
+        "A passarola",
+        "O saber de Bartolomeu, a habilidade de Baltasar e a capacidade de Blimunda cooperam no voo."
+      ]
+    ],
+    "tarefa": "Que personagem permite a um leitor passar do trabalho de Mafra para a experiência de voo?",
+    "resposta": "Baltasar participa em ambas as construções. Seguir os seus gestos permite comparar uma obra ordenada pelo rei com uma invenção realizada em cooperação.",
+    "paginas": "Livro de apoio ao exame, pp. 348–349 e 354–357.",
+    "origem": "Quem decide, quem constrói?"
+  },
+  "m9-u2": {
+    "forma": "escala",
+    "titulo": "Três maneiras de contar quem construiu",
+    "contexto": "O narrador de Memorial do Convento pode modificar a escala da atenção dentro da história da obra.",
+    "nos": [
+      [
+        "O conjunto",
+        "Trabalhadores",
+        "A multidão mostra a dimensão do esforço coletivo."
+      ],
+      [
+        "A série",
+        "Nomes próprios",
+        "A enumeração alfabética convida a distinguir vidas no interior do conjunto."
+      ],
+      [
+        "Uma vida",
+        "Francisco Marques",
+        "Uma morte permite perceber o custo humano do transporte da pedra."
+      ]
+    ],
+    "tarefa": "Se contasses só o número de trabalhadores, que informação precisa desapareceria?",
+    "resposta": "Desapareceriam a singularidade evocada pelos nomes e a experiência de perda relacionada com Francisco Marques. Um total mede a dimensão da força de trabalho, mas omite o destino de um dos homens.",
+    "paginas": "Livro de apoio ao exame, pp. 345, 348 e 352–357."
+  }
+}

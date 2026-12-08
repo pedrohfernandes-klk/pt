@@ -9,6 +9,52 @@
   const full = document.querySelector('#ampliar-aula');
   let index = 0;
 
+  function prepararMapa(mapa) {
+    const nos = Array.from(mapa.querySelectorAll('.ml-nos > li'));
+    if (nos.length < 2) return;
+    const tarefa = mapa.querySelector('.ml-verificar');
+    const comandos = document.createElement('div');
+    comandos.className = 'comandos-mapa';
+    comandos.setAttribute('role', 'group');
+    comandos.setAttribute('aria-label', 'Apresentação do mapa de leitura');
+    const posicao = document.createElement('span');
+    posicao.setAttribute('aria-live', 'polite');
+    let visiveis = 1;
+    function botao(titulo, acao) {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.textContent = titulo;
+      el.addEventListener('click', acao);
+      return el;
+    }
+    const recuar = botao('Recuar', () => mostrar(visiveis - 1));
+    const revelar = botao('Revelar seguinte', () => mostrar(visiveis + 1));
+    const tudo = botao('Ver completo', () => mostrar(visiveis === nos.length ? 1 : nos.length));
+    function mostrar(quantos) {
+      visiveis = Math.max(1, Math.min(quantos, nos.length));
+      const foco = document.activeElement;
+      nos.forEach((no, i) => { no.hidden = i >= visiveis; });
+      tarefa.hidden = visiveis < nos.length;
+      recuar.disabled = visiveis === 1;
+      revelar.disabled = visiveis === nos.length;
+      tudo.textContent = visiveis === nos.length ? 'Recomeçar por etapas' : 'Ver completo';
+      posicao.textContent = visiveis + ' de ' + nos.length;
+      if (foco === revelar && revelar.disabled) tudo.focus({preventScroll:true});
+      if (foco === recuar && recuar.disabled) revelar.focus({preventScroll:true});
+    }
+    comandos.append(recuar, posicao, revelar, tudo);
+    mapa.querySelector('.ml-nos').before(comandos);
+    comandos.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      event.stopPropagation();
+      mostrar(visiveis + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+    mostrar(1);
+  }
+  document.querySelectorAll('.mapa-leitura.ml-proj').forEach(prepararMapa);
+
   function show(focus) {
     const current = panes.find(pane => '#' + pane.id === location.hash) || panes[0];
     index = panes.indexOf(current);

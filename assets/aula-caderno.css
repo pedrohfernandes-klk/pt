@@ -185,3 +185,27 @@ body[data-module] a.ligacao-leitura:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
+.ml-proj .comandos-mapa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .7rem;
+  margin: .75rem 0 1rem;
+}
+.ml-proj .comandos-mapa button {
+  border: 1px solid currentColor;
+  padding: .5em .8em;
+  min-height: 44px;
+  color: inherit;
+  background: transparent;
+  font: 650 .85em/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+.ml-proj .comandos-mapa button:disabled { opacity: .48; cursor: default; }
+.ml-proj .comandos-mapa button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.ml-proj .comandos-mapa span { font: 500 .85em/1.3 system-ui, sans-serif; }
+.ml-proj .ml-nos > [hidden], .ml-proj .ml-verificar[hidden] { display: none !important; }
+@media print {
+  .ml-proj .comandos-mapa { display: none; }
+  .ml-proj .ml-nos > [hidden], .ml-proj .ml-verificar[hidden] { display: block !important; }
+}

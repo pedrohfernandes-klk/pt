@@ -9,6 +9,7 @@ from caderno_cartoes import citar
 from oficina_textual import OFICINAS as OFICINAS_TEXTUAIS, compor
 from unidades_em_foco import FOCOS, atalhos_foco, escrever, lado_a_lado, oficina, rever
 from videos_caderno import recursos_video, ver_e_ouvir
+from mapas_leitura import projecao as mapa_projetado, recursos as recursos_mapa
 
 ROOT = Path(__file__).resolve().parents[1]
 MARK = re.compile(r'<!-- aula-caderno -->.*?<!-- /aula-caderno -->', re.S)
@@ -135,7 +136,8 @@ def construir(numero, original, dados):
         opcoes.append(f'<option value="{uid}">Unidade {i} · {tema}</option>')
         vistas = [
             (pergunta, fonte + f'<details class="nota-aula"><summary>Comentar a passagem</summary><p>{comentario}</p></details>'),
-            (escape(d['titulo']), quadro),
+            ('Mapa de leitura', mapa_projetado(codigo) +
+             f'<details class="nota-aula"><summary>{escape(d["titulo"])}</summary>{quadro}</details>'),
             (encontrar(r'<h3 id="estudar-u\d+">(.*?)</h3>', unidade), tabela),
             (escape(d['conclusao']), desenvolver(d, aprofundar)),
         ]
@@ -162,6 +164,8 @@ def construir(numero, original, dados):
                 regresso = f' data-regresso="{uid}-oficina-de-leitura"'
             elif chave == 'video':
                 regresso = f' data-regresso="{uid}-videos"'
+            elif chave == 'esquema':
+                regresso = f' data-regresso="mapa-{codigo}-estudo"'
             paineis.append(f'<section class="vista-aula" id="{uid}-{chave}" data-unidade="{uid}"{regresso}>'
                            f'<p class="origem-aula">Unidade {i} · {tema}</p>'
                            f'<h2 tabindex="-1">{titulo_vista}</h2>{corpo}</section>')
@@ -176,11 +180,11 @@ def construir(numero, original, dados):
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{titulo} · Aula projetada · M{numero}</title>
 <link rel="stylesheet" href="../../../assets/appearance.css">
-<link rel="stylesheet" href="../../../assets/aula-caderno.css?v=2">{estilo_foco}
+<link rel="stylesheet" href="../../../assets/aula-caderno.css?v=4">{estilo_foco}{recursos_mapa('../../../')}
 <link rel="stylesheet" href="../../../assets/oficina-textual.css">
 <script defer src="../../../assets/appearance.js?v=20261025-universal-1"></script>
 <script defer src="../../../assets/leitura-unidade.js?v=1"></script>
-<script defer src="../../../assets/aula-caderno.js?v=3"></script>{estilo_documento}{recursos_video('../../../', modulo)}</head>
+<script defer src="../../../assets/aula-caderno.js?v=4"></script>{estilo_documento}{recursos_video('../../../', modulo)}</head>
 <body class="aula-projetada" data-module="{modulo}">
 <header class="barra-aula"><div><a class="marca-aula" href="../../../" aria-label="Português · Página inicial">PT</a>
 <div class="identidade-aula"><p>{ano}.º ano · M{numero}</p><h1>{titulo}</h1></div></div>

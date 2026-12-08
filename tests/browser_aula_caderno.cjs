@@ -65,6 +65,16 @@ const origin = 'http://portugues.test/pt/';
             assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
             if (phase==='esquema') {
               assert.equal(await panel.locator('.esquema-aula>li').count(),3);
+              const elements=panel.locator('.ml-nos > li');
+              const visible=panel.locator('.ml-nos > li:visible');
+              assert.equal(await visible.count(),1);
+              await panel.getByRole('button',{name:'Revelar seguinte'}).click();
+              assert.equal(await visible.count(),2);
+              if (await visible.count()<await elements.count())
+                await panel.getByRole('button',{name:'Ver completo'}).click();
+              assert(await panel.locator('.ml-verificar').isVisible());
+              await panel.getByRole('button',{name:'Recomeçar por etapas'}).click();
+              assert.equal(await visible.count(),1);
               if(process.env.AULA_CAPTURE && m===1 && n===1) await page.screenshot({path:path.join(process.env.AULA_CAPTURE,'aula-'+width+'.png')});
             }
             if (phase==='quadro') assert(await panel.locator('tbody tr').count()>0);
@@ -111,8 +121,8 @@ const origin = 'http://portugues.test/pt/';
         await page.reload();
         await page.waitForSelector('#u'+units+'-esquema:visible');
         await page.locator('#sair-aula').click();
-        await page.waitForURL(notebook+'#u'+units+'-quadro-aula');
-        assert(await page.locator('#u'+units+'-quadro-aula').isVisible());
+        await page.waitForURL(notebook+'#mapa-m'+m+'-u'+units+'-estudo');
+        assert(await page.locator('#mapa-m'+m+'-u'+units+'-estudo').isVisible());
       }
       if (width === 1280) {
         const projected = origin + 'projetar/?pagina=' + encodeURIComponent('/pt/m4/estudo/#u2');
@@ -123,11 +133,11 @@ const origin = 'http://portugues.test/pt/';
         const frame = page.frameLocator('#lesson-frame');
         await frame.locator('#u2-texto:visible').waitFor();
         await frame.locator('[data-fase="esquema"]').click();
-        await page.waitForFunction(() => document.getElementById('student-link').hash === '#u2-quadro-aula');
+        await page.waitForFunction(() => document.getElementById('student-link').hash === '#mapa-m4-u2-estudo');
         assert.equal(await page.locator('#student-link').getAttribute('href'),
-          'https://pedrohfernandes-klk.github.io/pt/m4/estudo/#u2-quadro-aula');
+          'https://pedrohfernandes-klk.github.io/pt/m4/estudo/#mapa-m4-u2-estudo');
         await slides.click();
-        await frame.locator('#u2-quadro-aula:visible').waitFor();
+        await frame.locator('#mapa-m4-u2-estudo:visible').waitFor();
         await page.goto(origin+'m4/estudo/aula/#u1-leitura');
         const reading = page.locator('#u1-leitura .nota-aula').first();
         await reading.locator('summary').click();

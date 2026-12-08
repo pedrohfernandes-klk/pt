@@ -15,14 +15,15 @@ function renderQR(url){qrBox.replaceChildren();try{var q=qrcodegen.QrCode.encode
 function notebookSlide(u){
   var match=u.pathname.match(/^\/pt\/(m[1-9])\/estudo\/(aula\/)?$/);
   if(!match)return null;
-  var uid=(u.hash.match(/^#(u[1-3])(?:-|$)/)||[])[1]||'u1';
+  var mapa=u.hash.match(/^#mapa-m[1-9]-(u[1-3])-estudo$/);
+  var uid=(u.hash.match(/^#(u[1-3])(?:-|$)/)||[])[1]||(mapa&&mapa[1])||'u1';
   var base='/pt/'+match[1]+'/estudo/';
   var learner=base+'#'+uid+(u.hash.endsWith('-esquema')?'-quadro-aula':'-ler');
   if(match[2] && frame.contentDocument && frame.contentDocument.body?.dataset.module===match[1]){
     var pane=frame.contentDocument.getElementById(u.hash.slice(1)||uid+'-texto');
     if(pane && pane.matches('.vista-aula[data-regresso]'))learner=base+'#'+pane.dataset.regresso;
   }
-  var fase=u.hash.endsWith('-quadro-aula')?'-esquema':'-texto';
+  var fase=mapa||u.hash.endsWith('-quadro-aula')?'-esquema':'-texto';
   if(u.hash.endsWith('-oficina-de-leitura'))fase='-oficina';
   if(u.hash.endsWith('-videos'))fase='-video';
   return {inClass:Boolean(match[2]),learner:learner,screen:base+'aula/#'+uid+fase};

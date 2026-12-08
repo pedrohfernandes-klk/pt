@@ -1,0 +1,14 @@
+.arquivo-dialogos { margin-block:clamp(2rem,5vw,4rem); scroll-margin-top:5rem; border-top:3px solid currentColor; padding-top:clamp(1rem,3vw,2rem); }
+.arquivo-dialogos h2 { font:600 clamp(2rem,4vw,3.8rem)/1.07 Georgia,serif; margin:0 0 .55rem; letter-spacing:-.045em; }
+.arquivo-dialogos > p { max-width:67ch; font:1.04rem/1.5 Georgia,serif; }
+.arquivo-dialogos > ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap:0 2rem; padding:0; margin:1.5rem 0 0; list-style:none; }
+.arquivo-dialogos li { min-width:0; border-top:1px solid currentColor; padding:1rem 0 1.15rem; }
+.arquivo-dialogos h3 { font:600 clamp(1.3rem,2.4vw,1.8rem)/1.15 Georgia,serif; margin:.6rem 0 .4rem; letter-spacing:-.025em; }
+.arquivo-dialogos h3 a { text-decoration-thickness:1px; text-underline-offset:.14em; color:inherit; }
+.arquivo-dialogos li p { margin:0; font:.82rem/1.45 system-ui,sans-serif; }
+.par-obras { display:flex; gap:.55rem; align-items:center; font:650 .83rem/1.3 system-ui,sans-serif; }
+.par-obras span:not(.traco-par) { flex:0 1 auto; }
+.traco-par { width:clamp(1rem,3vw,2.2rem); height:1px; background:currentColor; flex:0 0 auto; position:relative; }
+.traco-par::before,.traco-par::after { content:""; position:absolute; top:-2px; width:5px; height:5px; border-radius:50%; background:currentColor; }
+.traco-par::before { left:0; }.traco-par::after { right:0; }
+.arquivo-dialogos :focus-visible { outline:2px solid currentColor; outline-offset:3px; }

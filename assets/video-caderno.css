@@ -26,7 +26,7 @@
   background: transparent;
   overflow-wrap: anywhere;
 }
-.video-caderno .ficha-video h4 {
+.video-caderno .ficha-video .pergunta-video {
   color: inherit;
   font: 600 clamp(1.25rem, 3vw, 1.85rem)/1.22 Georgia, serif;
   margin: 0;
@@ -39,7 +39,9 @@
   align-content: center;
   padding: .35rem 0;
 }
-.video-caderno .ficha-video > summary h4 { display: inline; }
+.video-caderno .ficha-video > summary .pergunta-video { display: inline; }
+.video-caderno .video-autor { margin-block: 1.1rem 1.7rem; }
+.video-caderno .video-autor > h4 { margin: 0 0 .45rem; color: var(--cinza, inherit); font: 700 1em/1.35 system-ui, sans-serif; }
 .ficha-video p { max-width: 72ch; margin-block: .5em .8em; }
 .ficha-video p > strong { margin-inline-end: .25em; }
 .video-caderno .credito-video { color: var(--cinza, inherit); font-size: .9em; line-height: 1.45; }
@@ -70,13 +72,13 @@
 .video-caderno :is(button, summary, a):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .video-caderno [hidden], html:not(.video-disponivel) .video-caderno :is([data-rtp-load], [data-yt-abrir]) { display: none !important; }
 .video-caderno .resposta-video { max-width: 72ch; border-inline-start: .2rem solid var(--filete, currentColor); padding-inline-start: 1rem; }
-.video-caderno .resposta-video h5 { margin: 1rem 0 .25rem; font: 700 1em/1.4 system-ui, sans-serif; }
+.video-caderno .resposta-video :is(h5,h6) { margin: 1rem 0 .25rem; font: 700 1em/1.4 system-ui, sans-serif; }
 .video-caderno .resposta-video details { padding: .1rem 0; border: 0; background: transparent; }
 .video-caderno .resposta-video summary { padding: .25rem 0; min-height: 36px; cursor: pointer; }
 .video-caderno .so-leitor-video { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .aula-projetada .video-caderno { margin-block: .5em; }
 .aula-projetada .ficha-video { font-size: clamp(1.1rem, 1.8vw, 1.5rem); }
-.aula-projetada .ficha-video h4 { font-size: 1.35em; }
+.aula-projetada .ficha-video .pergunta-video { font-size: 1.35em; }
 @media print {
   .video-caderno { break-inside: auto; }
   .video-caderno :is(button, video, iframe, .yt, header a) { display: none; }
