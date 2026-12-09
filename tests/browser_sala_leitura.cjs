@@ -122,6 +122,12 @@ const origin = 'http://portugues.test/pt/';
     for(const [mod,unit,labels,words] of focos){
       for(const path of [mod+'/estudo/#'+unit+'-texto-da-aula',mod+'/estudo/aula/#'+unit+'-texto']){
         await page.goto(origin+path);
+        if(path.includes('/estudo/aula/')){
+          const apoio=page.locator('#'+unit+'-texto > details.apoio-texto');
+          assert.equal(await apoio.evaluate(no=>no.open),false,path);
+          await apoio.locator(':scope > summary').press('Enter');
+          assert.equal(await apoio.evaluate(no=>no.open),true,path);
+        }
         const area=page.locator('.par-texto-quadro').filter({has:page.getByRole('button',{name:labels[0],exact:true})});
         const original=await area.locator('blockquote').allTextContents();
         for(const [i,label] of labels.entries()){

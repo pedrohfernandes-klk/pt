@@ -15,9 +15,14 @@
   const indices=new Map(),paginas=new Map();let padrao,ultima=0,aberta=null;
   function el(tag,txt){const n=document.createElement(tag);if(txt)n.textContent=txt;return n;}
   function urlFicha(r){return new URL(fontes[r.tipo].url+'#'+encodeURIComponent(r.id),raiz);}
+  function descreverConsulta(a,tipo){
+    a.removeAttribute('aria-label');
+    a.setAttribute('aria-description',tipo==='lugar'?'Consultar o lugar no Atlas':'Ler a definição no glossário');
+    a.setAttribute('aria-haspopup','dialog');
+  }
   function preparar(a,r){
     a.href=urlFicha(r).href;a.classList.add('pt-referencia');a.dataset.consultaTipo=r.tipo;a.dataset.consultaId=r.id;
-    a.setAttribute('aria-haspopup','dialog');a.setAttribute('aria-label',(r.tipo==='lugar'?'Consultar lugar no Atlas: ':'Ler a definição de ')+r.nome);
+    descreverConsulta(a,r.tipo);
   }
   function ligar(bloco){
     if(!bloco.isConnected||!bloco.closest(universo)||bloco.closest(excluir)||bloco.closest('a'))return;
@@ -92,7 +97,7 @@
     for(const l of content.querySelectorAll('a[href]')){
       const dest=new URL(l.getAttribute('href'),url);
       l.href=dest.href;
-      if(dest.pathname===url.pathname&&dest.hash){l.dataset.consultaId=decodeURIComponent(dest.hash.slice(1));l.dataset.consultaTipo=tipo;l.setAttribute('aria-haspopup','dialog');}
+      if(dest.pathname===url.pathname&&dest.hash){l.dataset.consultaId=decodeURIComponent(dest.hash.slice(1));l.dataset.consultaTipo=tipo;descreverConsulta(l,tipo);}
     }
     const h=content.querySelector('h2,h3');if(h){h.id='pt-consulta-titulo';d.setAttribute('aria-labelledby',h.id);}else d.setAttribute('aria-label',limpar(a.textContent));
     const fim=el('footer'),completa=el('a',tipo==='termo'?'Abrir no glossário':'Abrir no Atlas de lugares');
