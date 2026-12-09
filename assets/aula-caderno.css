@@ -1,6 +1,12 @@
 /* Cores e tipografia dos três cartazes de ano. A tinta da capa pertence ao seu papel. */
 body[data-module] .estampa > a { display: block; max-width: 100%; }
 body[data-module] .estampa > a img { display: block; max-width: 100%; height: auto; }
+.vista-aula .excerto-abertura { max-width: 50rem; margin: .8em 0; border-inline-start: .22rem solid var(--ano-cor, currentColor); padding-inline-start: .85em; }
+.vista-aula .excerto-abertura blockquote { margin: 0; font: 500 clamp(1.45rem, 3.2vw, 2.5rem)/1.35 Georgia, serif; text-align: start; }
+.vista-aula .excerto-abertura figcaption { margin-top: .55em; color: var(--cinza, inherit); font: 550 .85em/1.45 system-ui, sans-serif; }
+.vista-aula .atalho-cena > a { display: inline-flex; align-items: center; min-height: 44px; padding: .5em .8em; border: 1px solid currentColor; text-decoration: none; font-weight: 650; }
+.vista-aula .ligacao-transversal span { font-size: .85em; }
+.vista-cena .documento-em-cena { margin-top: 1.4rem; }
 body[data-module] {
   --ano-papel:#eee8da; --ano-tinta:#171715; --ano-cor:#973e27;
   --folha:#fbfaf7; --pagina:#f3f2ed; --preto:#201e1c; --cinza:#514e48; --filete:#b9b4a9;

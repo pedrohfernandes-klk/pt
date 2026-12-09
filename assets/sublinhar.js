@@ -1,6 +1,18 @@
 /* Os traços acompanham as palavras mesmo quando o texto muda de linha. */
 (() => {
   'use strict';
+  const source = document.currentScript.src;
+  const sala = () => window.self !== window.top || new URLSearchParams(location.search).get('projetar') === '1' ||
+    /\/(?:projetar|diapositivos|painel-m\d+-f\d+)(?:\/|$)/.test(location.pathname) ||
+    (/\/aula(?:\/|$)/.test(location.pathname) && new URLSearchParams(location.search).get('leitura') !== '1') ||
+    Boolean(document.querySelector('html.po-em-leitura,body.projected,.aula-projetada,[data-mode="projection"],[data-modo="projecao"],dialog.po-tela[open]'));
+  window.ptSalaDeAnotacao = sala;
+  if (!document.querySelector('script[data-anotar-livre]')) {
+    const livre = document.createElement('script');
+    livre.dataset.anotarLivre = '';
+    livre.src = new URL('anotar-livre.js', source).href;
+    document.head.append(livre);
+  }
   if (!window.Highlight || !window.CSS?.highlights) return;
   const css = document.createElement('link');
   css.rel = 'stylesheet';
@@ -8,7 +20,7 @@
   document.head.append(css);
   const colors = {ouro:'Amarelo', azul:'Azul', coral:'Coral'};
   const targets = '.source,.texto-obra,.etapa-caderno,.vista-aula,.jogo .ler,.task-reader-card,.momento,[data-apoio],#passo,[data-sublinhar]';
-  const ignored = '.pt-lapis,.pt-ouvir,[data-gravacao-literaria],nav,footer,button,input,textarea,select,summary,[contenteditable="true"],[data-private],.palavras,.quiz,.task-quiz,.apagao,.opcoes,[role="button"],[role="status"],.pt-qr-dialog';
+  const ignored = '[data-anotar-ui],.pt-lapis,.pt-ouvir,[data-gravacao-literaria],nav,footer,button,input,textarea,select,summary,[contenteditable="true"],[data-private],.palavras,.quiz,.task-quiz,.apagao,.opcoes,[role="button"],[role="status"],.pt-qr-dialog';
   const prose = 'p,blockquote,dd,li,td,.verso,.v,.pr,.fonte,.pass-verso,.pass-prosa,.passagem,.estrofe,.texto-obra';
   const pens = new Map(), pending = new Set();
   const paints = {};
@@ -54,10 +66,14 @@
     const group = scope.closest('[id]')?.id || '';
     return ['pt-sublinhar:1', location.pathname, new URLSearchParams(location.search).get('licao') || '', session?.[0] || '', group, scopeType].join('|');
   }
+  const marcasDaSala = new Map();
+  let salaAnterior = sala();
   function load(k) {
+    if (sala()) return (marcasDaSala.get(k) || []).slice();
     try { const a = JSON.parse(sessionStorage.getItem(k)); return Array.isArray(a) ? a : []; } catch { return []; }
   }
   function save(pen) {
+    if (sala()) { marcasDaSala.set(pen.key, pen.notes.slice()); return; }
     try { if (pen.notes.length) sessionStorage.setItem(pen.key, JSON.stringify(pen.notes)); else sessionStorage.removeItem(pen.key); } catch {}
   }
   function erasePaint(pen) {
@@ -177,6 +193,17 @@
     pending.clear();
   }
   function start() {
+    function sincronizarSala() {
+      const agora = sala();
+      if (agora === salaAnterior) return;
+      salaAnterior = agora;
+      stop();
+      for (const pen of pens.values()) { pen.notes = load(pen.key); refresh(pen); }
+    }
+    const estadoSala = new MutationObserver(sincronizarSala);
+    estadoSala.observe(document.documentElement, {subtree:true,attributes:true,attributeFilter:['class','open','data-mode','data-modo']});
+    window.addEventListener('popstate',sincronizarSala);
+    window.addEventListener('hashchange',sincronizarSala);
     inspect(document.body);
     new MutationObserver(changes => {
       for (const change of changes) {
@@ -242,3 +269,4 @@
   document.addEventListener('keydown',e => { if (e.key === 'Escape') { release(); stop(); } });
   if (document.body) start(); else document.addEventListener('DOMContentLoaded',start,{once:true});
 })();
+

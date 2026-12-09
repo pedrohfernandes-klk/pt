@@ -16,9 +16,18 @@ function notebookSlide(u){
   var match=u.pathname.match(/^\/pt\/(m[1-9])\/estudo\/(aula\/)?$/);
   if(!match)return null;
   var mapa=u.hash.match(/^#mapa-m[1-9]-(u[1-3])-estudo$/);
-  var uid=(u.hash.match(/^#(u[1-3])(?:-|$)/)||[])[1]||(mapa&&mapa[1])||'u1';
+  var situacao=u.hash.match(/^#m[1-9]-(u[1-3])-situacao$/);
+  var pergunta=u.hash.match(/^#m[1-9]-(u[1-3])-pergunta-exame$/);
+  var romeiro=match[1]==='m4' && u.hash==='#romeiro-cena-estudo';
+  var uid=(u.hash.match(/^#(u[1-3])(?:-|$)/)||[])[1]||(mapa&&mapa[1])||(situacao&&situacao[1])||(pergunta&&pergunta[1])||(romeiro?'u2':'u1');
   var base='/pt/'+match[1]+'/estudo/';
-  var learner=base+'#'+uid+(u.hash.endsWith('-esquema')?'-quadro-aula':'-ler');
+  var modo=u.hash.slice(1).split('-')[1]||'texto';
+  var unidade=match[1]+'-'+uid;
+  var regressos={texto:unidade+'-situacao',esquema:'mapa-'+unidade+'-estudo',
+    focar:uid+'-introducao',comparar:uid+'-dialogo',pergunta:unidade+'-pergunta-exame',
+    video:uid+'-videos',oficina:uid+'-oficina-de-leitura'};
+  if(unidade==='m4-u2')regressos.romeiro='romeiro-cena-estudo';
+  var learner=base+'#'+(regressos[modo]||uid+'-ler');
   if(match[2] && frame.contentDocument && frame.contentDocument.body?.dataset.module===match[1]){
     var pane=frame.contentDocument.getElementById(u.hash.slice(1)||uid+'-texto');
     if(pane && pane.matches('.vista-aula[data-regresso]'))learner=base+'#'+pane.dataset.regresso;
@@ -26,14 +35,37 @@ function notebookSlide(u){
   var fase=mapa||u.hash.endsWith('-quadro-aula')?'-esquema':'-texto';
   if(u.hash.endsWith('-oficina-de-leitura'))fase='-oficina';
   if(u.hash.endsWith('-videos'))fase='-video';
+  if(romeiro)fase='-romeiro';
+  if(u.hash.endsWith('-dialogo'))fase='-comparar';
+  if(u.hash.endsWith('-introducao'))fase='-focar';
+  if(u.hash.endsWith('-pergunta-exame'))fase='-pergunta';
   return {inClass:Boolean(match[2]),learner:learner,screen:base+'aula/#'+uid+fase};
 }
-function studentPage(u){var book=notebookSlide(u);if(book&&book.inClass)return canonical(book.learner);var learner=new URL(u.href),m=learner.pathname.match(/^\/pt\/(m[1-9])\/painel-(m[1-9]-f\d+)\/?$/);if(m&&m[2].split('-')[0]===m[1])learner.pathname='/pt/'+m[1]+'/licao-'+m[2]+'/';return learner;}
+var ultimaLigacaoQR=null,cartaoObra=null;
+function studentPage(u){if(cartaoObra&&cartaoObra.vista===u.href)return cartaoObra.leitura;var book=notebookSlide(u);if(book&&book.inClass)return canonical(book.learner);var learner=new URL(u.href),m=learner.pathname.match(/^\/pt\/(m[1-9])\/painel-(m[1-9]-f\d+)\/?$/);if(m&&m[2].split('-')[0]===m[1])learner.pathname='/pt/'+m[1]+'/licao-'+m[2]+'/';return learner;}
 function slideAction(u){var link=document.getElementById('projection-slides'),match=u.pathname.match(/^\/pt\/(m[1-9])\//),target=null,label='Diapositivos';var book=notebookSlide(u);if(book){target=book.inClass?book.learner:book.screen;label=book.inClass?'Caderno de estudo':'Projetar aula';}else if(match){target=/\/diapositivos\/$/.test(u.pathname)?'/pt/'+match[1]+'/':'/pt/'+match[1]+'/diapositivos/';if(/\/diapositivos\/$/.test(u.pathname))label='Percurso do módulo';}else if(u.pathname.indexOf('/pt/')===0){target='/pt/diapositivos/';label='Escolher diapositivos';}else{var module=u.pathname.match(/^\/lente\/cidadania\/(?:ferramentas\/)?m([12])(?:\/|-)/);if(module){target=/diapositivos\/$/.test(u.pathname)?'/lente/cidadania/m'+module[1]+'/':'/lente/cidadania/ferramentas/m'+module[1]+'-aula-01-diapositivos/';if(/diapositivos\/$/.test(u.pathname))label='Percurso do módulo';}}link.hidden=!target;if(target){link.href=localURL(canonical(target)).href;link.textContent=label;link.dataset.page=target;}}
-function update(u,title){slideAction(u);var changed=!selected||selected.href!==u.href;selected=u;var learner=studentPage(u);input.value=u.href;pageLink.href=learner.href;pageLink.textContent=learner.hostname+learner.pathname+learner.search+learner.hash;document.getElementById('page-title').textContent=title||'Página da aula';frame.title='Projeção: '+(title||'Página da aula');document.title='Projetar · '+(title||'Aula');document.getElementById('exit-projection').href=u.href;if(changed)renderQR(learner.href);var own=new URL(location.href);own.search='';own.searchParams.set('pagina',u.pathname+u.search+u.hash);history.replaceState(null,'',own);}
+function update(u,title){slideAction(u);selected=u;var learner=studentPage(u);input.value=u.href;pageLink.href=learner.href;pageLink.textContent=learner.hostname+learner.pathname+learner.search+learner.hash;document.getElementById('page-title').textContent=title||'Página da aula';frame.title='Projeção: '+(title||'Página da aula');document.title='Projetar · '+(title||'Aula');document.getElementById('exit-projection').href=u.href;if(ultimaLigacaoQR!==learner.href){ultimaLigacaoQR=learner.href;renderQR(learner.href);}var own=new URL(location.href);own.search='';own.searchParams.set('pagina',u.pathname+u.search+u.hash);history.replaceState(null,'',own);}
 function navigate(value){try{var u=canonical(value);error('');loading=true;frame.setAttribute('aria-busy','true');update(u,'A abrir a página…');frame.src=localURL(u).href;}catch(e){error(e.message);}}
 function enhance(){try{var win=frame.contentWindow,doc=frame.contentDocument,u=fromFrame(new URL(win.location.href));loading=false;frame.removeAttribute('aria-busy');doc.documentElement.classList.add('epi-projection');applyTextSize();if(!doc.getElementById('epi-projection-frame-style')){var style=doc.createElement('link');style.id='epi-projection-frame-style';style.rel='stylesheet';style.href=new URL('projection-frame.css?v=20261019.4',assetRoot).href;style.addEventListener('load',function(){if(u.hash){var target=doc.getElementById(decodeURIComponent(u.hash.slice(1)));if(target)target.scrollIntoView({block:'start'});}});doc.head.appendChild(style);}update(u,doc.title||'Página da aula');function refreshAfterAction(){win.requestAnimationFrame(function(){if(doc!==frame.contentDocument||frame.getAttribute('aria-busy')==='true')return;try{var current=fromFrame(new URL(win.location.href));if(!selected||current.href!==selected.href)update(current,doc.title);}catch(e){/* Keep the existing error handling for external pages. */}});}['click','keydown','change'].forEach(function(name){doc.addEventListener(name,refreshAfterAction,true);});win.addEventListener('hashchange',function(){try{update(fromFrame(new URL(win.location.href)),doc.title);}catch(e){error(e.message);}});doc.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href]');if(!a||ev.defaultPrevented||ev.button!==0||ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey||a.hasAttribute('download')||a.target==='_blank')return;var raw=a.getAttribute('href');if(!raw||raw==='#'||/^(?:mailto:|tel:|javascript:)/i.test(raw))return;var next=new URL(a.href);if(next.origin===location.origin){try{var dest=fromFrame(next);if(dest.pathname===selected.pathname&&dest.search===selected.search&&dest.hash){return;}ev.preventDefault();navigate(dest.href);}catch(e){/* Preserve unrelated local controls and links. */}}else if(next.origin===ORIGIN){try{var publicDest=canonical(next.href);ev.preventDefault();navigate(publicDest.href);}catch(e){/* External resources keep their existing destination. */}}},true);}catch(e){loading=false;frame.removeAttribute('aria-busy');error('Não foi possível preparar esta página para projeção. A ligação continua disponível para abrir fora desta vista.');}}
 document.getElementById('projection-slides').addEventListener('click',function(ev){ev.preventDefault();navigate(this.dataset.page);});
+document.addEventListener('pt:vista-caderno',function(event){
+  if(event.detail!==frame.contentDocument)return;
+  var current=fromFrame(new URL(frame.contentWindow.location.href));
+  if(/^\/pt\/m[1-9]\/estudo\/aula\/$/.test(current.pathname))update(current,frame.contentDocument.title);
+});
+document.addEventListener('pt:cartao-obra',function(event){
+  try{
+    var part=event.detail;if(!part||!part.urlLeitura||!part.urlProjecao)return;
+    var doc=frame.contentDocument,viewer=fromFrame(new URL(frame.contentWindow.location.href));
+    if(!/^\/pt\/obras\/ler\//.test(viewer.pathname))return;
+    var reported=new URL(part.urlProjecao,frame.contentWindow.location.href);
+    var screen=reported.origin===location.origin?fromFrame(reported):canonical(reported.href);
+    var target=new URL(part.urlLeitura,frame.contentWindow.location.href);
+    var learner=target.origin===location.origin?fromFrame(target):canonical(target.href);
+    if(learner.pathname!==viewer.pathname||screen.pathname!==viewer.pathname)return;
+    cartaoObra={vista:screen.href,leitura:learner};update(screen,doc.title);
+  }catch(e){/* Keep the current QR when a book does not supply a public passage. */}
+});
 form.addEventListener('submit',function(ev){ev.preventDefault();navigate(input.value.trim());});frame.addEventListener('load',enhance);
 qrToggle.addEventListener('click',function(){var hidden=shell.classList.toggle('qr-hidden');qrToggle.setAttribute('aria-expanded',String(!hidden));qrToggle.textContent=hidden?'Mostrar QR':'Ocultar QR';});
 fullscreen.addEventListener('click',function(){var p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();if(p&&p.catch)p.catch(function(){error('O navegador não permitiu o ecrã inteiro. A projeção continua disponível.');});});document.addEventListener('fullscreenchange',function(){fullscreen.setAttribute('aria-pressed',String(!!document.fullscreenElement));fullscreen.textContent=document.fullscreenElement?'Sair do ecrã inteiro':'Ecrã inteiro';});

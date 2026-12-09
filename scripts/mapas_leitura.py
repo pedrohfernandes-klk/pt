@@ -9,21 +9,23 @@ DOCUMENTOS = json.loads((PASTA / "mapas_documentos.json").read_text(encoding="ut
 
 
 def recursos(prefixo):
-    return f'<link rel="stylesheet" href="{escape(prefixo)}assets/mapas-leitura.css">'
+    base = escape(prefixo, quote=True) + "assets/"
+    return (f'<link rel="stylesheet" href="{base}mapas-leitura.css">'
+            f'<script defer src="{base}anotar-imagem.js"></script>')
 
 
-def documento(chave, prefixo):
+def documento(chave, prefixo, tarefa=None):
     if chave not in DOCUMENTOS:
         return ""
     d = DOCUMENTOS[chave]
     return (
         '<details class="ml-documento"><summary>' + escape(d["titulo"]) + '</summary>'
-        '<figure><a data-ampliar-leitura href="' + prefixo + escape(d["ampliada"]) +
+        '<figure data-anotar-unidade="' + escape(chave, quote=True) + '"><a data-ampliar-leitura href="' + prefixo + escape(d["ampliada"]) +
         '" aria-label="Ampliar documento: ' + escape(d["alt"]) + '">'
         '<img src="' + prefixo + escape(d["previa"]) + '" alt="' + escape(d["alt"]) +
         '" loading="lazy" decoding="async" width="' + str(d["largura"]) +
         '" height="' + str(d["altura"]) + '"><span aria-hidden="true">Ampliar</span></a>'
-        '<figcaption><p class="pergunta-documento">' + escape(d["tarefa"]) + '</p><small>' + escape(d["credito"]) +
+        '<figcaption><p class="pergunta-documento">' + escape(tarefa or d["tarefa"]) + '</p><small>' + escape(d["credito"]) +
         ' · <a href="' + escape(d["fonte"]) + '">Consultar o original</a>'
         '</small></figcaption></figure></details>'
     )

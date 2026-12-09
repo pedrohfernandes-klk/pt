@@ -1,0 +1,30 @@
+.leitura-selecionada .pagina-livro { max-width: 66rem; margin-inline: auto; }
+.leitura-selecionada .abertura-leitura { max-width: 67ch; font: 1.12rem/1.62 Georgia, serif; }
+.leitura-selecionada .rubrica a { color: inherit; }
+.leitura-selecionada .texto-obra { margin-block: 2rem; }
+.leitura-selecionada .texto-obra :target { background: var(--claro); }
+.leitura-selecionada .verso, .leitura-selecionada .personagem { display: block; }
+.leitura-selecionada .personagem { color: var(--tinta); font: 700 .88rem/1.45 Arial, sans-serif; }
+.leitura-selecionada .texto-obra .estrofe,
+.leitura-selecionada .texto-obra .didascalia { text-align: start; }
+.leitura-selecionada .texto-obra .didascalia { font-style: italic; }
+.leitura-selecionada .marcadores-obra { margin-block: 1.4rem; border-block: 1px solid var(--traco); padding: .8rem 0; }
+.leitura-selecionada .marcadores-obra h2 { margin: 0 0 .45rem; font-size: 1.12rem; }
+.leitura-selecionada .marcadores-obra ol { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .45rem 1.4rem; }
+.leitura-selecionada .marcadores-obra li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem; }
+.leitura-selecionada .marcadores-obra a, .leitura-selecionada .marcadores-obra button { display: inline-flex; align-items: center; min-height: 44px; }
+.leitura-selecionada .marcadores-obra button { border: 0; border-radius: 0; padding: .35rem; background: transparent; color: var(--tinta); font: 600 .79rem/1.2 Arial, sans-serif; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+.leitura-selecionada .marcadores-obra [role=status] { margin: .25rem 0; font-size: .9rem; }
+.leitura-selecionada .marcadores-obra [role=status]:empty { display: none; }
+.leitura-selecionada .marcadores-obra input { display: block; width: min(100%, 42rem); padding: .5rem; }
+.leitura-selecionada .anotacoes-obra, .leitura-selecionada .fonte { max-width: 72ch; margin: 1.6rem auto; }
+.leitura-selecionada .anotacoes-obra h2 { margin-bottom: .35rem; }
+.leitura-selecionada .anotacoes-obra summary, .leitura-selecionada .fonte summary { cursor: pointer; padding: .5rem 0; min-height: 44px; font-weight: 700; }
+.leitura-selecionada .fonte a { overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  .leitura-selecionada .marcadores-obra ol { display: block; }
+  .leitura-selecionada .marcadores-obra li { justify-content: space-between; gap: .25rem .7rem; }
+}
+@media print {
+  .leitura-selecionada .marcadores-obra { display: none; }
+}

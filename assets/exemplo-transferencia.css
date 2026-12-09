@@ -1,0 +1,126 @@
+.pt-transferencia {
+  --tf-tinta: var(--tinta, var(--ink, currentColor));
+  --tf-acento: var(--accent, var(--acento, currentColor));
+  --tf-filete: color-mix(in srgb, currentColor 28%, transparent);
+  color: inherit;
+  scroll-margin-block-start: 5rem;
+  border-block-start: 1px solid var(--tf-filete);
+  padding-block: clamp(1.05rem, 3vw, 2rem);
+  margin-block: 1.25rem 0;
+  text-align: start;
+  max-width: 77ch;
+  overflow-wrap: anywhere;
+}
+.pt-transferencia h4, .pt-transferencia h5, .pt-transferencia h6 {
+  text-transform: none;
+  letter-spacing: normal;
+  color: inherit;
+}
+.pt-transferencia h4 {
+  margin: 0 0 .85rem;
+  font: 600 clamp(1.45rem, 3.1vw, 2.15rem)/1.12 Georgia, serif;
+  text-wrap: balance;
+}
+.pt-transferencia h5 {
+  margin: 0 0 .7rem;
+  font: 600 clamp(1.15rem, 2.2vw, 1.45rem)/1.22 Georgia, serif;
+}
+.pt-transferencia h6, .pt-transferencia .tf-instrucao {
+  margin: .8rem 0 .35rem;
+  font: 650 .93rem/1.45 system-ui, sans-serif;
+}
+.pt-transferencia p, .pt-transferencia dd, .pt-transferencia li {
+  color: inherit;
+  font: 400 1rem/1.55 Georgia, serif;
+  margin: .3rem 0 .7rem;
+}
+.pt-transferencia .tf-passagem {
+  margin: .85rem 0 1rem;
+  padding: .2rem 0 .2rem .85rem;
+  border: 0;
+  border-inline-start: 3px solid var(--tf-acento);
+}
+.pt-transferencia .tf-passagem blockquote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  font: 400 clamp(1.14rem, 2.5vw, 1.45rem)/1.37 Georgia, serif;
+}
+.pt-transferencia .tf-passagem mark {
+  background: transparent;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: .10em;
+  text-underline-offset: .15em;
+  text-decoration-color: var(--tf-acento);
+}
+.pt-transferencia .tf-passagem figcaption {
+  margin: .45rem 0 0;
+  color: inherit;
+  font: 500 .84rem/1.4 system-ui, sans-serif;
+}
+.pt-transferencia .tf-passagem figcaption span { display: block; font-weight: 400; }
+.pt-transferencia .tf-raciocinio { margin: .65rem 0 1.2rem; }
+.pt-transferencia .tf-raciocinio > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr);
+  gap: .8rem;
+  border-block-start: 1px solid var(--tf-filete);
+  padding: .45rem 0;
+}
+.pt-transferencia .tf-raciocinio dt {
+  color: inherit;
+  font: 650 .92rem/1.45 system-ui, sans-serif;
+}
+.pt-transferencia .tf-raciocinio dd { margin: 0; }
+.pt-transferencia .tf-autonomia {
+  margin-top: 1.1rem;
+  padding: clamp(.85rem, 2vw, 1.3rem);
+  border: 1px solid var(--tf-filete);
+  border-inline-start: 3px solid var(--tf-acento);
+}
+.pt-transferencia :is(.tf-modelo, .tf-pista, .tf-conferencia) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.pt-transferencia .tf-autonomia details { border-block-start: 1px solid var(--tf-filete); }
+.pt-transferencia summary, .pt-transferencia .tf-concluir {
+  color: inherit;
+  font: 650 .93rem/1.4 system-ui, sans-serif;
+  cursor: pointer;
+  min-height: 2.75rem;
+  box-sizing: border-box;
+}
+.pt-transferencia summary { padding: .7rem 0; }
+.pt-transferencia .tf-concluir {
+  border: 1px solid currentColor;
+  border-radius: .2rem;
+  padding: .5rem .85rem;
+  background: transparent;
+}
+.pt-transferencia .tf-concluir[hidden] { display: none; }
+.pt-transferencia .tf-concluir[aria-disabled=true] { border-style: dotted; cursor: default; }
+.pt-transferencia .tf-seguir {
+  display: inline-block;
+  margin: .25rem .25rem .25rem 0;
+  padding: .6rem .45rem;
+  color: inherit;
+  font: 650 .93rem/1.4 system-ui, sans-serif;
+  text-underline-offset: .15em;
+}
+.pt-transferencia :is(summary, button, a):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.pt-transferencia .tf-estado { font: 650 .9rem/1.4 system-ui, sans-serif; }
+.pt-transferencia .tf-conferencia ul { margin: .2rem 0 .8rem; padding-inline-start: 1.35rem; }
+@media (max-width: 38rem) {
+  .pt-transferencia .tf-raciocinio > div { grid-template-columns: 1fr; gap: .2rem; }
+}
+@media print {
+  .pt-transferencia :is(.tf-concluir, .tf-estado, .tf-seguir) { display: none; }
+}

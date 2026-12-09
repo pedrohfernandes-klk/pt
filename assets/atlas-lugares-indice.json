@@ -1,0 +1,264 @@
+[
+  {
+    "id": "ascensor-bica",
+    "nome": "Ascensor da Bica (estação de baixo)",
+    "aliases": [
+      "Ascensor da Bica"
+    ]
+  },
+  {
+    "id": "avenida-24-julho",
+    "nome": "Avenida 24 de Julho",
+    "aliases": [
+      "Aterro",
+      "Aterro da Boavista"
+    ]
+  },
+  {
+    "id": "mz-beira",
+    "nome": "Beira, cidade do estuário",
+    "aliases": []
+  },
+  {
+    "id": "cais-do-sodre",
+    "nome": "Cais do Sodré",
+    "aliases": [
+      "Caes de Sodré",
+      "Caes do Sodré"
+    ]
+  },
+  {
+    "id": "cv-tarrafal",
+    "nome": "Campo do Tarrafal",
+    "aliases": []
+  },
+  {
+    "id": "epi",
+    "nome": "EPI, Escola Profissional de Imagem",
+    "aliases": [
+      "Escola Profissional de Imagem"
+    ]
+  },
+  {
+    "id": "metro-cais-do-sodre",
+    "nome": "Estação Cais do Sodré do Metropolitano (painéis do Coelho Branco)",
+    "aliases": [
+      "metro do Cais do Sodré"
+    ]
+  },
+  {
+    "id": "estacao-comboios",
+    "nome": "Estação ferroviária do Cais do Sodré",
+    "aliases": []
+  },
+  {
+    "id": "ao-mayombe",
+    "nome": "Floresta do Maiombe",
+    "aliases": [
+      "Maiombe",
+      "Mayombe"
+    ]
+  },
+  {
+    "id": "frente-ribeirinha",
+    "nome": "Frente ribeirinha do Cais do Sodré",
+    "aliases": [
+      "Jardim Roque Gameiro",
+      "frente ribeirinha",
+      "frente ribeirinha do Tejo",
+      "terminal fluvial do Cais do Sodré"
+    ]
+  },
+  {
+    "id": "pt-lawrence",
+    "nome": "Hotel Lawrence",
+    "aliases": [
+      "Lawrence’s Hotel"
+    ]
+  },
+  {
+    "id": "tl-atauro",
+    "nome": "Ilha de Ataúro",
+    "aliases": [
+      "Atauro",
+      "Ataúro"
+    ]
+  },
+  {
+    "id": "mz-ilha-mocambique",
+    "nome": "Ilha de Moçambique",
+    "aliases": []
+  },
+  {
+    "id": "st-ilha-sao-tome",
+    "nome": "Ilha de São Tomé",
+    "aliases": []
+  },
+  {
+    "id": "janelas-verdes",
+    "nome": "Janelas Verdes",
+    "aliases": [
+      "Janellas Verdes",
+      "bairro das Janelas Verdes"
+    ]
+  },
+  {
+    "id": "praca-dom-luis",
+    "nome": "Jardim Sá da Bandeira",
+    "aliases": [
+      "Praça de D. Luís I"
+    ]
+  },
+  {
+    "id": "tl-kraras",
+    "nome": "Kraras",
+    "aliases": [
+      "Krarás"
+    ]
+  },
+  {
+    "id": "ao-kinaxixi",
+    "nome": "Largo do Kinaxixi",
+    "aliases": []
+  },
+  {
+    "id": "br-pelourinho",
+    "nome": "Largo do Pelourinho",
+    "aliases": []
+  },
+  {
+    "id": "lisboa",
+    "nome": "Lisboa",
+    "aliases": []
+  },
+  {
+    "id": "mz-mafalala",
+    "nome": "Mafalala",
+    "aliases": []
+  },
+  {
+    "id": "mafra",
+    "nome": "Mafra",
+    "aliases": [
+      "vila de Mafra"
+    ]
+  },
+  {
+    "id": "mercado-ribeira",
+    "nome": "Mercado da Ribeira",
+    "aliases": []
+  },
+  {
+    "id": "cv-mindelo",
+    "nome": "Mindelo",
+    "aliases": []
+  },
+  {
+    "id": "cv-monte-cara",
+    "nome": "Monte Cara",
+    "aliases": []
+  },
+  {
+    "id": "tl-ramelau",
+    "nome": "Monte Ramelau",
+    "aliases": [
+      "Foho Ramelau",
+      "Tatamailau"
+    ]
+  },
+  {
+    "id": "br-morro-queimada",
+    "nome": "Morro da Queimada",
+    "aliases": []
+  },
+  {
+    "id": "br-pico-amor",
+    "nome": "Pico do Amor",
+    "aliases": []
+  },
+  {
+    "id": "praca-duque-terceira",
+    "nome": "Praça Duque da Terceira",
+    "aliases": []
+  },
+  {
+    "id": "gw-quinhamel",
+    "nome": "Quinhamel",
+    "aliases": []
+  },
+  {
+    "id": "pt-mafra",
+    "nome": "Real Edifício de Mafra",
+    "aliases": [
+      "Convento de Mafra",
+      "Palácio Nacional de Mafra"
+    ]
+  },
+  {
+    "id": "rio-tejo",
+    "nome": "Rio Tejo",
+    "aliases": [
+      "Tejo",
+      "estuário do Tejo"
+    ]
+  },
+  {
+    "id": "rua-sao-paulo",
+    "nome": "Rua de São Paulo",
+    "aliases": []
+  },
+  {
+    "id": "rua-do-alecrim",
+    "nome": "Rua do Alecrim",
+    "aliases": [
+      "rua do Alecrim"
+    ]
+  },
+  {
+    "id": "rua-nova-do-carvalho",
+    "nome": "Rua Nova do Carvalho («Rua Cor-de-Rosa»)",
+    "aliases": [
+      "Rua Cor-de-Rosa",
+      "Rua Nova do Carvalho"
+    ]
+  },
+  {
+    "id": "ao-mutamba",
+    "nome": "Rua Rainha Ginga, na Mutamba",
+    "aliases": []
+  },
+  {
+    "id": "santos",
+    "nome": "Santos",
+    "aliases": [
+      "mosteiro de Santos",
+      "rampa de Santos"
+    ]
+  },
+  {
+    "id": "gw-tabato",
+    "nome": "Tabatô",
+    "aliases": [
+      "Tabató"
+    ]
+  },
+  {
+    "id": "gw-tchon-pepel",
+    "nome": "Tchon di Pepel",
+    "aliases": [
+      "Tchon de Pepel"
+    ]
+  },
+  {
+    "id": "pt-terreiro-paco",
+    "nome": "Terreiro do Paço",
+    "aliases": [
+      "Praça do Comércio"
+    ]
+  },
+  {
+    "id": "st-trindade",
+    "nome": "Trindade",
+    "aliases": []
+  }
+]

@@ -1,0 +1,137 @@
+/* As fotografias ocupam o vidro. A face, o tempo e as ações ficam à frente. */
+.pt-tempo-vidro .pt-interseccao {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+  background: #10191c;
+}
+.pt-tempo-vidro .pt-interseccao[hidden] { display: none; }
+.pt-interseccao > div { position: absolute; inset: 0; }
+.pt-interseccao img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.045);
+}
+.pt-inter-fundo { overflow: hidden; }
+.pt-inter-segundo { overflow: hidden; }
+.pt-inter-sombra {
+  background:
+    radial-gradient(ellipse 57% 69% at 50% 44%, #0c1519f2 0%, #0c1519e0 35%, #0c1519a8 62%, transparent 98%),
+    linear-gradient(to bottom, #10171bb5, transparent 26%, transparent 60%, #0c1419e6),
+    linear-gradient(to right, #10191c40, transparent 15%, transparent 85%, #10191c40);
+}
+
+/* A margem alta permanece quieta. A zona inferior devolve outra margem, invertida. */
+.pt-interseccao[data-plano="margem"] { background: #193137; }
+[data-plano="margem"] .pt-inter-fundo { inset: -2% -2% 19%; }
+[data-plano="margem"] .pt-inter-fundo img {
+  object-position: 50% 43%;
+  filter: saturate(.72) brightness(.88);
+}
+[data-plano="margem"] .pt-inter-segundo {
+  inset: 48% -3% -5%;
+  mask-image: linear-gradient(180deg, transparent, #000 11%, #000 100%);
+  background: #203a41;
+}
+[data-plano="margem"] .pt-inter-segundo img {
+  scale: 1 -1;
+  object-position: 50% 63%;
+  filter: saturate(.55) contrast(.86) brightness(.84);
+  animation: pt-inter-contracorrente 85s ease-in-out infinite alternate;
+}
+[data-plano="margem"] .pt-inter-materia {
+  inset: 53% -5% -5%;
+  mask-image: linear-gradient(180deg, transparent, #000 16%, #000 69%, transparent);
+  background: repeating-linear-gradient(178.7deg, transparent 0 7px, #dce8df24 8px, transparent 10px 24px, #19343833 26px, transparent 28px 47px);
+  animation: pt-inter-ondulacao 113s ease-in-out -27s infinite alternate;
+}
+
+/* A diagonal nasce de um recorte na segunda exposição. As sombras do primeiro
+   plano continuam a ler-se dentro da imagem que atravessa o enquadramento. */
+.pt-interseccao[data-plano="obliqua"] { background: #242927; }
+[data-plano="obliqua"] .pt-inter-fundo img {
+  object-position: 35% 58%;
+  filter: saturate(.68) contrast(1.1) brightness(.87);
+  animation: pt-inter-respiracao 139s ease-in-out -56s infinite alternate;
+}
+[data-plano="obliqua"] .pt-inter-segundo {
+  mix-blend-mode: screen;
+  mask-image: linear-gradient(119deg, transparent 8%, #0002 24%, #000c 42%, #000 55%, #0003 55.35%, #0009 78%, #000 94%);
+}
+[data-plano="obliqua"] .pt-inter-segundo img {
+  object-position: 78% 27%;
+  filter: saturate(.7) contrast(1.14) brightness(.86);
+  animation: pt-inter-travessia 101s ease-in-out -17s infinite alternate;
+}
+[data-plano="obliqua"] .pt-inter-materia {
+  background: linear-gradient(119deg, transparent 54.85%, #eedab14d 54.98%, transparent 55.14%);
+}
+
+/* A segunda paisagem só entra por aberturas de luz. Entre elas reaparece a
+   superfície escura da primeira fotografia, como numa câmara com persianas. */
+.pt-interseccao[data-plano="noturna"] { background: #15202b; }
+[data-plano="noturna"] .pt-inter-fundo img {
+  object-position: 36% 63%;
+  filter: grayscale(.66) contrast(1.08) brightness(.58);
+}
+[data-plano="noturna"] .pt-inter-segundo {
+  inset: -7% -6%;
+  mix-blend-mode: screen;
+  mask-image: repeating-linear-gradient(164deg, transparent 0 13px, #0005 14px, #000 17px 25px, #0007 26px, transparent 29px 53px);
+}
+[data-plano="noturna"] .pt-inter-segundo img {
+  object-position: 72% 36%;
+  filter: sepia(.28) saturate(.88) brightness(.96);
+  animation: pt-inter-luz 97s ease-in-out -41s infinite alternate;
+}
+[data-plano="noturna"] .pt-inter-materia {
+  background:
+    linear-gradient(94deg, transparent 5%, #12202acc 5.2% 6.1%, transparent 6.4% 86%, #10202ab5 86.3% 88%, transparent 88.4%),
+    linear-gradient(116deg, #82715825, transparent 39%, #19314b3d);
+}
+
+@keyframes pt-inter-contracorrente {
+  from { transform: translate(-.9%, .45%) scale(1.055); }
+  to { transform: translate(.9%, -.45%) scale(1.055); }
+}
+@keyframes pt-inter-ondulacao {
+  from { transform: translateY(-2.5%); }
+  to { transform: translateY(2.5%); }
+}
+@keyframes pt-inter-respiracao {
+  from { transform: translateX(-.65%) scale(1.045); }
+  to { transform: translateX(.65%) scale(1.06); }
+}
+@keyframes pt-inter-travessia {
+  from { transform: translate(-1.1%, .8%) scale(1.055); }
+  to { transform: translate(1.1%, -.8%) scale(1.055); }
+}
+@keyframes pt-inter-luz {
+  from { transform: translateY(-1.25%) scale(1.06); }
+  to { transform: translateY(1.25%) scale(1.06); }
+}
+
+.pt-tempo-palco:not([open]) .pt-interseccao *,
+.pt-tempo-palco:is([data-estado="paused"], [data-estado="done"], [data-janela-visivel="false"]) .pt-interseccao * {
+  animation-play-state: paused;
+}
+.pt-tempo-palco:is([data-janela="imovel"], [data-janela="off"]) .pt-interseccao * {
+  animation: none;
+}
+.pt-tempo-palco[data-janela="off"] .pt-interseccao { display: none; }
+@media (max-width: 620px) {
+  .pt-inter-sombra {
+    background: radial-gradient(ellipse 67% 53% at 50% 37%, #0b151bef 1%, #0b151bcf 42%, transparent 99%),
+      linear-gradient(180deg, #101a20b8, transparent 23%, #0a141bbd 66%, #0a141bf0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pt-interseccao * { animation: none !important; }
+}

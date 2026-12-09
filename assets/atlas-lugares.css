@@ -1,0 +1,26 @@
+.ir-conteudo { position: absolute; transform: translateY(-180%); }
+.ir-conteudo:focus { position: fixed; top: .5rem; left: .5rem; transform: none; z-index: 4; background: var(--paper, Canvas); padding: .5rem 1rem; }
+#lugares, .pt-verbete { scroll-margin-block-start: 2rem; }
+#lugares { padding-block-start: .2rem; }
+.controles-lugar { max-width: 34rem; }
+.controles-lugar label { display: block; font-weight: 650; margin: .7rem 0 .35rem; }
+.controles-lugar input { box-sizing: border-box; width: 100%; padding: .65rem .75rem; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: .2rem; font: inherit; }
+#total-lugar { margin: .4rem 0 1rem; font-size: .9rem; }
+#lista-lugares { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: .45rem 1.5rem; padding: 0; list-style: none; }
+#lista-lugares li { padding: .45rem 0; border-top: 1px solid color-mix(in srgb,currentColor 25%,transparent); display: grid; }
+#lista-lugares li a { padding-block: .2rem; overflow-wrap: anywhere; }
+#lista-lugares span, .lugar-meta { font: .86rem/1.5 system-ui,sans-serif; }
+.lugar-cartas { margin: 1.5rem 0; }
+.pt-verbete { margin-block: 1.5rem; padding: 1.1rem 0; border-top: 2px solid currentColor; overflow-wrap: anywhere; max-width: 78ch; }
+.pt-verbete h2 { margin: .25rem 0 .4rem; }
+.pt-verbete h3 { margin: 1.3rem 0 .35rem; }
+.pt-verbete p { line-height: 1.55; }
+.pt-verbete details { margin: .8rem 0; }
+.pt-verbete :is(summary,a), .lugar-cartas summary { cursor: pointer; }
+.pt-verbete summary, .lugar-cartas summary { padding: .5rem 0; font-weight: 650; }
+.pt-verbete iframe { display: block; width: 100%; height: clamp(13rem,35vh,22rem); margin-block: .6rem; border: 1px solid currentColor; }
+.lugar-voltar { margin: .5rem 0; display: inline-block; padding: .5rem 0; }
+.lugar-consulta-lista { margin-block: .5rem 0; }
+.lugar-consulta-lista li { padding: .25rem 0; }
+[hidden] { display: none !important; }
+@media print { .controles-lugar, #lista-lugares, .ir-conteudo, .lugar-voltar, iframe { display: none!important; } }

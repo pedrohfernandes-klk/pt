@@ -1,0 +1,142 @@
+{
+  "m1-u1": {
+    "voz": "A jovem que toma a palavra na cantiga de amigo. Martim Codax é o autor que compôs essa voz.",
+    "destinatario": "A pergunta sobre o amado dirige-se às ondas. No último verso, a jovem invoca também Deus.",
+    "situacao": "A jovem espera notícias de alguém ausente. As ondas podem ter passado onde ele está, mas o excerto deixa a pergunta sem resposta.",
+    "prova": "se vistes meu amado?",
+    "pergunta": "Em «vistes», quem pode ter visto? E quem é a pessoa que a jovem deseja que tenha sido vista?"
+  },
+  "m1-u2": {
+    "voz": "Uma voz coletiva da população de Lisboa, a quem o cronista dá a palavra em discurso direto.",
+    "destinatario": "A exigência dirige-se a quem pode mostrar o Mestre aos populares reunidos. A frase, por si só, não identifica um interlocutor individual.",
+    "situacao": "Depois do alarme, a multidão ouve que o Mestre vive. Pede uma confirmação que todos possam obter pelos próprios olhos.",
+    "prova": "mostrae-no-lo e ve-lo-emos",
+    "pergunta": "Quem está incluído no «nós» de «ve-lo-emos» e a quem se refere o pronome «lo»?"
+  },
+  "m2-u1": {
+    "voz": "A indicação cénica descreve um movimento de Pêro Marques. A fala da personagem só começa depois dos dois-pontos.",
+    "destinatario": "Quem representa ou lê a peça recebe a indicação. O pronome «elas» designa as figuras em cena diante de quem Pêro se senta.",
+    "situacao": "Pêro visita Inês. A orientação do seu corpo permite ao público perceber algo sobre os seus modos antes de ouvir as suas palavras.",
+    "prova": "Assentou-se com as costas pera elas e diz:",
+    "pergunta": "Se distribuísses o texto pelos atores, que palavras desta linha deveriam ser ditas em voz alta por Pêro?"
+  },
+  "m2-u2": {
+    "voz": "O Moço reage à exigência de cerimónia feita pelo Escudeiro, seu amo.",
+    "destinatario": "O público tem acesso à reação através do aparte. Pela convenção teatral, o Escudeiro não a ouve.",
+    "situacao": "A ordem sobre o barrete sugere ao criado que o amo espera um tratamento digno de rei. A reação do Moço revela a distância entre o respeito exibido e o juízo que guarda para si.",
+    "prova": "Como a rei!",
+    "pergunta": "O público e o Escudeiro ficam a saber a mesma coisa sobre o que pensa o Moço? Que diferença faz o aparte?"
+  },
+  "m3-u1": {
+    "voz": "O «eu» lírico do soneto tenta descrever a própria experiência amorosa. Os verbos da primeira pessoa permitem ouvi-lo.",
+    "destinatario": "Nestes dois versos, o sujeito descreve-se sem nomear um interlocutor. É no conjunto do soneto que se esclarece a relação com a senhora amada.",
+    "situacao": "Ao tentar dizer o que sente, a mesma voz reúne gestos e emoções contrários. As imagens do abraço e das mãos dão uma forma visível a esse desconcerto.",
+    "prova": "juntamente choro e rio",
+    "pergunta": "Que marca gramatical permite atribuir tanto o choro como o riso à mesma voz?"
+  },
+  "m3-u2": {
+    "voz": "O narrador da epopeia relata a chegada de um recado e revela a intenção hostil que ele encobre.",
+    "destinatario": "A mensagem que chega destina-se aos navegadores. Os versos que desvendam o engano dirigem-se a quem acompanha a narração.",
+    "situacao": "Entre o que os mensageiros aparentam e o que pretendem abre-se uma diferença. O narrador dá ao leitor acesso a um perigo escondido sob palavras amistosas.",
+    "prova": "Mas debaxo o veneno vem coberto",
+    "pergunta": "Quem traz o recado e quem nos permite perceber o perigo que se esconde nele?"
+  },
+  "m4-u1": {
+    "voz": "Vieira fala na condição de pregador e apresenta duas hipóteses para explicar a persistência da corrupção.",
+    "destinatario": "O sermão visa levar os ouvintes humanos a examinarem a sua conduta. Os peixes dão nome à estratégia de pregação que será desenvolvida.",
+    "situacao": "No primeiro capítulo, o pregador parte da imagem bíblica do sal para considerar o que pode falhar tanto em quem fala como em quem ouve.",
+    "prova": "ou porque a terra se não deixa salgar",
+    "pergunta": "Se a terra representa os ouvintes, que grupo é posto a exame quando a hipótese incide sobre o sal?"
+  },
+  "m4-u2": {
+    "voz": "Manuel de Sousa Coutinho lamenta o que poderá acontecer a Maria. Entre parênteses, uma indicação de Garrett orienta o ator.",
+    "destinatario": "Manuel está em cena com Frei Jorge. O lamento traz à fala a filha ausente, cuja sorte o pai imagina.",
+    "situacao": "O regresso de D. João ameaça a família de Maria. A personagem interrompe-se antes de nomear novas perdas. O silêncio escrito pertence à representação da fala.",
+    "prova": "(Pausa.)",
+    "pergunta": "Como dirias o fragmento a duas pessoas, uma encarregada de orientar o ensaio e a outra de representar Manuel?"
+  },
+  "m4-u3": {
+    "voz": "No texto de origem, é Vieira quem formula a hipótese durante o sermão.",
+    "destinatario": "A hipótese é proposta ao auditório do sermão. O grupo que discute as regras do abrigo surge depois, na atividade desta unidade.",
+    "situacao": "O pregador testa a relação entre uma função esperada e o seu resultado. Na oficina, esse raciocínio ajuda a avaliar uma proposta perante um grupo.",
+    "prova": "o sal não salga",
+    "pergunta": "Ao passares do sermão à discussão do abrigo, que raciocínio podes conservar e que destinatário precisas de mudar?"
+  },
+  "m5-u1": {
+    "voz": "O narrador de Amor de Perdição resume o destino de Simão na introdução.",
+    "destinatario": "A frase antecipa a história a quem abre o livro. Simão é a pessoa de quem se fala.",
+    "situacao": "Antes de acompanhar as decisões e os encontros do protagonista, o leitor já conhece o seu desfecho e sabe que o amor persistia nesse momento.",
+    "prova": "morreu amando",
+    "pergunta": "Se fosse o próprio Simão a descrever a sua experiência, que dificuldade criaria a escolha do verbo «morreu»?"
+  },
+  "m5-u2": {
+    "voz": "O narrador descreve a falta de doentes no consultório de Carlos da Maia.",
+    "destinatario": "A observação chega ao leitor do romance. O fragmento não apresenta uma fala dirigida a Carlos ou a um doente.",
+    "situacao": "O consultório está preparado para receber pacientes. A narrativa demora-se na ausência deles e frustra a expectativa criada pelos preparativos.",
+    "prova": "não aparecia jamais um doente",
+    "pergunta": "Que palavra te permite perceber que o narrador resume um período de espera, para além de descrever um instante?"
+  },
+  "m6-u1": {
+    "voz": "A voz do soneto de Antero de Quental inicia uma invocação.",
+    "destinatario": "A Razão é tratada como interlocutora. O Amor e a Justiça são mencionados para caracterizar o parentesco que o poema lhe atribui.",
+    "situacao": "Um conceito abstrato recebe uma forma de tratamento própria de alguém capaz de escutar. Assim se torna possível dirigir-lhe uma prece.",
+    "prova": "Razão, irmã do Amor e da Justiça",
+    "pergunta": "A voz dirige a palavra a três figuras ou chama uma delas e diz como se relaciona com as outras?"
+  },
+  "m6-u2": {
+    "voz": "O observador que percorre Lisboa em «O Sentimento dum Ocidental» caracteriza as varinas, mulheres que transportam e vendem peixe.",
+    "destinatario": "O fragmento oferece ao leitor uma visão dessas trabalhadoras. O adjetivo descreve-as sem lhes dirigir a palavra.",
+    "situacao": "No percurso do fim de tarde, o olhar detém-se na força das varinas. A palavra isolada precisa do verso e da situação para sabermos a quem se aplica.",
+    "prova": "Hérculeas",
+    "pergunta": "O feminino plural ajuda a procurar o referente. De que outra informação precisas para reconhecer especificamente as varinas?"
+  },
+  "m7-u1": {
+    "voz": "Uma voz que reflete sobre a criação poética fala do poeta na terceira pessoa.",
+    "destinatario": "A reflexão é apresentada a quem lê o poema. O verso não nomeia uma pessoa a quem tenha sido dirigida uma confidência.",
+    "situacao": "Na primeira estrofe, a voz descreve o paradoxo de elaborar, em palavras, uma dor efetivamente sentida. O poema apresenta esse processo sem contar o episódio que teria provocado a dor.",
+    "prova": "A dor que deveras sente.",
+    "pergunta": "Que diferença há entre falar de «uma dor que ele sente» e confessar «a dor que eu sinto»?"
+  },
+  "m7-u2": {
+    "voz": "É o «eu» poético de Alberto Caeiro, heterónimo de Fernando Pessoa. «Procuro» apresenta a sua experiência na primeira pessoa.",
+    "destinatario": "O verso expõe uma tentativa a quem lê. Não há nele um «tu» nem o nome de alguém a quem se peça ajuda.",
+    "situacao": "O sujeito tenta libertar a observação de hábitos de pensamento adquiridos. A ideia toma a forma concreta de retirar algo que se traz sobre o corpo.",
+    "prova": "Procuro despir-me do que aprendi",
+    "pergunta": "Se começasse por «Procura despir-te», quem passaria a receber uma instrução e o que mudaria na posição da voz?"
+  },
+  "m7-u3": {
+    "voz": "A voz fala em nome de um «nós», marcado pelo possessivo «nossa».",
+    "destinatario": "O título e a invocação «Pai», no início do poema, identificam D. Afonso Henriques como a figura a quem se dirige o apelo.",
+    "situacao": "A comunidade do presente evoca o fundador de Portugal e assume uma responsabilidade que antes associava ao cavaleiro. A fala pede ao passado um exemplo para o presente.",
+    "prova": "Hoje a vigília é nossa.",
+    "pergunta": "Que informação encontras no possessivo e que informação só recuperas quando lês o título e o início do poema?"
+  },
+  "m8-u1": {
+    "voz": "O sujeito poético fala da própria procura. A forma verbal «procurei» situa a experiência na primeira pessoa.",
+    "destinatario": "O verso torna a procura acessível a quem lê, sem identificar um interlocutor dentro da cena.",
+    "situacao": "Ao lembrar uma manhã de trabalho verbal, o sujeito concentra a experiência numa sílaba. O verso permite reconhecer o cuidado da procura, mas ainda não diz qual foi a sílaba.",
+    "prova": "Toda a manhã procurei uma sílaba.",
+    "pergunta": "O que sabes sobre a pessoa que procura apenas pela forma verbal? Que pormenores da sua identidade continuam em aberto?"
+  },
+  "m8-u2": {
+    "voz": "O fragmento integra a narração de «George». Isoladamente, é um grupo de palavras que descreve um objeto e não identifica por si só quem o observa.",
+    "destinatario": "A descrição ajuda o leitor a imaginar uma partida. Dentro do fragmento não há uma fala dirigida a outra personagem.",
+    "situacao": "O conto revisita a juventude de Gi, que parte com a mala. As marcas no cabedal permitem associar o objeto à sua história quando se recupera esse contexto.",
+    "prova": "velha mala de cabedal riscado",
+    "pergunta": "A descrição permite reconhecer de imediato a dona da mala? Que parte da tua resposta depende do resto do conto?"
+  },
+  "m9-u1": {
+    "voz": "Blimunda toma a palavra e oferece a Baltasar a possibilidade de ficar.",
+    "destinatario": "Baltasar é o interlocutor. A forma «tens» dirige-se a uma só pessoa, que a situação do romance permite identificar.",
+    "situacao": "Os dois começam a construir uma vida em comum. Blimunda faz depender o convite da possibilidade de Baltasar ter outro lugar onde prefira viver.",
+    "prova": "Se não tens onde viver melhor, fica aqui",
+    "pergunta": "Que palavra coloca o leitor no lugar onde Blimunda fala e que palavra permite reconhecer a pessoa a quem se dirige?"
+  },
+  "m9-u2": {
+    "voz": "O narrador intervém e propõe registar os nomes dos trabalhadores. «Deixemos» inclui a voz que narra no gesto de lembrar.",
+    "destinatario": "O plural pode envolver quem lê no dever de memória. A expressão, por si só, não define exatamente todos os que integram esse «nós».",
+    "situacao": "Ao evocar as pessoas que ergueram o convento, o narrador interrompe o simples relato dos acontecimentos para explicar um gesto da escrita.",
+    "prova": "ao menos deixemos os nomes escritos",
+    "pergunta": "Em «deixemos», quem decide que os nomes entram no relato? É a mesma pessoa que noutro plano mandou construir o convento?"
+  }
+}

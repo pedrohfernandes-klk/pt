@@ -7,6 +7,15 @@ from pathlib import Path
 import mapas_leitura
 import estudo_breve
 import lentes_leitura
+import situacao_leitura
+import leitura_voz
+import romeiro_cena
+import retomar_estudo
+import desafios_competencia
+import exemplo_transferencia
+import leituras_complementares
+import pergunta_exame_unidade
+import bairro_leitura
 
 SITE = Path(__file__).resolve().parents[1]
 FONTES = SITE / "scripts" / "introducoes"
@@ -39,7 +48,7 @@ def fonte(dados):
 def leitura(dados, chave=None):
     passagem = lentes_leitura.excerto(chave, dados)
     notas = "".join(paragrafo(x) for x in dados.get("aprofundar", []) if isinstance(x,str))
-    return (passagem + paragrafo(dados["observacao"]) + notas +
+    return (passagem + (situacao_leitura.render(chave) if chave else "") + paragrafo(dados["observacao"]) + notas +
             '<div class="pt-intro-questao"><h4>Experimenta responder</h4>' + paragrafo(dados["pergunta"]) +
             '<details><summary>Conferir uma resposta possível</summary>' + paragrafo(dados["resposta"]) +
             "</details></div>" + fonte(dados))
@@ -90,15 +99,16 @@ def unidade(modulo, numero, entradas, estudos):
     dados = entradas[item]
     endereco, rotulo = LEITURAS[item]
     return (f'<section class="pt-intro pt-intro-unidade" id="{chave}-introducao" aria-labelledby="{chave}-titulo-intro">' +
-            f'<h3 id="{chave}-titulo-intro">' + texto(dados["titulo"]) + "</h3>" +
+            f'<h3 id="{chave}-titulo-intro">' + texto(dados["titulo"]) + "</h3>" + retomar_estudo.unidade(item) +
             '<nav class="pt-intro-atalhos" aria-label="Explorar a passagem">' +
-            f'<a href="#{chave}-excerto">Excerto</a><a href="#{chave}-mapa">Esquema</a>' +
+            f'<a href="#{chave}-excerto">Excerto</a><a href="#{item}-situacao">Situar a voz</a><a href="#{chave}-mapa">Esquema</a>' +
+            ('<a href="#romeiro-cena-estudo">Seguir a cena do Romeiro</a>' if item == 'm4-u2' else '') +
             f'<a href="#{chave}-dialogo">Comparação</a><a href="#{item}-estudo-breve">Prática breve</a></nav>' +
             '<div class="pt-intro-colunas"><div class="pt-intro-corpo">' +
             "".join(paragrafo(p) for p in dados["paragrafos"]) +
-            f'</div><div class="pt-intro-leitura" id="{chave}-excerto">' + leitura(dados, item) + "</div></div>" +
-            estudo_breve.unidade(item, dados) + f'<div id="{chave}-mapa">' + mapas_leitura.unidade(item) + '</div>' +
-            dialogo(item, entradas) + oficina(estudos) +
+            f'</div><div class="pt-intro-leitura" id="{chave}-excerto">' + leitura(dados, item) + bairro_leitura.unidade(item) + "</div></div>" +
+            (romeiro_cena.render() if item == 'm4-u2' else '') + estudo_breve.unidade(item, dados) + f'<div id="{chave}-mapa">' + mapas_leitura.unidade(item) + '</div>' +
+            pergunta_exame_unidade.unidade(item) + dialogo(item, entradas) + oficina(estudos) + leituras_complementares.unidade(item, "../../") +
             '<nav class="pt-intro-ligacoes" aria-label="Continuar o estudo">' +
             f'<a href="../../obras/ler/{endereco}">{texto(rotulo)}</a>' +
             f'<a href="#{chave}-praticar">Ir para a prática</a></nav></section>')
@@ -112,12 +122,14 @@ def inserir(s, anterior, nome, html):
 
 def gerar(modulo, dados, estudos, caderno, antes):
     s = MARCA.sub("", antes)
+    s = re.sub(r' data-pt-paleta="(?:10|11|12)"', "", s, count=1)
+    s = re.sub(r'<html([^>]*)>', lambda m: f'<html{m[1]} data-pt-paleta="{10+(modulo-1)//3}">', s, count=1)
     if caderno:
         s = s.replace('assets/caderno-v3.js?v=2', 'assets/caderno-v3.js?v=3')
     raiz = "../../" if caderno else "../"
-    estilo = '<link rel="stylesheet" href="' + raiz + 'assets/introducoes-estudo.css">'
+    estilo = '<link rel="stylesheet" href="' + raiz + 'assets/introducoes-estudo.css">' + (pergunta_exame_unidade.recursos(raiz) if caderno else "")
     alvo = '<!-- aula-caderno --><link' if caderno else "</head>"
-    s = inserir(s, alvo, "estilo", estilo + (mapas_leitura.recursos(raiz) + estudo_breve.recursos(raiz) + lentes_leitura.recursos(raiz) +
+    s = inserir(s, alvo, "estilo", estilo + situacao_leitura.recursos(raiz) + (exemplo_transferencia.recursos(raiz) + retomar_estudo.recursos(raiz) + desafios_competencia.recursos(raiz) + mapas_leitura.recursos(raiz) + estudo_breve.recursos(raiz) + lentes_leitura.recursos(raiz) + leitura_voz.recursos(raiz) + (romeiro_cena.recursos(raiz) if modulo == 4 else '') +
                 f'<script defer src="{raiz}assets/introducoes-estudo.js"></script>' if caderno else ""))
     chave = f"m{modulo}"
     if caderno:
@@ -135,10 +147,18 @@ def gerar(modulo, dados, estudos, caderno, antes):
         if caderno:
             indicador = f'<nav aria-label="Etapas da unidade {n}"'
             s = inserir(s, indicador, f"unidade-{n}", unidade(modulo, n, dados, estudos.get(item, [])))
+            pratica = f'<div class="etapa-caderno" data-etapa="praticar" id="u{n}-praticar">'
+            if s.count(pratica) != 1:
+                raise ValueError(f"{item}: etapa de prática em falta")
+            s = s.replace(pratica, pratica + bloco(f"desafios-{n}", desafios_competencia.unidade(item)), 1)
+            exemplo = f'<div class="etapa-caderno" data-etapa="exemplo" id="u{n}-exemplo">'
+            if s.count(exemplo) != 1:
+                raise ValueError(f"{item}: etapa de exemplo em falta")
+            s = s.replace(exemplo, exemplo + bloco(f"transferencia-{n}", exemplo_transferencia.unidade(item)), 1)
         else:
             indicador = f'<p class="estudo-unidade"><a href="./estudo/#u{n}">'
             resumo = ('<div class="pt-intro-resumo">' + paragrafo(dados[item]["paragrafos"][0]) +
-                      f'<a href="./estudo/#u{n}-introducao">Ler a introdução e trabalhar o excerto</a></div>')
+                      f'<a href="./estudo/#{item}-situacao">Situar quem fala no primeiro excerto</a></div>')
             s = inserir(s, indicador, f"resumo-{n}", resumo)
     return s
 

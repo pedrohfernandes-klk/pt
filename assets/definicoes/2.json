@@ -1,0 +1,452 @@
+[
+  {
+    "termo": "analepse",
+    "definicao": "Uma analepse é um recuo na ordem em que uma narrativa apresenta os acontecimentos. A partir de um momento que o leitor já consegue situar, o relato volta a um episódio anterior. Esse regresso pode esclarecer um gesto, mostrar a origem de um conflito ou alterar a imagem que formámos de uma personagem. Para o reconheceres, localiza primeiro o momento em que a ação seguia e depois o episódio recuperado.",
+    "exemplo": "Leonor chega à estação e evita o último banco. Só então o narrador conta que, em criança, ali esperou durante horas pelo pai. A chegada pertence ao presente da ação. O episódio da espera dá uma explicação ao gesto de hoje.",
+    "esquema": [
+      "Leonor evita o banco",
+      "O relato regressa à infância",
+      "A espera antiga explica o gesto"
+    ],
+    "ver": [
+      "prolepse",
+      "tempo da história",
+      "narração"
+    ]
+  },
+  {
+    "termo": "aparte",
+    "definicao": "Um aparte é uma fala teatral que o público ouve e que, por convenção, uma ou mais personagens presentes não escutam. Quem fala pode dirigir-se a si próprio, ao público ou discretamente a um cúmplice. Para perceber o efeito, identifica quem tem acesso à frase. Muitas vezes ela mostra um juízo secreto, desfaz uma aparência ou cria cumplicidade entre a personagem e os espectadores.",
+    "exemplo": "Na Farsa de Inês Pereira, o Moço comenta para o público a importância que o Escudeiro se atribui. O comentário perde o sentido cómico se imaginarmos o amo a ouvi-lo como uma afronta pública. A diferença entre os ouvintes faz parte da cena.",
+    "esquema": [
+      "O Moço comenta a pose do amo",
+      "O público ouve o comentário",
+      "O Escudeiro conserva a pose"
+    ],
+    "ver": [
+      "diálogo",
+      "monólogo",
+      "ironia dramática"
+    ]
+  },
+  {
+    "termo": "ato",
+    "definicao": "O ato é uma grande divisão da ação de uma peça de teatro. Pode reunir várias cenas e organizar uma etapa do conflito, como a apresentação de uma ameaça ou o momento em que uma decisão se torna irreversível. A mudança de ato pode ser acompanhada por uma elipse temporal, uma mudança de espaço ou uma pausa na representação. A divisão concreta depende da composição de cada peça.",
+    "exemplo": "Em Frei Luís de Sousa, o primeiro ato decorre no palácio de Manuel de Sousa Coutinho. Depois do incêndio, a família surge no palácio de D. João de Portugal. A passagem ao segundo ato muda o lugar e torna o passado de Madalena fisicamente presente.",
+    "esquema": [
+      "Conflito no primeiro palácio",
+      "Incêndio e mudança de ato",
+      "O passado ganha um novo espaço"
+    ],
+    "ver": [
+      "cena",
+      "espaço social",
+      "catástrofe"
+    ]
+  },
+  {
+    "termo": "caracterização direta",
+    "definicao": "Há caracterização direta quando o texto enuncia um traço de uma personagem. O narrador, outra personagem ou a própria figura pode dizer como ela é, por meio de um adjetivo, de uma expressão ou de um comentário mais desenvolvido. Convém identificar quem atribui a qualidade. Um elogio feito pela própria personagem, por exemplo, pode transmitir a imagem que deseja construir e suscitar dúvidas sobre a sua conduta.",
+    "exemplo": "Se um narrador escreve «Rita era paciente com os aprendizes», a qualidade fica expressa na palavra «paciente». Se for Rita a declarar «Tenho uma paciência infinita», a afirmação revela também a opinião que tem de si. O contexto permite avaliar cada testemunho.",
+    "esquema": [
+      "Quem atribui o traço?",
+      "Que qualidade é nomeada?",
+      "Que confiança merece essa voz?"
+    ],
+    "ver": [
+      "caracterização indireta",
+      "narrador",
+      "personagem principal"
+    ]
+  },
+  {
+    "termo": "caracterização indireta",
+    "definicao": "Na caracterização indireta, o leitor infere um traço da personagem a partir daquilo que ela faz, diz, escolhe ou evita. Um gesto isolado pode admitir várias leituras. A conclusão torna-se mais sólida quando a relacionamos com a situação e com outros indícios. Numa resposta de interpretação, vale a pena mostrar o comportamento observado e explicar o passo que conduz desse comportamento ao traço proposto.",
+    "exemplo": "Durante uma reunião, Vasco aproxima a cadeira de uma colega recém-chegada, explica-lhe em voz baixa uma sigla e espera que ela termine de falar. Destes três pormenores pode inferir-se atenção aos outros, mesmo sem que alguém o descreva como atencioso.",
+    "esquema": [
+      "Observar ações e palavras",
+      "Relacionar vários indícios",
+      "Formular o traço inferido"
+    ],
+    "ver": [
+      "caracterização direta",
+      "diálogo",
+      "descrição"
+    ]
+  },
+  {
+    "termo": "catástrofe",
+    "definicao": "Na construção trágica, a catástrofe é o desfecho em que o conflito produz consequências graves e irreversíveis para as personagens. Para a explicar, é preciso relacionar a perda final com as decisões, revelações e circunstâncias que a tornaram possível. Um episódio pode ser violento ou doloroso sem constituir ainda o desfecho. A posição que ocupa na ação e o que passa a ser impossível depois dele são decisivos.",
+    "exemplo": "Numa peça imaginada, uma mãe esconde uma carta para impedir que o filho parta. Quando a carta é encontrada, percebe-se que continha o único aviso capaz de o salvar. A morte do filho leva ao desfecho a contradição entre o desejo de o proteger e a decisão de esconder a carta.",
+    "esquema": [
+      "A mãe procura proteger o filho",
+      "O aviso chega demasiado tarde",
+      "A perda torna a decisão irreversível"
+    ],
+    "ver": [
+      "reconhecimento",
+      "presságio",
+      "ato"
+    ]
+  },
+  {
+    "termo": "cena",
+    "definicao": "No teatro, uma cena é uma unidade de ação que pode fazer parte de um ato. Em muitas peças, a entrada ou a saída de uma personagem marca a passagem a outra cena. Também se pode delimitar uma cena por uma mudança de situação ou pela organização assinalada pelo dramaturgo. Ao analisá-la, observa quem partilha o palco, o que cada figura pode ouvir e como a situação muda entre o início e o fim.",
+    "exemplo": "Imagina uma discussão entre duas irmãs. Quando a mãe entra, ambas começam a falar do tempo. A entrada de uma nova figura altera os destinatários e aquilo que as irmãs se permitem dizer. Essa mudança dá uma razão dramática para separar duas cenas.",
+    "esquema": [
+      "Duas figuras falam a sós",
+      "Uma terceira entra no palco",
+      "A conversa muda perante a testemunha"
+    ],
+    "ver": [
+      "ato",
+      "diálogo",
+      "didascália"
+    ]
+  },
+  {
+    "termo": "dedicatória",
+    "definicao": "A dedicatória é a passagem em que uma obra é oferecida ou dirigida a uma pessoa ou grupo identificado. Na epopeia, o destinatário pode ser interpelado dentro do próprio poema, o que permite ligar o assunto celebrado ao tempo em que se escreve. Observa como é tratado o destinatário, que qualidades lhe são atribuídas e o que a voz poética lhe pede ao apresentar o canto.",
+    "exemplo": "Em Os Lusíadas, Camões dirige a dedicatória a D. Sebastião. Convida o jovem rei a escutar os feitos dos portugueses. A figura a quem se oferece o poema pertence assim ao presente do canto, ainda que muitos dos acontecimentos narrados sejam anteriores.",
+    "esquema": [
+      "A voz dirige-se ao rei",
+      "Oferece-lhe o canto dos feitos",
+      "Relaciona memória e presente"
+    ],
+    "ver": [
+      "proposição",
+      "invocação",
+      "narração"
+    ]
+  },
+  {
+    "termo": "descrição",
+    "definicao": "A descrição apresenta características de um lugar, de uma pessoa, de um objeto ou de uma situação. Em narrativa, a escolha dos pormenores orienta a atenção do leitor e pode revelar a perspetiva de quem observa. A descrição pode suspender momentaneamente o avanço dos acontecimentos ou acompanhar uma ação em curso. Ao interpretá-la, procura uma relação entre os detalhes selecionados e a impressão que produzem em conjunto.",
+    "exemplo": "«No consultório, as revistas continuavam por cortar. O relógio de parede ouvia-se da escada.» As revistas e o som do relógio tornam percetível a ausência de pessoas. O espaço prepara a ideia de espera antes de alguém a nomear.",
+    "esquema": [
+      "Selecionam-se dois pormenores",
+      "O leitor recompõe o espaço",
+      "O espaço sugere a espera"
+    ],
+    "ver": [
+      "espaço social",
+      "narração",
+      "ritmo narrativo"
+    ]
+  },
+  {
+    "termo": "diálogo",
+    "definicao": "O diálogo põe em relação as intervenções de duas ou mais vozes. A resposta pode completar, contrariar ou evitar uma pergunta. Por isso, compreender um diálogo exige acompanhar o que cada interveniente tenta obter e o efeito que a fala produz no seguinte. No teatro, estas trocas fazem avançar a ação diante do público. Na narrativa, podem ainda ser enquadradas pelos comentários e escolhas de um narrador.",
+    "exemplo": "«Entregaste a carta?» pergunta a irmã. «O carteiro só passa amanhã», responde o rapaz. Ele oferece uma informação sobre o carteiro e deixa por esclarecer se chegou a entregar a carta. A fuga à pergunta faz nascer uma suspeita entre as personagens.",
+    "esquema": [
+      "Uma voz pede confirmação",
+      "A outra desvia a resposta",
+      "O desvio altera a relação"
+    ],
+    "ver": [
+      "aparte",
+      "monólogo",
+      "narração"
+    ]
+  },
+  {
+    "termo": "didascália",
+    "definicao": "Uma didascália é uma indicação do texto teatral sobre a representação. Pode situar a ação, descrever o cenário ou sugerir um movimento, uma pausa, um tom de voz e a posição das figuras no palco. Costuma distinguir-se graficamente das réplicas. Para a interpretar, imagina o que o público veria ou ouviria se a indicação fosse cumprida e explica como isso altera o sentido das palavras ou do silêncio.",
+    "exemplo": "Na Farsa de Inês Pereira, a indicação de que Pêro Marques se senta de costas para as mulheres cria uma imagem cómica. Mesmo antes de ouvirmos a reação das restantes figuras, a posição do corpo já mostra o desajuste entre o visitante e a situação.",
+    "esquema": [
+      "O texto indica uma posição",
+      "O intérprete volta as costas",
+      "O público percebe o embaraço"
+    ],
+    "ver": [
+      "cena",
+      "aparte",
+      "caracterização indireta"
+    ]
+  },
+  {
+    "termo": "elipse",
+    "definicao": "Na narrativa, a elipse é a omissão de um intervalo do tempo da história. Os acontecimentos avançam entre dois momentos apresentados e o leitor tem de reconhecer que parte desse tempo ficou por contar. Uma indicação de data ou a mudança de idade de uma personagem pode assinalar o salto. Identificar a elipse permite perguntar por que motivo o narrador escolheu mostrar precisamente o antes e o depois.",
+    "exemplo": "«Em junho, fechou a loja. Na primavera seguinte, abriu a primeira carta que ali chegara.» Os meses entre o fecho e a leitura não são relatados. A passagem direta de um gesto ao outro torna a duração da espera especialmente sensível.",
+    "esquema": [
+      "A narrativa mostra o fecho",
+      "Vários meses ficam por contar",
+      "O relato retoma na primavera"
+    ],
+    "ver": [
+      "sumário",
+      "tempo da história",
+      "ritmo narrativo"
+    ]
+  },
+  {
+    "termo": "espaço social",
+    "definicao": "O espaço social corresponde ao meio humano representado numa obra, com os seus hábitos, valores, formas de tratamento e relações de poder. Pode manifestar-se num lugar físico concreto, mas a sua leitura depende também de quem o frequenta e das regras que essas pessoas seguem. Para o identificar, observa quem ocupa cada posição, quem pode falar livremente e que comportamentos provocam aprovação, embaraço ou censura.",
+    "exemplo": "Num jantar, todos aguardam que um convidado de título elevado comece a comer. A mesa constitui o lugar físico. A espera coletiva, o título e o privilégio concedido ao convidado revelam uma hierarquia que caracteriza o espaço social.",
+    "esquema": [
+      "Observar um hábito partilhado",
+      "Identificar a regra que o sustenta",
+      "Reconhecer a hierarquia do grupo"
+    ],
+    "ver": [
+      "descrição",
+      "personagem coletiva",
+      "caracterização indireta"
+    ]
+  },
+  {
+    "termo": "in medias res",
+    "definicao": "A expressão latina in medias res designa um início narrativo que coloca o leitor no meio de uma ação já em curso. Há acontecimentos anteriores que ajudam a compreender a situação inicial apresentada. O narrador pode recuperá-los mais tarde, por uma recordação, um relato inserido ou uma mudança na ordem temporal. O efeito de entrada é imediato, pois o leitor começa por acompanhar o movimento antes de conhecer os seus antecedentes.",
+    "exemplo": "Em Os Lusíadas, depois das partes iniciais do poema, a narração da viagem encontra a armada já no mar. A partida de Lisboa será contada mais tarde por Vasco da Gama. O começo da narração e o começo cronológico da viagem ocupam lugares diferentes.",
+    "esquema": [
+      "A armada já navega",
+      "O leitor acompanha a viagem",
+      "A partida é contada depois"
+    ],
+    "ver": [
+      "analepse",
+      "narração",
+      "tempo da história"
+    ]
+  },
+  {
+    "termo": "intertextualidade",
+    "definicao": "A intertextualidade é a relação que um texto estabelece com outro por meio de uma citação, de uma alusão, da retomada de uma figura ou da transformação reconhecível de uma passagem. Para a demonstrar, localiza um sinal concreto e explica o que a sua nova utilização acrescenta. Dois textos podem tratar o mesmo assunto. A interpretação intertextual ganha força quando mostra precisamente que formulação, imagem ou situação foi recuperada e modificada.",
+    "exemplo": "Imagina um poema atual que abre com «Ondas do mar de Vigo» e, no verso seguinte, pede notícias de uma emigrante. A abertura recupera a cantiga de Martim Codax. Ao trocar a figura ausente, o poema dá uma nova dimensão à mesma pergunta dirigida ao mar.",
+    "esquema": [
+      "Reconhecer a expressão retomada",
+      "Identificar a alteração",
+      "Interpretar o novo sentido"
+    ],
+    "ver": [
+      "invocação",
+      "narração",
+      "plano mitológico"
+    ]
+  },
+  {
+    "termo": "invocação",
+    "definicao": "Na poesia épica, a invocação é um apelo dirigido a uma entidade inspiradora para que conceda à voz poética os meios de cantar a matéria escolhida. O pedido pode referir a força da voz, a elevação do estilo ou a capacidade de honrar os feitos celebrados. Repara no destinatário e nos verbos de pedido. Juntos, mostram como quem escreve imagina a tarefa que tem pela frente.",
+    "exemplo": "Na abertura de Os Lusíadas, a voz poética pede inspiração às Tágides, ninfas do Tejo. A escolha de figuras associadas ao rio português aproxima a tradição épica do mundo que o poema vai celebrar.",
+    "esquema": [
+      "A voz dirige-se às Tágides",
+      "Pede inspiração para o canto",
+      "Afirma a exigência da tarefa"
+    ],
+    "ver": [
+      "dedicatória",
+      "proposição",
+      "plano mitológico"
+    ]
+  },
+  {
+    "termo": "ironia dramática",
+    "definicao": "Há ironia dramática quando o público dispõe de uma informação relevante que uma personagem desconhece e esse desnível muda o sentido de uma palavra, decisão ou gesto. A personagem pode falar com inteira sinceridade. O efeito nasce da leitura que os espectadores já conseguem fazer. Para o explicares, separa o que o público sabe naquele momento daquilo em que a personagem acredita e indica como a diferença afeta a cena.",
+    "exemplo": "O público vê uma atriz esconder a chave no vaso. Entra o dono da casa e diz que a chave foi levada por um estranho. Para ele, a frase é uma conclusão séria. Quem viu o gesto anterior entende o engano e antecipa as consequências da acusação.",
+    "esquema": [
+      "O público vê a chave escondida",
+      "A personagem acusa um estranho",
+      "O mesmo discurso ganha dois sentidos"
+    ],
+    "ver": [
+      "aparte",
+      "presságio",
+      "reconhecimento"
+    ]
+  },
+  {
+    "termo": "monólogo",
+    "definicao": "O monólogo é uma intervenção prolongada de uma só voz que desenvolve um pensamento, um relato ou um conflito sem alternância imediata com outras réplicas. No teatro, pode dar ao público acesso a uma hesitação que as ações exteriores ainda não esclarecem. A personagem pode estar sozinha ou falar diante de outras figuras que permanecem em silêncio. Para o interpretar, segue as mudanças de posição dentro da própria fala.",
+    "exemplo": "Imagina uma personagem sozinha com uma carta. Começa por defender que deve rasgá-la, recorda uma promessa e termina por decidir entregá-la. As três posições pertencem à mesma voz. O público acompanha uma decisão a formar-se ao longo do monólogo.",
+    "esquema": [
+      "Uma voz propõe uma ação",
+      "A mesma voz apresenta uma objeção",
+      "A decisão modifica-se"
+    ],
+    "ver": [
+      "diálogo",
+      "aparte",
+      "caracterização indireta"
+    ]
+  },
+  {
+    "termo": "narração",
+    "definicao": "A narração é o ato de contar acontecimentos e organizar as relações entre eles por meio de uma voz narrativa. Ao ler, é possível distinguir o que aconteceu da maneira como a informação chega ao leitor. A escolha de começar pelo fim, de acompanhar apenas uma personagem ou de demorar várias linhas num gesto pertence à construção do relato. Essas escolhas orientam a nossa expectativa e a interpretação da ação.",
+    "exemplo": "Uma narradora escreve «Só descobri a carta quando vendemos a casa». Poderia ter começado pelo dia em que a carta foi escrita. Ao começar pela descoberta, convida o leitor a perguntar quem a escreveu e por que motivo ficou escondida.",
+    "esquema": [
+      "Há acontecimentos numa certa ordem",
+      "Uma voz escolhe por onde começar",
+      "A ordem do relato cria expectativa"
+    ],
+    "ver": [
+      "narrador",
+      "tempo da história",
+      "ritmo narrativo"
+    ]
+  },
+  {
+    "termo": "narrador",
+    "definicao": "O narrador é a voz a que o texto atribui o ato de contar a história. Pode participar nos acontecimentos como personagem ou relatá-los a partir de uma posição exterior à ação. A quantidade de informação a que tem acesso varia. Para o identificar, observa as marcas de pessoa, a origem do seu conhecimento e os comentários que faz. O nome na capa identifica o autor da obra. A voz do relato é uma construção dessa obra.",
+    "exemplo": "«Vi a luz apagar-se, mas só no dia seguinte soube quem tinha entrado.» O narrador presenciou o primeiro acontecimento. Ao admitir quando soube do segundo, distingue aquilo que a personagem podia conhecer naquela noite daquilo que já sabe no momento em que conta.",
+    "esquema": [
+      "Quem conta e de onde observa?",
+      "O que sabia quando participou?",
+      "O que sabe agora, ao narrar?"
+    ],
+    "ver": [
+      "narração",
+      "personagem principal",
+      "analepse"
+    ]
+  },
+  {
+    "termo": "personagem coletiva",
+    "definicao": "Uma personagem coletiva é um grupo que a narrativa ou a peça apresenta a agir, a sentir ou a tomar posição como uma unidade reconhecível. Para identificar essa função, procura uma iniciativa partilhada e o efeito que produz no conflito. Uma lista de pessoas no mesmo lugar mostra a presença de um conjunto. A ação coordenada ou a voz comum permite explicar como esse conjunto intervém no desenvolvimento dos acontecimentos.",
+    "exemplo": "Na Crónica de D. João I, a população reunida exige ver o Mestre. A exigência partilhada pressiona quem está no paço a tornar visível que ele está vivo. O grupo intervém assim no episódio com uma iniciativa à qual outros têm de responder.",
+    "esquema": [
+      "Um receio mobiliza muitas pessoas",
+      "O grupo exige uma prova",
+      "A exigência altera a ação"
+    ],
+    "ver": [
+      "personagem principal",
+      "espaço social",
+      "narração"
+    ]
+  },
+  {
+    "termo": "personagem principal",
+    "definicao": "A personagem principal ocupa uma posição central na construção da ação. Os seus objetivos, escolhas ou dificuldades organizam grande parte do conflito, e as mudanças por que passa ajudam a perceber a evolução da obra. Pode haver mais de uma figura principal. Para justificar a classificação, mostra o que outras personagens fazem em relação a ela e identifica decisões ou acontecimentos cujo alcance depende da sua trajetória.",
+    "exemplo": "Na Farsa de Inês Pereira, a aspiração de Inês a um certo tipo de marido orienta as conversas, as visitas dos pretendentes e o primeiro casamento. A experiência posterior altera o critério com que aceita Pêro Marques. A mudança da protagonista dá unidade à ação.",
+    "esquema": [
+      "A figura deseja alguma coisa",
+      "O desejo organiza escolhas e conflitos",
+      "A experiência transforma as escolhas"
+    ],
+    "ver": [
+      "caracterização direta",
+      "caracterização indireta",
+      "personagem coletiva"
+    ]
+  },
+  {
+    "termo": "plano mitológico",
+    "definicao": "Numa epopeia, o plano mitológico reúne as ações e os conflitos das divindades e de outras figuras do universo dos mitos. Em Os Lusíadas, este plano relaciona-se com a viagem dos navegadores. As posições tomadas pelos deuses criam proteção, resistência e expectativa em torno do percurso humano. Para analisar uma passagem, identifica quem intervém, o interesse que move essa figura e a consequência que a intervenção tem para os viajantes.",
+    "exemplo": "No consílio dos deuses, Vénus favorece os portugueses e Baco opõe-se ao seu êxito. O debate no Olimpo apresenta a viagem como objeto de uma disputa que os navegadores não controlam. A oposição das divindades cria uma expectativa sobre os obstáculos seguintes.",
+    "esquema": [
+      "As divindades tomam posições",
+      "Os seus interesses entram em conflito",
+      "A disputa repercute-se na viagem"
+    ],
+    "ver": [
+      "invocação",
+      "narração",
+      "intertextualidade"
+    ]
+  },
+  {
+    "termo": "presságio",
+    "definicao": "Um presságio é um sinal que, na perspetiva de uma personagem ou na interpretação do leitor, aponta para um acontecimento futuro. Pode surgir num sonho, numa fala, num objeto ou numa coincidência a que a obra dá relevo. O seu alcance permanece muitas vezes incerto até a ação avançar. Ao analisá-lo, distingue o sinal disponível nesse momento da interpretação que se torna possível depois do desfecho.",
+    "exemplo": "Numa história imaginada, uma mãe ouve estalar a madeira de uma ponte antes de o filho partir. A princípio, o ruído admite uma explicação banal. Se a ponte ceder no regresso, o leitor reconhecerá naquele som um aviso cuja importância ainda ignorava.",
+    "esquema": [
+      "Um sinal chama a atenção",
+      "O seu significado permanece em aberto",
+      "Um acontecimento posterior permite relê-lo"
+    ],
+    "ver": [
+      "prolepse",
+      "catástrofe",
+      "ironia dramática"
+    ]
+  },
+  {
+    "termo": "prolepse",
+    "definicao": "A prolepse é uma antecipação pela qual a narrativa apresenta um acontecimento situado adiante do ponto a que a ação tinha chegado. A voz que conta pode revelar desde cedo o destino de uma figura ou mencionar uma consequência que as personagens ainda desconhecem. Para a reconhecer, localiza os dois momentos e verifica se o texto dá a conhecer algo do futuro. Uma simples conjetura de uma personagem continua a ser uma hipótese.",
+    "exemplo": "«Ainda guardava o bilhete. Trinta anos depois, seria a filha a encontrá-lo no bolso do casaco.» A segunda frase antecipa um acontecimento futuro em relação à primeira. O leitor passa a olhar para o bilhete como um objeto que sobreviverá àquele instante.",
+    "esquema": [
+      "O bilhete é guardado agora",
+      "O relato antecipa a descoberta futura",
+      "O objeto ganha peso no presente"
+    ],
+    "ver": [
+      "analepse",
+      "presságio",
+      "tempo da história"
+    ]
+  },
+  {
+    "termo": "proposição",
+    "definicao": "Na organização tradicional da epopeia, a proposição é a passagem inicial em que a voz poética anuncia a matéria que pretende cantar. Pode indicar as figuras celebradas, a ação a recordar e a dimensão que se atribui aos seus feitos. Ler a proposição permite formular uma expectativa sobre o conjunto da obra e verificar, à medida que a narração avança, como o projeto anunciado vai sendo desenvolvido ou problematizado.",
+    "exemplo": "Nos primeiros versos de Os Lusíadas, a referência aos navegadores que ultrapassaram a Taprobana anuncia uma matéria coletiva ligada à viagem. O poema começa assim por definir quem e o que merece ser cantado, antes de desenvolver os episódios particulares.",
+    "esquema": [
+      "O poema anuncia os feitos",
+      "Identifica quem os praticou",
+      "Os episódios desenvolvem a matéria"
+    ],
+    "ver": [
+      "invocação",
+      "dedicatória",
+      "narração"
+    ]
+  },
+  {
+    "termo": "reconhecimento",
+    "definicao": "O reconhecimento é um momento da ação em que uma personagem passa da ignorância ao conhecimento de uma identidade, de um parentesco ou de um facto decisivo. Na tradição trágica, recebe também o nome de anagnórise. Para compreender a sua força, localiza o indício que torna a descoberta possível e as relações que se alteram por causa dela. A suspeita pode antecedê-lo sem equivaler ainda à certeza.",
+    "exemplo": "Numa peça imaginada, uma aprendiz acolhe uma viajante. Quando esta entoa a segunda parte de uma cantiga de embalar que a mãe inventara para as duas filhas, a aprendiz reconhece a irmã desaparecida. A cantiga transforma uma relação entre desconhecidas num reencontro familiar.",
+    "esquema": [
+      "As duas mulheres julgam-se desconhecidas",
+      "Uma cantiga identifica a viajante",
+      "As irmãs reconhecem o laço familiar"
+    ],
+    "ver": [
+      "catástrofe",
+      "ironia dramática",
+      "didascália"
+    ]
+  },
+  {
+    "termo": "ritmo narrativo",
+    "definicao": "O ritmo narrativo resulta da relação entre o tempo que os acontecimentos ocupam na história e o espaço ou a demora que o relato lhes dedica. Uma viagem de meses pode caber numa linha, enquanto uma breve hesitação pode ocupar várias páginas. O efeito depende das escolhas de narração, de descrição, de diálogo e de omissão. Observa onde o texto abranda ou acelera e explica a que acontecimento dá maior relevo.",
+    "exemplo": "Uma narrativa resume em duas frases os cinco anos de ausência de uma rapariga e demora uma página no segundo em que ela toca à campainha. O contraste faz do regresso o momento de maior tensão, embora tenha durado muito menos tempo.",
+    "esquema": [
+      "Cinco anos passam em duas frases",
+      "Um segundo ocupa uma página",
+      "A demora concentra a tensão"
+    ],
+    "ver": [
+      "sumário",
+      "elipse",
+      "tempo da história"
+    ]
+  },
+  {
+    "termo": "sumário",
+    "definicao": "O sumário é uma forma de narrar em que uma duração relativamente extensa da história se apresenta de maneira condensada. O leitor recebe informação sobre esse intervalo, por exemplo através de uma referência a hábitos, deslocações ou mudanças sucessivas. Pode assim acompanhar uma transformação sem assistir a cada episódio. Para justificar o termo, indica que período foi abrangido e quais os acontecimentos que a voz narrativa escolheu reunir em poucas palavras.",
+    "exemplo": "«Durante os três invernos seguintes, a loja abriu mais tarde, perdeu clientes e acabou por fechar.» A frase percorre um período longo e dá três sinais de declínio. Concentra uma evolução que poderia ser desenvolvida através de muitas cenas.",
+    "esquema": [
+      "Três invernos de história",
+      "Três mudanças são condensadas",
+      "O leitor percebe uma evolução"
+    ],
+    "ver": [
+      "ritmo narrativo",
+      "elipse",
+      "narração"
+    ]
+  },
+  {
+    "termo": "tempo da história",
+    "definicao": "O tempo da história é a dimensão temporal dos acontecimentos no universo representado. Abrange a sua duração, as relações de anterioridade, simultaneidade e posterioridade e, quando a obra o permite, a época em que decorrem. O leitor pode reconstituir essa sequência mesmo que o narrador comece pelo fim ou omita um intervalo. Datas, idades, tempos verbais e referências a acontecimentos simultâneos ajudam a situar os episódios.",
+    "exemplo": "Uma personagem recebe aos trinta anos uma carta escrita pela mãe quando ela tinha dez. Embora o relato apresente primeiro a leitura, a escrita antecede a receção em vinte anos. Colocar os dois acontecimentos numa linha temporal permite distinguir a cronologia da ordem das frases.",
+    "esquema": [
+      "A mãe escreve a carta",
+      "Decorrem vinte anos",
+      "A filha recebe e lê a carta"
+    ],
+    "ver": [
+      "ritmo narrativo",
+      "analepse",
+      "prolepse"
+    ]
+  }
+]

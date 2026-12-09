@@ -1,0 +1,267 @@
+[
+  {
+    "id": "codax",
+    "unidades": [
+      "m1-u1"
+    ],
+    "livros": [
+      "medieval/codax-ondas-vigo.html"
+    ],
+    "titulo": "Ondas do mar de Vigo",
+    "credito": "Ana Ferraz e Vozes Alfonsinas · Cantigas Medievais Galego-Portuguesas",
+    "escuta": "Cantiga cantada. Ouve como o refrão repete a pergunta da segunda estrofe.",
+    "fonte": "https://cantigas.fcsh.unl.pt/versaomusical.asp?cdvm=305",
+    "chaves": [
+      "Ondas do mar levado"
+    ]
+  },
+  {
+    "id": "cronica",
+    "unidades": [
+      "m1-u2"
+    ],
+    "livros": [
+      "cronica/cap-11.html"
+    ],
+    "titulo": "Crónica de D. João I · capítulo XI",
+    "credito": "Sónia Pedro · EmPortuguês",
+    "escuta": "Capítulo completo. Escuta a passagem da narração do alvoroço para as vozes da multidão.",
+    "fonte": "https://www.youtube.com/watch?v=zCV_0PeRZ1M",
+    "chaves": [
+      "Pois se vivo he, mostrae-no-lo e ve-lo-emos"
+    ]
+  },
+  {
+    "id": "ines",
+    "unidades": [
+      "m2-u1",
+      "m2-u2"
+    ],
+    "livros": [
+      "ines/peca.html"
+    ],
+    "titulo": "Farsa de Inês Pereira",
+    "credito": "Teatro Imaginário · Antena 2",
+    "escuta": "Adaptação radiofónica. Compara o que os atores fazem com as indicações de cena da edição.",
+    "fonte": "https://arquivos.rtp.pt/conteudos/farsa-de-ines-pereira/",
+    "chaves": [
+      "Assentou-se com as costas pera elas e diz",
+      "Como a rei! Corpo de mi"
+    ]
+  },
+  {
+    "id": "camoes",
+    "unidades": [
+      "m3-u1"
+    ],
+    "livros": [
+      "camoes/sonetos-01.html#texto-9"
+    ],
+    "titulo": "Tanto de meu estado me acho incerto",
+    "credito": "Daniel Barbosa · LibriVox",
+    "escuta": "Soneto completo. Escuta a oposição entre «choro» e «rio» na primeira quadra.",
+    "fonte": "https://librivox.org/sonetos-poemas-de-amor-by-luis-vaz-de-camoes/",
+    "audio": "https://archive.org/download/sonetos_camoes_amor_0910_librivox/004_amor_camoes.mp3",
+    "chaves": [
+      "sem causa, juntamente choro e rio"
+    ]
+  },
+  {
+    "id": "lusiadas",
+    "unidades": [
+      "m3-u2"
+    ],
+    "livros": [
+      "lusiadas/canto-1.html"
+    ],
+    "titulo": "Os Lusíadas · canto I",
+    "credito": "zaaf · LibriVox",
+    "escuta": "Canto completo. A estância 105 fica perto do fim.",
+    "fonte": "https://librivox.org/os-lusiadas-by-luis-vaz-de-camoes/",
+    "audio": "https://archive.org/download/os_lusiadas_0908_librivox/lusiadas_01_camoes.mp3",
+    "chaves": [
+      "O recado que trazem é de amigos"
+    ]
+  },
+  {
+    "id": "vieira",
+    "unidades": [
+      "m4-u1",
+      "m4-u3"
+    ],
+    "livros": [
+      "sermao/cap-1.html"
+    ],
+    "titulo": "Sermão de Santo António aos Peixes · capítulo I",
+    "credito": "Sónia Pedro · EmPortuguês",
+    "escuta": "Capítulo completo. Repara como as duas alternativas da pergunta recebem acentos diferentes.",
+    "fonte": "https://www.youtube.com/watch?v=98SOQWNw9oc",
+    "chaves": [
+      "Ou é porque o sal não salga, ou porque a terra se não deixa salgar",
+      "o sal não salga"
+    ]
+  },
+  {
+    "id": "garrett",
+    "unidades": [
+      "m4-u2"
+    ],
+    "livros": [
+      "garrett/garrett-frei-luis-sousa.html"
+    ],
+    "titulo": "Frei Luís de Sousa · ato III",
+    "credito": "Noite de Teatro · RTP Arquivos",
+    "escuta": "Representação radiofónica do terceiro ato. Procura as pausas entre as falas.",
+    "fonte": "https://arquivos.rtp.pt/conteudos/peca-de-teatro-frei-luis-de-sousa-iii-ato/",
+    "chaves": [
+      "(Pausa.) e de família e de nome"
+    ]
+  },
+  {
+    "id": "camilo",
+    "unidades": [
+      "m5-u1"
+    ],
+    "livros": [
+      "perdicao/"
+    ],
+    "titulo": "Amor de Perdição",
+    "credito": "António Fonseca · Imprensa Nacional",
+    "escuta": "Audiolivro integral. Na introdução, ouve como muda o tom quando o narrador abandona o registo judicial.",
+    "fonte": "https://imprensanacional.pt/ja-disponivel-amor-de-perdicao-em-formato-audiolivro/",
+    "audio": "https://d3ctxlq1ktw2nl.cloudfront.net/staging/2022-1-14/cde4ec95-4038-ed55-e44b-0b4b123c9f48.mp3",
+    "chaves": [
+      "morreu amando"
+    ]
+  },
+  {
+    "id": "maias",
+    "unidades": [
+      "m5-u2"
+    ],
+    "livros": [
+      "maias/"
+    ],
+    "titulo": "Os Maias · adaptação teatral",
+    "credito": "José Bruno Carreiro, adaptação · RTP Arquivos",
+    "escuta": "A série leva o romance ao palco. Escolhe um episódio para comparar o espaço que o narrador e as personagens ocupam em cada versão.",
+    "fonte": "https://arquivos.rtp.pt/programas/os-maias/",
+    "chaves": [
+      "mas não aparecia jamais um doente"
+    ]
+  },
+  {
+    "id": "antero",
+    "unidades": [
+      "m6-u1"
+    ],
+    "livros": [
+      "antero/parte-3.html#t19"
+    ],
+    "titulo": "Hino à Razão",
+    "credito": "Hugo · LibriVox",
+    "escuta": "Soneto completo. Escuta o vocativo do primeiro verso e a inflexão no final da frase.",
+    "fonte": "https://librivox.org/os-sonetos-completos-by-antero-de-quental/",
+    "audio": "https://archive.org/download/sonetos_completos_1202_librivox/sonetoscompletos_57_quental.mp3",
+    "chaves": [
+      "Razão, irmã do Amor e da Justiça"
+    ]
+  },
+  {
+    "id": "cesario",
+    "unidades": [
+      "m6-u2"
+    ],
+    "livros": [
+      "cesario/"
+    ],
+    "titulo": "O Livro de Cesário Verde",
+    "credito": "Rita Durão · Imprensa Nacional",
+    "escuta": "Audiolivro da coletânea. Procura «O Sentimento dum Ocidental» para acompanhar a primeira parte, «Ave-Marias».",
+    "fonte": "https://imprensanacional.pt/novo-audiolivro-gratuito-canticos-do-realismo-o-livro-de-cesario-verde/",
+    "chaves": []
+  },
+  {
+    "id": "pessoa",
+    "unidades": [
+      "m7-u1"
+    ],
+    "livros": [
+      "pessoa/autopsicografia.html"
+    ],
+    "titulo": "Autopsicografia",
+    "credito": "David Fonseca · RTP Ensina",
+    "escuta": "Poema completo. Na primeira quadra, ouve o peso da palavra «deveras».",
+    "fonte": "https://ensina.rtp.pt/artigo/autopsicografia-de-fernando-pessoa/",
+    "chaves": [
+      "A dor que deveras sente"
+    ]
+  },
+  {
+    "id": "caeiro",
+    "unidades": [
+      "m7-u2"
+    ],
+    "livros": [
+      "pessoa/guardador.html"
+    ],
+    "titulo": "O Guardador de Rebanhos",
+    "credito": "Rui Portulez · Ler Pelos Cotovelos",
+    "escuta": "Leitura do livro em duas faixas. Compara a cadência das enumerações com os versos que estás a estudar.",
+    "fonte": "https://lerpeloscotovelos.bandcamp.com/album/o-guardador-de-rebanhos-de-alberto-caeiro",
+    "chaves": [
+      "Procuro despir-me do que aprendi"
+    ]
+  },
+  {
+    "id": "mensagem",
+    "unidades": [
+      "m7-u3"
+    ],
+    "livros": [
+      "mensagem/"
+    ],
+    "titulo": "Mensagem",
+    "credito": "Luísa Fidalgo · Imprensa Nacional",
+    "escuta": "Audiolivro integral. «D. Afonso Henriques» pertence à secção «Os Castelos» da primeira parte.",
+    "fonte": "https://imprensanacional.pt/ja-disponivel-o-primeiro-audiolivro-da-imprensa-nacional-mensagem-de-fernando-pessoa/",
+    "audio": "https://d3ctxlq1ktw2nl.cloudfront.net/staging/2022-1-14/1a21ae4d-d13a-508c-dbe4-68682c973b9d.mp3",
+    "chaves": [
+      "Hoje a vigília é nossa"
+    ]
+  },
+  {
+    "id": "eugenio",
+    "unidades": [
+      "m8-u1"
+    ],
+    "livros": [
+      "contemporaneos/eugenio.html"
+    ],
+    "titulo": "A sílaba",
+    "credito": "Poesia de Cor",
+    "escuta": "Poema de Eugénio de Andrade na interpretação de uma criança. Repara no som que se prolonga na palavra «sílaba».",
+    "fonte": "https://www.youtube.com/watch?v=Wg0HyQ27a4U",
+    "chaves": [
+      "Toda a manhã procurei uma sílaba"
+    ]
+  },
+  {
+    "id": "memorial",
+    "unidades": [
+      "m9-u1",
+      "m9-u2"
+    ],
+    "livros": [
+      "contemporaneos/memorial.html"
+    ],
+    "titulo": "Memorial do Convento · outros excertos",
+    "credito": "Saramago: Documentos · RTP Arquivos",
+    "escuta": "Aos 19 min 13 s começa a leitura de outras passagens do romance, sobre o convento de Mafra. Compara o ritmo da narração com o da passagem em estudo.",
+    "fonte": "https://arquivos.rtp.pt/conteudos/saramago-documentos/",
+    "chaves": [
+      "Se não tens onde viver melhor, fica aqui",
+      "ao menos deixemos os nomes escritos"
+    ]
+  }
+]

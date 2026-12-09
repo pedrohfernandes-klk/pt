@@ -1,0 +1,74 @@
+/* A cor identifica o ano; a matéria permanece sobre papel. */
+:root {
+  --pv-fundo:#242340; --pv-fundo-2:#38355c; --pv-luz:#f2af72;
+  --pv-papel:#fff9ed; --pv-tinta:#292636; --pv-acao:#443255;
+}
+:root[data-pt-paleta="10"], body[data-module="m1"], body[data-module="m2"], body[data-module="m3"], .pv-ano-10 {
+  --pv-fundo:#202e67; --pv-fundo-2:#344986; --pv-luz:#ffca66; --pv-acao:#283a72;
+}
+:root[data-pt-paleta="11"], body[data-module="m4"], body[data-module="m5"], body[data-module="m6"] {
+  --pv-fundo:#511d3b; --pv-fundo-2:#71354b; --pv-luz:#ffab8c; --pv-acao:#792f4e;
+}
+:root[data-pt-paleta="12"], body[data-module="m7"], body[data-module="m8"], body[data-module="m9"], .pv-ano-12 {
+  --pv-fundo:#113d55; --pv-fundo-2:#22586b; --pv-luz:#aadede; --pv-acao:#16475c;
+}
+html[data-pt-paleta].pt-nav-ativa {
+  --pt-pagina:#f6f2e9; --pt-papel:#fffdf7; --pt-tinta:#242131; --pt-sec:#534952;
+  --pt-linha:#c6bbb8; --pt-linha-forte:#817779; --pt-verde:var(--pv-acao);
+  --pt-em-verde:#fffdf8; --pt-tinta-suave:#eee5df; --pt-editorial:#f7f0e2; --pt-editorial-linha:#c0b3ac;
+}
+html[data-pt-paleta].pt-nav-ativa[data-theme="dark"] {
+  --pt-pagina:#17171d; --pt-papel:#222128; --pt-tinta:#fff5e4; --pt-sec:#dacaC6;
+  --pt-linha:#605761; --pt-linha-forte:#aa999e; --pt-verde:var(--pv-luz);
+  --pt-em-verde:#1f1b22; --pt-tinta-suave:#383039; --pt-editorial:#2a252b; --pt-editorial-linha:#695866;
+}
+@media(prefers-color-scheme:dark) {
+  html[data-pt-paleta].pt-nav-ativa:not([data-theme]) { --pt-pagina:#17171d; --pt-papel:#222128; --pt-tinta:#fff5e4; --pt-sec:#dacac6; --pt-linha:#605761; --pt-linha-forte:#aa999e; --pt-verde:var(--pv-luz); --pt-em-verde:#1f1b22; --pt-tinta-suave:#383039; --pt-editorial:#2a252b; --pt-editorial-linha:#695866; }
+}
+.pv-entrada,.pt-situar { scroll-margin-block-start:6rem; }
+.pv-entrada { position:relative; z-index:1; padding-block: .45rem .8rem; }
+.pv-entrada h2 { font:600 clamp(1.7rem,3.55vw,3.3rem)/1.04 Georgia,serif; color:inherit; letter-spacing:-.045em; margin:.1rem 0 .45rem; max-width:32ch; text-wrap:balance; }
+.pv-entrada .pv-convite { font:400 1rem/1.5 system-ui,sans-serif; margin:.1rem 0 1.05rem; }
+.pv-duas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(.65rem,2vw,1.3rem); max-width:56rem; }
+.pv-passagem { color:var(--pv-papel); background:var(--pv-fundo); border-top:4px solid var(--pv-luz); padding:clamp(.78rem,2.4vw,1.5rem); text-align:start; min-width:0; }
+.pv-passagem .pv-autor { color:var(--pv-luz); font:700 .77rem/1.35 system-ui,sans-serif; letter-spacing:.045em; margin:0 0 .7rem; }
+.pv-passagem blockquote { font:500 clamp(1.24rem,2.5vw,2.05rem)/1.18 Georgia,serif; letter-spacing:-.021em; padding:0; margin:0 0 .65rem; border:0; background:none; color:inherit; }
+.pv-passagem a,.pv-ano-cena .pv-voltar { color:inherit; display:inline-flex; align-items:center; gap:.3em; min-height:44px; font:650 .9rem/1.35 system-ui,sans-serif; text-decoration:underline; text-underline-offset:.2em; }
+.pv-passagem a:focus-visible,.pv-ano-cena a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+.pv-conferir { margin-top:.7rem; border:0; max-width:65ch; background:none; color:inherit; }
+.pv-conferir summary { cursor:pointer; padding:.5rem 0; font:650 .93rem/1.35 system-ui,sans-serif; }
+.pv-conferir p { font:1rem/1.55 Georgia,serif; margin:.2rem 0 .7rem; }
+@media screen {
+  html.pt-nav-ativa[data-pt-paleta] body[data-pt-frente=ano] main.pg > header.p-cab:has(.pv-ano-cena) {
+    display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,.82fr); gap:.2rem clamp(1rem,5vw,4.7rem);
+    background:var(--pv-fundo); color:var(--pv-papel); border:0; border-top:5px solid var(--pv-luz); padding:clamp(1.25rem,4vw,3rem);
+  }
+  html.pt-nav-ativa[data-pt-paleta] body[data-pt-frente=ano] main.pg > header.p-cab:has(.pv-ano-cena) > :is(h1,.p-sub,.p-lead,.p-etiqueta) { grid-column:1; color:inherit; position:static; }
+  html.pt-nav-ativa[data-pt-paleta] body[data-pt-frente=ano] main.pg > header.p-cab:has(.pv-ano-cena) > .p-etiqueta { color:var(--pv-luz); margin:0; }
+  html.pt-nav-ativa[data-pt-paleta] body[data-pt-frente=ano] main.pg > header.p-cab:has(.pv-ano-cena) > .p-lead { max-width:48ch; font:400 1.04rem/1.5 system-ui,sans-serif; margin:.55rem 0 0; text-align:start!important; }
+  .pv-ano-cena { grid-column:2; grid-row:1 / span 4; align-self:center; padding-inline-start:clamp(1rem,2vw,2rem); border-inline-start:1px solid color-mix(in srgb,var(--pv-luz) 62%,transparent); }
+  .pv-ano-cena h2 { color:var(--pv-luz); font:650 .94rem/1.4 system-ui,sans-serif; margin:0 0 .95rem; }
+  .pv-ano-cena .pv-passagem { border:0; padding:0; background:none; color:inherit; }
+  .pv-ano-cena .pv-passagem .pv-autor { color:var(--pv-papel); margin-bottom:.45rem; font-size:.75rem; }
+  .pv-ano-cena .pv-observar { color:inherit; font:.98rem/1.5 Georgia,serif; text-align:start!important; }
+  .pv-ano-cena .pv-voltar { font-weight:400; color:var(--pv-luz); }
+  :root[data-pt-paleta] .pt-intro { --intro-acento:var(--pt-verde,var(--pv-acao)); }
+  :root[data-pt-paleta] .pt-intro-modulo { border-block-start:3px solid var(--pt-verde,var(--pv-acao)); }
+  .aula-projetada[data-module] { --ano-papel:var(--pv-fundo); --ano-tinta:var(--pv-papel); --ano-cor:var(--pv-luz); }
+}
+.pt-situar { margin:1.05rem 0; border-block:1px solid currentColor; padding:.9rem 0; color:inherit; }
+.pt-situar h4,.pt-intro .pt-situar h4 { font:600 1.35rem/1.2 Georgia,serif; margin:0 0 .4rem; }
+.pt-situar .pt-situar-partida { font:.86rem/1.45 system-ui,sans-serif; margin:0 0 .45rem; }
+.pt-situar-perguntas > details { border:0; border-top:1px solid color-mix(in srgb,currentColor 28%,transparent); border-radius:0; background:transparent; color:inherit; padding:0; margin:0; }
+.pt-situar summary { cursor:pointer; padding:.65rem .1rem; font:650 .96rem/1.35 system-ui,sans-serif; }
+.pt-situar p { color:inherit; }
+.pt-situar-prova { padding:.65rem .75rem; border-inline-start:3px solid currentColor; margin-top:.55rem; }
+.pt-situar-prova h5 { margin:0 0 .4rem; font:650 .9rem/1.3 system-ui,sans-serif; }
+.pt-situar-prova q { font-style:italic; }
+@media (max-width:45rem) {
+  html.pt-nav-ativa[data-pt-paleta] body[data-pt-frente=ano] main.pg > header.p-cab:has(.pv-ano-cena) { display:block; }
+  .pv-ano-cena { border-inline:0; border-top:1px solid var(--pv-luz); margin-top:1.25rem; padding:1rem 0 0; }
+  .pv-ano-cena h2 { margin-bottom:.4rem; }
+}
+@media (max-width:35rem) { .pv-duas { grid-template-columns:1fr; } }
+@media print { .pv-passagem,.pv-ano-cena { background:white;color:black;border-color:black; } .pv-passagem .pv-autor { color:black; } }

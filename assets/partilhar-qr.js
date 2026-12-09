@@ -53,6 +53,14 @@
           reader=doc.querySelector('.leitor-unidade[open] iframe');
         }
       } catch {}
+      const enderecoDaObra = doc.querySelector('.po-tela[open][data-po-leitura]')?.dataset.poLeitura;
+      if (enderecoDaObra) {
+        try {
+          const passagem = new URL(enderecoDaObra,doc.location.href);
+          if (passagem.origin === doc.location.origin && passagem.pathname === doc.location.pathname &&
+              passagem.hash && !passagem.search) return passagem.href;
+        } catch { /* Mantém o destino normal quando falta uma passagem pública válida. */ }
+      }
       const shared = doc.querySelector('[data-partilhar-momento]');
       const u = new URL(shared?.href || (projector && student && !insideReader ? student.href : doc.location.href));
       const panel=u.pathname.match(/\/(m[1-9])\/painel-(m[1-9]-f\d+)\/(?:index\.html)?$/);
@@ -108,6 +116,7 @@
       try { await navigator.clipboard.writeText(link.href); status.textContent='Ligação copiada.'; }
       catch { const r=new Range(); r.selectNodeContents(link); const s=getSelection(); s.removeAllRanges(); s.addRange(r); status.textContent='Ligação selecionada para copiar.'; }
     };
+    document.addEventListener('pt:cartao-obra',schedule);
     if (student) new MutationObserver(schedule).observe(student,{attributes:true,attributeFilter:['href']});
     for (const event of ['hashchange','popstate','pageshow','resize']) window.addEventListener(event,schedule);
     for (const event of ['click','change','keyup','fullscreenchange','toggle','close','load']) document.addEventListener(event,schedule,true);

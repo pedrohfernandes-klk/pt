@@ -1,0 +1,64 @@
+.romeiro-cena {
+  --rc-linha: color-mix(in srgb,currentColor 30%,transparent);
+  --rc-suave: color-mix(in srgb,currentColor 5%,transparent);
+  box-sizing: border-box;
+  min-width: 0;
+  margin: clamp(1.5rem,4vw,3rem) 0;
+  padding: clamp(1rem,3vw,2rem) 0;
+  border-block: 1px solid var(--rc-linha);
+  text-align: start;
+  color: inherit;
+  scroll-margin-block-start: 5rem;
+}
+.romeiro-cena *, .romeiro-cena *::before, .romeiro-cena *::after { box-sizing: border-box; }
+.romeiro-cena > header { position: static; display: block; padding: 0; margin: 0; border: 0; background: none; color: inherit; }
+.romeiro-cena > header :is(h1,h2,h3) { margin: 0 0 .55rem; font: 600 clamp(1.75rem,4vw,3.8rem)/1.07 Georgia,serif; color: inherit; letter-spacing: -.04em; text-transform: none; }
+.romeiro-cena :is(p,dd) { margin: 0; color: inherit; max-width: 75ch; }
+.romeiro-cena > header p, .romeiro-cena .rc-antes p { font: 400 1.05rem/1.55 Georgia,serif; }
+.romeiro-cena .rc-ligacoes, .rc-voltar { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.4rem; margin: .6rem 0; padding: 0; background: none; border: 0; }
+.romeiro-cena .rc-ligacoes a, .rc-voltar a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; font: 650 .9rem/1.35 system-ui,sans-serif; text-decoration: underline; text-underline-offset: .22em; }
+.romeiro-cena details { display: block; padding: 0; border: 0; background: transparent; color: inherit; border-radius: 0; box-shadow: none; margin: 0; }
+.romeiro-cena summary { cursor: pointer; min-height: 2.75rem; align-content: center; padding: .6rem .15rem; color: inherit; font: 650 .92rem/1.35 system-ui,sans-serif; }
+.romeiro-cena .rc-antes { padding: .1rem 0 .45rem; }
+.romeiro-cena .rc-painel { border-block: 2px solid currentColor; padding-block: 1rem; }
+.romeiro-cena .rc-passos { margin: .4rem 0 0; }
+.romeiro-cena .rc-passo { padding: .15rem 0; border-top: 1px solid var(--rc-linha); }
+.romeiro-cena .rc-passo:first-child { border-top: 0; }
+.romeiro-cena:not(.rc-ativa) .rc-passo:not([open]) ~ .rc-passo { display: none; }
+.romeiro-cena .rc-passagem { padding: clamp(.85rem,2vw,1.5rem) 0; }
+.romeiro-cena .rc-passagem blockquote {
+  color: inherit; max-width: 68ch; margin: 0; border: 0; border-inline-start: .2rem solid currentColor;
+  border-radius: 0; background: transparent; padding: .3rem .85rem;
+  font: 400 clamp(1.18rem,2.4vw,1.7rem)/1.5 Georgia,serif;
+  text-align: start; overflow-wrap: anywhere;
+}
+.romeiro-cena .rc-passagem blockquote :is(strong,em) { color: inherit; font-family: inherit; font-size: inherit; }
+.romeiro-cena .rc-presencas,.romeiro-cena .rc-didascalia { font-style: italic; }
+.romeiro-cena .rc-indicio { display: block; margin: 1rem 0 0; padding: .8rem 1rem; border: 0; border-radius: 0; color: inherit; background: var(--rc-suave); }
+.romeiro-cena .rc-indicio > p { font: 600 1.1rem/1.4 Georgia,serif; }
+.romeiro-cena .rc-nota dl { display: grid; gap: .65rem; margin: .2rem 0 0; }
+.romeiro-cena .rc-nota dt { margin: 0 0 .12rem; font: 700 .88rem/1.35 system-ui,sans-serif; }
+.romeiro-cena .rc-nota dd { font: 400 1rem/1.5 Georgia,serif; }
+.romeiro-cena .rc-ponto { display: flex; align-items: baseline; justify-content: space-between; gap: .65rem; font: 700 .85rem/1.35 system-ui,sans-serif; }
+.romeiro-cena .rc-total { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.romeiro-cena progress { appearance: none; display: block; width: 100%; height: .23rem; margin: .55rem 0 .8rem; border: 0; color: currentColor; background: var(--rc-suave); }
+.romeiro-cena progress::-webkit-progress-bar { background: var(--rc-suave); }
+.romeiro-cena progress::-webkit-progress-value { background: currentColor; }
+.romeiro-cena progress::-moz-progress-bar { background: currentColor; }
+.romeiro-cena .rc-acoes { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.romeiro-cena .rc-acoes button { min-height: 2.75rem; width: auto; margin: 0; padding: .5rem .85rem; border: 1px solid var(--rc-linha); border-radius: 0; color: inherit; background: transparent; box-shadow: none; cursor: pointer; font: 650 .91rem/1.2 system-ui,sans-serif; text-transform: none; }
+.romeiro-cena .rc-acoes .rc-segue { border-color: currentColor; }
+.romeiro-cena .rc-reinicio { margin-inline-start: auto; }
+.romeiro-cena .rc-acoes button:is(:disabled,[aria-disabled="true"]) { opacity: .58; cursor: default; }
+.romeiro-cena :is(button,a,summary):focus-visible,.rc-voltar a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.romeiro-cena.rc-ativa .rc-passo { border: 0; }
+.romeiro-cena.rc-ativa .rc-passo > summary, .romeiro-cena [hidden] { display: none !important; }
+.romeiro-cena .rc-fonte { margin: .7rem 0 0; font: 400 .8rem/1.45 system-ui,sans-serif; }
+.romeiro-cena .rc-anuncio { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
+.rc-projecao .rc-passagem blockquote { font-size: clamp(1.45rem,3vw,2.5rem); }
+.rc-pagina { max-width: 62rem; margin: 0 auto; padding: clamp(1rem,4vw,3rem); color: var(--tinta,#20201e); background: var(--papel,#fcf9f1); }
+.rc-pagina main { margin: 0; padding: 0; }
+.rc-pagina .romeiro-cena { margin: .75rem 0; }
+@media (max-width: 35rem) { .romeiro-cena .rc-acoes button { padding-inline: .62rem; } .romeiro-cena .rc-passagem blockquote { padding-inline-end: 0; } }
+@media (forced-colors: active) { .romeiro-cena progress { appearance: auto; } }
+@media print { .romeiro-cena .rc-acoes,.rc-ligacoes,.rc-voltar,.rc-antes,.romeiro-cena .rc-passo:not([open]) { display: none; } }

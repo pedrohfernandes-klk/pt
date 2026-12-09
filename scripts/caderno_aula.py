@@ -2,14 +2,19 @@
 import argparse
 import json
 import re
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 
 from caderno_cartoes import citar
 from oficina_textual import OFICINAS as OFICINAS_TEXTUAIS, compor
 from unidades_em_foco import FOCOS, atalhos_foco, escrever, lado_a_lado, oficina, rever
 from videos_caderno import recursos_video, ver_e_ouvir
-from mapas_leitura import projecao as mapa_projetado, recursos as recursos_mapa
+from mapas_leitura import documento as documento_mapa, projecao as mapa_projetado, recursos as recursos_mapa
+from situacao_leitura import render as situar, recursos as recursos_situacao
+from romeiro_cena import render as cena_romeiro, recursos as recursos_romeiro
+from leitura_voz import recursos as recursos_voz
+import leitura_projetada
+from pergunta_exame_unidade import unidade as questao_de_exame, recursos as recursos_questao
 
 ROOT = Path(__file__).resolve().parents[1]
 MARK = re.compile(r'<!-- aula-caderno -->.*?<!-- /aula-caderno -->', re.S)
@@ -53,6 +58,38 @@ def desenvolver(dados, aprofundar):
 
 
 OFICINAS = json.loads((ROOT / 'scripts/oficinas_de_leitura.json').read_text(encoding='utf-8'))
+INTRODUCOES = {
+    chave: unidade for ano in (10, 11, 12)
+    for chave, unidade in json.loads((ROOT / f'scripts/introducoes/ano-{ano}.json').read_text(encoding='utf-8')).items()
+    if '-u' in chave
+}
+
+
+def texto_simples(html):
+    return ' '.join(unescape(re.sub(r'<[^>]+>', ' ', html)).strip(' «»').split())
+
+
+def entrada_projetada(codigo, titulo_anterior, leitura, comentario, foco):
+    dados = INTRODUCOES[codigo]
+    texto = '<br>'.join(escape(linha) for linha in dados['texto'].splitlines())
+    figura = (f'<figure class="excerto-abertura"><blockquote data-voz-passagem>{texto}</blockquote>'
+              f'<figcaption>{escape(dados["autor"])}</figcaption></figure>')
+    acesso = ''
+    if codigo == 'm4-u2':
+        acesso = '<p class="atalho-cena"><a href="#u2-romeiro">Representar a chegada do Romeiro</a></p>'
+    comparar = ''
+    if codigo in {'m1-u1', 'm4-u1', 'm7-u3'}:
+        comparar = ('<p class="ligacao-transversal"><a href="../../../#quem-fala" target="_blank" rel="noopener">'
+                    'Comparar Codax, Pessoa e Vieira <span>(novo separador)</span></a></p>')
+    situacao = situar(codigo, projetado=True)
+    if foco:
+        anterior = lado_a_lado(foco).replace('<blockquote>', '<blockquote data-voz-passagem>')
+    else:
+        trecho = encontrar(r'<blockquote[^>]*>(.*?)</blockquote>', leitura)
+        anterior = '' if texto_simples(trecho) == texto_simples(texto) else leitura.replace('<blockquote', '<blockquote data-voz-passagem', 1)
+        anterior += f'<p>{comentario}</p>'
+    return (escape(dados['titulo']), acesso + figura + leitura_projetada.acesos(codigo.split('-')[1]) + situacao +
+            f'<details class="nota-aula apoio-texto"><summary>{titulo_anterior}</summary>{anterior}</details>' + comparar)
 
 
 def oficina_unidade(codigo, prefixo):
@@ -96,6 +133,8 @@ def construir(numero, original, dados):
         titulo_oficina = escape(OFICINAS_TEXTUAIS[codigo]['titulo'])
         d = dados[f'{modulo}-{uid}']
         tema = encontrar(r'<p class="meta">M\d+ · Unidade \d+ · (.*?)</p>', unidade)
+        if codigo == 'm4-u2':
+            tema = 'A chegada do Romeiro'
         pergunta = encontrar(r'<h2 id="t\d+">(.*?)</h2>', unidade)
         fonte = encontrar(r'<div class="passagem">(<figure>.*?</figure>)', unidade)
         comentario = encontrar(r'<p class="comentario-texto">(.*?)</p>', unidade)
@@ -135,14 +174,13 @@ def construir(numero, original, dados):
         atalhos.append(f'<a href="#{uid}-texto">Unidade {i} · {tema}</a>')
         opcoes.append(f'<option value="{uid}">Unidade {i} · {tema}</option>')
         vistas = [
-            (pergunta, fonte + f'<details class="nota-aula"><summary>Comentar a passagem</summary><p>{comentario}</p></details>'),
+            entrada_projetada(codigo, escape(foco['titulo']) if foco else pergunta, fonte, comentario, foco),
             ('Mapa de leitura', mapa_projetado(codigo) +
              f'<details class="nota-aula"><summary>{escape(d["titulo"])}</summary>{quadro}</details>'),
             (encontrar(r'<h3 id="estudar-u\d+">(.*?)</h3>', unidade), tabela),
             (escape(d['conclusao']), desenvolver(d, aprofundar)),
         ]
         if foco:
-            vistas[0] = (escape(foco['titulo']), lado_a_lado(foco))
             vistas[3] = (escape(d['conclusao']), vistas[3][1] +
                           '<details class="escrita-projetada"><summary>Do excerto à resposta</summary>' +
                           oficina(foco) + '</details>')
@@ -158,9 +196,10 @@ def construir(numero, original, dados):
             documento = documento.replace("url('../../", "url('../../../")
         vistas[0] = (vistas[0][0], vistas[0][1] + documento + link_obra)
         for (chave, _), (titulo_vista, corpo) in zip(FASES, vistas):
-            destinos = {'texto': f'{uid}-texto-da-aula', 'leitura': f'{uid}-resposta-escrita'}
-            regresso = f' data-regresso="{destinos[chave]}"' if foco and chave in destinos else ''
-            if chave == 'oficina':
+            regresso = f' data-regresso="{uid}-resposta-escrita"' if foco and chave == 'leitura' else ''
+            if chave == 'texto':
+                regresso = f' data-regresso="{codigo}-situacao"'
+            elif chave == 'oficina':
                 regresso = f' data-regresso="{uid}-oficina-de-leitura"'
             elif chave == 'video':
                 regresso = f' data-regresso="{uid}-videos"'
@@ -169,6 +208,22 @@ def construir(numero, original, dados):
             paineis.append(f'<section class="vista-aula" id="{uid}-{chave}" data-unidade="{uid}"{regresso}>'
                            f'<p class="origem-aula">Unidade {i} · {tema}</p>'
                            f'<h2 tabindex="-1">{titulo_vista}</h2>{corpo}</section>')
+            if chave == 'texto':
+                paineis.extend((leitura_projetada.focar(codigo), leitura_projetada.comparar(codigo)))
+                pergunta_sala = questao_de_exame(codigo, projetado=True).replace(
+                    '<h4 id=', '<h2 tabindex="-1" id=', 1).replace('</h4>', '</h2>', 1)
+                paineis.append(f'<section class="vista-aula lp-vista" id="{uid}-pergunta" data-base="{uid}-texto" '
+                               f'data-unidade="{uid}" data-regresso="{codigo}-pergunta-exame" '
+                               'data-designacao="Pergunta de exame" data-leitura-projetada>' + pergunta_sala +
+                               f'<p class="lp-volta"><a href="#{uid}-texto">Voltar ao texto da unidade</a></p></section>')
+            if codigo == 'm4-u2' and chave == 'texto':
+                observacao = documento_mapa(codigo, '../../../', tarefa=(
+                    'Compara os nomes da família com a designação «O Romeiro». '
+                    'Indica o que a página de 1844 permite saber sobre ele antes de começar o diálogo.'))
+                paineis.append('<section class="vista-aula vista-cena" id="u2-romeiro" data-base="u2-texto" '
+                               'data-unidade="u2" data-regresso="romeiro-cena-estudo">'
+                               + cena_romeiro(projetado=True) + '<div class="mapa-leitura documento-em-cena">' + observacao + '</div>' +
+                               '<p><a class="aula-unidade" href="#u2-texto">Voltar à leitura da unidade</a></p></section>')
     if len(opcoes) != sum(k.startswith(modulo + '-') for k in dados):
         raise ValueError(f'Unidades em falta no {modulo}')
     fases = ''.join(f'<a href="#u1-{chave}" data-fase="{chave}">{rotulo}</a>' for chave, rotulo in FASES)
@@ -180,11 +235,11 @@ def construir(numero, original, dados):
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{titulo} · Aula projetada · M{numero}</title>
 <link rel="stylesheet" href="../../../assets/appearance.css">
-<link rel="stylesheet" href="../../../assets/aula-caderno.css?v=4">{estilo_foco}{recursos_mapa('../../../')}
+<link rel="stylesheet" href="../../../assets/aula-caderno.css?v=5"><link rel="stylesheet" href="../../../assets/projecao-leitura.css">{estilo_foco}{recursos_mapa('../../../')}{recursos_situacao('../../../')}{recursos_voz('../../../')}{recursos_romeiro('../../../') if numero == 4 else ''}
 <link rel="stylesheet" href="../../../assets/oficina-textual.css">
 <script defer src="../../../assets/appearance.js?v=20261025-universal-1"></script>
 <script defer src="../../../assets/leitura-unidade.js?v=1"></script>
-<script defer src="../../../assets/aula-caderno.js?v=4"></script>{estilo_documento}{recursos_video('../../../', modulo)}</head>
+<script defer src="../../../assets/aula-caderno.js?v=6"></script><script defer src="../../../assets/projecao-leitura.js"></script>{recursos_questao('../../../')}{estilo_documento}{recursos_video('../../../', modulo)}</head>
 <body class="aula-projetada" data-module="{modulo}">
 <header class="barra-aula"><div><a class="marca-aula" href="../../../" aria-label="Português · Página inicial">PT</a>
 <div class="identidade-aula"><p>{ano}.º ano · M{numero}</p><h1>{titulo}</h1></div></div>

@@ -1,0 +1,37 @@
+.dc-percurso {
+  margin: 1.15rem 0;
+  padding: .2rem 0;
+  border-block: 1px solid currentColor;
+  color: inherit;
+}
+.dc-percurso > summary { cursor:pointer; padding:.7rem 0; font:650 1.08rem/1.3 system-ui,sans-serif; }
+.dc-percurso .dc-interior { max-width:76ch; padding:.25rem 0 .85rem; }
+.dc-percurso .dc-interior :is(p, legend, label, figcaption, blockquote) { text-align:start; }
+.dc-percurso .dc-instrucao { margin:.25rem 0 1rem; }
+.dc-percurso figure { margin:.8rem 0 1rem; border-inline-start:3px solid currentColor; padding-inline-start:1rem; }
+.dc-percurso blockquote { color:inherit; background:none; padding:0; border:0; margin:0; font:italic 1.17rem/1.5 Georgia,serif; }
+.dc-percurso figcaption,.dc-percurso .dc-fonte { font:.83rem/1.45 system-ui,sans-serif; margin:.4rem 0; }
+.dc-mapa { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem; margin:.7rem 0 1.1rem; }
+.dc-percurso button,.dc-percurso .dc-transferir { font:600 .92rem/1.35 system-ui,sans-serif; min-height:44px; color:inherit; text-align:start; }
+.dc-percurso button { background:transparent; border:1px solid currentColor; border-radius:0; padding:.45rem .65rem; cursor:pointer; }
+.dc-mapa button[aria-current] { border-inline-start:.3rem solid currentColor; }
+.dc-mapa button:disabled { cursor:default; border-style:dotted; }
+.dc-estado-etapa { font-size:.78rem; font-weight:400; }
+.dc-percurso .dc-painel { border:0; color:inherit; background:none; padding:.5rem 0 .8rem; }
+.dc-percurso h5 { font:650 1.15rem/1.3 Georgia,serif; margin:.25rem 0 .65rem; }
+.dc-percurso fieldset { margin:0 0 .75rem; min-width:0; padding:0; border:0; }
+.dc-percurso legend { padding:0; font-weight:650; margin:.2rem 0 .45rem; }
+.dc-percurso label { display:flex; align-items:baseline; gap:.6rem; padding:.5rem .3rem; min-height:44px; box-sizing:border-box; cursor:pointer; font:1rem/1.45 Georgia,serif; }
+.dc-percurso label:has(input:checked) { background:color-mix(in srgb,currentColor 8%,transparent); }
+.dc-percurso input { margin:0; flex:0 0 auto; accent-color:var(--pt-verde,currentColor); }
+.dc-percurso .dc-pista { padding:.4rem .65rem; border-inline-start:2px solid currentColor; margin:.35rem 0; }
+.dc-percurso .dc-correcao { margin:.6rem 0; }
+.dc-percurso .dc-resultado:empty { display:none; }
+.dc-percurso .dc-resultado { margin:.7rem 0; font:600 .9rem/1.4 system-ui,sans-serif; }
+.dc-percurso .dc-transferir { display:inline-flex; align-items:center; text-underline-offset:.2em; }
+.dc-percurso [hidden] { display:none!important; }
+.dc-percurso :focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media(max-width:32rem){.dc-mapa { grid-template-columns:1fr; }}
+@media print {
+  .dc-percurso .dc-mapa,.dc-percurso .dc-verificar,.dc-percurso .dc-escolher,.dc-percurso .dc-resultado,.dc-percurso .dc-transferir {display:none!important;}
+}

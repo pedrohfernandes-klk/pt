@@ -1,0 +1,302 @@
+[
+  {
+    "termo": "anáfora gramatical",
+    "definicao": "Relação em que a interpretação de uma expressão depende de outra que apareceu antes no texto. Um pronome pessoal pode, por exemplo, encaminhar o leitor para o grupo nominal que dá nome a uma personagem. Para a reconhecer, identifica a expressão de retoma e indica com precisão o seu antecedente. A anáfora retórica, por sua vez, consiste em repetir palavras no início de segmentos sucessivos.",
+    "exemplo": "«O carteiro aproximou-se da janela. Ela abriu-se antes de ele bater.» «Ela» retoma «a janela» e «ele» retoma «o carteiro».",
+    "esquema": [
+      "a janela",
+      "ela",
+      "a mesma janela"
+    ],
+    "ver": [
+      "antecedente",
+      "correferência",
+      "anáfora retórica"
+    ]
+  },
+  {
+    "termo": "antecedente",
+    "definicao": "Expressão anterior de que depende a interpretação de outra expressão no texto. Pode ser um nome, um grupo nominal ou até uma oração inteira. Para determinar o antecedente de um pronome, procura um candidato compatível com a forma do pronome e com o sentido da frase. A proximidade ajuda a procurar, mas a expressão mais próxima pode designar outra pessoa ou coisa.",
+    "exemplo": "«O Tomás encontrou a irmã junto da porta e emprestou-lhe o casaco.» O antecedente de «lhe» é «a irmã», embora «da porta» surja mais perto.",
+    "esquema": [
+      "a irmã",
+      "emprestou-lhe",
+      "emprestou à irmã"
+    ],
+    "ver": [
+      "anáfora gramatical",
+      "pronome relativo",
+      "referente"
+    ]
+  },
+  {
+    "termo": "apreciação crítica",
+    "definicao": "Texto em que se apresenta e avalia uma obra, um espetáculo ou outro objeto cultural. O autor identifica aquilo que observou, seleciona aspetos concretos e formula um juízo fundamentado. Ao comentar uma encenação, por exemplo, pode descrever uma escolha de luz e explicar o efeito que produz numa cena. A qualidade da apreciação depende da ligação entre o pormenor observado, o critério usado e a avaliação formulada.",
+    "exemplo": "«A atriz diz a despedida de costas para a plateia. A opção torna o adeus mais tenso porque nos obriga a escutar as hesitações, sem o apoio da expressão facial.»",
+    "esquema": [
+      "uma escolha de encenação",
+      "efeito observado",
+      "juízo fundamentado"
+    ],
+    "ver": [
+      "texto de opinião",
+      "tese",
+      "exposição"
+    ]
+  },
+  {
+    "termo": "ato de fala",
+    "definicao": "Ação que alguém realiza ao produzir um enunciado numa situação concreta. Perguntar, prometer, agradecer, ordenar e convidar são ações diferentes que a linguagem permite praticar. Para identificar o ato, considera o que o locutor pretende fazer perante o interlocutor, a relação entre ambos e as circunstâncias. Uma frase interrogativa pode servir para pedir uma ação quando os participantes reconhecem essa intenção.",
+    "exemplo": "À mesa, «Consegues passar-me a água?» funciona como pedido. Numa consulta de reabilitação, a mesma pergunta pode procurar informação sobre a capacidade de mover o braço.",
+    "esquema": [
+      "enunciado interrogativo",
+      "circunstâncias da mesa",
+      "pedido de uma ação"
+    ],
+    "ver": [
+      "modalidade deôntica",
+      "deixis",
+      "imperativo"
+    ]
+  },
+  {
+    "termo": "catáfora",
+    "definicao": "Relação em que uma expressão se compreende por remeter para informação apresentada mais adiante no mesmo texto. O leitor guarda provisoriamente em aberto a identidade de alguém, de alguma coisa ou o conteúdo de uma ideia, até encontrar a expressão que a esclarece. Para demonstrar a relação, transcreve os dois elementos e verifica a direção em que tens de ler para completar a referência.",
+    "exemplo": "«Só te peço isto: guarda a carta.» A oração «guarda a carta» esclarece o conteúdo de «isto», que surge antes dela.",
+    "esquema": [
+      "isto",
+      "conteúdo por identificar",
+      "guarda a carta"
+    ],
+    "ver": [
+      "anáfora gramatical",
+      "coesão textual",
+      "referente"
+    ]
+  },
+  {
+    "termo": "coesão textual",
+    "definicao": "Conjunto de ligações linguísticas que permitem acompanhar, de frase em frase, as pessoas, as ideias, os acontecimentos e as relações que se estabelecem entre eles. A retoma por um pronome, o emprego de palavras relacionadas, a articulação por conectores e a combinação dos tempos verbais podem assegurar essas ligações. Para explicar um caso, identifica o mecanismo e mostra que elementos do texto põe em relação.",
+    "exemplo": "«A janela deixava entrar chuva. Por isso, a Leonor fechou-a.» «Por isso» apresenta uma consequência e «a» retoma «a janela».",
+    "esquema": [
+      "a janela deixava entrar chuva",
+      "por isso",
+      "a Leonor fechou-a"
+    ],
+    "ver": [
+      "anáfora gramatical",
+      "conector",
+      "correferência"
+    ]
+  },
+  {
+    "termo": "conector",
+    "definicao": "Palavra ou expressão que orienta o leitor na interpretação da relação entre partes de um enunciado ou entre enunciados. Pode assinalar, por exemplo, contraste, adição, conclusão, consequência ou reformulação. Na análise, lê o segmento que vem antes e o que vem depois e formula a relação pelas tuas palavras. Expressões de classes gramaticais diferentes podem desempenhar esta função no discurso.",
+    "exemplo": "«A rua estava vazia. No entanto, ouvi passos atrás de mim.» «No entanto» faz contrastar o que seria de esperar numa rua vazia com os passos ouvidos.",
+    "esquema": [
+      "rua vazia",
+      "no entanto",
+      "ouviram-se passos"
+    ],
+    "ver": [
+      "coesão textual",
+      "conjunção",
+      "oração coordenada"
+    ]
+  },
+  {
+    "termo": "correferência",
+    "definicao": "Relação entre duas ou mais expressões usadas para designar a mesma entidade num determinado contexto. Uma personagem pode ser nomeada pelo nome próprio, por uma descrição e por um pronome, mantendo-se uma única pessoa ao longo do trecho. Para justificar a correferência, mostra que as expressões apontam para o mesmo referente e indica as pistas do texto que permitem estabelecer essa identidade.",
+    "exemplo": "«A Rita abriu a sessão. A nova presidente agradeceu a presença de todos.» Se a Rita é a nova presidente, ambas as expressões designam a mesma pessoa.",
+    "esquema": [
+      "a Rita",
+      "a nova presidente",
+      "uma só pessoa"
+    ],
+    "ver": [
+      "referente",
+      "antecedente",
+      "anáfora gramatical"
+    ]
+  },
+  {
+    "termo": "deixis",
+    "definicao": "Uso de expressões cuja interpretação exige identificar as coordenadas da situação em que alguém fala ou escreve. Para saber a quem correspondem «eu» e «tu», onde fica «aqui» ou quando é «amanhã», é preciso conhecer o locutor, o destinatário, o lugar ou o momento da enunciação. Num diálogo literário, cada mudança de falante pode alterar o ponto a partir do qual se interpreta a mesma palavra.",
+    "exemplo": "Num bilhete escrito no Porto em 4 de maio, «parto daqui amanhã» indica partida do Porto em 5 de maio. Outro lugar ou data mudaria essa leitura.",
+    "esquema": [
+      "bilhete de 4 de maio",
+      "amanhã",
+      "5 de maio"
+    ],
+    "ver": [
+      "referente",
+      "discurso direto",
+      "discurso indireto"
+    ]
+  },
+  {
+    "termo": "discurso direto",
+    "definicao": "Forma de apresentar a fala ou o pensamento de alguém como enunciado autónomo, visto a partir da posição dessa pessoa. Conserva as pessoas gramaticais, as formas de tratamento e as indicações de tempo e lugar adequadas à situação representada. Na escrita, travessões ou aspas ajudam frequentemente a delimitar a intervenção. Para a interpretar, identifica quem toma a palavra, a quem se dirige e em que circunstâncias.",
+    "exemplo": "A guia levantou a lanterna e disse: «Eu fico aqui até amanhã.» «Eu», «aqui» e «amanhã» interpretam-se a partir do momento e do local em que a guia fala.",
+    "esquema": [
+      "a guia toma a palavra",
+      "eu fico aqui",
+      "perspetiva da guia"
+    ],
+    "ver": [
+      "discurso indireto",
+      "discurso indireto livre",
+      "deixis"
+    ]
+  },
+  {
+    "termo": "discurso indireto",
+    "definicao": "Forma de relatar as palavras ou os pensamentos de alguém integrando o seu conteúdo na frase de quem relata. Um verbo como «dizer» ou «perguntar» pode introduzir uma oração com «que» ou «se». Os pronomes, os tempos verbais e as referências ao lugar e ao momento ajustam-se conforme a situação do relato. Para decidir o que muda, estabelece primeiro quem fala, onde e quando.",
+    "exemplo": "Na segunda-feira, a guia anunciou «Parto amanhã». Na sexta-feira, um visitante contou que a guia tinha anunciado que partiria no dia seguinte.",
+    "esquema": [
+      "«Parto amanhã.»",
+      "relato posterior do anúncio",
+      "partiria no dia seguinte"
+    ],
+    "ver": [
+      "discurso direto",
+      "deixis",
+      "oração completiva"
+    ]
+  },
+  {
+    "termo": "discurso indireto livre",
+    "definicao": "Forma de representar a fala ou o pensamento de uma personagem no interior da narração, aproximando a voz que narra da maneira de sentir e de falar dessa personagem. São frequentes a terceira pessoa e os tempos da narrativa, combinados com exclamações, perguntas ou palavras expressivas que revelam a sua perspetiva. A passagem pode ocorrer sem travessão e sem um verbo que anuncie o pensamento.",
+    "exemplo": "«A Leonor releu o aviso. Outra vez aquela espera interminável! Quando chegaria a sua vez?» A narração conserva a terceira pessoa, mas a impaciência e a pergunta pertencem à perspetiva de Leonor.",
+    "esquema": [
+      "a Leonor releu",
+      "outra vez aquela espera!",
+      "impaciência da personagem"
+    ],
+    "ver": [
+      "discurso direto",
+      "discurso indireto",
+      "narrador"
+    ]
+  },
+  {
+    "termo": "exposição",
+    "definicao": "Texto ou sequência em que se apresenta e explica um assunto de forma organizada, para que o leitor possa compreendê-lo. O autor pode definir um conceito, distinguir casos, esclarecer uma relação de causa e efeito ou recorrer a um exemplo. Ao preparar uma exposição, formula a pergunta a que vais responder e distribui a informação por parágrafos com funções reconhecíveis, usando termos precisos.",
+    "exemplo": "«Como se reconhece um refrão? Primeiro, compara o fim das estrofes. Nesta cantiga, as mesmas palavras regressam nessa posição e mantêm presente a pergunta da jovem.»",
+    "esquema": [
+      "pergunta sobre o refrão",
+      "procedimento de identificação",
+      "exemplo da cantiga"
+    ],
+    "ver": [
+      "síntese",
+      "coesão textual",
+      "conector"
+    ]
+  },
+  {
+    "termo": "modalidade apreciativa",
+    "definicao": "Forma de exprimir uma avaliação de uma situação descrita no enunciado. O locutor pode mostrar satisfação, estranheza, aprovação, desagrado ou outro juízo de valor sobre o que aconteceu ou poderá acontecer. Expressões como «felizmente» e construções como «é lamentável que» permitem reconhecer esse posicionamento. Para explicar o efeito, distingue o acontecimento avaliado das palavras que revelam a atitude de quem fala.",
+    "exemplo": "Em «Felizmente, o ensaio acabou cedo», o fim antecipado do ensaio é apresentado como favorável por quem fala. Outro participante poderia avaliar esse mesmo acontecimento de maneira diferente.",
+    "esquema": [
+      "o ensaio acabou cedo",
+      "felizmente",
+      "avaliação favorável"
+    ],
+    "ver": [
+      "modalidade epistémica",
+      "modalidade deôntica",
+      "apreciação crítica"
+    ]
+  },
+  {
+    "termo": "modalidade deôntica",
+    "definicao": "Forma de situar uma ação no domínio do que é obrigatório, permitido ou proibido. O enunciado pode remeter para uma regra, uma autoridade, um compromisso ou a vontade de quem fala. Verbos como «dever» e «poder» admitem esta interpretação em contextos adequados. Verifica se o locutor estabelece ou comunica condições para agir e identifica a pessoa a quem se aplica a obrigação ou a permissão.",
+    "exemplo": "Num regulamento, «Os visitantes podem entrar depois das nove» concede permissão. Compare-se com «Os visitantes podem já ter entrado», que apresenta uma hipótese sobre o que aconteceu.",
+    "esquema": [
+      "regulamento",
+      "podem entrar depois das nove",
+      "permissão"
+    ],
+    "ver": [
+      "modalidade epistémica",
+      "ato de fala",
+      "imperativo"
+    ]
+  },
+  {
+    "termo": "modalidade epistémica",
+    "definicao": "Forma de indicar o grau de certeza com que o locutor apresenta uma informação. Pode tratá-la como segura, provável ou apenas possível, recorrendo a advérbios, verbos ou construções que situam a afirmação em relação ao que sabe ou supõe. O valor depende do contexto. Numa análise, indica a situação considerada e explica até que ponto o locutor se compromete com a sua verdade.",
+    "exemplo": "«A luz está acesa. A Marta deve estar em casa.» A partir da luz, quem fala faz uma inferência provável sobre a localização de Marta.",
+    "esquema": [
+      "luz acesa",
+      "deve estar em casa",
+      "conclusão provável"
+    ],
+    "ver": [
+      "modalidade deôntica",
+      "modalidade apreciativa",
+      "advérbio"
+    ]
+  },
+  {
+    "termo": "referente",
+    "definicao": "Entidade a que uma expressão se refere numa situação de uso. Pode tratar-se de uma pessoa, um objeto, um lugar, um acontecimento ou uma entidade de um universo ficcional. Para identificar o referente de uma expressão, procura aquilo que ela designa nesse contexto. O antecedente pertence ao texto e pode ajudar a chegar ao referente. Diferentes expressões podem apontar para a mesma entidade.",
+    "exemplo": "Em «O farol apagou-se. Vi-o da janela», «o farol» é o antecedente textual do pronome «o». Ambos designam o farol particular observado da janela.",
+    "esquema": [
+      "o farol / o",
+      "duas expressões",
+      "o mesmo edifício observado"
+    ],
+    "ver": [
+      "antecedente",
+      "correferência",
+      "deixis"
+    ]
+  },
+  {
+    "termo": "síntese",
+    "definicao": "Texto breve que seleciona e organiza a informação essencial de uma ou mais fontes, reconstruindo as relações entre as ideias pelas palavras de quem escreve. Para a fazer, identifica o assunto e os pontos indispensáveis, agrupa o que se repete e verifica se o resultado preserva a posição expressa nas fontes. Um exemplo merece entrar quando é necessário para compreender uma ideia principal ou uma diferença relevante.",
+    "exemplo": "Se duas intervenções defendem horários mais longos para a biblioteca, mas apenas uma propõe abertura ao sábado, a síntese apresenta a preocupação comum e atribui a segunda proposta ao interveniente certo.",
+    "esquema": [
+      "pontos essenciais",
+      "relações e diferenças",
+      "formulação breve e fiel"
+    ],
+    "ver": [
+      "exposição",
+      "coesão textual",
+      "conector"
+    ]
+  },
+  {
+    "termo": "texto de opinião",
+    "definicao": "Texto em que alguém toma posição sobre uma questão e procura justificá-la perante os leitores. A posição defendida constitui a tese, que se desenvolve por meio de razões, exemplos ou dados pertinentes. Pode ainda considerar-se uma objeção e responder-lhe. Ao rever o texto, verifica se cada argumento sustenta efetivamente a tese e se explicaste a ligação entre o exemplo escolhido e a conclusão que pretendes defender.",
+    "exemplo": "«A biblioteca deve abrir ao sábado. Quem sai das aulas quando ela encerra poderia assim consultar os livros. Uma manhã de abertura permitiria testar a procura.»",
+    "esquema": [
+      "abrir ao sábado",
+      "dar acesso a mais alunos",
+      "propor uma manhã experimental"
+    ],
+    "ver": [
+      "tese",
+      "objeção",
+      "contra-argumento"
+    ]
+  },
+  {
+    "termo": "valor aspetual",
+    "definicao": "Modo como uma situação é apresentada no seu desenvolvimento temporal. Pode ser vista, por exemplo, como um acontecimento delimitado, um processo em curso ou uma ação habitual. Para determinar o valor aspetual, considera em conjunto o significado do verbo, o tempo verbal, as construções auxiliares e as expressões temporais. O mesmo verbo pode permitir leituras diferentes quando muda o contexto em que aparece.",
+    "exemplo": "«Naquele instante, a Sara estava a fechar a loja» mostra a ação em curso. «Durante o inverno, a Sara fechava a loja às seis» apresenta um hábito desse período.",
+    "esquema": [
+      "fechar a loja",
+      "estava a fechar",
+      "ação em curso"
+    ],
+    "ver": [
+      "pretérito imperfeito",
+      "pretérito perfeito",
+      "gerúndio"
+    ]
+  }
+]

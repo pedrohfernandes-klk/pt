@@ -6,6 +6,11 @@
       document.querySelector('[data-folha-ampliar-leitura]')) return;
 
   const style = document.createElement('link');
+  if (!document.querySelector('script[src*="anotar-imagem.js"]')) {
+    const notas = document.createElement('script');
+    notas.src = new URL('anotar-imagem.js',script.src).href;
+    document.head.append(notas);
+  }
   const css = new URL('ampliar-leitura.css', script.src);
   css.search = new URL(script.src).search;
   style.rel = 'stylesheet';
@@ -160,6 +165,9 @@
     if (dialog.parentElement !== host) host.append(dialog);
     trigger.focus({ preventScroll: true });
     dialog.showModal();
+    const ligarAnotacao=()=>{if(dialog.open && activeImage===image) window.PTAnotarImagem?.ampliada(dialog,img,()=>dialog.close());};
+    if(window.PTAnotarImagem) ligarAnotacao();
+    else document.addEventListener('pt:anotador-pronto',ligarAnotacao,{once:true});
     buttons.fechar.focus({ preventScroll: true });
     image.onload = () => { if (activeImage === image) resize(null); };
     const preview = img.currentSrc || img.src;
@@ -240,6 +248,7 @@
 
   // A projeção trata ligações na captura do documento. Reserva primeiro só a ampliação.
   window.addEventListener('click', event => {
+    if (window.ptDesenhoEmCurso?.() && event.target instanceof HTMLImageElement) return;
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
         event.shiftKey || event.altKey || !(event.target instanceof Element)) return;
     const trigger = event.target.closest('a');

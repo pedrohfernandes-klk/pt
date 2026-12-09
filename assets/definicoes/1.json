@@ -1,0 +1,257 @@
+[
+  {
+    "termo": "arte poética",
+    "definicao": "Chama-se arte poética a uma reflexão sobre a criação de poesia. Pode tomar a forma de um tratado, de um conjunto de princípios ou de um poema que, enquanto se constrói, interroga o que significa escrever. Para a reconheceres num poema, identifica quem cria, que trabalho faz sobre as palavras ou sobre a experiência e que papel fica reservado a quem lê.",
+    "exemplo": "Em «Autopsicografia», Fernando Pessoa acompanha a dor sentida, a sua transformação pelo poeta e o encontro com quem lê. Esse percurso dá a ver uma maneira de entender a poesia.",
+    "esquema": [
+      "Experiência de quem escreve",
+      "Trabalho de composição",
+      "Experiência de quem lê"
+    ],
+    "ver": [
+      "fingimento poético",
+      "sujeito poético"
+    ]
+  },
+  {
+    "termo": "cantiga de mestria",
+    "definicao": "Na lírica medieval galego-portuguesa, a designação aplica-se a uma cantiga construída sem refrão. Para a reconheceres, compara estrofes completas e procura saber se um verso ou grupo de versos regressa regularmente na mesma função. Uma palavra pode reaparecer em posição de rima e uma frase pode ter construção semelhante à de outra. Essas correspondências são compatíveis com a ausência de refrão.",
+    "exemplo": "Em «Quer’eu em maneira de proençal», de D. Dinis, a palavra «bem» regressa em posição de rima. O que se repete é uma palavra, enquanto a frase em que ela entra muda de estrofe para estrofe.",
+    "esquema": [
+      "Ler cada estrofe completa",
+      "Localizar a palavra repetida",
+      "Conferir se regressa um verso inteiro"
+    ],
+    "ver": [
+      "refrão",
+      "estrofe",
+      "paralelismo"
+    ]
+  },
+  {
+    "termo": "decassílabo",
+    "definicao": "O decassílabo é um verso com dez sílabas métricas. Conta-se até à última sílaba tónica, respeitando a pronúncia que o ritmo do verso pede. Vogais em contacto no fim de uma palavra e no início da seguinte podem caber na mesma sílaba métrica. Por isso, contar separadamente as sílabas gramaticais de todas as palavras pode dar um total errado.",
+    "exemplo": "O primeiro verso de Os Lusíadas, «As armas e os barões assinalados», conta-se até «la», de «assinalados». Lê «e os» numa só emissão. Conta As / ar / mas / e_os / ba / rões / as / si / na / la.",
+    "esquema": [
+      "Ouvir a leitura",
+      "Unir «e os»",
+      "Contar até à décima sílaba"
+    ],
+    "ver": [
+      "verso",
+      "oitava",
+      "redondilha maior"
+    ]
+  },
+  {
+    "termo": "estrofe",
+    "definicao": "Uma estrofe é uma unidade de organização do poema, constituída por um ou mais versos. Na página costuma reconhecer-se pela separação gráfica entre conjuntos de linhas. Ao ouvires o poema, podes reconhecê-la por uma organização recorrente do ritmo, da rima ou de uma frase. Uma frase pode continuar na estrofe seguinte. Convém, por isso, observar separadamente os limites da estrofe e os da frase.",
+    "exemplo": "«Ondas do mar de Vigo», de Martim Codax, tem quatro estrofes. Em cada uma, dois versos que variam precedem o mesmo refrão. A segunda começa por «Ondas do mar levado,» e termina por «e ai Deus, se verrá cedo?».",
+    "esquema": [
+      "Estrofe 1 · dois versos + refrão",
+      "Estrofe 2 · dois versos + refrão",
+      "Estrofes 3 e 4 · mantém-se a forma"
+    ],
+    "ver": [
+      "verso",
+      "refrão",
+      "quadra",
+      "terceto"
+    ]
+  },
+  {
+    "termo": "fingimento poético",
+    "definicao": "Na poesia de Fernando Pessoa, fingir é dar forma literária a uma emoção. Mesmo quando parte de uma experiência efetivamente sentida, o poeta precisa de escolher palavras, ordenar versos e construir uma situação de enunciação. O que chega ao leitor já passou por esse trabalho. O leitor pode, por sua vez, experimentar uma emoção própria, distinta da experiência que esteve na origem do poema.",
+    "exemplo": "Em «Autopsicografia», a expressão «A dor que deveras sente» confirma que a emoção pode ser verdadeira. O fingimento consiste no trabalho que permite fazer dessa dor um poema legível por outras pessoas.",
+    "esquema": [
+      "Sentir",
+      "Dar forma à emoção",
+      "Ler e experimentar"
+    ],
+    "ver": [
+      "arte poética",
+      "ortónimo",
+      "sujeito poético"
+    ]
+  },
+  {
+    "termo": "heterónimo",
+    "definicao": "Um heterónimo é uma personalidade literária criada por um escritor, com nome próprio e maneira de escrever reconhecível. No caso de Fernando Pessoa, essas personalidades têm também biografias e posições intelectuais imaginadas. Para distinguir duas vozes, compara as suas escolhas concretas. A mesma flor pode interessar a uma delas pelo que se vê e a outra pela reflexão que a sua curta vida suscita.",
+    "exemplo": "Alberto Caeiro procura libertar o olhar de ideias aprendidas. Ricardo Reis contempla a vida breve das rosas e dirige a Lídia uma proposta sobre como viver. Os dois nomes correspondem a modos distintos de pensar em poesia.",
+    "esquema": [
+      "Nome literário",
+      "Modo de observar e escrever",
+      "Visão do mundo"
+    ],
+    "ver": [
+      "ortónimo",
+      "sujeito poético",
+      "arte poética"
+    ]
+  },
+  {
+    "termo": "leixa-pren",
+    "definicao": "O leixa-pren é um procedimento de encadeamento de estrofes característico de algumas cantigas medievais. Um verso apresentado numa estrofe volta a servir de ponto de partida noutra, habitualmente depois de uma estrofe intermédia. O texto recupera assim parte do que já foi dito e acrescenta-lhe um desenvolvimento. Para o detetares, segue a posição de um verso, deixando provisoriamente de lado o refrão.",
+    "exemplo": "Em Martim Codax, o segundo verso da primeira estrofe, «se vistes meu amigo?», abre a terceira como «Se vistes meu amigo,». A pergunta prossegue então com «o por que eu sospiro?».",
+    "esquema": [
+      "Estrofe 1 · verso 2",
+      "Estrofe 3 · recupera-o no verso 1",
+      "Um novo verso faz avançar a pergunta"
+    ],
+    "ver": [
+      "paralelismo",
+      "refrão",
+      "cantiga de amigo"
+    ]
+  },
+  {
+    "termo": "oitava",
+    "definicao": "Uma oitava é uma estrofe de oito versos. A designação, por si só, indica o número de versos e deixa em aberto o comprimento deles e o modo como rimam. Em Os Lusíadas, Camões compõe a epopeia em oitava-rima, constituída por oito decassílabos, com rima alternada nos seis primeiros versos e um par de rimas emparelhadas nos dois últimos.",
+    "exemplo": "Na primeira estância de Os Lusíadas, «assinalados» rima com «navegados» e «esforçados». Os versos finais, terminados em «edificaram» e «sublimaram», formam um par que fecha a estrofe.",
+    "esquema": [
+      "Oito versos decassilábicos",
+      "Versos 1–6 · ABABAB",
+      "Versos 7–8 · CC"
+    ],
+    "ver": [
+      "estrofe",
+      "decassílabo",
+      "epopeia"
+    ]
+  },
+  {
+    "termo": "ortónimo",
+    "definicao": "Ortónimo é o nome do próprio escritor quando assina uma obra. Nos estudos pessoanos, a expressão «Pessoa ortónimo» designa a produção atribuída a Fernando Pessoa sob o seu próprio nome. Continua a ser necessário distinguir o escritor, pessoa histórica, da voz construída em cada poema. Essa voz pode falar como leitor de si mesmo, inventar uma situação ou representar uma comunidade.",
+    "exemplo": "«Autopsicografia» pertence à poesia ortónima de Fernando Pessoa. O texto escolhe falar de «o poeta», na terceira pessoa, para desenvolver uma reflexão sobre a criação poética.",
+    "esquema": [
+      "Assinatura · Fernando Pessoa",
+      "Poema · «Autopsicografia»",
+      "Voz e situação construídas no texto"
+    ],
+    "ver": [
+      "heterónimo",
+      "sujeito poético",
+      "fingimento poético"
+    ]
+  },
+  {
+    "termo": "paralelismo",
+    "definicao": "O paralelismo consiste na repetição organizada de uma construção sintática, de um desenho rítmico ou de uma sequência de ideias. A repetição pode incluir pequenas mudanças de vocabulário. Para explicar o efeito, põe duas passagens lado a lado, identifica o que ocupa a mesma posição e verifica o que a substituição acrescenta. Nas cantigas, estas correspondências ajudam a ouvir a relação entre estrofes.",
+    "exemplo": "Martim Codax faz corresponder «Ondas do mar de Vigo,» a «Ondas do mar levado,» e «se vistes meu amigo?» a «se vistes meu amado?». Conserva-se a pergunta e variam as palavras com que se designam o mar e o ausente.",
+    "esquema": [
+      "Ondas do mar de Vigo / levado",
+      "se vistes meu amigo / amado",
+      "Mesma construção, palavras diferentes"
+    ],
+    "ver": [
+      "leixa-pren",
+      "refrão",
+      "estrofe"
+    ]
+  },
+  {
+    "termo": "quadra",
+    "definicao": "Uma quadra é uma estrofe de quatro versos. Pode constituir um poema breve e completo ou ocupar um lugar dentro de uma composição mais longa. A palavra informa sobre a dimensão da estrofe. Para explicares o seu papel, observa onde começa e termina a ideia, como as rimas unem os versos e o que muda quando se passa à estrofe seguinte.",
+    "exemplo": "O soneto camoniano «Tanto de meu estado me acho incerto» começa com uma quadra em que cabem o choro, o riso e a impossibilidade de reter o mundo. É o primeiro conjunto de quatro versos de um poema de catorze.",
+    "esquema": [
+      "Versos 1–4 · primeira quadra",
+      "Versos 5–8 · segunda quadra",
+      "Versos 9–14 · dois tercetos"
+    ],
+    "ver": [
+      "estrofe",
+      "terceto",
+      "soneto"
+    ]
+  },
+  {
+    "termo": "redondilha maior",
+    "definicao": "A redondilha maior é um verso de sete sílabas métricas. Para o reconheceres, lê-o com naturalidade, marca a última sílaba tónica e conta até ela. Quando duas vogais de palavras contíguas se juntam na leitura, podem ocupar uma única posição. O verso pode ser escrito numa só linha curta ou longa. O que determina a designação é a contagem métrica.",
+    "exemplo": "Em «Descalça vai para a fonte», de Camões, a leitura Des / cal / ça / vai / pa / ra_a / fon chega a sete. A sílaba átona final de «fonte» fica para além do limite da contagem.",
+    "esquema": [
+      "Ler até «fon»",
+      "Juntar «ra» e «a»",
+      "Contar sete sílabas métricas"
+    ],
+    "ver": [
+      "redondilha menor",
+      "verso",
+      "decassílabo"
+    ]
+  },
+  {
+    "termo": "redondilha menor",
+    "definicao": "A redondilha menor é um verso de cinco sílabas métricas. Na contagem portuguesa entram as sílabas que se ouvem até à última sílaba tónica do verso. As sílabas átonas que se lhe seguem continuam a ouvir-se, embora fiquem fora do número que dá nome à medida. Comparar um verso de cinco sílabas com outro de sete ajuda a reconhecer o efeito de concisão.",
+    "exemplo": "Camões abre as endechas a Bárbara com «Aquela cativa». A sequência A / que / la / ca / ti perfaz cinco sílabas até à última tónica. A voz continua até «va» quando se lê a palavra inteira.",
+    "esquema": [
+      "Localizar a tónica de «cativa»",
+      "A / que / la / ca / ti",
+      "Cinco posições métricas"
+    ],
+    "ver": [
+      "redondilha maior",
+      "verso",
+      "decassílabo"
+    ]
+  },
+  {
+    "termo": "refrão",
+    "definicao": "O refrão é um verso ou conjunto de versos que regressa em posições reconhecíveis ao longo de uma composição. Numa cantiga, pode fechar sucessivas estrofes e oferecer a quem ouve um ponto de reencontro. Para o identificares, compara os finais de várias estrofes e transcreve o segmento que reaparece. Depois pergunta por que motivo as palavras continuam a ser necessárias mesmo quando os versos anteriores mudam.",
+    "exemplo": "Em «Ondas do mar de Vigo», de Martim Codax, as quatro estrofes terminam literalmente com «e ai Deus, se verrá cedo?». De «meu amigo» passa-se a «meu amado», mas o desejo de saber se ele volta cedo continua por satisfazer.",
+    "esquema": [
+      "1.ª estrofe · «e ai Deus, se verrá cedo?»",
+      "2.ª estrofe · «e ai Deus, se verrá cedo?»",
+      "3.ª e 4.ª estrofes · regressa a mesma pergunta"
+    ],
+    "ver": [
+      "estrofe",
+      "paralelismo",
+      "leixa-pren"
+    ]
+  },
+  {
+    "termo": "sujeito poético",
+    "definicao": "O sujeito poético é a voz que toma a palavra num poema. Reconstrói-se a partir de indícios como formas verbais, pronomes, perguntas, sentimentos expressos e escolhas do olhar. Pode dizer «eu», falar em nome de várias pessoas ou ficar menos visível numa descrição. Identificá-lo exige explicar que situação o texto lhe atribui e a quem dirige as palavras.",
+    "exemplo": "Martim Codax compõe «Ondas do mar de Vigo». Dentro da cantiga, quem pergunta «se vistes meu amigo?» é uma jovem que deseja notícias do amado e escolhe as ondas como interlocutoras.",
+    "esquema": [
+      "Autor · Martim Codax",
+      "Voz da cantiga · a jovem",
+      "Destinatário da pergunta · as ondas"
+    ],
+    "ver": [
+      "cantiga de amigo",
+      "ortónimo",
+      "heterónimo"
+    ]
+  },
+  {
+    "termo": "terceto",
+    "definicao": "Um terceto é uma estrofe de três versos. Pode ter uma função própria numa sequência mais longa. No soneto de tradição italiana, os seis versos finais organizam-se em dois tercetos, depois de duas quadras. Para explicar o que um terceto faz, procura a sua relação com o anterior. Pode responder a uma interrogação, alterar o ponto de vista ou levar um contraste até ao desfecho.",
+    "exemplo": "Em «Mors Liberatrix», de Antero de Quental, o cavaleiro toma a palavra nos tercetos. No último, a sucessão iniciada por «Firo, mas salvo…» desemboca na identificação da Morte com a Liberdade.",
+    "esquema": [
+      "Duas quadras · o cavaleiro é observado",
+      "Primeiro terceto · o cavaleiro responde",
+      "Último terceto · revela quem é"
+    ],
+    "ver": [
+      "estrofe",
+      "quadra",
+      "soneto"
+    ]
+  },
+  {
+    "termo": "verso",
+    "definicao": "O verso é uma unidade de composição poética com extensão e ritmo próprios. Na página, a mudança de linha costuma marcar a passagem ao verso seguinte. Uma frase pode ocupar parte de um verso ou prosseguir por vários. Ao ler em voz alta, atende à sintaxe e ao ritmo. A mudança de verso pode produzir expectativa mesmo quando a frase ainda não terminou.",
+    "exemplo": "Na cantiga de Codax, «Ondas do mar de Vigo,» ocupa um verso. O chamamento às ondas prepara o seguinte, «se vistes meu amigo?», onde se percebe o que a jovem deseja saber.",
+    "esquema": [
+      "Primeiro verso · a quem fala",
+      "Segundo verso · o que pergunta",
+      "Os versos juntos formam a interpelação"
+    ],
+    "ver": [
+      "estrofe",
+      "decassílabo",
+      "redondilha maior"
+    ]
+  }
+]

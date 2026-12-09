@@ -55,14 +55,54 @@
   grupo.hidden = true;
   grupo.innerHTML = '<legend>Imagem</legend><label>Fundo<select aria-label="Fundo">' +
     '<option value="suave">Janela em movimento</option><option value="imovel">Janela imóvel</option>' +
-    '<option value="off">Só o relógio</option></select></label>';
+    '<option value="off">Só o relógio</option></select></label>' +
+    '<label class="pt-tempo-composicao">Composição<select aria-label="Composição da janela">' +
+    '<option value="margem">A margem e o reflexo</option><option value="obliqua">Nuvens oblíquas</option>' +
+    '<option value="noturna">Câmara noturna</option><option value="desenho">Janela desenhada</option></select></label>' +
+    '<details class="pt-tempo-fontes"><summary>Fotografias</summary><p>Panoramas de ' +
+    '<a href="https://polyhaven.com/a/blouberg_sunrise_2" target="_blank" rel="noopener">Blouberg</a> e ' +
+    '<a href="https://polyhaven.com/a/spruit_sunrise" target="_blank" rel="noopener">Spruit</a>, de Greg Zaal, e ' +
+    '<a href="https://polyhaven.com/a/immenstadter_horn" target="_blank" rel="noopener">Immenstädter Horn</a>, de Andreas Mischok. ' +
+    '<a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven · CC0</a>.</p></details>';
   ajustes.append(grupo);
   const escolha = grupo.querySelector('select');
+  const composicao = grupo.querySelector('.pt-tempo-composicao select');
+  const fontes = grupo.querySelector('.pt-tempo-fontes');
+  const paisagens = {
+    margem: ['mare', 'nevoa'],
+    obliqua: ['nevoa', 'nuvens'],
+    noturna: ['nuvens', 'mare']
+  };
+  const foto = nome => new URL('tempo-paisagens/' + nome + '.webp', script.src).href;
+  const novaCamada = document.createElement('script');
+  novaCamada.src = new URL('tempo-interseccoes.js', script.src).href;
+  let montada = false;
+  let ultima = null;
+  function compor() {
+    composicao.disabled = escolha.value === 'off';
+    const nome = composicao.disabled ? '' : composicao.value;
+    fontes.hidden = !paisagens[nome];
+    if (nome === ultima) return;
+    ultima = nome;
+    const par = paisagens[nome] || [];
+    palco.dataset.montagem = par.length ? nome : '';
+    palco.dataset.foto = par.length ? foto(par[0]) : '';
+    palco.dataset.fotoSecundaria = par.length ? foto(par[1]) : '';
+    if (!montada && par.length) {
+      montada = true;
+      document.head.append(novaCamada);
+    }
+    window.dispatchEvent(new CustomEvent('pt-tempo-paisagem', {detail:{
+      montagem:palco.dataset.montagem, imagem:palco.dataset.foto, segunda:palco.dataset.fotoSecundaria
+    }}));
+  }
   const dispositivo = matchMedia('(prefers-reduced-motion: reduce)');
   const chave = 'pt-tempo-janela-v1';
   try {
     const guardado = localStorage.getItem(chave);
     if (['suave','imovel','off'].includes(guardado)) escolha.value = guardado;
+    const fundo = localStorage.getItem('pt-tempo-composicao-v1');
+    if (Object.hasOwn(paisagens, fundo) || fundo === 'desenho') composicao.value = fundo;
   } catch {}
 
   function atualizar() {
@@ -70,10 +110,15 @@
     escolha.options[0].textContent = dispositivo.matches ? 'Janela imóvel (sistema)' : 'Janela em movimento';
     palco.dataset.janela = modo === 'suave' && dispositivo.matches ? 'imovel' : modo;
     palco.dataset.janelaVisivel = String(!document.hidden);
+    compor();
   }
   escolha.addEventListener('change', () => {
     try { localStorage.setItem(chave, escolha.value); } catch {}
     atualizar();
+  });
+  composicao.addEventListener('change', () => {
+    try { localStorage.setItem('pt-tempo-composicao-v1', composicao.value); } catch {}
+    compor();
   });
   dispositivo.addEventListener('change', atualizar);
   document.addEventListener('visibilitychange', atualizar);

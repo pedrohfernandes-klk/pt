@@ -63,6 +63,29 @@ const origin = 'http://portugues.test/pt/';
             await panel.waitFor({state:'visible'});
             assert.equal(await page.locator('.vista-aula:visible').count(),1);
             assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
+            if (phase==='texto') {
+              const localizar=panel.locator('.pt-situar');
+              const perguntas=localizar.locator('.pt-situar-perguntas > details');
+              assert.equal(await perguntas.count(),3);
+              assert.equal(await localizar.locator('.pt-situar-perguntas details[open]').count(),0);
+              const prova=await localizar.locator('q').innerText();
+              assert((await panel.locator('.excerto-abertura blockquote').innerText()).includes(prova));
+              await perguntas.first().locator('summary').click();
+              assert(await perguntas.first().locator('p').isVisible());
+              assert.equal(await localizar.locator('.pt-situar-perguntas details[open]').count(),1);
+              assert.equal(await page.locator('#sair-aula').getAttribute('href'),'../#m'+m+'-'+uid+'-situacao');
+              if (m===4 && n===2) {
+                await panel.getByRole('link',{name:'Representar a chegada do Romeiro'}).click();
+                const cena=page.locator('#u2-romeiro');
+                await cena.waitFor();
+                assert.equal(await page.locator('.vista-aula:visible').count(),1);
+                assert.equal(await page.locator('#sair-aula').getAttribute('href'),'../#romeiro-cena-estudo');
+                assert(!/ninguém/i.test(await cena.innerText()));
+                await page.locator('#anterior-aula').click();
+                await panel.waitFor();
+                assert.equal(await page.locator('#posicao-aula').innerText(),'1 de 6');
+              }
+            }
             if (phase==='esquema') {
               assert.equal(await panel.locator('.esquema-aula>li').count(),3);
               const elements=panel.locator('.ml-nos > li');

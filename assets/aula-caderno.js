@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const panes = [...document.querySelectorAll('.vista-aula')];
+  const percurso = panes.filter(pane => !pane.dataset.base);
   const phases = [...document.querySelectorAll('[data-fase]')];
   const unit = document.querySelector('#unidade-aula');
   const previous = document.querySelector('#anterior-aula');
@@ -8,6 +9,7 @@
   const back = document.querySelector('#sair-aula');
   const full = document.querySelector('#ampliar-aula');
   let index = 0;
+  let vista = null;
 
   function prepararMapa(mapa) {
     const nos = Array.from(mapa.querySelectorAll('.ml-nos > li'));
@@ -62,12 +64,22 @@
 
   function show(focus) {
     const current = panes.find(pane => '#' + pane.id === location.hash) || panes[0];
-    index = panes.indexOf(current);
-    const [uid, phase] = current.id.split('-');
+    const principal = current.dataset.base || current.id;
+    index = percurso.findIndex(pane => pane.id === principal);
+    const [uid, phase] = principal.split('-');
+    if (vista && vista !== current && vista.dataset.base) {
+      vista.querySelector('[data-romeiro-cena]')?.dispatchEvent(new Event('romeiro:reiniciar'));
+      if (vista.hasAttribute('data-leitura-projetada')) {
+        vista.dispatchEvent(new Event('leitura:recomecar'));
+      }
+    }
+    vista = current;
     unit.value = uid;
     for (const pane of panes) {
       pane.hidden = pane !== current;
-      if (pane.hidden) pane.querySelectorAll('details[open]').forEach(detail => { detail.open = false; });
+      if (pane.hidden && !pane.dataset.base) {
+        pane.querySelectorAll('details[open]').forEach(detail => { detail.open = false; });
+      }
     }
     for (const link of phases) {
       link.href = '#' + uid + '-' + link.dataset.fase;
@@ -75,12 +87,18 @@
       else link.removeAttribute('aria-current');
     }
     back.href = '../#' + (current.dataset.regresso || uid + (phase === 'esquema' ? '-quadro-aula' : '-ler'));
-    previous.disabled = index === 0;
-    next.textContent = index === panes.length - 1 ? 'Concluir aula' :
-      (panes[index + 1].dataset.unidade !== uid ? 'Unidade seguinte →' : 'Seguinte →');
+    previous.disabled = !current.dataset.base && index === 0;
+    previous.textContent = current.dataset.base ? '← Voltar ao texto' : '← Anterior';
+    next.textContent = index === percurso.length - 1 ? 'Concluir aula' :
+      (percurso[index + 1].dataset.unidade !== uid ? 'Unidade seguinte →' : 'Seguinte →');
     document.querySelector('#posicao-aula').textContent =
-      (phases.findIndex(link => link.dataset.fase === phase) + 1) + ' de ' + phases.length;
+      current.dataset.base ? (current.dataset.designacao || 'Cena da unidade') : (phases.findIndex(link => link.dataset.fase === phase) + 1) + ' de ' + phases.length;
     if (focus) current.querySelector('h2').focus({preventScroll:true});
+    if (window.parent !== window) {
+      try {
+        window.parent.document.dispatchEvent(new CustomEvent('pt:vista-caderno', {detail:document}));
+      } catch { /* A navegação autónoma continua disponível num enquadramento de outro domínio. */ }
+    }
     window.scrollTo(0, 0);
   }
 
@@ -93,19 +111,22 @@
     });
   }
   const move = delta => {
-    const active = panes.findIndex(pane => '#' + pane.id === location.hash);
-    const pane = panes[(active < 0 ? 0 : active) + delta];
+    if (vista?.dataset.base && delta < 0) {
+      location.hash = vista.dataset.base;
+      return;
+    }
+    const pane = percurso[index + delta];
     if (pane) location.hash = pane.id;
   };
   unit.addEventListener('change', () => { location.hash = unit.value + '-texto'; });
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => {
-    if (index === panes.length - 1) location.assign(back.href);
+    if (index === percurso.length - 1) location.assign(back.href);
     else move(1);
   });
   document.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
-        event.target.closest('select,input,textarea,video,audio,iframe,[contenteditable="true"]')) return;
+        event.target.closest('select,input,textarea,video,audio,iframe,[contenteditable="true"],.pt-situar,[data-romeiro-cena],[data-anotar-unidade],[data-leitura-projetada]')) return;
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();
       move(event.key === 'ArrowRight' ? 1 : -1);

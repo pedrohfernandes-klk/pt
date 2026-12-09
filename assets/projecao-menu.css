@@ -1,0 +1,20 @@
+#ferramentas-leitura { box-sizing:border-box; width:min(33rem,calc(100% - 1.5rem)); max-height:calc(100dvh - 2rem); overflow:auto; padding:clamp(1rem,3vw,2rem); border:2px solid currentColor; color:#202924; background:#faf9f2; font:500 1rem/1.45 Arial,Helvetica,sans-serif; }
+#ferramentas-leitura::backdrop { background:rgb(8 15 13 / .65); }
+#ferramentas-leitura :is(a,button,select) { box-sizing:border-box; min-height:44px; color:inherit; font:650 .96rem/1.3 Arial,Helvetica,sans-serif; }
+#ferramentas-leitura :is(button,select) { background:transparent; border:1px solid currentColor; padding:.45rem .65rem; }
+#ferramentas-leitura button { cursor:pointer; }
+#ferramentas-leitura .lp-cabecalho { display:flex; align-items:start; justify-content:space-between; gap:.7rem; }
+#ferramentas-leitura h2 { margin:0 0 .65em; font-size:clamp(1.7rem,4vw,2.4rem); line-height:1.04; letter-spacing:-.04em; }
+#ferramentas-leitura h3 { margin:.6em 0 .2em; font-size:1.1rem; }
+#ferramentas-leitura label { display:block; font-size:.86rem; font-weight:700; margin-bottom:.3rem; }
+#ferramentas-leitura select { display:block; width:100%; min-width:0; }
+#ferramentas-leitura option, #ferramentas-leitura optgroup { background:#faf9f2; color:#202924; }
+#ferramentas-leitura .lp-acoes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr)); gap:.55rem; margin:.6rem 0 1.25rem; }
+#ferramentas-leitura a { display:inline-flex; align-items:center; color:inherit; text-underline-offset:.18em; }
+#ferramentas-leitura .lp-acoes a { padding:.55rem .7rem; border:1px solid currentColor; }
+#ferramentas-leitura .lp-biblioteca { border-top:1px solid currentColor; }
+#ferramentas-leitura .lp-biblioteca button { display:block; margin:.6rem 0 .25rem; }
+#ferramentas-leitura [hidden],#lp-abrir[hidden] { display:none!important; }
+#ferramentas-leitura :focus-visible { outline:3px solid currentColor; outline-offset:2px; }
+@media(prefers-color-scheme:dark) { html:not([data-theme="light"]) #ferramentas-leitura { color:#eeeae0; background:#1d2521; } }
+html:is([data-theme="dark"],[data-tema="noite"]) #ferramentas-leitura { color:#eeeae0; background:#1d2521; }

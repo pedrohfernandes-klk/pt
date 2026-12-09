@@ -155,3 +155,7 @@ body.oficina .relogio .relogio-principal:hover{background:var(--r-tinta);color:v
 .oficina-exame .provas-porta>a{font:700 .9rem/1.4 var(--of-sans);padding:8px 0}
 /* 01/11/2026: a única ação da porta («Abrir as provas em cartões →») media 198×36 px; o alvo passa a 44 px de altura (D1) */
 .oficina-exame .provas-porta>a{display:inline-flex;align-items:center;min-height:44px;padding:0}
+.oficina-exame .ex-voz{margin:1.4rem 0;padding:.85rem 1rem;border-inline-start:3px solid var(--of-azul);background:var(--of-cartao)}
+.oficina-exame .ex-voz h3{margin:0 0 .4rem;font:600 1.28rem/1.26 var(--of-serif)}
+.oficina-exame .ex-voz p{max-width:68ch;margin:.4rem 0;line-height:1.55}
+.oficina-exame .ex-voz summary{box-sizing:border-box;min-height:44px;padding:.65rem 0;color:var(--of-azul);font-weight:700;cursor:pointer}

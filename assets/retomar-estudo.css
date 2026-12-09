@@ -1,0 +1,27 @@
+.retoma-estudo {min-width:0;margin:1.15rem 0;padding:1rem 0;border-block:1px solid currentColor;color:inherit;text-align:start}
+.retoma-estudo[hidden],.retoma-estudo [hidden],.retoma-concluir[hidden] {display:none!important}
+.retoma-estudo h2,.retoma-estudo h4 {margin:0 0 .65rem;font:600 clamp(1.2rem,2.3vw,1.8rem)/1.14 Georgia,serif;color:inherit;letter-spacing:-.02em;text-transform:none;text-align:start}
+.retoma-estudo .retoma-passos {display:flex;flex-wrap:wrap;gap:.45rem 1.15rem;margin:0 0 .85rem;padding:0;list-style:none;counter-reset:etapa}
+.retoma-passos li {display:flex;align-items:baseline;gap:.32rem;counter-increment:etapa;min-width:0;font:500 .9rem/1.35 system-ui,sans-serif}
+.retoma-passos li::before {content:counter(etapa) ".";font-variant-numeric:tabular-nums}
+.retoma-passos li a {color:inherit;text-decoration:underline;text-underline-offset:.18em}
+.retoma-marca {font-size:.77em;font-weight:650}
+.retoma-marca:not(:empty)::before {content:" · "}
+.retoma-estudo .retoma-registo {font:400 .93rem/1.5 system-ui,sans-serif;color:inherit;margin:0 0 .8rem;text-align:start}
+.retoma-estudo a.retoma-seguinte,.retoma-concluir {
+  display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;max-width:100%;
+  padding:.55rem .85rem;border:1px solid currentColor;border-radius:.2rem;
+  background:transparent;color:inherit;font:650 .94rem/1.35 system-ui,sans-serif;
+  text-transform:none;letter-spacing:normal;text-align:start;overflow-wrap:anywhere;cursor:pointer
+}
+.retoma-estudo a.retoma-seguinte {text-decoration:none;border-inline-start-width:4px}
+.retoma-concluir {margin:.6rem 0}
+.retoma-concluir:disabled {opacity:.72;cursor:default}
+.retoma-estudo :focus-visible,.retoma-concluir:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.com-retoma-pessoal [data-cont],.com-retoma-pessoal [data-retomar-estudo] {display:none!important}
+.retoma-com-topo .retoma-unidade .retoma-seguinte,.caderno-interativo .unit:not(.unidade-atual) .retoma-unidade .retoma-seguinte {display:none!important}
+body.projected [data-cont],body.projected [data-retomar-estudo],[data-mode="projection"] [data-cont],[data-mode="projection"] [data-retomar-estudo] {display:none!important}
+body.projected [data-retoma-inicio],body.projected [data-retoma-caderno],body.projected .retoma-concluir,
+body.aula-projetada .retoma-concluir,[data-mode="projection"] .retoma-concluir {display:none!important}
+@media(max-width:520px){.retoma-estudo .retoma-passos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}.retoma-passos li{flex-wrap:wrap;align-content:start}.retoma-estudo{margin:1rem 0}}
+@media print{.retoma-estudo,.retoma-concluir{display:none!important}}

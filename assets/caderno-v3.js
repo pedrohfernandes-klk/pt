@@ -91,7 +91,9 @@
     resumo.textContent='Conferir a leitura';
     confronto.append(resumo,comentario);
     ler.prepend(pista,confronto);
-    exemplo.prepend(modelo);
+    const transferencia=exemplo.querySelector('[id$="-transferencia"]');
+    if (transferencia) transferencia.after(modelo);
+    else exemplo.prepend(modelo);
     const modos=pratica.querySelector(':scope > .caderno-pratica-acoes');
     if (modos) modos.after(escrita);
     else pratica.prepend(escrita);
@@ -164,10 +166,17 @@
     else document.querySelector('.entrada-caderno .cover').append(link);
   }
 
+  function vistaColetiva() {
+    const sinal='.projected,.aula-projetada,[data-mode="projection"],[data-modo="projecao"]';
+    return new URLSearchParams(location.search).get('projetar')==='1' ||
+      document.body.matches(sinal) || document.documentElement.matches(sinal);
+  }
   function remember(panel) {
+    if (vistaColetiva()) return;
     try { localStorage.setItem(key, panel.id); } catch {}
   }
   function showResume() {
+    if (vistaColetiva()) {if(resume)resume.hidden=true;return;}
     let panel;
     try { panel = document.getElementById(localStorage.getItem(key) || ''); } catch {}
     if (!panel?.matches('.etapa-caderno')) return;

@@ -43,10 +43,140 @@
   // Um único regresso por separador, apenas para a passagem que abriu o destino.
   // O apontador conserva a unidade mesmo quando o caderno foi percorrido por scroll.
   const returnKey='pt-indice-regresso';
+  const branchSelector = 'a[data-bifurcar-leitura], .pt-intro-dialogo > a.pt-intro-outra, .pt-intro-ligacoes a[href*="/obras/ler/"], .leitura-complementar a[href]';
+  const projection = () => classView || document.querySelector('html:is(.aula-projetada,.projected,[data-mode="projection"],[data-modo="projecao"]),body:is(.aula-projetada,.projected,[data-mode="projection"],[data-modo="projecao"])');
+  const branchPage = path => /(?:\/|\.html)$/.test(path) &&
+    !/(?:^|\/)(?:aula|diapositivos|projetar|atlas|glossario|conceitos|mapa|assets|docs|scripts|tests)(?:\/|$)/.test(path);
+
+  function readingBranches() {
+    if (!branchPage(local) || projection()) return;
+    const pointer = matchMedia('(hover: hover) and (pointer: fine)');
+    const pendingKey = 'pt-bifurcacao-pendente';
+    const anchors = new Map();
+    const primary = document.querySelector('main') || document.body;
+    let pointerType;
+    function setup(a) {
+      if (anchors.has(a) || a.hasAttribute('download') || a.closest('[data-glossario],.glossario,.atlas,dialog,[data-ampliar-leitura]')) return;
+      const dest = new URL(a.href, location.href);
+      if (dest.origin !== base.origin || !dest.pathname.startsWith(base.pathname) || !branchPage(dest.pathname.slice(base.pathname.length)) ||
+          dest.pathname === location.pathname || dest.searchParams.has('projetar') || (a.target && a.target !== '_self')) return;
+      const note = make('small', 'pt-derivacao-modo');
+      anchors.set(a, note);
+      a.relList.add('noopener');
+      a.referrerPolicy='no-referrer';
+      if (a.hasAttribute('aria-label')) {
+        note.id='pt-derivacao-modo-'+anchors.size;
+        a.setAttribute('aria-describedby', [a.getAttribute('aria-describedby'),note.id].filter(Boolean).join(' '));
+      }
+      a.append(note);
+      mark(a, pointer.matches);
+    }
+    function mark(a, desktop) {
+      const label = desktop ? ' (novo separador)' : ' (com regresso)';
+      if (anchors.get(a).textContent !== label) anchors.get(a).textContent = label;
+      anchors.get(a).hidden=Boolean(projection());
+      if (desktop && !anchors.get(a).hidden) a.target = '_blank';
+      else a.removeAttribute('target');
+    }
+    function inspect(el) {
+      if (el.matches(branchSelector)) setup(el);
+      el.querySelectorAll(branchSelector).forEach(setup);
+    }
+    inspect(primary);
+    const observer = new MutationObserver(records => records.forEach(record =>
+      record.addedNodes.forEach(el => {if (el.nodeType === 1) inspect(el);})));
+    observer.observe(primary, {childList:true, subtree:true});
+    const syncModes=() => anchors.forEach((_, a) => mark(a, pointer.matches));
+    pointer.addEventListener('change', syncModes);
+    const modes = new MutationObserver(syncModes);
+    for (const el of [document.documentElement,document.body]) {
+      modes.observe(el,{attributes:true,attributeFilter:['class','data-mode','data-modo']});
+    }
+    document.addEventListener('pointerdown', e => {
+      const a = e.target.closest('a');
+      if (!anchors.has(a) || projection()) return;
+      pointerType = e.pointerType;
+      mark(a, pointerType === 'touch' ? false : pointerType === 'mouse' ? true : pointer.matches);
+    }, true);
+    function originLink(record) {
+      const group = record.id ? document.getElementById(record.id) : primary;
+      return group && [...group.querySelectorAll(branchSelector)].filter(a => anchors.has(a))[record.index];
+    }
+    function restoreOrigin() {
+      const state = history.state?.ptLeituraOrigem;
+      if (!state || projection()) return;
+      // The marker belongs to this history entry and is consumed on its next visit.
+      const rest = {...history.state}; delete rest.ptLeituraOrigem;
+      history.replaceState(rest, '');
+      const a = originLink(state);
+      if (!a) return;
+      for (let el=a.parentElement; el; el=el.parentElement) if (el.tagName==='DETAILS') el.open=true;
+      a.focus({preventScroll:true});
+      a.scrollIntoView({block:'center'});
+    }
+    document.addEventListener('click', e => {
+      const a=e.target.closest('a');
+      if (!anchors.has(a) || projection() || e.defaultPrevented || e.button !== 0 || e.altKey || e.ctrlKey || e.shiftKey || e.metaKey) return;
+      if (e.detail === 0 || !pointerType) mark(a, pointer.matches);
+      pointerType = undefined;
+      if (a.target === '_blank') return;
+      const group=a.parentElement.closest('[id]') || primary;
+      const index=[...group.querySelectorAll(branchSelector)].filter(el=>anchors.has(el)).indexOf(a);
+      const source={id:group.id || '',index};
+      history.replaceState({...history.state,ptLeituraOrigem:source}, '');
+      const record={from:location.pathname,to:new URL(a.href).pathname,source,time:Date.now(),entry:window.navigation?.currentEntry?.index};
+      try {sessionStorage.setItem(pendingKey,JSON.stringify(record));}
+      catch {
+        const nav=window.navigation;
+        if (nav?.currentEntry) nav.updateCurrentEntry({state:{...nav.currentEntry.getState(),ptPartida:record}});
+      }
+    });
+    // Keep the address and QR clean. Only structural coordinates travel inside this tab.
+    let back=history.state?.ptLeituraRegresso;
+    try {
+      let pending;
+      try {pending=JSON.parse(sessionStorage.getItem(pendingKey) || 'null');}
+      catch {pending=window.navigation?.activation?.from?.getState()?.ptPartida;}
+      if (pending && pending.to===location.pathname && Date.now()-pending.time < 120000 &&
+          (!document.referrer || new URL(document.referrer).pathname===pending.from)) {
+        back={...pending,arrivalLength:history.length};
+        history.replaceState({...history.state,ptLeituraRegresso:back}, '');
+        sessionStorage.removeItem(pendingKey);
+      }
+    } catch {}
+    if (back && back.to===location.pathname && back.from.startsWith(base.pathname) && branchPage(back.from.slice(base.pathname.length))) {
+      const rewind = make('a','pt-indice-regresso','← Voltar à passagem de partida');
+      const previous=new URL(back.from,base);
+      if (back.source.id) previous.hash=back.source.id;
+      rewind.href=previous.href;
+      rewind.addEventListener('click', e => {
+        if (e.button===0 && !e.altKey && !e.ctrlKey && !e.shiftKey && !e.metaKey && history.length>1) {
+          const current=window.navigation?.currentEntry?.index;
+          if (Number.isInteger(current) && Number.isInteger(back.entry) && back.entry < current) {
+            e.preventDefault(); history.go(back.entry-current);
+          } else if (Number.isInteger(back.arrivalLength)) {
+            e.preventDefault(); history.go(-1-Math.max(0,history.length-back.arrivalLength));
+          }
+        }
+      });
+      const banner = make('nav','pt-indice-atalhos');
+      banner.setAttribute('aria-label','Regresso à leitura');
+      banner.append(rewind);
+      const point=document.getElementById(location.hash.slice(1));
+      if (point && primary.contains(point)) {
+        const heading=point.matches('h1,h2,h3,h4,summary') ? point : point.querySelector(':scope > h1,:scope > h2,:scope > h3,:scope > h4,:scope > summary');
+        if (heading) heading.after(banner);
+        else point.before(banner);
+      } else primary.prepend(banner);
+    }
+    function afterNavigation() { requestAnimationFrame(() => requestAnimationFrame(restoreOrigin)); }
+    window.addEventListener('pageshow', afterNavigation);
+    if (document.readyState === 'complete') afterNavigation();
+  }
   document.addEventListener('click',event=>{
     if (event.button!==0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const a=event.target.closest('a[href]');
-    if (!a || a.classList.contains('pt-indice-abrir') || a.hasAttribute('download') || a.target==='_blank') return;
+    if (!a || a.matches(branchSelector) || a.classList.contains('pt-indice-abrir') || a.hasAttribute('download') || a.target==='_blank') return;
     const dest=new URL(a.href,base);
     if (dest.origin!==base.origin || !dest.pathname.startsWith(base.pathname) || dest.pathname===location.pathname) return;
     const study=/^m([1-9])\/estudo\/(aula\/)?$/.exec(local);
@@ -232,6 +362,7 @@
   }
 
   function init() {
+    readingBranches();
     const inline=document.querySelector('[data-pesquisa-indice]');
     if (inline) { panel(inline,false); return; }
     const trigger=link('Índice','mapa/','pt-indice-abrir');

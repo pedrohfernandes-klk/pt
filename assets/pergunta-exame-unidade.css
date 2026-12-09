@@ -1,0 +1,23 @@
+.peu {min-width:0;margin:1.35rem 0;padding:1rem 0;border-block:1px solid currentColor;color:inherit;text-align:start;overflow-wrap:break-word}
+.peu h4 {margin:0 0 .55rem;font:600 clamp(1.35rem,2.4vw,2rem)/1.13 Georgia,serif;letter-spacing:-.03em;color:inherit;text-transform:none;text-align:start}
+.peu .peu-tipo,.peu figcaption,.peu .peu-fonte p {font:500 .84rem/1.45 system-ui,sans-serif;color:inherit;letter-spacing:normal;text-transform:none}
+.peu .peu-tipo {margin:0 0 .25rem}
+.peu p,.peu li {text-align:start}
+.peu figure {margin:.8rem 0 1rem;padding:0 0 0 .85rem;border:0;border-inline-start:3px solid currentColor;background:none}
+.peu figure blockquote {margin:0;padding:0;border:0;background:none;color:inherit;font:italic 1.16rem/1.45 Georgia,serif}
+.peu figcaption {display:block;margin:.35rem 0 0}
+.peu .peu-enunciado {font:600 1.05rem/1.52 Georgia,serif;margin:.8rem 0;max-width:71ch}
+.peu details {max-width:71ch;margin:.4rem 0;padding:0;border:0;background:transparent;color:inherit}
+.peu summary,.peu-concluir {min-height:44px;box-sizing:border-box;padding:.6rem 0;font:650 .92rem/1.4 system-ui,sans-serif;cursor:pointer;color:inherit}
+.peu-discussao>details,.peu-criterios>details {margin-inline-start:.85rem;padding-inline-start:.8rem;border-inline-start:1px solid currentColor}
+.peu ul {margin:.3rem 0 .8rem;padding-inline-start:1.4rem}
+.peu li+li {margin-top:.45rem}
+.peu .peu-concluir {margin:.4rem 0;padding:.48rem .7rem;border:1px solid currentColor;border-radius:.2rem;background:transparent}
+.peu [hidden],body.projected [data-peu-concluir],body.aula-projetada [data-peu-concluir],[data-mode="projection"] [data-peu-concluir] {display:none!important}
+.peu :focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.peu[data-peu-sala="true"] {margin:0;border:0;padding:0}
+.peu[data-peu-sala="true"] h4 {font-size:clamp(1.4rem,2.8vw,2.6rem)}
+.peu[data-peu-sala="true"] .peu-contexto,.peu[data-peu-sala="true"] .peu-enunciado,
+.peu[data-peu-sala="true"] blockquote,.peu[data-peu-sala="true"] li,.peu[data-peu-sala="true"] .peu-modelo p {font-size:clamp(1.12rem,2.1vw,1.8rem);line-height:1.4}
+.peu[data-peu-sala="true"] summary {font-size:clamp(1rem,1.6vw,1.4rem)}
+@media print {.peu-concluir {display:none!important}}

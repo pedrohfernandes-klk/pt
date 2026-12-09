@@ -1,0 +1,51 @@
+.an-img-abrir,.an-img-da-lupa { touch-action:manipulation; }
+figure > button.an-img-abrir {
+  display:inline-flex; align-items:center; min-height:44px; margin:.6rem 0 0;
+  padding:.42rem .76rem; border:1px solid currentColor; border-radius:.18rem;
+  background:transparent; color:inherit; font:650 .9rem/1.3 system-ui,sans-serif;
+  text-transform:none; letter-spacing:normal; cursor:pointer;
+}
+dialog.an-img-dialogo {
+  box-sizing:border-box; width:min(66rem,95vw); max-width:95vw; max-height:91vh;
+  max-height:91dvh; margin:auto; overflow:auto; overscroll-behavior:contain;
+  padding:clamp(.85rem,2.4vw,1.8rem); border:1px solid #8a8374; border-radius:.3rem;
+  background:#f7f3e8; color:#25251e; box-shadow:0 12px 50px #0005;
+  font:400 1rem/1.5 Georgia,serif; text-align:start; text-transform:none;
+}
+.an-img-dialogo:not([open]),.an-img-dialogo [hidden] {display:none!important}
+.an-img-dialogo::backdrop {background:#151611c7}
+.an-img-dialogo header {display:flex;align-items:start;justify-content:space-between;gap:.8rem;margin:0;padding:0 0 .7rem;border:0;border-bottom:1px solid currentColor;color:inherit;background:transparent;position:static}
+.an-img-dialogo h2 {margin:0;color:inherit;font:600 clamp(1.35rem,3vw,2.2rem)/1.1 Georgia,serif;letter-spacing:-.03em;text-transform:none;text-align:start}
+.an-img-dialogo p {margin:.55rem 0;font:inherit;color:inherit;text-align:start;letter-spacing:normal;text-transform:none;max-width:70ch}
+.an-img-dialogo .an-img-tarefa {font:500 1.03rem/1.5 Georgia,serif;margin:.8rem 0 1.1rem}
+.an-img-grelha {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(13rem,.75fr);gap:clamp(.8rem,2.4vw,1.6rem);margin-top:.7rem;align-items:start}
+.an-img-visual,.an-img-ficha {min-width:0}
+.an-img-janela {width:100%;max-height:52vh;max-height:52dvh;overflow:auto;line-height:0;background:#e5dfcf;text-align:center;overscroll-behavior:contain}
+.an-img-plano {display:inline-block;position:relative;vertical-align:top;max-width:100%;cursor:crosshair;outline-offset:-3px}
+.an-img-plano img {display:block;position:static;margin:0;padding:0;width:auto;height:auto;max-height:52vh;max-height:52dvh;max-width:100%;object-fit:contain;box-shadow:none;border:0;user-select:none;-webkit-user-drag:none}
+.an-img-ampliada {text-align:start}
+.an-img-ampliada .an-img-plano,.an-img-ampliada .an-img-plano img {max-width:none;max-height:none}
+.an-img-ponto {
+  position:absolute;display:block;transform:translate(-50%,-50%);pointer-events:none;
+  box-sizing:border-box;width:1.55rem;height:1.55rem;border:.15rem solid #fff;
+  border-radius:100%;background:#c64f1822;box-shadow:0 0 0 .15rem #93320d,0 1px 5px #0008;
+}
+.an-img-ponto::after {content:"";position:absolute;left:50%;top:50%;width:.24rem;height:.24rem;transform:translate(-50%,-50%);background:#fff;box-shadow:0 0 0 .06rem #93320d;border-radius:100%}
+.an-img-ficha label {display:block;font:600 1.1rem/1.35 Georgia,serif;margin:.25rem 0 .55rem}
+.an-img-ficha textarea {display:block;box-sizing:border-box;width:100%;max-width:100%;min-height:8rem;border:1px solid #6c685b;border-radius:.2rem;padding:.65rem;background:#fffdf6;color:#202018;font:1rem/1.5 system-ui,sans-serif;resize:vertical}
+.an-img-dialogo .an-img-modo,.an-img-dialogo .an-img-estado,.an-img-dialogo #an-img-instrucao,.an-img-dialogo #an-img-posicao {font:400 .85rem/1.45 system-ui,sans-serif}
+.an-img-estado:empty {display:none}
+.an-img-dialogo button {display:inline-block;min-height:44px;padding:.4rem .8rem;border:1px solid #777060;border-radius:.18rem;color:inherit;background:transparent;font:600 .9rem/1.3 system-ui,sans-serif;cursor:pointer}
+.an-img-dialogo button:disabled {opacity:.55;cursor:default}
+.an-img-dialogo .an-img-zoom {margin-top:.35rem}
+.an-img-dialogo .an-img-zoom[aria-pressed="true"] {background:#302e23;color:#fff}
+.an-img-dialogo :focus-visible,.an-img-abrir:focus-visible {outline:3px solid #aa481f;outline-offset:2px}
+.an-img-dialogo .an-img-plano:focus-visible {outline-offset:-3px}
+body.projected .an-img-dialogo[data-sala="false"],body.aula-projetada .an-img-dialogo[data-sala="false"],
+[data-mode="projection"] .an-img-dialogo[data-sala="false"],[data-modo="projecao"] .an-img-dialogo[data-sala="false"] {visibility:hidden!important}
+@media(max-width:640px) {
+  dialog.an-img-dialogo {width:96vw;max-width:96vw;max-height:94dvh}
+  .an-img-grelha {grid-template-columns:minmax(0,1fr)}
+  .an-img-janela,.an-img-plano img {max-height:38vh;max-height:38dvh}
+}
+@media print {.an-img-dialogo,.an-img-abrir,.an-img-da-lupa {display:none!important}}

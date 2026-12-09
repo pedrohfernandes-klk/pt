@@ -21,12 +21,13 @@
   const titles = ['Frei Luís de Sousa','Os Lusíadas','Os Maias','Amor de Perdição',
     'Memorial do Convento','Farsa de Inês Pereira','Sermão de Santo António aos Peixes',
     'O Sentimento dum Ocidental','O Guardador de Rebanhos','Tabacaria'];
+  const nomesDoAtlas=new Set(['martim codax','fernão lopes','luís de camões','almeida garrett','fernando pessoa','camilo castelo branco','eça de queirós','cesário verde','josé saramago','padre antónio vieira','gil vicente','antero de quental','maria judite de carvalho','ana luísa amaral']);
   const quotedOrTerm = new RegExp('«[^«»\\n]{1,140}»|(?<![\\p{L}\\p{N}])(?:'+
     [...titles,...Object.keys(lessons)].sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}\\p{N}])','giu');
   // A unidade de leitura é o parágrafo, incluindo as páginas sem classes editoriais.
   const blocks = 'p, dd, li, div.model, div.feedback, div.exp, div.regra, div.callout, div.prosa';
   const skip = [
-    'nav, footer, form, button, label, summary, table thead, [contenteditable]:not([contenteditable="false"])',
+    'nav, footer, form, button, label, summary, table thead, .pt-voz, .pt-ouvir, .pt-consulta-textual, [contenteditable]:not([contenteditable="false"])',
     'pre, code, figure, figcaption, blockquote, cite, .texto-obra, .versos-fonte, .pass-prosa, .pass-verso',
     '.v, .vl, .ln, .dupla-v, .verso-q, .frase-toda, .prova-l, .resp-proj, .fonte-x, .rodape, .c-veredito, .gl, .cita',
     '.poema, .estrofe, .verso, .pr, .excerto, .fonte, .dramatico, .edicao-exterior',
@@ -53,7 +54,7 @@
       ![...el.children].some(child => child.matches('a,small,code') && child.textContent.trim() === text);
   }
   function typeset(el) {
-    if (el.closest(fixedLines + ',' + interfaceText) || el.querySelector('br,' + interactive + ',' + inlineOnly)) return;
+    if (el.closest(fixedLines + ',' + interfaceText + ',.pt-voz,.pt-ouvir,.pt-consulta-textual') || el.querySelector('br,' + interactive + ',' + inlineOnly)) return;
     if (el.matches('.texto-obra.dramatico > p')) {
       // Na transcrição de Garrett o orador, a rubrica e a fala partilham um parágrafo.
       // Uma indicação cénica autónoma nunca contém a réplica a seguir ao nome.
@@ -103,6 +104,7 @@
       const out=document.createDocumentFragment();
       for (const match of original.matchAll(quotedOrTerm)) {
         const word=match[0], key=word.toLocaleLowerCase('pt-PT');
+        if(nomesDoAtlas.has(key))continue;
         let element;
         if (word.startsWith('«') || titles.includes(word)) {
           element=document.createElement('em');
@@ -179,6 +181,12 @@
   }
 
   function start() {
+    if(document.querySelector('.texto-obra') && location.pathname.startsWith(new URL('obras/ler/',base).pathname)){
+      const folha=document.createElement('link');folha.rel='stylesheet';folha.href=new URL('assets/consulta-textual.css',base);document.head.append(folha);
+      for(const nome of ['consulta-textual','projetar-obra']){
+        const modulo=document.createElement('script');modulo.async=false;modulo.src=new URL('assets/'+nome+'.js',base);document.head.append(modulo);
+      }
+    }
     compose();
     visit(document.body);
     const options={childList:true, characterData:true, subtree:true};

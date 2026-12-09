@@ -166,7 +166,11 @@
               }
             ]
           }
-        ]
+        ],
+        "readingVoice": {
+          "pergunta": "A quem pode pedir notícias a jovem de Codax? Que lugar ocupam as ondas quando a jovem de Mendinho fica cercada?",
+          "leitura": "Em Codax, a jovem dirige a pergunta às ondas como se elas pudessem ter visto o amado. Em Mendinho, a jovem conta que as ondas a cercaram. Ler os dois poemas em voz alta ajuda a ouvir a diferença entre interpelar o mar e contar o que ele faz."
+        }
       },
       "resources": [
         {
@@ -370,7 +374,11 @@
               }
             ]
           }
-        ]
+        ],
+        "readingVoice": {
+          "pergunta": "Quando se ouve «Matam o Mestre!», quem sabe que o alarme foi combinado? Quem ainda não o sabe?",
+          "leitura": "O narrador já contou que o pajem recebeu instruções. Quem está na rua ouve um grito urgente, sem essa explicação. A diferença entre o que o leitor sabe e o que a multidão julga saber ajuda a compreender a sua reação."
+        }
       },
       "resources": [],
       "warmup": [
@@ -509,7 +517,11 @@
         "excerpt": "",
         "context": "Retoma o desejo inicial e a segunda escolha nas duas lições de apoio. A lição principal ajuda a construir a interpretação com citações; uma leitura diferente pode ser defendida se explicar as falas e as ações da peça.",
         "url": "/pt/m2/licao-m2-f08/",
-        "note": "Excertos já trabalhados numa lição do módulo; a lição identifica os excertos e as fontes."
+        "note": "Excertos já trabalhados numa lição do módulo; a lição identifica os excertos e as fontes.",
+        "readingVoice": {
+          "pergunta": "Na lição sobre o desejo inicial, ouve Inês quando fala sozinha e quando a Mãe lhe responde. O que muda quando o desejo passa a ter uma interlocutora?",
+          "leitura": "No monólogo, Inês pode imaginar em voz alta a vida que deseja. Quando a Mãe intervém, aparece alguém capaz de a contrariar. Procura uma fala em que essa diferença obrigue Inês a defender a sua escolha."
+        }
       },
       "resources": [
         {
@@ -767,7 +779,11 @@
               }
             ]
           }
-        ]
+        ],
+        "readingVoice": {
+          "pergunta": "Em «Alma minha gentil», quem está «cá» e a quem se pede que repouse «lá»?",
+          "leitura": "O «eu» fica na terra e dirige-se à pessoa amada que morreu. A distância entre o lugar de quem fala e o lugar atribuído à amada dá sentido ao pedido de memória. Experimenta reler o primeiro quarteto mantendo presentes os dois lugares."
+        }
       },
       "resources": [
         {
@@ -1030,7 +1046,11 @@
               }
             ]
           }
-        ]
+        ],
+        "readingVoice": {
+          "pergunta": "No texto B, quem é convidado a observar quando surge «Veja agora o juízo curioso»?",
+          "leitura": "Até aí, o narrador acompanha a prudência de Gama perante o regedor. O convite abre uma conversa com quem lê e transforma o episódio numa reflexão sobre a cobiça. Procura a palavra que marca a passagem do caso particular ao juízo mais geral."
+        }
       },
       "resources": [],
       "warmup": [
@@ -1252,7 +1272,11 @@
               }
             ]
           }
-        ]
+        ],
+        "readingVoice": {
+          "pergunta": "A quem se dirige o pregador quando chama aos peixes um auditório que ouve em silêncio? Quem pode reconhecer-se naquela observação?",
+          "leitura": "Os peixes são os ouvintes a quem a voz se dirige na cena do sermão. As pessoas que escutam a pregação podem comparar a sua própria conduta com a do auditório que Vieira imagina. A graça de elogiar o silêncio dos peixes depende dessa dupla escuta."
+        }
       },
       "resources": [],
       "warmup": [
@@ -1464,7 +1488,11 @@
               }
             ]
           }
-        ]
+        ],
+        "readingVoice": {
+          "pergunta": "No diálogo diante dos retratos, o que Maria ouve de Telmo coincide com o que o público vê Telmo fazer?",
+          "leitura": "Maria ouve uma identificação hesitante. A indicação cénica manda Telmo desviar a cara. Quem assiste pode relacionar o gesto com as hesitações antes mesmo de Maria o acusar de faltar à verdade."
+        }
       },
       "resources": [],
       "warmup": [
@@ -1662,7 +1690,11 @@
               }
             ]
           }
-        ]
+        ],
+        "readingVoice": {
+          "pergunta": "Na introdução de Amor de Perdição, quem diz «li»? Quem passa a falar quando aparece o registo de entrada de Simão?",
+          "leitura": "O narrador apresenta-se como leitor dos livros da cadeia. A seguir, reproduz o registo, cuja linguagem identifica administrativamente o preso. Reparar nesta mudança permite perguntar o que uma entrada de arquivo consegue dizer sobre uma vida."
+        }
       },
       "resources": [],
       "warmup": [
@@ -1842,7 +1874,11 @@
               }
             ]
           }
-        ]
+        ],
+        "readingVoice": {
+          "pergunta": "Quem chama o Ramalhete «sombrio casarão»? O nome que circula no bairro tem o mesmo efeito que essa descrição?",
+          "leitura": "O bairro fornece o nome da casa. A voz do narrador aproxima esse nome campestre das paredes severas e das janelas estreitas. É na escolha e na ordem dos pormenores que se forma o contraste."
+        }
       },
       "resources": [],
       "warmup": [
@@ -2088,7 +2124,11 @@
               }
             ]
           }
-        ]
+        ],
+        "readingVoice": {
+          "pergunta": "Antes de seguires o cavaleiro, lê apenas «Sonho que sou». De onde parte a aventura?",
+          "leitura": "Quem fala imagina-se cavaleiro. A armadura, a procura e a chegada às portas do palácio fazem parte desse sonho. A desilusão final pode então ser lida também como uma experiência interior de quem sonha."
+        }
       },
       "resources": [],
       "warmup": [
@@ -2394,7 +2434,11 @@
               }
             ]
           }
-        ]
+        ],
+        "readingVoice": {
+          "pergunta": "Quem percorre esta Lisboa e em que condições a observa? Compara o que se ouve na cadeia com o que o observador diz sentir.",
+          "leitura": "O poema aproxima ruídos da rua e sensações do «eu» que caminha à noite. Quando o próprio corpo entra na descrição, a cidade passa a ser lida através de uma experiência particular. Escolhe um pormenor exterior e a reação que ele suscita."
+        }
       },
       "resources": [
         {
@@ -2672,7 +2716,11 @@
               }
             ]
           }
-        ]
+        ],
+        "readingVoice": {
+          "pergunta": "Em «Autopsicografia», quem sente a dor primeiro e quem a encontra já escrita? Depois, em «Isto», ouve a quem se dirige o último verso.",
+          "leitura": "O primeiro poema distingue o poeta que trabalha a dor e os leitores que sentem ao ler. Em «Isto», a voz que diz «escrevo» entrega a quem lê a experiência de sentir. A passagem entre escrita e leitura é parte do assunto dos poemas."
+        }
       },
       "resources": [],
       "warmup": [
@@ -2921,7 +2969,11 @@
               }
             ]
           }
-        ]
+        ],
+        "readingVoice": {
+          "pergunta": "Se este rio fosse visto de outro lugar, continuaria a chamar-se «o rio da minha aldeia»?",
+          "leitura": "Caeiro fala a partir da proximidade com o rio que conhece. O nome Tejo traz consigo as viagens e os significados que outros lhe atribuem. O contraste ajuda a perceber por que razão ver o rio daqui altera a comparação."
+        }
       },
       "resources": [],
       "warmup": [
@@ -3147,7 +3199,11 @@
               }
             ]
           }
-        ]
+        ],
+        "readingVoice": {
+          "pergunta": "Quem está a escutar quando aparece o nome «Lídia»? Que mudança ouves entre «amo» e o convite final?",
+          "leitura": "A voz começa por dizer a sua preferência pelas rosas e dirige-se a Lídia. No final, «façamos» estende à interlocutora uma maneira de viver. O percurso do poema vai de uma observação a uma proposta que pode ser partilhada."
+        }
       },
       "resources": [],
       "warmup": [
@@ -3385,7 +3441,11 @@
               }
             ]
           }
-        ]
+        ],
+        "readingVoice": {
+          "pergunta": "Quem recebe a ordem «Come chocolates»? No fim da passagem, que desejo confessa quem a dá?",
+          "leitura": "A voz dirige-se à pequena que come chocolates. A seguir deseja para si a maneira direta de saborear que atribui à criança. Volta a ler o início do poema e compara esse desejo com a dificuldade de querer que ali se ouve."
+        }
       },
       "resources": [],
       "warmup": [
@@ -3697,7 +3757,11 @@
               }
             ]
           }
-        ]
+        ],
+        "readingVoice": {
+          "pergunta": "Em «Mar Português», quem é interpelado no primeiro verso e quem está incluído na voz que fala em «nós»?",
+          "leitura": "A voz dirige-se ao mar e evoca as mães, os filhos e as noivas afetados pelas viagens. O plural alarga o ponto de vista para além de um navegador. Repara no efeito dessa mudança quando o poema chega à pergunta sobre o valor do sacrifício."
+        }
       },
       "resources": [],
       "warmup": [
@@ -3838,7 +3902,11 @@
         "excerpt": "",
         "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
         "url": "/pt/m8/licao-m8-f01/",
-        "note": "Excertos já trabalhados numa lição do módulo; a lição identifica os excertos e as fontes."
+        "note": "Excertos já trabalhados numa lição do módulo; a lição identifica os excertos e as fontes.",
+        "readingVoice": {
+          "pergunta": "Se escolheres a carta em verso de Jorge de Sena, a quem se dirige quem fala? No segundo poema que escolheste, existe um destinatário igualmente reconhecível?",
+          "leitura": "O título da carta identifica os filhos como destinatários. Essa relação ajuda a ler os versos como palavras que alguém quer transmitir a outra geração. No segundo poema, procura uma forma de tratamento; se faltar, explica que outra pista permite situar a voz."
+        }
       },
       "resources": [
         {
@@ -3991,7 +4059,11 @@
         "excerpt": "",
         "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
         "url": "/pt/m8/licao-m8-f08/",
-        "note": "Excertos já trabalhados numa lição do módulo; a lição identifica os excertos e as fontes."
+        "note": "Excertos já trabalhados numa lição do módulo; a lição identifica os excertos e as fontes.",
+        "readingVoice": {
+          "pergunta": "Na lição de George, escolhe um momento de memória. Quem o recorda, e o que o leitor pode saber quando acompanha esse olhar?",
+          "leitura": "A recordação aproxima o leitor da vida de George a partir do seu regresso. Distingue aquilo que o conto dá a perceber a partir dela daquilo que outra personagem teria condições de confirmar. Apoia a distinção numa palavra ou mudança de perspetiva do trecho escolhido."
+        }
       },
       "resources": [],
       "warmup": [
@@ -4143,7 +4215,11 @@
         "excerpt": "",
         "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
         "url": "/pt/m9/licao-m9-f01/",
-        "note": "Excertos já trabalhados numa lição do módulo; a lição identifica os excertos e as fontes."
+        "note": "Excertos já trabalhados numa lição do módulo; a lição identifica os excertos e as fontes.",
+        "readingVoice": {
+          "pergunta": "Na lição sobre o convento, distingue a pessoa que dá a ordem de construir da voz que decide como essa ordem será contada.",
+          "leitura": "A ordem pertence ao rei dentro da história. O narrador decide a quem dá atenção, que trabalho descreve e quando comenta o que acontece. Localiza uma dessas escolhas antes de explicares como muda a imagem da construção."
+        }
       },
       "resources": [],
       "warmup": [

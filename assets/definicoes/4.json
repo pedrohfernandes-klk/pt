@@ -1,0 +1,425 @@
+[
+  {
+    "termo": "adjetivo",
+    "definicao": "O adjetivo é uma palavra que pode atribuir uma propriedade a um nome ou relacioná-lo com uma categoria. Em geral, concorda em género e número com o nome a que se refere. Experimenta passar o nome do singular para o plural e observa a concordância. Muitos adjetivos que exprimem qualidades admitem grau, mas um adjetivo relacional como «municipal» habitualmente não o admite.",
+    "exemplo": "Em «as ruas estreitas do bairro», «estreitas» caracteriza «ruas». Em «o regulamento municipal», «municipal» relaciona o regulamento com o município.",
+    "esquema": [
+      "Localiza o nome",
+      "Verifica a concordância",
+      "Distingue qualidade de relação"
+    ],
+    "ver": [
+      "modificador do nome",
+      "predicativo do sujeito"
+    ]
+  },
+  {
+    "termo": "advérbio",
+    "definicao": "O advérbio é uma palavra invariável que pode incidir sobre um verbo, um adjetivo, outro advérbio ou uma frase inteira. Para reconhecer o seu alcance, pergunta que parte da mensagem se altera quando o retiras ou deslocas. Compara uma indicação sobre o modo de agir com uma apreciação do enunciador sobre o acontecimento. Observa também se a palavra conserva a forma quando mudas o sujeito para o plural.",
+    "exemplo": "Em «A Leonor falou muito pausadamente», «pausadamente» indica como falou e «muito» intensifica esse advérbio. Em «Felizmente, todos ouviram», «felizmente» aprecia a situação inteira.",
+    "esquema": [
+      "Encontra a palavra invariável",
+      "Identifica o seu alcance",
+      "Explica o valor no contexto"
+    ],
+    "ver": [
+      "modificador do grupo verbal",
+      "adjetivo"
+    ]
+  },
+  {
+    "termo": "campo lexical",
+    "definicao": "Um campo lexical reúne palavras relacionadas com uma área da experiência ou do conhecimento. Numa passagem sobre navegação, podem contribuir para o mesmo campo nomes de objetos, verbos de movimento e adjetivos. Para fundamentar a identificação, recolhe várias palavras efetivamente usadas, dá um nome suficientemente preciso ao conjunto e explica o que a sua concentração sugere sobre o espaço, a personagem ou a situação.",
+    "exemplo": "Na frase «O marinheiro içou a vela e vigiou o leme», «marinheiro», «içou», «vela» e «leme» constroem o campo lexical da navegação.",
+    "esquema": [
+      "Recolhe palavras do texto",
+      "Nomeia o domínio comum",
+      "Explica o efeito do conjunto"
+    ],
+    "ver": [
+      "composição",
+      "adjetivo"
+    ]
+  },
+  {
+    "termo": "complemento agente da passiva",
+    "definicao": "Na frase passiva, esta função cabe ao constituinte que identifica quem ou o que desencadeia a situação expressa pelo verbo. É geralmente um grupo introduzido por «por» ou pelas formas contraídas «pelo», «pela», «pelos» e «pelas». Reconstrói uma frase ativa com sentido equivalente. O grupo que passa a sujeito da ativa é o complemento agente da passiva na formulação original.",
+    "exemplo": "Em «A ponte foi destruída pela tempestade», «pela tempestade» passa a sujeito em «A tempestade destruiu a ponte». O agente pode ser uma força natural.",
+    "esquema": [
+      "Identifica a construção passiva",
+      "Reescreve a frase na ativa",
+      "Localiza quem passa a sujeito"
+    ],
+    "ver": [
+      "predicado",
+      "complemento direto",
+      "particípio"
+    ]
+  },
+  {
+    "termo": "complemento direto",
+    "definicao": "O complemento direto é uma função sintática de um constituinte selecionado pelo verbo. Pode ser um grupo nominal ou uma oração. Experimenta a substituição pelos pronomes «o», «a», «os» ou «as», respeitando o género e o número do grupo nominal. Se for uma oração, experimenta «isso», seguido do teste com «o». Em muitos casos, o complemento direto da ativa pode passar a sujeito de uma frase passiva.",
+    "exemplo": "«A turma encontrou duas cartas» permite «A turma encontrou-as». Em «A turma confirmou que as cartas eram autênticas», a oração inteira pode ser retomada em «A turma confirmou-o».",
+    "esquema": [
+      "Delimita o constituinte",
+      "Experimenta o pronome adequado",
+      "Confirma pelo sentido do verbo"
+    ],
+    "ver": [
+      "oração completiva",
+      "complemento indireto",
+      "complemento agente da passiva"
+    ]
+  },
+  {
+    "termo": "complemento indireto",
+    "definicao": "O complemento indireto é uma função sintática de um constituinte selecionado pelo verbo. Aparece frequentemente como grupo introduzido por «a» e pode ser substituído por «lhe» ou «lhes». Muitas vezes identifica quem recebe alguma coisa ou a quem se comunica uma ideia. Antes de decidir, verifica a substituição. Uma expressão de destino também pode começar por «a», mas o teste pronominal dá um resultado diferente.",
+    "exemplo": "Em «A livreira entregou o mapa aos viajantes», «aos viajantes» pode passar a «lhes». Obtém-se «A livreira entregou-lhes o mapa».",
+    "esquema": [
+      "Localiza o grupo introduzido por «a»",
+      "Experimenta «lhe» ou «lhes»",
+      "Conserva o sentido do verbo"
+    ],
+    "ver": [
+      "complemento direto",
+      "complemento oblíquo"
+    ]
+  },
+  {
+    "termo": "complemento oblíquo",
+    "definicao": "O complemento oblíquo é selecionado pelo verbo e pode realizar-se como grupo preposicional ou adverbial. Para o reconhecer, identifica a construção habitual do verbo naquele sentido. «Depender» pede algo de que se depende e «pôr» pode selecionar um lugar onde algo fica. Experimenta substituir o constituinte por outro do mesmo tipo. Verifica também que os pronomes de complemento direto ou indireto não preservam a construção.",
+    "exemplo": "«A diretora pôs os mapas na gaveta.» Podemos dizer «A diretora pôs os mapas ali». O grupo «na gaveta» preenche o lugar selecionado por «pôr».",
+    "esquema": [
+      "Identifica a construção do verbo",
+      "Substitui o grupo por outro equivalente",
+      "Distingue lugar selecionado de circunstância"
+    ],
+    "ver": [
+      "complemento indireto",
+      "modificador do grupo verbal"
+    ]
+  },
+  {
+    "termo": "composição",
+    "definicao": "A composição é um processo de formação de palavras que combina duas ou mais unidades lexicais. Podem associar-se palavras, como acontece em «guarda-chuva», ou elementos com valor lexical, como em «biologia». Observa o contributo de cada componente e o significado do conjunto. A grafia pode incluir hífen, espaço ou união dos elementos. Para reconhecer o processo, analisa os constituintes e a relação de sentido que estabelecem.",
+    "exemplo": "«Peixe-espada» combina «peixe» e «espada» e designa uma espécie de peixe. O segundo nome permite interpretar uma semelhança de forma.",
+    "esquema": [
+      "Segmenta a palavra",
+      "Identifica as bases lexicais",
+      "Explica o significado do conjunto"
+    ],
+    "ver": [
+      "prefixação",
+      "sufixação"
+    ]
+  },
+  {
+    "termo": "conjunção",
+    "definicao": "A conjunção é uma palavra invariável que estabelece uma relação de coordenação ou introduz uma oração subordinada. Para a identificar, delimita os constituintes ligados e observa se um deles depende do outro. Depois descreve a relação expressa no contexto. Uma conjunção pode ligar duas orações ou, em certos casos de coordenação, dois grupos com a mesma função.",
+    "exemplo": "Em «A irmã e o irmão entraram porque ouviram música», «e» coordena dois grupos nominais. «porque» introduz a oração que dá a causa da entrada.",
+    "esquema": [
+      "Delimita os elementos ligados",
+      "Verifica se existe dependência",
+      "Nomeia a relação de sentido"
+    ],
+    "ver": [
+      "oração coordenada",
+      "oração subordinada",
+      "pronome relativo"
+    ]
+  },
+  {
+    "termo": "conjuntivo",
+    "definicao": "O conjuntivo é um modo verbal que ocorre em construções que exprimem, por exemplo, desejo, dúvida, finalidade ou concessão. A escolha depende frequentemente do verbo, da expressão ou da conjunção que introduz a oração. Para identificar a forma, compara-a com a de um verbo regular no mesmo contexto. Um facto pode ocorrer no conjuntivo, como sucede numa concessiva cujo conteúdo o falante aceita como verdadeiro.",
+    "exemplo": "«Embora a janela esteja fechada, ouço a chuva.» «Esteja» está no presente do conjuntivo, usado na oração introduzida pela conjunção concessiva «embora».",
+    "esquema": [
+      "Localiza a forma verbal",
+      "Identifica a expressão que a introduz",
+      "Relaciona o modo com a construção"
+    ],
+    "ver": [
+      "indicativo",
+      "oração subordinada"
+    ]
+  },
+  {
+    "termo": "gerúndio",
+    "definicao": "O gerúndio é uma forma verbal não finita, habitualmente reconhecível pela terminação «-ndo» na sua forma simples. Pode integrar uma construção que apresenta uma situação em desenvolvimento ou introduzir uma oração cujo valor depende da relação com a oração principal. Para interpretar essa relação, experimenta reescrever a oração com «enquanto», «porque» ou outra expressão adequada e verifica qual leitura conserva o sentido da passagem.",
+    "exemplo": "Em «Caminhando pela praia, a Inês encontrou uma chave», «caminhando pela praia» situa o encontro durante o passeio. A paráfrase «enquanto caminhava» explicita a relação temporal.",
+    "esquema": [
+      "Identifica a forma em «-ndo»",
+      "Liga-a ao outro predicado",
+      "Testa uma paráfrase"
+    ],
+    "ver": [
+      "infinitivo",
+      "particípio",
+      "oração subordinada"
+    ]
+  },
+  {
+    "termo": "imperativo",
+    "definicao": "O imperativo é o modo verbal associado a enunciados dirigidos a um interlocutor para o levar a agir. Pode exprimir uma ordem, um convite, um conselho ou um pedido, consoante a relação entre os participantes e a situação. Observa a pessoa a quem se fala e distingue a intenção comunicativa da forma verbal. Nas ordens negativas usam-se formas do presente do conjuntivo.",
+    "exemplo": "«Entra, Marta, e senta-te ao pé da janela.» As formas «entra» e «senta» dirigem um convite à interlocutora. Na negativa diríamos «Não entres ainda».",
+    "esquema": [
+      "Identifica o destinatário",
+      "Observa a forma do verbo",
+      "Interpreta o pedido no contexto"
+    ],
+    "ver": [
+      "conjuntivo",
+      "vocativo"
+    ]
+  },
+  {
+    "termo": "indicativo",
+    "definicao": "O indicativo é um modo verbal que apresenta uma situação como objeto de uma asserção, de uma pergunta ou de outra construção compatível com esse modo. Tem formas que situam acontecimentos no presente, no passado e no futuro. Para o reconhecer, identifica a forma verbal e o contexto sintático em que ocorre. A ficção, a negação ou a incerteza do falante também podem surgir com verbos no indicativo.",
+    "exemplo": "Em «Talvez tenha chovido» há conjuntivo. Em «Não sei se choveu», «choveu» está no pretérito perfeito do indicativo, embora a pessoa desconheça se houve chuva.",
+    "esquema": [
+      "Identifica a forma",
+      "Determina o tempo",
+      "Interpreta-a na frase"
+    ],
+    "ver": [
+      "conjuntivo",
+      "pretérito imperfeito",
+      "pretérito perfeito"
+    ]
+  },
+  {
+    "termo": "infinitivo",
+    "definicao": "O infinitivo é uma forma verbal não finita que pode apresentar flexão de pessoa e número em português. Compara «sair» com «sairmos» e «saírem». O infinitivo pode introduzir uma oração com sujeito próprio ou integrar uma construção com outro verbo. Para analisar um caso, identifica quem realiza a ação do infinitivo e verifica se a terminação permite reconhecer essa pessoa no contexto.",
+    "exemplo": "Em «Convém os leitores guardarem a página», «os leitores» é o sujeito de «guardarem». A terminação «-em» indica a terceira pessoa do plural.",
+    "esquema": [
+      "Localiza o infinitivo",
+      "Procura o seu sujeito",
+      "Verifica se existe flexão"
+    ],
+    "ver": [
+      "gerúndio",
+      "particípio",
+      "oração completiva"
+    ]
+  },
+  {
+    "termo": "modificador do grupo verbal",
+    "definicao": "O modificador do grupo verbal acrescenta informação sobre a situação descrita sem ser selecionado pelo verbo. Pode indicar, entre outros valores, tempo, lugar ou modo. Identifica primeiro o sentido do verbo e os elementos que esse sentido pede. Experimenta retirar a expressão e mudar a sua posição. A possibilidade de a omitir é uma pista que deve ser combinada com o teste de seleção pelo verbo.",
+    "exemplo": "Em «A ilustradora desenhou a ponte no domingo», «no domingo» situa o ato de desenhar no tempo. «A ilustradora desenhou a ponte» conserva os participantes da ação.",
+    "esquema": [
+      "Estabelece o sentido do verbo",
+      "Retira a circunstância",
+      "Verifica se o verbo a seleciona"
+    ],
+    "ver": [
+      "complemento oblíquo",
+      "advérbio",
+      "predicado"
+    ]
+  },
+  {
+    "termo": "modificador do nome",
+    "definicao": "O modificador do nome acrescenta informação ao nome sem ser selecionado por ele. Um modificador restritivo delimita o conjunto de entidades a que o grupo nominal se refere. Um modificador apositivo acrescenta um comentário sobre uma entidade já identificada e costuma aparecer separado por vírgulas. Experimenta suprimir o modificador e pergunta se mudou o conjunto referido ou se desapareceu apenas uma explicação adicional.",
+    "exemplo": "Em «Os livros de capa azul ficaram na mesa», «de capa azul» delimita quais ficaram. Em «Estes livros, já gastos, ficaram na mesa», «já gastos» acrescenta uma observação.",
+    "esquema": [
+      "Encontra o nome modificado",
+      "Retira a informação",
+      "Compara o conjunto referido"
+    ],
+    "ver": [
+      "adjetivo",
+      "oração relativa"
+    ]
+  },
+  {
+    "termo": "oração completiva",
+    "definicao": "A oração subordinada substantiva completiva ocupa uma posição selecionada por um verbo, um nome ou um adjetivo. Pode, por exemplo, desempenhar a função de sujeito ou de complemento direto. É frequente ser introduzida por «que» ou «se», e também pode ter o verbo no infinitivo. Para a reconhecer, substitui a oração inteira por «isso» ou por um grupo nominal adequado e identifica a sua função na frase.",
+    "exemplo": "Em «A revisora confirmou que faltava um verso», «que faltava um verso» diz o que foi confirmado. A substituição em «A revisora confirmou isso» ajuda a identificar o complemento direto.",
+    "esquema": [
+      "Delimita a oração dependente",
+      "Substitui o conjunto por «isso»",
+      "Identifica a função sintática"
+    ],
+    "ver": [
+      "oração subordinada",
+      "complemento direto",
+      "infinitivo"
+    ]
+  },
+  {
+    "termo": "oração coordenada",
+    "definicao": "Uma oração coordenada estabelece com outra uma relação de coordenação. Nenhuma das duas desempenha uma função sintática no interior da outra. A relação pode ser marcada por uma conjunção coordenativa ou, em certos casos, apenas pela pontuação. Para a analisar, localiza os predicados, delimita cada oração e observa o valor que resulta da ligação, como adição, contraste, alternativa, conclusão ou explicação.",
+    "exemplo": "Em «A atriz ouviu a deixa, mas demorou a responder», «mas demorou a responder» é uma oração coordenada adversativa. O contraste quebra a expectativa de resposta imediata.",
+    "esquema": [
+      "Identifica os predicados",
+      "Delimita as orações",
+      "Interpreta a ligação"
+    ],
+    "ver": [
+      "conjunção",
+      "oração subordinada",
+      "predicado"
+    ]
+  },
+  {
+    "termo": "oração relativa",
+    "definicao": "A oração relativa é introduzida por uma palavra relativa que desempenha uma função sintática dentro da própria oração. Quando há antecedente expresso, a oração pode delimitar as entidades referidas ou acrescentar-lhes uma explicação. Reconstrói uma frase simples substituindo a palavra relativa pelo antecedente. O lugar ocupado por esse grupo ajuda-te a descobrir a função do relativo. Existem também relativas sem antecedente expresso, como «quem chegou primeiro».",
+    "exemplo": "Em «As cartas que encontrei estavam molhadas», o antecedente de «que» é «as cartas». A reconstrução «Encontrei as cartas» mostra que «que» funciona como complemento direto de «encontrei».",
+    "esquema": [
+      "Procura o antecedente",
+      "Reconstrói uma frase simples",
+      "Determina a função do relativo"
+    ],
+    "ver": [
+      "pronome relativo",
+      "modificador do nome",
+      "oração subordinada"
+    ]
+  },
+  {
+    "termo": "oração subordinada",
+    "definicao": "A oração subordinada depende sintaticamente de outro elemento e pode desempenhar uma função na construção que a contém. Pode integrar um grupo nominal, completar o sentido de um verbo ou introduzir uma circunstância, entre outras possibilidades. Identifica todos os núcleos verbais, delimita a oração dependente e verifica com que elemento se relaciona. Essa observação orienta a distinção entre subordinadas substantivas, adjetivas e adverbiais.",
+    "exemplo": "Em «Quando a luz voltou, vimos a última palavra», «quando a luz voltou» enquadra temporalmente a ação de ver. Trata-se de uma oração subordinada adverbial temporal.",
+    "esquema": [
+      "Delimita a oração",
+      "Identifica de que depende",
+      "Explica a função ou o valor"
+    ],
+    "ver": [
+      "oração completiva",
+      "oração relativa",
+      "oração coordenada"
+    ]
+  },
+  {
+    "termo": "particípio",
+    "definicao": "O particípio é uma forma verbal não finita usada na formação de tempos compostos e de construções passivas, entre outros contextos. Com o auxiliar «ter», mantém-se invariável nos tempos compostos. Na passiva com «ser», concorda em género e número com o sujeito. Para o analisar, identifica o auxiliar, muda o número do sujeito e observa qual das formas se altera. Alguns verbos têm particípios irregulares, como «escrito».",
+    "exemplo": "Compara «As alunas tinham escrito a cena» com «As cenas foram escritas pelas alunas». «Escrito» permanece invariável no tempo composto e «escritas» concorda com «as cenas» na passiva.",
+    "esquema": [
+      "Procura o auxiliar",
+      "Muda o número do sujeito",
+      "Observa a concordância"
+    ],
+    "ver": [
+      "complemento agente da passiva",
+      "gerúndio",
+      "infinitivo"
+    ]
+  },
+  {
+    "termo": "predicado",
+    "definicao": "O predicado é a função sintática desempenhada pelo grupo verbal da frase. Inclui o verbo principal ou copulativo, os auxiliares que o acompanham e os constituintes que integram esse grupo. Para o delimitar, localiza o verbo que concorda com o sujeito, identifica o sujeito e observa que elementos pertencem ao grupo verbal. O vocativo e certos modificadores de frase podem ficar fora do predicado.",
+    "exemplo": "Em «Leonor, a última página ficou em branco», o sujeito é «a última página» e o predicado é «ficou em branco». «Leonor» identifica a pessoa interpelada.",
+    "esquema": [
+      "Localiza o núcleo verbal",
+      "Identifica o sujeito",
+      "Delimita o grupo verbal"
+    ],
+    "ver": [
+      "predicativo do sujeito",
+      "complemento direto",
+      "vocativo"
+    ]
+  },
+  {
+    "termo": "predicativo do sujeito",
+    "definicao": "O predicativo do sujeito é um constituinte selecionado por um verbo copulativo que atribui ao sujeito uma propriedade, um estado, uma identidade ou uma localização. Pode ser realizado por diferentes grupos, incluindo um adjetivo, um nome ou um grupo preposicional. Para o identificar, localiza o sujeito e o verbo copulativo e pergunta que característica ou localização lhe é atribuída naquela frase.",
+    "exemplo": "Em «As janelas pareciam estreitas», «estreitas» é predicativo do sujeito «as janelas». Em «O arquivo fica no sótão», o grupo «no sótão» indica a localização do arquivo.",
+    "esquema": [
+      "Identifica o sujeito",
+      "Verifica se o verbo é copulativo",
+      "Nomeia o que se atribui ao sujeito"
+    ],
+    "ver": [
+      "predicado",
+      "adjetivo",
+      "complemento oblíquo"
+    ]
+  },
+  {
+    "termo": "prefixação",
+    "definicao": "A prefixação é um processo de formação de palavras que acrescenta um prefixo antes de uma base. O prefixo contribui para o significado da nova palavra, por exemplo com valores de repetição, negação ou anterioridade. Para reconhecer o processo, identifica a palavra de base e compara os dois sentidos. Uma sequência inicial só pode ser considerada prefixo se a análise da palavra e a relação de significado a justificarem.",
+    "exemplo": "Em «reler», a base «ler» recebe o prefixo «re-». «Rita releu a carta» permite interpretar uma nova leitura de uma carta anteriormente lida.",
+    "esquema": [
+      "Identifica a base",
+      "Isola o prefixo",
+      "Explica a alteração de sentido"
+    ],
+    "ver": [
+      "sufixação",
+      "composição"
+    ]
+  },
+  {
+    "termo": "pretérito imperfeito",
+    "definicao": "O pretérito imperfeito do indicativo situa uma situação no passado e tende a apresentá-la no seu decorrer, como hábito ou como enquadramento de outro acontecimento. Para interpretar o valor numa narrativa, observa as expressões temporais e a relação com os restantes verbos. Experimenta substituir a forma pelo pretérito perfeito e descreve o que muda na perspetiva sobre o acontecimento ou sobre a sua repetição.",
+    "exemplo": "Em «Quando a campainha tocou, a atriz ensaiava», «ensaiava» apresenta uma ação em curso no momento do toque. Em «Ensaiava às sextas-feiras», descreve um hábito passado.",
+    "esquema": [
+      "Situa o acontecimento no passado",
+      "Procura duração ou habitualidade",
+      "Compara com o perfeito"
+    ],
+    "ver": [
+      "pretérito perfeito",
+      "indicativo"
+    ]
+  },
+  {
+    "termo": "pretérito perfeito",
+    "definicao": "O pretérito perfeito simples do indicativo situa habitualmente um acontecimento num intervalo passado e apresenta-o como um todo delimitado. É frequente numa sucessão de ações narrativas. Para reconhecer o seu efeito, observa se o episódio faz avançar a ação e compara-o com uma forma do imperfeito. Distingue também a forma simples da composta com «ter», que em português europeu costuma exprimir repetição ou continuidade até ao presente.",
+    "exemplo": "Em «A Joana abriu o envelope, leu a nota e saiu», os três verbos apresentam ações sucessivas. «A Joana tem lido as notas» sugere leituras repetidas até ao presente.",
+    "esquema": [
+      "Identifica a forma simples ou composta",
+      "Localiza a ação no tempo",
+      "Explica que perspetiva lhe é dada"
+    ],
+    "ver": [
+      "pretérito imperfeito",
+      "indicativo",
+      "particípio"
+    ]
+  },
+  {
+    "termo": "pronome relativo",
+    "definicao": "O pronome relativo introduz uma oração relativa e exerce uma função sintática no interior dela. Com frequência recupera um antecedente nominal, que fornece a referência necessária para interpretar a oração. Para comprovar a análise, reconstrói uma frase em que colocas o antecedente no lugar do pronome, mantendo a preposição quando necessária. Esta reconstrução permite distinguir o pronome «que» da conjunção «que» introdutora de uma completiva.",
+    "exemplo": "Em «A personagem de que falámos regressou», «que» retoma «a personagem». Reconstruindo «Falámos da personagem», verifica-se que o verbo pede a preposição «de».",
+    "esquema": [
+      "Localiza o antecedente",
+      "Mantém a preposição necessária",
+      "Reconstrói a função na relativa"
+    ],
+    "ver": [
+      "oração relativa",
+      "oração completiva",
+      "conjunção"
+    ]
+  },
+  {
+    "termo": "sufixação",
+    "definicao": "A sufixação é um processo de formação de palavras que junta um sufixo à direita de uma base. A palavra resultante ganha um novo significado e pode passar a outra classe de palavras. Para comprovar a análise, relaciona a base e a palavra formada, identifica o segmento acrescentado e descreve o seu contributo. Distingue a formação de uma palavra da simples flexão em número ou em pessoa.",
+    "exemplo": "Em «rapidamente», o sufixo «-mente» associa-se à forma feminina do adjetivo «rápido» e forma um advérbio. Em «rápidas», o «-s» marca plural e não forma outra palavra.",
+    "esquema": [
+      "Identifica a base",
+      "Isola o sufixo",
+      "Verifica o sentido e a classe"
+    ],
+    "ver": [
+      "prefixação",
+      "composição",
+      "advérbio"
+    ]
+  },
+  {
+    "termo": "vocativo",
+    "definicao": "O vocativo é a função sintática do constituinte usado para chamar ou interpelar o destinatário de um enunciado. Pode surgir no início, no interior ou no fim da frase e aparece habitualmente separado por vírgulas. Para o distinguir do sujeito, retira o chamamento e identifica com que elemento concorda o verbo. Na leitura expressiva, a pausa e a entoação ajudam a tornar a interpelação percetível.",
+    "exemplo": "Em «Leitores, a viagem começa aqui», «Leitores» é o vocativo. Retirando-o, permanece «A viagem começa aqui», em que «a viagem» é o sujeito.",
+    "esquema": [
+      "Identifica quem é interpelado",
+      "Separa o chamamento",
+      "Verifica com quem concorda o verbo"
+    ],
+    "ver": [
+      "imperativo",
+      "predicado"
+    ]
+  }
+]

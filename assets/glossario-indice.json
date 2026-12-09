@@ -1,0 +1,998 @@
+[
+  {
+    "id": "cantiga-de-amigo",
+    "nome": "cantiga de amigo",
+    "aliases": [
+      "cantigas de amigo"
+    ]
+  },
+  {
+    "id": "cantiga-de-amor",
+    "nome": "cantiga de amor",
+    "aliases": [
+      "cantigas de amor"
+    ]
+  },
+  {
+    "id": "conto",
+    "nome": "conto",
+    "aliases": [
+      "contos"
+    ]
+  },
+  {
+    "id": "cronica",
+    "nome": "crónica",
+    "aliases": [
+      "crónicas"
+    ]
+  },
+  {
+    "id": "epopeia",
+    "nome": "epopeia",
+    "aliases": [
+      "epopeias"
+    ]
+  },
+  {
+    "id": "farsa",
+    "nome": "farsa",
+    "aliases": [
+      "farsas"
+    ]
+  },
+  {
+    "id": "hino",
+    "nome": "hino",
+    "aliases": [
+      "hinos"
+    ]
+  },
+  {
+    "id": "novela",
+    "nome": "novela",
+    "aliases": [
+      "novelas"
+    ]
+  },
+  {
+    "id": "ode",
+    "nome": "ode",
+    "aliases": [
+      "odes"
+    ]
+  },
+  {
+    "id": "realismo",
+    "nome": "realismo",
+    "aliases": [
+      "realismos"
+    ]
+  },
+  {
+    "id": "romance",
+    "nome": "romance",
+    "aliases": [
+      "romances"
+    ]
+  },
+  {
+    "id": "romance-historico",
+    "nome": "romance histórico",
+    "aliases": [
+      "romances históricos"
+    ]
+  },
+  {
+    "id": "romantismo",
+    "nome": "romantismo",
+    "aliases": [
+      "romantismos"
+    ]
+  },
+  {
+    "id": "sermao",
+    "nome": "sermão",
+    "aliases": [
+      "sermões"
+    ]
+  },
+  {
+    "id": "soneto",
+    "nome": "soneto",
+    "aliases": [
+      "sonetos"
+    ]
+  },
+  {
+    "id": "tragedia",
+    "nome": "tragédia",
+    "aliases": [
+      "tragédias"
+    ]
+  },
+  {
+    "id": "arte-poetica",
+    "nome": "arte poética",
+    "aliases": [
+      "artes poéticas"
+    ]
+  },
+  {
+    "id": "cantiga-de-mestria",
+    "nome": "cantiga de mestria",
+    "aliases": [
+      "cantigas de mestria"
+    ]
+  },
+  {
+    "id": "decassilabo",
+    "nome": "decassílabo",
+    "aliases": [
+      "decassílabos"
+    ]
+  },
+  {
+    "id": "estrofe",
+    "nome": "estrofe",
+    "aliases": [
+      "estrofes"
+    ]
+  },
+  {
+    "id": "fingimento-poetico",
+    "nome": "fingimento poético",
+    "aliases": [
+      "fingimentos poéticos"
+    ]
+  },
+  {
+    "id": "heteronimo",
+    "nome": "heterónimo",
+    "aliases": [
+      "heterónimos",
+      "heterónima",
+      "heterónimas"
+    ]
+  },
+  {
+    "id": "leixa-pren",
+    "nome": "leixa-pren",
+    "aliases": [
+      "leixa pren"
+    ]
+  },
+  {
+    "id": "oitava",
+    "nome": "oitava",
+    "aliases": [
+      "oitavas"
+    ]
+  },
+  {
+    "id": "ortonimo",
+    "nome": "ortónimo",
+    "aliases": [
+      "ortónimos",
+      "ortónima",
+      "ortónimas"
+    ]
+  },
+  {
+    "id": "paralelismo",
+    "nome": "paralelismo",
+    "aliases": [
+      "paralelismos"
+    ]
+  },
+  {
+    "id": "quadra",
+    "nome": "quadra",
+    "aliases": [
+      "quadras"
+    ]
+  },
+  {
+    "id": "redondilha-maior",
+    "nome": "redondilha maior",
+    "aliases": [
+      "redondilhas maiores"
+    ]
+  },
+  {
+    "id": "redondilha-menor",
+    "nome": "redondilha menor",
+    "aliases": [
+      "redondilhas menores"
+    ]
+  },
+  {
+    "id": "refrao",
+    "nome": "refrão",
+    "aliases": [
+      "refrões",
+      "refrães"
+    ]
+  },
+  {
+    "id": "sujeito-poetico",
+    "nome": "sujeito poético",
+    "aliases": [
+      "sujeitos poéticos",
+      "sujeito lírico",
+      "sujeitos líricos",
+      "eu lírico"
+    ]
+  },
+  {
+    "id": "terceto",
+    "nome": "terceto",
+    "aliases": [
+      "tercetos"
+    ]
+  },
+  {
+    "id": "verso",
+    "nome": "verso",
+    "aliases": [
+      "versos"
+    ]
+  },
+  {
+    "id": "analepse",
+    "nome": "analepse",
+    "aliases": [
+      "analepses"
+    ]
+  },
+  {
+    "id": "aparte",
+    "nome": "aparte",
+    "aliases": [
+      "apartes"
+    ]
+  },
+  {
+    "id": "ato",
+    "nome": "ato",
+    "aliases": [
+      "atos"
+    ]
+  },
+  {
+    "id": "caracterizacao-direta",
+    "nome": "caracterização direta",
+    "aliases": [
+      "caracterizações diretas"
+    ]
+  },
+  {
+    "id": "caracterizacao-indireta",
+    "nome": "caracterização indireta",
+    "aliases": [
+      "caracterizações indiretas"
+    ]
+  },
+  {
+    "id": "catastrofe",
+    "nome": "catástrofe",
+    "aliases": [
+      "catástrofes"
+    ]
+  },
+  {
+    "id": "cena",
+    "nome": "cena",
+    "aliases": [
+      "cenas"
+    ]
+  },
+  {
+    "id": "dedicatoria",
+    "nome": "dedicatória",
+    "aliases": [
+      "dedicatórias"
+    ]
+  },
+  {
+    "id": "descricao",
+    "nome": "descrição",
+    "aliases": [
+      "descrições"
+    ]
+  },
+  {
+    "id": "dialogo",
+    "nome": "diálogo",
+    "aliases": [
+      "diálogos"
+    ]
+  },
+  {
+    "id": "didascalia",
+    "nome": "didascália",
+    "aliases": [
+      "didascálias"
+    ]
+  },
+  {
+    "id": "elipse",
+    "nome": "elipse",
+    "aliases": [
+      "elipses"
+    ]
+  },
+  {
+    "id": "espaco-social",
+    "nome": "espaço social",
+    "aliases": [
+      "espaços sociais"
+    ]
+  },
+  {
+    "id": "in-medias-res",
+    "nome": "in medias res",
+    "aliases": []
+  },
+  {
+    "id": "intertextualidade",
+    "nome": "intertextualidade",
+    "aliases": [
+      "intertextualidades"
+    ]
+  },
+  {
+    "id": "invocacao",
+    "nome": "invocação",
+    "aliases": [
+      "invocações"
+    ]
+  },
+  {
+    "id": "ironia-dramatica",
+    "nome": "ironia dramática",
+    "aliases": [
+      "ironias dramáticas"
+    ]
+  },
+  {
+    "id": "monologo",
+    "nome": "monólogo",
+    "aliases": [
+      "monólogos"
+    ]
+  },
+  {
+    "id": "narracao",
+    "nome": "narração",
+    "aliases": [
+      "narrações"
+    ]
+  },
+  {
+    "id": "narrador",
+    "nome": "narrador",
+    "aliases": [
+      "narradores",
+      "narradora",
+      "narradoras"
+    ]
+  },
+  {
+    "id": "personagem-coletiva",
+    "nome": "personagem coletiva",
+    "aliases": [
+      "personagens coletivas"
+    ]
+  },
+  {
+    "id": "personagem-principal",
+    "nome": "personagem principal",
+    "aliases": [
+      "personagens principais"
+    ]
+  },
+  {
+    "id": "plano-mitologico",
+    "nome": "plano mitológico",
+    "aliases": [
+      "planos mitológicos"
+    ]
+  },
+  {
+    "id": "pressagio",
+    "nome": "presságio",
+    "aliases": [
+      "presságios"
+    ]
+  },
+  {
+    "id": "prolepse",
+    "nome": "prolepse",
+    "aliases": [
+      "prolepses"
+    ]
+  },
+  {
+    "id": "proposicao",
+    "nome": "proposição",
+    "aliases": [
+      "proposições"
+    ]
+  },
+  {
+    "id": "reconhecimento",
+    "nome": "reconhecimento",
+    "aliases": [
+      "reconhecimentos",
+      "anagnórise",
+      "anagnórises"
+    ]
+  },
+  {
+    "id": "ritmo-narrativo",
+    "nome": "ritmo narrativo",
+    "aliases": [
+      "ritmos narrativos"
+    ]
+  },
+  {
+    "id": "sumario",
+    "nome": "sumário",
+    "aliases": [
+      "sumários"
+    ]
+  },
+  {
+    "id": "tempo-da-historia",
+    "nome": "tempo da história",
+    "aliases": [
+      "tempos da história"
+    ]
+  },
+  {
+    "id": "alegoria",
+    "nome": "alegoria",
+    "aliases": [
+      "alegorias"
+    ]
+  },
+  {
+    "id": "alusao",
+    "nome": "alusão",
+    "aliases": [
+      "alusões"
+    ]
+  },
+  {
+    "id": "anafora-retorica",
+    "nome": "anáfora retórica",
+    "aliases": [
+      "anáforas retóricas"
+    ]
+  },
+  {
+    "id": "antitese",
+    "nome": "antítese",
+    "aliases": [
+      "antíteses"
+    ]
+  },
+  {
+    "id": "apostrofe",
+    "nome": "apóstrofe",
+    "aliases": [
+      "apóstrofes"
+    ]
+  },
+  {
+    "id": "auditorio",
+    "nome": "auditório",
+    "aliases": [
+      "auditórios"
+    ]
+  },
+  {
+    "id": "comparacao",
+    "nome": "comparação",
+    "aliases": [
+      "comparações"
+    ]
+  },
+  {
+    "id": "conceito-predicavel",
+    "nome": "conceito predicável",
+    "aliases": [
+      "conceitos predicáveis"
+    ]
+  },
+  {
+    "id": "contra-argumento",
+    "nome": "contra-argumento",
+    "aliases": [
+      "contra-argumentos"
+    ]
+  },
+  {
+    "id": "enumeracao",
+    "nome": "enumeração",
+    "aliases": [
+      "enumerações"
+    ]
+  },
+  {
+    "id": "eufemismo",
+    "nome": "eufemismo",
+    "aliases": [
+      "eufemismos"
+    ]
+  },
+  {
+    "id": "exordio",
+    "nome": "exórdio",
+    "aliases": [
+      "exórdios"
+    ]
+  },
+  {
+    "id": "gradacao",
+    "nome": "gradação",
+    "aliases": [
+      "gradações"
+    ]
+  },
+  {
+    "id": "hipalage",
+    "nome": "hipálage",
+    "aliases": [
+      "hipálages"
+    ]
+  },
+  {
+    "id": "hiperbole",
+    "nome": "hipérbole",
+    "aliases": [
+      "hipérboles"
+    ]
+  },
+  {
+    "id": "interrogacao-retorica",
+    "nome": "interrogação retórica",
+    "aliases": [
+      "interrogações retóricas",
+      "pergunta retórica",
+      "perguntas retóricas"
+    ]
+  },
+  {
+    "id": "ironia",
+    "nome": "ironia",
+    "aliases": [
+      "ironias"
+    ]
+  },
+  {
+    "id": "metafora",
+    "nome": "metáfora",
+    "aliases": [
+      "metáforas"
+    ]
+  },
+  {
+    "id": "metonimia",
+    "nome": "metonímia",
+    "aliases": [
+      "metonímias"
+    ]
+  },
+  {
+    "id": "objecao",
+    "nome": "objeção",
+    "aliases": [
+      "objeções"
+    ]
+  },
+  {
+    "id": "paradoxo",
+    "nome": "paradoxo",
+    "aliases": [
+      "paradoxos"
+    ]
+  },
+  {
+    "id": "peroracao",
+    "nome": "peroração",
+    "aliases": [
+      "perorações"
+    ]
+  },
+  {
+    "id": "personificacao",
+    "nome": "personificação",
+    "aliases": [
+      "personificações"
+    ]
+  },
+  {
+    "id": "refutacao",
+    "nome": "refutação",
+    "aliases": [
+      "refutações"
+    ]
+  },
+  {
+    "id": "simbolo",
+    "nome": "símbolo",
+    "aliases": [
+      "símbolos"
+    ]
+  },
+  {
+    "id": "sinedoque",
+    "nome": "sinédoque",
+    "aliases": [
+      "sinédoques"
+    ]
+  },
+  {
+    "id": "sinestesia",
+    "nome": "sinestesia",
+    "aliases": [
+      "sinestesias"
+    ]
+  },
+  {
+    "id": "tese",
+    "nome": "tese",
+    "aliases": [
+      "teses"
+    ]
+  },
+  {
+    "id": "adjetivo",
+    "nome": "adjetivo",
+    "aliases": [
+      "adjetivos"
+    ]
+  },
+  {
+    "id": "adverbio",
+    "nome": "advérbio",
+    "aliases": [
+      "advérbios"
+    ]
+  },
+  {
+    "id": "campo-lexical",
+    "nome": "campo lexical",
+    "aliases": [
+      "campos lexicais"
+    ]
+  },
+  {
+    "id": "complemento-agente-da-passiva",
+    "nome": "complemento agente da passiva",
+    "aliases": [
+      "complementos agentes da passiva"
+    ]
+  },
+  {
+    "id": "complemento-direto",
+    "nome": "complemento direto",
+    "aliases": [
+      "complementos diretos"
+    ]
+  },
+  {
+    "id": "complemento-indireto",
+    "nome": "complemento indireto",
+    "aliases": [
+      "complementos indiretos"
+    ]
+  },
+  {
+    "id": "complemento-obliquo",
+    "nome": "complemento oblíquo",
+    "aliases": [
+      "complementos oblíquos"
+    ]
+  },
+  {
+    "id": "composicao",
+    "nome": "composição",
+    "aliases": [
+      "composições"
+    ]
+  },
+  {
+    "id": "conjuncao",
+    "nome": "conjunção",
+    "aliases": [
+      "conjunções"
+    ]
+  },
+  {
+    "id": "conjuntivo",
+    "nome": "conjuntivo",
+    "aliases": [
+      "conjuntivos"
+    ]
+  },
+  {
+    "id": "gerundio",
+    "nome": "gerúndio",
+    "aliases": [
+      "gerúndios"
+    ]
+  },
+  {
+    "id": "imperativo",
+    "nome": "imperativo",
+    "aliases": [
+      "imperativos"
+    ]
+  },
+  {
+    "id": "indicativo",
+    "nome": "indicativo",
+    "aliases": [
+      "indicativos"
+    ]
+  },
+  {
+    "id": "infinitivo",
+    "nome": "infinitivo",
+    "aliases": [
+      "infinitivos"
+    ]
+  },
+  {
+    "id": "modificador-do-grupo-verbal",
+    "nome": "modificador do grupo verbal",
+    "aliases": [
+      "modificadores do grupo verbal"
+    ]
+  },
+  {
+    "id": "modificador-do-nome",
+    "nome": "modificador do nome",
+    "aliases": [
+      "modificadores do nome"
+    ]
+  },
+  {
+    "id": "oracao-completiva",
+    "nome": "oração completiva",
+    "aliases": [
+      "orações completivas",
+      "oração subordinada substantiva completiva",
+      "orações subordinadas substantivas completivas"
+    ]
+  },
+  {
+    "id": "oracao-coordenada",
+    "nome": "oração coordenada",
+    "aliases": [
+      "orações coordenadas"
+    ]
+  },
+  {
+    "id": "oracao-relativa",
+    "nome": "oração relativa",
+    "aliases": [
+      "orações relativas"
+    ]
+  },
+  {
+    "id": "oracao-subordinada",
+    "nome": "oração subordinada",
+    "aliases": [
+      "orações subordinadas"
+    ]
+  },
+  {
+    "id": "participio",
+    "nome": "particípio",
+    "aliases": [
+      "particípios"
+    ]
+  },
+  {
+    "id": "predicado",
+    "nome": "predicado",
+    "aliases": [
+      "predicados"
+    ]
+  },
+  {
+    "id": "predicativo-do-sujeito",
+    "nome": "predicativo do sujeito",
+    "aliases": [
+      "predicativos do sujeito"
+    ]
+  },
+  {
+    "id": "prefixacao",
+    "nome": "prefixação",
+    "aliases": [
+      "prefixações"
+    ]
+  },
+  {
+    "id": "preterito-imperfeito",
+    "nome": "pretérito imperfeito",
+    "aliases": [
+      "pretéritos imperfeitos"
+    ]
+  },
+  {
+    "id": "preterito-perfeito",
+    "nome": "pretérito perfeito",
+    "aliases": [
+      "pretéritos perfeitos"
+    ]
+  },
+  {
+    "id": "pronome-relativo",
+    "nome": "pronome relativo",
+    "aliases": [
+      "pronomes relativos"
+    ]
+  },
+  {
+    "id": "sufixacao",
+    "nome": "sufixação",
+    "aliases": [
+      "sufixações"
+    ]
+  },
+  {
+    "id": "vocativo",
+    "nome": "vocativo",
+    "aliases": [
+      "vocativos"
+    ]
+  },
+  {
+    "id": "anafora-gramatical",
+    "nome": "anáfora gramatical",
+    "aliases": [
+      "anáforas gramaticais"
+    ]
+  },
+  {
+    "id": "antecedente",
+    "nome": "antecedente",
+    "aliases": [
+      "antecedentes"
+    ]
+  },
+  {
+    "id": "apreciacao-critica",
+    "nome": "apreciação crítica",
+    "aliases": [
+      "apreciações críticas"
+    ]
+  },
+  {
+    "id": "ato-de-fala",
+    "nome": "ato de fala",
+    "aliases": [
+      "atos de fala",
+      "acto de fala",
+      "actos de fala"
+    ]
+  },
+  {
+    "id": "catafora",
+    "nome": "catáfora",
+    "aliases": [
+      "catáforas"
+    ]
+  },
+  {
+    "id": "coesao-textual",
+    "nome": "coesão textual",
+    "aliases": []
+  },
+  {
+    "id": "conector",
+    "nome": "conector",
+    "aliases": [
+      "conectores",
+      "conector discursivo",
+      "conectores discursivos"
+    ]
+  },
+  {
+    "id": "correferencia",
+    "nome": "correferência",
+    "aliases": [
+      "correferências"
+    ]
+  },
+  {
+    "id": "deixis",
+    "nome": "deixis",
+    "aliases": [
+      "dêixis"
+    ]
+  },
+  {
+    "id": "discurso-direto",
+    "nome": "discurso direto",
+    "aliases": [
+      "discursos diretos"
+    ]
+  },
+  {
+    "id": "discurso-indireto",
+    "nome": "discurso indireto",
+    "aliases": [
+      "discursos indiretos"
+    ]
+  },
+  {
+    "id": "discurso-indireto-livre",
+    "nome": "discurso indireto livre",
+    "aliases": [
+      "discursos indiretos livres"
+    ]
+  },
+  {
+    "id": "exposicao",
+    "nome": "exposição",
+    "aliases": [
+      "exposições"
+    ]
+  },
+  {
+    "id": "modalidade-apreciativa",
+    "nome": "modalidade apreciativa",
+    "aliases": [
+      "modalidades apreciativas"
+    ]
+  },
+  {
+    "id": "modalidade-deontica",
+    "nome": "modalidade deôntica",
+    "aliases": [
+      "modalidades deônticas"
+    ]
+  },
+  {
+    "id": "modalidade-epistemica",
+    "nome": "modalidade epistémica",
+    "aliases": [
+      "modalidades epistémicas"
+    ]
+  },
+  {
+    "id": "referente",
+    "nome": "referente",
+    "aliases": [
+      "referentes"
+    ]
+  },
+  {
+    "id": "sintese",
+    "nome": "síntese",
+    "aliases": [
+      "sínteses"
+    ]
+  },
+  {
+    "id": "texto-de-opiniao",
+    "nome": "texto de opinião",
+    "aliases": [
+      "textos de opinião"
+    ]
+  },
+  {
+    "id": "valor-aspetual",
+    "nome": "valor aspetual",
+    "aliases": [
+      "valores aspetuais"
+    ]
+  }
+]

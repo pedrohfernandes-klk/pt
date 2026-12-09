@@ -1,0 +1,13 @@
+a.pt-pessoa-atlas { color: inherit; font: inherit; text-decoration-line: underline; text-decoration-style: dotted; text-underline-offset: .18em; }
+a.pt-pessoa-atlas:hover, a.pt-pessoa-atlas:focus-visible { text-decoration-style: solid; }
+a.pt-pessoa-atlas:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+dialog.pt-atlas-ficha { box-sizing:border-box; width:min(33rem,calc(100vw - 1.5rem)); max-height:85dvh; overflow:auto; margin:auto; padding:clamp(1rem,3vw,2rem); background:var(--pt-papel,#fff9ec); color:var(--pt-tinta,#292531); border:1px solid currentColor; border-block-start:5px solid var(--pv-acao,#70405a); box-shadow:0 16px 75px #1e132e55; }
+dialog.pt-atlas-ficha::backdrop { background:rgb(17 18 30 / .55); }
+.pt-atlas-ficha > header,.pt-atlas-ficha > footer { display:flex; align-items:center; justify-content:space-between; gap:.75rem; background:transparent; color:inherit; }
+.pt-atlas-ficha header span,.pt-atlas-ficha .pt-atlas-meta { font:600 .85rem/1.5 system-ui,sans-serif; }
+.pt-atlas-ficha > h2 { font:500 clamp(1.9rem,5vw,3rem)/1.07 Georgia,serif; color:inherit; margin:.65rem 0; }
+.pt-atlas-ficha > p { font:400 1.05rem/1.55 Georgia,serif; color:inherit; text-align:start; margin:.7rem 0; }
+.pt-atlas-ficha .pt-atlas-motivo { padding:.65rem 0; border-block:1px solid color-mix(in srgb,currentColor 30%,transparent); }
+.pt-atlas-ficha :is(button,a) { font:600 .92rem/1.35 system-ui,sans-serif; min-height:44px; display:inline-flex; align-items:center; color:inherit; }
+.pt-atlas-ficha button { cursor:pointer; padding:.45rem .8rem; border:1px solid currentColor; background:transparent; }
+.pt-atlas-ficha :focus-visible { outline:2px solid currentColor; outline-offset:3px; }

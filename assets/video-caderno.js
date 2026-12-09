@@ -26,6 +26,7 @@
     leitoresAbertos().filter(leitor => leitor !== proximo).forEach(fechar);
   }, true);
   document.addEventListener('toggle', verificarVisibilidade, true);
+  document.addEventListener('pt:inicio-escuta', () => leitoresAbertos().forEach(fechar));
   window.addEventListener('hashchange', () => leitoresAbertos().forEach(fechar));
   window.addEventListener('pagehide', () => leitoresAbertos().forEach(fechar));
 })();

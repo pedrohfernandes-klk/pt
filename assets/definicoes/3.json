@@ -1,0 +1,409 @@
+[
+  {
+    "termo": "alegoria",
+    "definicao": "Uma alegoria desenvolve uma ideia através de uma situação que também pode ser lida no seu sentido literal. Vários elementos da situação ganham correspondências num segundo plano de sentido. No sermão de Vieira, a descrição de comportamentos dos peixes permite examinar comportamentos humanos. Para sustentar a leitura, escolhe duas correspondências, identifica as palavras que as autorizam e explica como contribuem para a mesma crítica.",
+    "exemplo": "Num conto sobre censura, o jardineiro corta os ramos que ultrapassam o muro e o dono recompensa as árvores mais baixas. O corte e a recompensa traduzem dois meios de impor obediência.",
+    "esquema": [
+      "jardim e regras",
+      "correspondências entre elementos",
+      "crítica à obediência"
+    ],
+    "ver": [
+      "metáfora",
+      "símbolo",
+      "sermão"
+    ]
+  },
+  {
+    "termo": "alusão",
+    "definicao": "Uma alusão convoca discretamente uma pessoa, obra, episódio ou expressão que se supõe reconhecível pelo destinatário. A referência pode surgir num nome, num objeto característico ou numa formulação que faz lembrar outro texto. Pergunta primeiro que elemento foi convocado. Em seguida, explica o que o leitor ganha ao reconhecer essa presença e qual o pormenor que permite identificá-la com segurança.",
+    "exemplo": "«Depois da divulgação dos resultados, o dirigente lavou as mãos diante das câmaras.» O gesto pode evocar Pilatos e sugerir que o dirigente procura afastar a responsabilidade.",
+    "esquema": [
+      "gesto ou expressão",
+      "referência reconhecida",
+      "novo sentido na passagem"
+    ],
+    "ver": [
+      "intertextualidade",
+      "metáfora"
+    ]
+  },
+  {
+    "termo": "anáfora retórica",
+    "definicao": "A anáfora retórica consiste em repetir uma palavra ou um grupo de palavras no início de segmentos sucessivos, como versos, frases ou orações. Esse arranque comum permite ao leitor ouvir o que se mantém e perceber o que muda depois. Ao analisar a repetição, indica a posição da expressão e lê as diferenças entre os segmentos para determinar se cresce uma exigência, uma queixa ou uma expectativa.",
+    "exemplo": "«Quero a porta aberta. Quero a luz acesa. Quero que entres.» A repetição de «Quero» dá o mesmo impulso a três desejos e prepara o pedido dirigido a outra pessoa.",
+    "esquema": [
+      "mesmo início",
+      "finais que variam",
+      "insistência com direção"
+    ],
+    "ver": [
+      "paralelismo",
+      "anáfora gramatical",
+      "refrão"
+    ]
+  },
+  {
+    "termo": "antítese",
+    "definicao": "A antítese aproxima palavras, imagens ou ideias de sentidos opostos. A proximidade torna visível uma diferença que interessa ao texto, por exemplo entre a aparência pública de uma personagem e a sua experiência íntima. Começa por mostrar quais são os polos e a que realidade se aplicam. Explica depois o que a sua disposição faz perceber acerca de uma escolha, de uma tensão ou de uma desigualdade.",
+    "exemplo": "«Havia abundância nas montras e escassez nas cozinhas.» A oposição entre abundância e escassez distribui duas experiências da mesma cidade por espaços diferentes.",
+    "esquema": [
+      "um polo",
+      "polo de sentido oposto",
+      "tensão revelada"
+    ],
+    "ver": [
+      "paradoxo",
+      "comparação"
+    ]
+  },
+  {
+    "termo": "apóstrofe",
+    "definicao": "Na apóstrofe, quem fala dirige diretamente a palavra a uma pessoa, a um ser ausente, a uma entidade abstrata ou a um elemento da natureza. Um vocativo ou uma forma de segunda pessoa ajuda a localizar esse gesto. Repara no momento em que o destinatário entra no discurso e no que muda com a interpelação. Uma descrição pode passar a pedido, censura, lamento ou desafio.",
+    "exemplo": "«Mar, que fizeste da voz que te entreguei?» A voz poética trata o mar como alguém a quem pode pedir uma explicação.",
+    "esquema": [
+      "quem toma a palavra",
+      "a quem se dirige",
+      "efeito da interpelação"
+    ],
+    "ver": [
+      "vocativo",
+      "personificação",
+      "sujeito poético"
+    ]
+  },
+  {
+    "termo": "auditório",
+    "definicao": "O auditório é o conjunto de destinatários que um orador procura persuadir. Pode estar presente na sala ou ser imaginado pelo discurso. Para o reconheceres, observa quem é interpelado, que conhecimentos o orador pressupõe e que valores usa para justificar a tese. Em Vieira, a escolha dos peixes como destinatários declarados permite que os ouvintes humanos se reconheçam nos elogios e nas repreensões.",
+    "exemplo": "Numa assembleia de moradores, a oradora apresenta o custo da obra por família e recorda a última inundação. As razões foram escolhidas para pessoas que conhecem aquele lugar.",
+    "esquema": [
+      "destinatários",
+      "valores e conhecimentos",
+      "razões escolhidas"
+    ],
+    "ver": [
+      "tese",
+      "apóstrofe",
+      "modalidade deôntica"
+    ]
+  },
+  {
+    "termo": "comparação",
+    "definicao": "A comparação aproxima duas realidades através de uma propriedade que o texto convida a reconhecer. Essa relação pode aparecer em expressões como «como», «parece» ou «à maneira de». Para a interpretares, identifica os dois termos e completa mentalmente a frase «assemelham-se quanto a…». Uma boa resposta indica a propriedade concreta, porque a mesma imagem pode servir para sugerir leveza num contexto e fragilidade noutro.",
+    "exemplo": "«A notícia passou de varanda em varanda como uma chama em papel seco.» O que aproxima a notícia da chama é a rapidez com que ambas se propagam.",
+    "esquema": [
+      "realidade descrita",
+      "elemento de comparação",
+      "traço comum"
+    ],
+    "ver": [
+      "metáfora",
+      "alegoria"
+    ]
+  },
+  {
+    "termo": "conceito predicável",
+    "definicao": "O conceito predicável é a passagem ou sentença bíblica que o pregador toma como ponto de partida e interpreta ao longo do sermão. No início do Sermão de Santo António aos Peixes, Vieira recupera a imagem dos pregadores como sal da terra. Parte da ação conservadora do sal para formular um problema moral e investigar responsabilidades. Para acompanhar o argumento, segue a passagem bíblica, a analogia e a aplicação aos ouvintes.",
+    "exemplo": "Em Vieira, o sal conserva os alimentos. Essa propriedade permite perguntar por que razão a corrupção persiste numa sociedade onde há tantos pregadores.",
+    "esquema": [
+      "sentença bíblica",
+      "propriedade do sal",
+      "questão moral"
+    ],
+    "ver": [
+      "sermão",
+      "exórdio",
+      "alegoria"
+    ]
+  },
+  {
+    "termo": "contra-argumento",
+    "definicao": "Um contra-argumento é uma razão apresentada contra uma posição ou contra um argumento que a sustenta. Pode ser formulado por um adversário ou antecipado pelo próprio autor, que dá voz a uma dificuldade antes de responder. Para o identificar, reconstrói primeiro a posição em discussão e pergunta qual das razões ou consequências é posta em causa. Compara depois a dificuldade com a resposta efetivamente oferecida.",
+    "exemplo": "«Devíamos alargar o horário da biblioteca.» Uma colega responde que, sem transporte ao fim da tarde, esse alargamento beneficiaria apenas parte dos alunos.",
+    "esquema": [
+      "posição defendida",
+      "razão em sentido contrário",
+      "ponto em discussão"
+    ],
+    "ver": [
+      "tese",
+      "objeção",
+      "refutação"
+    ]
+  },
+  {
+    "termo": "enumeração",
+    "definicao": "A enumeração apresenta uma série de elementos associados a uma pessoa, a um lugar, a uma ação ou a uma ideia. Os elementos podem ligar-se por vírgulas, por conjunções ou por uma construção repetida. Ao explicar o efeito, observa o que foram escolhidos para mostrar em conjunto. Uma lista de objetos pode reconstruir uma profissão, revelar uma perda ou tornar palpável o trabalho escondido num gesto.",
+    "exemplo": "«Na gaveta ficaram o dedal, a fita métrica, a tesoura e o giz.» Os objetos permitem reconhecer o ofício de quem trabalhava ali.",
+    "esquema": [
+      "elementos da série",
+      "relação entre eles",
+      "imagem do conjunto"
+    ],
+    "ver": [
+      "gradação",
+      "anáfora retórica"
+    ]
+  },
+  {
+    "termo": "eufemismo",
+    "definicao": "O eufemismo apresenta uma realidade penosa, embaraçosa ou socialmente delicada por meio de uma expressão mais suave. Para o interpretar, recupera a realidade a que as palavras se referem e considera a situação entre quem fala e quem ouve. A atenuação pode manifestar cuidado com o destinatário ou reduzir a perceção da responsabilidade de quem decide. O contexto ajuda a distinguir esses efeitos.",
+    "exemplo": "Na reunião sobre despedimentos, o diretor fala em «reduzir a equipa». A expressão desloca a atenção da perda do emprego para uma alteração administrativa.",
+    "esquema": [
+      "realidade difícil",
+      "formulação atenuada",
+      "efeito sobre o destinatário"
+    ],
+    "ver": [
+      "ironia",
+      "auditório"
+    ]
+  },
+  {
+    "termo": "exórdio",
+    "definicao": "O exórdio é a parte inicial de um discurso oratório. É aí que o orador procura atenção, estabelece uma relação com o auditório e prepara o assunto que irá desenvolver. Em Vieira, a imagem do sal coloca os ouvintes perante uma dificuldade que exige explicação. Para reconhecer a função do exórdio, procura o gesto que cria expectativa e indica para que questão esse gesto orienta a escuta.",
+    "exemplo": "Uma aluna começa a intervenção mostrando o aviso de encerramento da biblioteca e pergunta onde poderá estudar quem mora longe. O objeto prepara o tema e envolve a assembleia.",
+    "esquema": [
+      "captar a atenção",
+      "colocar o problema",
+      "abrir a argumentação"
+    ],
+    "ver": [
+      "auditório",
+      "conceito predicável",
+      "peroração"
+    ]
+  },
+  {
+    "termo": "gradação",
+    "definicao": "A gradação dispõe uma série segundo uma progressão reconhecível de intensidade, dimensão ou importância. Quando a intensidade cresce, a progressão é ascendente. Quando diminui, é descendente. Para fundamentar a classificação, nomeia a escala em causa e mostra como cada termo muda a força do anterior. A ordem importa, porque trocar dois elementos pode quebrar a impressão de crescimento ou de enfraquecimento.",
+    "exemplo": "«Primeiro murmurou, depois falou, por fim gritou.» Os verbos dispõem a voz numa escala de intensidade crescente.",
+    "esquema": [
+      "primeiro grau",
+      "grau intermédio",
+      "grau final"
+    ],
+    "ver": [
+      "enumeração",
+      "hipérbole"
+    ]
+  },
+  {
+    "termo": "hipálage",
+    "definicao": "A hipálage atribui a um nome uma característica que, em sentido lógico, se associa a outro elemento próximo. O deslocamento reúne numa expressão o estado de alguém e o ambiente ou o objeto que essa pessoa experimenta. Procura o adjetivo, confirma que nome ele modifica na frase e identifica quem pode possuir literalmente essa qualidade. Essa reconstrução ajuda a explicar o efeito sem perder o vínculo entre as duas realidades.",
+    "exemplo": "«O revisor, exausto, retomou a cansada leitura do relatório.» O cansaço pertence diretamente ao revisor e passa, pelo adjetivo, para a atividade que ele executa.",
+    "esquema": [
+      "qualidade atribuída",
+      "portador lógico",
+      "efeito do deslocamento"
+    ],
+    "ver": [
+      "adjetivo",
+      "personificação"
+    ]
+  },
+  {
+    "termo": "hipérbole",
+    "definicao": "A hipérbole exprime uma ideia através de um exagero deliberado. Pode aumentar uma quantidade, alongar um intervalo de tempo ou intensificar uma sensação até ultrapassar uma medida plausível. Para a reconhecer, compara a dimensão anunciada com o que a situação permite tomar literalmente. Depois explica o que o exagero revela acerca da emoção, da avaliação ou da intenção de quem fala.",
+    "exemplo": "«Esperei um século diante daquela porta.» A duração exagerada traduz a impaciência de quem esperava poucos minutos por uma resposta importante.",
+    "esquema": [
+      "medida habitual",
+      "exagero expressivo",
+      "emoção ou avaliação"
+    ],
+    "ver": [
+      "gradação",
+      "metáfora"
+    ]
+  },
+  {
+    "termo": "interrogação retórica",
+    "definicao": "Uma interrogação retórica tem a forma de uma pergunta e orienta o destinatário para uma conclusão. A resposta pode ficar implícita, parecer evidente no contexto ou ser fornecida pelo próprio orador. Observa o que já era conhecido antes da pergunta e qual a atitude que ela procura provocar. Ao analisar um sermão, importa perceber se a pergunta envolve o auditório, conduz um raciocínio ou torna uma censura mais incisiva.",
+    "exemplo": "«Quem atravessaria esta ponte se soubesse que lhe faltam duas tábuas?» A pergunta solicita que os ouvintes reconheçam o risco antes de decidirem.",
+    "esquema": [
+      "pergunta formulada",
+      "resposta sugerida",
+      "efeito no auditório"
+    ],
+    "ver": [
+      "auditório",
+      "tese",
+      "apóstrofe"
+    ]
+  },
+  {
+    "termo": "ironia",
+    "definicao": "A ironia cria uma distância entre o sentido imediato de uma frase e a avaliação que o contexto permite atribuir a quem a profere. Pode aparecer num elogio desmentido pelos factos, numa expressão desproporcionada ou na repetição de palavras alheias. Para a demonstrar, confronta o que foi dito com um pormenor concreto da situação e explica qual a atitude que esse desajuste deixa perceber.",
+    "exemplo": "«Que pontualidade admirável», comenta a passageira quando o comboio chega quarenta minutos depois da hora anunciada. O atraso dá ao elogio uma intenção crítica.",
+    "esquema": [
+      "palavras proferidas",
+      "contraste com a situação",
+      "avaliação implícita"
+    ],
+    "ver": [
+      "ironia dramática",
+      "eufemismo",
+      "alusão"
+    ]
+  },
+  {
+    "termo": "metáfora",
+    "definicao": "A metáfora usa uma palavra ou expressão para compreender uma realidade através de outra, transferindo um traço que o contexto torna pertinente. Ao interpretá-la, começa pelo que a expressão normalmente designa e identifica o elemento a que se aplica naquela passagem. Seleciona depois a propriedade que passa de um domínio para o outro. Essa propriedade ajuda a explicar a perspetiva de quem fala e a imagem construída para o leitor.",
+    "exemplo": "«A memória é uma gaveta emperrada.» A gaveta sugere que a lembrança existe e resiste à tentativa de a recuperar.",
+    "esquema": [
+      "realidade evocada",
+      "traço transferido",
+      "realidade interpretada"
+    ],
+    "ver": [
+      "comparação",
+      "alegoria",
+      "metonímia"
+    ]
+  },
+  {
+    "termo": "metonímia",
+    "definicao": "A metonímia designa uma realidade pelo nome de outra que se relaciona com ela por proximidade ou associação habitual. O nome de um autor pode surgir pela sua obra, o de um lugar pela instituição que nele funciona e o de um recipiente pelo seu conteúdo. Para explicar a figura, reconstitui a entidade realmente referida e explicita a relação que permite ao leitor identificá-la.",
+    "exemplo": "«A turma leu Garrett em voz alta.» O nome do autor designa aqui um texto escrito por ele, estabelecendo uma relação entre criador e obra.",
+    "esquema": [
+      "expressão usada",
+      "relação de proximidade",
+      "entidade designada"
+    ],
+    "ver": [
+      "sinédoque",
+      "metáfora"
+    ]
+  },
+  {
+    "termo": "objeção",
+    "definicao": "Uma objeção levanta uma dificuldade que uma proposta, uma conclusão ou uma razão tem de enfrentar. Pode assumir a forma de uma pergunta, de uma reserva ou da indicação de um caso que o autor ainda não considerou. Procura o ponto concreto a que o interlocutor reage. Verifica depois se pretende rejeitar a proposta inteira ou obter uma condição que a torne aceitável.",
+    "exemplo": "«Abramos a sala de estudo até às oito.» Uma colega pergunta quem ficará responsável pelo fecho. A dificuldade levantada exige esclarecer uma condição de funcionamento.",
+    "esquema": [
+      "proposta inicial",
+      "dificuldade identificada",
+      "resposta necessária"
+    ],
+    "ver": [
+      "contra-argumento",
+      "refutação",
+      "tese"
+    ]
+  },
+  {
+    "termo": "paradoxo",
+    "definicao": "O paradoxo aproxima afirmações ou ideias que, à primeira leitura, parecem incompatíveis e, no entanto, podem revelar uma experiência coerente. O leitor precisa de descobrir em que sentido cada uma é verdadeira. Quando analisares um paradoxo, explica primeiro a contradição aparente e distingue depois os planos que permitem compreendê-la. A sua força está em obrigar a repensar uma ideia que parecia simples.",
+    "exemplo": "«Foi quando todos começaram a falar que a assembleia ficou sem voz.» As pessoas falam ao mesmo tempo e a assembleia perde a capacidade de produzir uma decisão comum.",
+    "esquema": [
+      "incompatibilidade aparente",
+      "dois planos de leitura",
+      "sentido reconstruído"
+    ],
+    "ver": [
+      "antítese",
+      "metáfora"
+    ]
+  },
+  {
+    "termo": "peroração",
+    "definicao": "A peroração é a parte final de um discurso oratório. O orador pode recuperar os argumentos decisivos, intensificar uma emoção ou pedir ao auditório que adote uma atitude. A função do fecho depende do percurso anterior. Para a identificar, observa que ideia reaparece nas últimas palavras e que resposta se pretende obter dos destinatários depois de terminada a intervenção.",
+    "exemplo": "Após apresentar os dados sobre o desperdício de água, a oradora pede que cada oficina escolha um responsável por verificar as torneiras. O fecho converte a tese numa ação concreta.",
+    "esquema": [
+      "razões já expostas",
+      "apelo final",
+      "resposta esperada"
+    ],
+    "ver": [
+      "exórdio",
+      "auditório",
+      "tese"
+    ]
+  },
+  {
+    "termo": "personificação",
+    "definicao": "A personificação atribui capacidades, sentimentos ou comportamentos humanos a animais, objetos, lugares ou ideias abstratas. Para a reconhecer, indica o ser descrito, cita a ação ou qualidade que habitualmente pertence a uma pessoa e explica a mudança de perspetiva. Uma paisagem que parece vigiar, por exemplo, pode dar forma à sensação de quem a atravessa. O contexto esclarece quem sente a ameaça ou o consolo.",
+    "exemplo": "«A casa recusava recebê-lo.» O verbo transforma a casa num agente capaz de tomar uma decisão e sugere que a personagem se sente rejeitada.",
+    "esquema": [
+      "entidade descrita",
+      "ação ou qualidade humana",
+      "efeito de perspetiva"
+    ],
+    "ver": [
+      "apóstrofe",
+      "hipálage",
+      "alegoria"
+    ]
+  },
+  {
+    "termo": "refutação",
+    "definicao": "Refutar consiste em responder a uma objeção, a uma tese adversária ou a um argumento, mostrando com razões onde se encontra a sua fragilidade. O autor pode apresentar um contraexemplo, questionar uma premissa ou demonstrar que a conclusão vai além das provas. Para reconstruir uma refutação, formula com rigor a posição contestada e identifica o dado ou raciocínio que limita a sua validade.",
+    "exemplo": "Alguém afirma que nenhum aluno usa a biblioteca à tarde. O registo de entradas mostra vinte presenças na véspera e basta para contrariar aquela afirmação universal.",
+    "esquema": [
+      "afirmação contestada",
+      "prova que a põe em causa",
+      "alcance da resposta"
+    ],
+    "ver": [
+      "contra-argumento",
+      "objeção",
+      "tese"
+    ]
+  },
+  {
+    "termo": "símbolo",
+    "definicao": "Um símbolo é um elemento concreto, como um objeto, uma figura ou uma imagem, que adquire um significado mais amplo por convenção cultural ou pelo modo como reaparece numa obra. O mesmo objeto pode ganhar valores diferentes em textos diferentes. Para propor uma leitura, observa em que momentos surge, a que ações se associa e o que a sua presença permite compreender para além da situação imediata.",
+    "exemplo": "Numa história sobre duas irmãs separadas, uma chave passa de mão em mão sempre que uma volta a confiar na outra. A chave ganha valor de confiança recuperada.",
+    "esquema": [
+      "objeto ou imagem",
+      "associações no texto",
+      "sentido mais amplo"
+    ],
+    "ver": [
+      "alegoria",
+      "metáfora"
+    ]
+  },
+  {
+    "termo": "sinédoque",
+    "definicao": "A sinédoque designa uma realidade por outra ligada a ela por uma relação de inclusão, como a parte pelo todo ou o todo pela parte. É frequente aproximá-la da metonímia, família mais ampla de associações. O passo decisivo consiste em mostrar que uma das entidades faz parte da outra. Depois explica o efeito da escolha da parte, que pode destacar trabalho, vulnerabilidade ou força.",
+    "exemplo": "«Faltavam braços para içar a rede.» Os braços designam os pescadores necessários e concentram a atenção no esforço físico da tarefa.",
+    "esquema": [
+      "parte mencionada",
+      "todo a que pertence",
+      "traço posto em evidência"
+    ],
+    "ver": [
+      "metonímia",
+      "metáfora"
+    ]
+  },
+  {
+    "termo": "sinestesia",
+    "definicao": "A sinestesia combina sensações associadas a sentidos diferentes numa mesma expressão. Um som pode receber uma qualidade tátil ou uma cor pode ser descrita com vocabulário de temperatura. Identifica primeiro o sentido pelo qual o fenómeno seria normalmente percebido. Procura depois a sensação que a linguagem lhe associa e explica como esse cruzamento torna mais precisa ou mais estranha a perceção apresentada.",
+    "exemplo": "«Uma voz áspera cortou o silêncio.» O ouvido percebe a voz e o adjetivo convoca o tato para traduzir a impressão desagradável que ela causa.",
+    "esquema": [
+      "sensação de partida",
+      "outro domínio sensorial",
+      "impressão produzida"
+    ],
+    "ver": [
+      "metáfora",
+      "adjetivo"
+    ]
+  },
+  {
+    "termo": "tese",
+    "definicao": "A tese é a posição que um autor convida o destinatário a aceitar acerca de uma questão discutível. Pode aparecer logo no início, ganhar forma ao longo do texto ou ficar implícita na seleção dos argumentos. Para a reconstruir, transforma o tema numa pergunta e identifica a resposta que o autor sustenta. Confirma depois se as razões e os exemplos apresentados contribuem efetivamente para essa posição.",
+    "exemplo": "A questão é onde instalar a nova sala de estudo. «A sala deve ficar junto à biblioteca» é uma tese. A disponibilidade de livros e de apoio especializado pode fundamentá-la.",
+    "esquema": [
+      "questão discutível",
+      "posição defendida",
+      "razões que a sustentam"
+    ],
+    "ver": [
+      "auditório",
+      "texto de opinião",
+      "refutação"
+    ]
+  }
+]

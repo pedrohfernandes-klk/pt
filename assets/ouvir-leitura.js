@@ -9,6 +9,15 @@
   css.dataset.folhaOuvir = '';
   document.head.append(css);
 
+  const guidedBook = /\/obras\/ler\/.+/.test(location.pathname);
+  let guidedFailed = false;
+  if (guidedBook && !document.querySelector('script[data-leitura-voz]')) {
+    const reader = document.createElement('script');
+    reader.src = new URL('leitura-voz.js', script.src).href;
+    reader.dataset.leituraVoz = '';
+    reader.onerror = () => { guidedFailed = true; scan(document); };
+    document.head.append(reader);
+  }
   const speech = window.speechSynthesis;
   const hosts = new WeakMap();
   const sources = {
@@ -22,10 +31,14 @@
     'figure.excerto-foco > blockquote', 'blockquote.excerto-verso', 'blockquote.excerto-prosa',
     '.ler blockquote', '.ler .versos-fonte', '.ler .poema', '.ler .prosa', '.momento .materia blockquote', '[data-ouvir-texto]'
   ].join(',');
-  const excluded = 'nav,details:not([open]) > :not(summary),summary,button,input,textarea,select,script,style,svg,.numero,.vn,.pn,.pt-lapis,.pt-ouvir,sup,.notas,.of-so-leitor,[hidden],[aria-hidden="true"],[data-gravacao-literaria],[data-rtp-leitura]';
+  const excluded = 'nav,details:not([open]) > :not(summary),summary,button,input,textarea,select,script,style,svg,.numero,.vn,.pn,.pt-lapis,.pt-ouvir,.pt-voz,sup,.notas,.of-so-leitor,[contenteditable=true],[hidden],[aria-hidden="true"],[data-gravacao-literaria],[data-rtp-leitura]';
   let playing = null, serial = 0;
   function voice() {
-    return speech?.getVoices().find(v => /^pt[-_]pt$/i.test(v.lang));
+    try {
+      const local = speech?.getVoices().filter(v => v.localService && /^pt[-_]pt$/i.test(v.lang)) || [];
+      return local.find(v => /natural|neural|premium|enhanced|aprimorad|melhorad/i.test(v.name)) ||
+        local.find(v => v.default) || local[0];
+    } catch { return null; }
   }
   function el(tag, text) {
     const node = document.createElement(tag);
@@ -109,6 +122,10 @@
   }
   function mount(target, record, before = target) {
     if (hosts.has(target) || !target.parentElement || target.closest('nav,form,footer,.pt-ouvir')) return;
+    if (!record && !guidedFailed && (
+      (target.matches('[data-voz-passagem]') && document.querySelector('script[data-leitura-voz]')) ||
+      (guidedBook && target.matches('.texto-obra') && (!window.PTLeituraVoz || window.PTLeituraVoz.contem(target)))
+    )) return;
     if (!record && (!voice() || !window.SpeechSynthesisUtterance)) return;
     if (target.closest('.jogo .cartao')?.querySelector('[data-rtp-leitura]')) return;
     const block = target.closest('article.passagem,.source,figure,.ler,.materia,.pagina-livro') || target.parentElement;
@@ -174,6 +191,7 @@
     if (playing && (!playing.box.isConnected || !playing.box.getClientRects().length)) reset();
   }
   function ready() {
+    document.addEventListener('pt:leitura-voz-pronta', () => scan(document), {once:true});
     scan(document);
     speech?.addEventListener('voiceschanged',() => scan(document));
     new MutationObserver(changes => {

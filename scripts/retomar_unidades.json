@@ -1,0 +1,596 @@
+{
+  "m1-u1": {
+    "titulo": "Vozes da lírica medieval",
+    "licoes": [
+      [
+        "m1-f01",
+        "A língua que se canta"
+      ],
+      [
+        "m1-f02",
+        "Cercada pelas ondas"
+      ],
+      [
+        "m1-f04",
+        "Louvar e troçar"
+      ],
+      [
+        "m1-f05",
+        "Luna, lua: o que caiu pelo caminho"
+      ],
+      [
+        "m1-f19",
+        "As cantigas lado a lado"
+      ],
+      [
+        "m1-f21",
+        "Amar contra a vontade"
+      ]
+    ]
+  },
+  "m1-u2": {
+    "titulo": "A cidade na crónica de Fernão Lopes",
+    "licoes": [
+      [
+        "m1-f06",
+        "«Matam o Mestre!»"
+      ],
+      [
+        "m1-f07",
+        "Lisboa cercada"
+      ],
+      [
+        "m1-f08",
+        "Quem completa quem?"
+      ],
+      [
+        "m1-f10",
+        "Estar lá"
+      ],
+      [
+        "m1-f11",
+        "Ondas, gritos e grãos de trigo"
+      ],
+      [
+        "m1-f15",
+        "E, mas, portanto"
+      ],
+      [
+        "m1-f20",
+        "Entrar na cena"
+      ]
+    ]
+  },
+  "m2-u1": {
+    "titulo": "Ler a Farsa: desejos, escolhas e consequências",
+    "licoes": [
+      [
+        "m2-f01",
+        "Deram-lhe um provérbio"
+      ],
+      [
+        "m2-f02",
+        "Inês, como panela sem asa"
+      ],
+      [
+        "m2-f06",
+        "Quero asno que me leve"
+      ],
+      [
+        "m2-f07",
+        "Orações em cena"
+      ],
+      [
+        "m2-f14",
+        "As palavras também julgam"
+      ],
+      [
+        "m2-f16",
+        "O riso muda de alvo"
+      ]
+    ]
+  },
+  "m2-u2": {
+    "titulo": "Interpretar e representar: crítica, cena e atualidade",
+    "licoes": [
+      [
+        "m2-f08",
+        "Quem é, afinal, Inês Pereira?"
+      ],
+      [
+        "m2-f09",
+        "Asno ou cavalo, hoje"
+      ],
+      [
+        "m2-f10",
+        "Da página ao palco"
+      ],
+      [
+        "m2-f11",
+        "O que a farsa ensinou"
+      ],
+      "m2-f12",
+      "m2-f13",
+      [
+        "m2-f15",
+        "Uma língua, várias formas"
+      ]
+    ]
+  },
+  "m3-u1": {
+    "titulo": "Camões: o mundo e a voz",
+    "licoes": [
+      [
+        "m3-f02",
+        "Duas versões de 1498"
+      ],
+      [
+        "m3-f03",
+        "Jerónimos: ler um edifício"
+      ],
+      [
+        "m3-f04",
+        "Objetos com duas histórias"
+      ],
+      [
+        "m3-f05",
+        "Leonor e o perdigão"
+      ],
+      [
+        "m3-f09",
+        "Uma alma gentil, um «não sei quê»"
+      ],
+      [
+        "m3-f19",
+        "Mudar já não é o mesmo"
+      ]
+    ]
+  },
+  "m3-u2": {
+    "titulo": "Dentro da epopeia: celebrar e questionar",
+    "licoes": [
+      [
+        "m3-f10",
+        "Quem é a Musa?"
+      ],
+      [
+        "m3-f11",
+        "Uma língua, muitos países"
+      ],
+      [
+        "m3-f13",
+        "Um bicho da terra tão pequeno"
+      ],
+      [
+        "m3-f15",
+        "Poder, dever, querer"
+      ],
+      [
+        "m3-f16",
+        "Quem disse este verso?"
+      ],
+      [
+        "m3-f17",
+        "Celebrar e criticar no mesmo poema"
+      ],
+      [
+        "m3-f18",
+        "Uma epopeia por dentro"
+      ]
+    ]
+  },
+  "m4-u1": {
+    "titulo": "Pregar aos peixes",
+    "licoes": [
+      [
+        "m4-f01",
+        "Pregar a quem não ouve"
+      ],
+      [
+        "m4-f02",
+        "O sal e a terra"
+      ],
+      [
+        "m4-f04",
+        "Os grandes comem os pequenos"
+      ],
+      [
+        "m4-f06",
+        "Dizer é fazer"
+      ],
+      [
+        "m4-f10",
+        "Um peixe, um vício"
+      ],
+      [
+        "m4-f15",
+        "O que prende um texto"
+      ],
+      [
+        "m4-f25",
+        "Os peixes e os homens"
+      ]
+    ]
+  },
+  "m4-u2": {
+    "titulo": "O Romeiro diz «Ninguém»",
+    "licoes": [
+      [
+        "m4-f07",
+        "Ilumino a minha casa"
+      ],
+      [
+        "m4-f08",
+        "«Ninguém»"
+      ],
+      [
+        "m4-f09",
+        "O nome que se perde"
+      ],
+      [
+        "m4-f20",
+        "O que só se vê em palco"
+      ],
+      [
+        "m4-f26",
+        "Quem sabe o quê?"
+      ],
+      [
+        "m4-f28",
+        "O palco abriu uma pergunta"
+      ]
+    ]
+  },
+  "m4-u3": {
+    "titulo": "Trinta dias no abrigo",
+    "licoes": [
+      [
+        "m4-f11",
+        "A palavra contra o poder"
+      ],
+      [
+        "m4-f14",
+        "Trinta dias no abrigo"
+      ],
+      [
+        "m4-f27",
+        "Uma ideia precisa de uma prova"
+      ]
+    ]
+  },
+  "m5-u1": {
+    "titulo": "Um amor contra duas famílias",
+    "licoes": [
+      [
+        "m5-f02",
+        "Folheando os livros da cadeia"
+      ],
+      [
+        "m5-f04",
+        "A violência de um pai é sempre amor"
+      ],
+      [
+        "m5-f07",
+        "Quem faz o quê a quem"
+      ],
+      [
+        "m5-f08",
+        "Responder no alto mar"
+      ],
+      [
+        "m5-f09",
+        "Os lugares de Camilo"
+      ],
+      [
+        "m5-f17",
+        "A carta que não chegou"
+      ]
+    ]
+  },
+  "m5-u2": {
+    "titulo": "A casa dos Maias",
+    "licoes": [
+      [
+        "m5-f10",
+        "Sombrio casarão"
+      ],
+      [
+        "m5-f11",
+        "Jantar no Hotel Central"
+      ],
+      [
+        "m5-f12",
+        "A voz que se infiltra"
+      ],
+      [
+        "m5-f13",
+        "Falhámos a vida, menino!"
+      ],
+      [
+        "m5-f14",
+        "Do livro ao ecrã"
+      ],
+      [
+        "m5-f15",
+        "Dois modos de perder a vida"
+      ],
+      [
+        "m5-f16",
+        "Aprender a viver"
+      ]
+    ]
+  },
+  "m6-u1": {
+    "titulo": "O ideal e a rua",
+    "licoes": [
+      [
+        "m6-f01",
+        "O cavaleiro que encontra o nada"
+      ],
+      [
+        "m6-f02",
+        "Da procura ao descanso"
+      ],
+      [
+        "m6-f04",
+        "Como se ligam as orações"
+      ],
+      [
+        "m6-f06",
+        "«Ave-Marias»"
+      ],
+      [
+        "m6-f11",
+        "Quem conta a vida de um poeta"
+      ],
+      [
+        "m6-f13",
+        "O sonho pode pedir ação?"
+      ],
+      [
+        "m6-f14",
+        "Discordar sem excluir"
+      ]
+    ]
+  },
+  "m6-u2": {
+    "titulo": "A cidade inteira",
+    "licoes": [
+      [
+        "m6-f05",
+        "Palavras com passado"
+      ],
+      [
+        "m6-f07",
+        "Da «Noite Fechada» às «Horas Mortas»"
+      ],
+      [
+        "m6-f08",
+        "Cesário nos dias de hoje"
+      ],
+      [
+        "m6-f09",
+        "Fora do mundo, dentro da cidade"
+      ],
+      [
+        "m6-f12",
+        "Um cabaz pode tornar-se um corpo?"
+      ],
+      [
+        "m6-f15",
+        "Quem faz a rua"
+      ]
+    ]
+  },
+  "m7-u1": {
+    "titulo": "Pessoa: fingimento, memória e identidade",
+    "licoes": [
+      [
+        "m7-f01",
+        "Quantos somos?"
+      ],
+      [
+        "m7-f02",
+        "O poeta é um fingidor"
+      ],
+      [
+        "m7-f13",
+        "«Ela canta, pobre ceifeira»"
+      ],
+      [
+        "m7-f14",
+        "«Não sei se é sonho, se realidade»"
+      ],
+      [
+        "m7-f15",
+        "A infância que não tive"
+      ],
+      [
+        "m7-f34",
+        "«Chuva Oblíqua»"
+      ]
+    ]
+  },
+  "m7-u2": {
+    "titulo": "Heterónimos: modos de ver e de viver",
+    "licoes": [
+      [
+        "m7-f04",
+        "Pensar é estar doente dos olhos"
+      ],
+      [
+        "m7-f05",
+        "À beira do rio"
+      ],
+      [
+        "m7-f06",
+        "Da fábrica à «Tabacaria»"
+      ],
+      [
+        "m7-f07",
+        "Como se soubesse a verdade"
+      ],
+      [
+        "m7-f23",
+        "O pouco que duramos"
+      ],
+      [
+        "m7-f35",
+        "O rio e o olhar"
+      ],
+      [
+        "m7-f36",
+        "Nada, mas todos os sonhos"
+      ]
+    ]
+  },
+  "m7-u3": {
+    "titulo": "Mensagem : imaginar o país e confrontar as vozes",
+    "licoes": [
+      [
+        "m7-f08",
+        "Deus quer, o homem sonha, a obra nasce"
+      ],
+      [
+        "m7-f09",
+        "É a hora!"
+      ],
+      [
+        "m7-f10",
+        "Argumentar com versos"
+      ],
+      [
+        "m7-f11",
+        "Quantas vozes cabem num homem"
+      ]
+    ]
+  },
+  "m8-u1": {
+    "titulo": "Três vozes, um século",
+    "licoes": [
+      [
+        "m8-f01",
+        "Três vozes, um século"
+      ],
+      [
+        "m8-f03",
+        "Jorge de Sena, poeta testemunha"
+      ],
+      [
+        "m8-f04",
+        "Eugénio de Andrade: a palavra essencial"
+      ],
+      [
+        "m8-f05",
+        "Ana Luísa Amaral: reescrever a tradição"
+      ],
+      [
+        "m8-f06",
+        "Verbos que duram, palavras que apontam"
+      ],
+      [
+        "m8-f10",
+        "Poema com pintura ou álbum"
+      ],
+      [
+        "m8-f13",
+        "Quando as palavras se gastam"
+      ],
+      [
+        "m8-f14",
+        "A história de uma tigela"
+      ],
+      [
+        "m8-f15",
+        "A autora não é o poema"
+      ]
+    ]
+  },
+  "m8-u2": {
+    "titulo": "O que cabe num conto",
+    "licoes": [
+      [
+        "m8-f08",
+        "«George», uma mulher em três idades"
+      ],
+      [
+        "m8-f09",
+        "Três imagens ao acaso"
+      ],
+      [
+        "m8-f11",
+        "Caderno de campo"
+      ],
+      [
+        "m8-f12",
+        "Sugerir em vez de explicar"
+      ],
+      [
+        "m8-f16",
+        "Recorte de «George»"
+      ]
+    ]
+  },
+  "m9-u1": {
+    "titulo": "A pedra e o sonho",
+    "licoes": [
+      [
+        "m9-f01",
+        "Um convento, uma promessa"
+      ],
+      [
+        "m9-f02",
+        "Ver e não ver"
+      ],
+      [
+        "m9-f03",
+        "A voz que conta"
+      ],
+      [
+        "m9-f11",
+        "O cuidado também é ação"
+      ],
+      [
+        "m9-f12",
+        "Quando a música entra no projeto"
+      ],
+      [
+        "m9-f14",
+        "Um rei em miniatura"
+      ],
+      [
+        "m9-f15",
+        "A festa vista do outro lado"
+      ]
+    ]
+  },
+  "m9-u2": {
+    "titulo": "Quem fala e quem faz a obra",
+    "licoes": [
+      [
+        "m9-f04",
+        "Uma visita à Casa dos Bicos"
+      ],
+      [
+        "m9-f05",
+        "Os que carregaram a pedra"
+      ],
+      [
+        "m9-f07",
+        "Três anos numa resposta"
+      ],
+      [
+        "m9-f10",
+        "De quem é uma obra?"
+      ],
+      [
+        "m9-f13",
+        "Da pista à interpretação"
+      ],
+      [
+        "m9-f16",
+        "O instante dentro da duração"
+      ]
+    ]
+  }
+}

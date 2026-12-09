@@ -1,0 +1,114 @@
+[
+  {
+    "termo": "cantiga de amigo",
+    "definicao": "Composição da lírica medieval galego-portuguesa em que uma voz feminina fala da sua relação com o «amigo», palavra que aqui significa o amado. A jovem pode esperá-lo, celebrar o encontro ou lamentar uma ausência. Por vezes conversa com a mãe, as amigas ou elementos da natureza. Para reconhecer a situação, procura quem toma a palavra, a quem se dirige e o que espera dessa conversa.",
+    "exemplo": "Em «Ondas do mar de Vigo», de Martim Codax, a jovem pergunta às ondas se viram o amado. O nome de quem compôs a cantiga e a voz que pergunta pertencem a planos diferentes.",
+    "esquema": ["A jovem sente a ausência", "Pede notícias às ondas", "O refrão prolonga a espera"],
+    "ver": ["cantiga de amor", "sujeito poético", "refrão"]
+  },
+  {
+    "termo": "cantiga de amor",
+    "definicao": "Composição medieval galego-portuguesa em que uma voz masculina se apresenta ao serviço de uma senhora amada. Pode dirigir-lhe um elogio, pedir-lhe um favor ou lamentar o sofrimento de um amor sem correspondência. A relação exprime-se muitas vezes pelo vocabulário cortês da fidelidade e do serviço. Nesse contexto, «senhor» pode designar a mulher a quem o trovador se dirige e «coita» significa sofrimento.",
+    "exemplo": "Em «Quer’eu em maneira de proençal», D. Dinis anuncia que vai louvar a sua senhora. A voz apresenta o próprio canto como forma de lhe prestar serviço.",
+    "esquema": ["A voz declara a sua posição", "Louva ou suplica à senhora", "As palavras revelam a relação"],
+    "ver": ["cantiga de amigo", "sujeito poético", "apóstrofe"]
+  },
+  {
+    "termo": "conto",
+    "definicao": "Narrativa breve em que a seleção de acontecimentos, espaços e personagens concentra a atenção numa experiência ou num conflito. Uma elipse pode fazer passar muitos anos em poucas linhas. Um objeto aparentemente secundário pode revelar a sua importância no desfecho. Na leitura, vale a pena regressar à primeira página e perguntar que sentido ganha um pormenor inicial depois de conhecermos o fim.",
+    "exemplo": "Em «No moinho», de Eça de Queirós, o elogio que a vila faz de Maria da Piedade abre o conto. Regressar a esse elogio depois da última página ajuda a interpretar o julgamento dos vizinhos.",
+    "esquema": ["Repara no pormenor inicial", "Acompanha a mudança", "Relê o início à luz do desfecho"],
+    "ver": ["novela", "elipse", "narrador"]
+  },
+  {
+    "termo": "crónica",
+    "definicao": "Na tradição medieval, a crónica é uma narrativa histórica que organiza acontecimentos de um reinado ou de uma comunidade. O cronista recolhe, escolhe e articula informações para construir um relato. A ordem das cenas, as falas atribuídas aos intervenientes e o modo de apresentar a multidão influenciam a compreensão do sucedido. Na imprensa moderna, a mesma palavra também designa um texto breve de observação e comentário.",
+    "exemplo": "Na Crónica de D. João I, Fernão Lopes faz acompanhar o alarme que corre pelas ruas de Lisboa. Seguir os movimentos da população permite perceber como o rumor se transforma em ação coletiva.",
+    "esquema": ["Acontecimento recordado", "Escolhas de quem relata", "Perspetiva oferecida ao leitor"],
+    "ver": ["narração", "personagem coletiva", "narrador"]
+  },
+  {
+    "termo": "epopeia",
+    "definicao": "Poema narrativo de grande dimensão que dá relevo a feitos apresentados como memoráveis para uma comunidade. A ação pode incluir intervenções de deuses, relatos de acontecimentos anteriores e reflexões da voz que canta. Para acompanhar uma epopeia, identifica a ação principal e as mudanças de voz. Uma personagem pode interromper a viagem para contar o passado, enquanto o narrador pode deter-se para avaliar uma decisão.",
+    "exemplo": "Em Os Lusíadas, a viagem de Vasco da Gama enquadra o relato da história de Portugal aos ouvintes de Melinde. O leitor acompanha uma viagem e escuta uma personagem contá-la a partir de certo momento.",
+    "esquema": ["Segue a ação principal", "Identifica quem passa a narrar", "Relaciona o episódio com o feito coletivo"],
+    "ver": ["proposição", "invocação", "plano mitológico"]
+  },
+  {
+    "termo": "farsa",
+    "definicao": "Peça teatral que explora o cómico para tornar visíveis comportamentos, interesses ou conflitos. Uma promessa exagerada, uma frase ouvida pela pessoa errada ou uma mudança súbita de atitude podem ser suficientes para produzir o efeito. Como o texto se destina à representação, imagina também as entradas, os gestos e as diferentes posições das personagens. O público pode perceber a intenção que uma personagem tenta esconder de outra.",
+    "exemplo": "No final do Auto da Índia, a Ama assegura quanto sofreu com a ausência do Marido e quer saber se a nau traz carga. A proximidade das duas falas dá ao público matéria para interpretar a sua sinceridade.",
+    "esquema": ["Uma personagem procura convencer", "A cena revela um interesse", "O público reconhece o desfasamento"],
+    "ver": ["ironia dramática", "aparte", "didascália"]
+  },
+  {
+    "termo": "hino",
+    "definicao": "Composição poética ou musical que celebra uma figura, uma comunidade, uma ideia ou um valor. A celebração pode assumir a forma de louvor, pedido ou apelo. O ritmo, as repetições e a possibilidade de uma voz coletiva contribuem para a intensidade do discurso. Ao ler, identifica o que se exalta e procura os verbos que mostram o que a voz espera de quem é celebrado.",
+    "exemplo": "No «Hino à Razão», Antero de Quental dirige a palavra à Razão. O título ajuda a reconhecer a celebração e os pedidos mostram que a voz procura nela orientação.",
+    "esquema": ["Identifica o que se celebra", "Observa o louvor ou o apelo", "Explica a função atribuída ao destinatário"],
+    "ver": ["ode", "apóstrofe", "personificação"]
+  },
+  {
+    "termo": "novela",
+    "definicao": "Narrativa em prosa que costuma desenvolver uma ação central através de uma sucessão de episódios estreitamente ligados. Em geral, oferece mais espaço ao desenvolvimento do conflito do que o conto e mantém uma concentração maior do que o romance. Essas fronteiras são flexíveis. Para reconhecer a construção de uma novela, segue os desejos das personagens e observa como cada decisão reduz ou transforma as possibilidades que ainda lhes restam.",
+    "exemplo": "Em Amor de Perdição, de Camilo Castelo Branco, a oposição das famílias condiciona a relação de Simão e Teresa. As cartas mantêm o contacto entre os dois e revelam o que cada um sabe do outro.",
+    "esquema": ["Reconhece o desejo central", "Segue os obstáculos", "Observa as consequências de cada escolha"],
+    "ver": ["conto", "romance", "personagem principal"]
+  },
+  {
+    "termo": "ode",
+    "definicao": "Poema lírico que desenvolve de forma sustentada a celebração ou a reflexão sobre um tema. De origem antiga, a ode conheceu formas muito diferentes de ritmo, extensão e organização das estrofes. Pode falar a uma pessoa, contemplar um objeto ou interrogar uma experiência. Para a interpretar, acompanha o movimento da voz desde a imagem ou o apelo inicial até à atitude que se desenha no final.",
+    "exemplo": "Na ode de Ricardo Reis que começa «Vem sentar-te comigo, Lídia, à beira do rio», o convite para observar a água prepara a reflexão sobre como viver perante a passagem do tempo.",
+    "esquema": ["Uma imagem ou um convite", "Uma reflexão desenvolve-se", "A voz propõe uma atitude"],
+    "ver": ["hino", "sujeito poético", "estrofe"]
+  },
+  {
+    "termo": "realismo",
+    "definicao": "Movimento literário e artístico que, no século XIX, atribuiu especial importância à observação da vida contemporânea e das relações sociais. Na narrativa, uma casa, uma conversa ou uma despesa podem revelar as condições de vida de uma personagem e os valores do meio em que vive. A seleção desses pormenores exprime também um ponto de vista. Pergunta quem observa e o que a descrição permite compreender sobre aquela sociedade.",
+    "exemplo": "Na abertura de Os Maias, Eça de Queirós demora-se no Ramalhete. A descrição da casa e do que nela se conserva prepara o leitor para conhecer a história e a posição social da família Maia.",
+    "esquema": ["Observa um pormenor concreto", "Relaciona-o com o meio social", "Reconhece a perspetiva narrativa"],
+    "ver": ["descrição", "espaço social", "ironia"]
+  },
+  {
+    "termo": "romance",
+    "definicao": "Narrativa extensa, geralmente em prosa, que permite acompanhar personagens, conflitos e transformações ao longo do tempo. Pode reunir várias linhas de ação, alternar pontos de vista e relacionar a vida particular com a de um grupo social. O narrador decide que episódios desenvolve e quais resume. Em expressões como «romance tradicional» ou no título Romanceiro, a palavra tem outro sentido e designa uma composição narrativa em verso.",
+    "exemplo": "Em Os Maias, a história de Carlos inscreve-se na de várias gerações da família. A diferença entre o tempo dedicado a cada geração ajuda a perceber onde o narrador concentra o olhar.",
+    "esquema": ["Distingue as linhas de ação", "Segue o tempo de cada uma", "Relaciona destinos individuais e sociedade"],
+    "ver": ["novela", "tempo da história", "ritmo narrativo"]
+  },
+  {
+    "termo": "romance histórico",
+    "definicao": "Romance que situa a ação num passado reconhecível e combina elementos documentados com invenção narrativa. Pessoas que existiram podem contracenar com personagens inventadas. Um lugar ou uma data permitem situar o episódio, enquanto um diálogo, uma motivação ou um pensamento podem resultar da criação do autor. Uma boa leitura distingue esses planos e pergunta que aspeto do passado se torna visível pela escolha de determinada personagem.",
+    "exemplo": "Em Memorial do Convento, José Saramago cruza a construção do edifício de Mafra no reinado de D. João V com o percurso ficcional de Baltasar e Blimunda. A obra acompanha também o trabalho de quem transporta a pedra.",
+    "esquema": ["Situa o acontecimento histórico", "Identifica o trabalho da ficção", "Pergunta de quem é a perspetiva"],
+    "ver": ["romance", "crónica", "narrador"]
+  },
+  {
+    "termo": "romantismo",
+    "definicao": "Movimento literário e artístico que se afirmou na Europa entre o final do século XVIII e o século XIX. Os autores românticos exploraram a singularidade do indivíduo, a intensidade dos sentimentos, a liberdade criadora e a relação com a história e as tradições. Estas preocupações assumem formas diversas. Num texto concreto, procura o conflito entre uma aspiração pessoal e as forças familiares, sociais ou históricas que condicionam a sua realização.",
+    "exemplo": "Em Frei Luís de Sousa, a possibilidade de D. João de Portugal ter sobrevivido à batalha de Alcácer Quibir ameaça a vida que Madalena construiu. Garrett dá consequências íntimas a um acontecimento da história coletiva.",
+    "esquema": ["Uma aspiração individual", "Um limite familiar ou histórico", "Uma consequência para as personagens"],
+    "ver": ["romance histórico", "tragédia", "novela"]
+  },
+  {
+    "termo": "sermão",
+    "definicao": "Discurso de natureza religiosa pronunciado por um pregador diante de um auditório. Parte frequentemente de uma passagem da Bíblia para interpretar uma questão e orientar a conduta dos ouvintes. O pregador pode recorrer a exemplos, perguntas, comparações e apelos diretos. Para seguir o argumento, identifica a ideia inicial e observa em que momento a explicação do texto religioso se transforma numa interpelação dirigida a quem escuta.",
+    "exemplo": "No Sermão da Sexagésima, Vieira explica a imagem da semente que cai em terrenos diferentes. Em seguida, pergunta por que razão a palavra pregada produz tão poucos resultados e inclui-se entre os responsáveis pela resposta.",
+    "esquema": ["O pregador interpreta uma passagem", "Formula um problema", "Envolve os ouvintes na resposta"],
+    "ver": ["auditório", "conceito predicável", "peroração"]
+  },
+  {
+    "termo": "soneto",
+    "definicao": "Poema de forma fixa composto por catorze versos. Na tradição portuguesa mais frequente, organiza-se em dois quartetos de quatro versos e dois tercetos de três. A mudança de estrofe pode acompanhar uma alteração de imagem, de tom ou de raciocínio. Para descobrires como o poema progride, resume o que acontece em cada estrofe e relê o último verso em relação ao primeiro.",
+    "exemplo": "No soneto XII de «Passos da Cruz», de Fernando Pessoa, a pastora surge primeiro como uma figura que se afasta. Nos tercetos, quem fala passa a dirigir-se-lhe e a ligar o seu próprio futuro ao regresso dela.",
+    "esquema": ["Dois quartetos", "Dois tercetos", "Que mudança liga o início ao fim?"],
+    "ver": ["verso", "estrofe", "terceto"]
+  },
+  {
+    "termo": "tragédia",
+    "definicao": "Género dramático em que um conflito grave conduz a perdas irreparáveis. A ação ganha força quando as escolhas das personagens, as circunstâncias e o conhecimento tardio de um facto reduzem as possibilidades de saída. A morte pode integrar o desfecho, mas a dimensão trágica constrói-se antes desse momento. Segue o que cada personagem sabe em cada cena e identifica quando uma decisão se torna impossível de desfazer.",
+    "exemplo": "Frei Luís de Sousa é um drama romântico com construção trágica. O reconhecimento do Romeiro altera o significado da vida familiar de Madalena e Manuel e precipita o desfecho.",
+    "esquema": ["Surge um conflito grave", "Uma revelação estreita as saídas", "A perda torna-se irreparável"],
+    "ver": ["reconhecimento", "catástrofe", "presságio"]
+  }
+]

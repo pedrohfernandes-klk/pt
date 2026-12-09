@@ -166,12 +166,37 @@
 (function (doc) {
   'use strict';
   if (!doc.currentScript || doc.documentElement.dataset.appearanceSite !== 'pt') return;
+  // Os cartazes antigos estão incorporados no HTML. Excluir só a missão do Atlas
+  // antes de o carrossel construir as suas opções; as outras cartas mantêm a ordem.
+  function semMissaoAtlas(dados) {
+    if (dados && Array.isArray(dados.ordem)) {
+      dados.ordem = dados.ordem.filter(function (tipo) { return tipo !== 'atlas'; });
+    }
+    return dados;
+  }
+  if (window.CARTAZ_DADOS) semMissaoAtlas(window.CARTAZ_DADOS);
+  else if (doc.readyState === 'loading' && !Object.getOwnPropertyDescriptor(window,'CARTAZ_DADOS')) {
+    Object.defineProperty(window,'CARTAZ_DADOS',{configurable:true,set:function (dados) {
+      Object.defineProperty(window,'CARTAZ_DADOS',{value:semMissaoAtlas(dados),writable:true,configurable:true,enumerable:true});
+    }});
+  }
+  if (window.EPICartaz && doc.querySelector('.cz-linha')) {
+    doc.querySelectorAll('[data-cartaz][data-cz-feito] .cz-linha').forEach(function (linha) {
+      var slot = linha.closest('[data-cartaz]');
+      linha.remove();
+      slot.removeAttribute('data-cz-feito');
+      window.EPICartaz.montar(slot.parentElement);
+    });
+  }
   var assets = new URL('./', doc.currentScript.src);
   var identidade = doc.createElement('link');
   identidade.rel = 'stylesheet';
   identidade.href = new URL('identidade-leitura.css', assets).href;
   doc.head.appendChild(identidade);
-  ['indice-pt.js','leitura-editorial.js','ampliar-leitura.js','vinhetas.js','sublinhar.js','partilha-percursos.js','partilhar-qr.js','ouvir-leitura.js','tempo-projecao.js'].forEach(function (name) {
+  ['edicao-transversal.css','consulta-contexto.css'].forEach(function(name){
+    var folha=doc.createElement('link');folha.rel='stylesheet';folha.href=new URL(name,assets).href;doc.head.appendChild(folha);
+  });
+  ['indice-pt.js','leitura-editorial.js','ampliar-leitura.js','vinhetas.js','sublinhar.js','partilha-percursos.js','partilhar-qr.js','ouvir-leitura.js','tempo-projecao.js','atlas-creditos.js','consulta-contexto.js','edicao-transversal.js'].forEach(function (name) {
     var script = doc.createElement('script');
     if (name === 'partilha-percursos.js' || name === 'partilhar-qr.js') script.async = false;
     script.src = new URL(name, assets).href;

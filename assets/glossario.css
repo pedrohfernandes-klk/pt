@@ -1,0 +1,41 @@
+.gl-pagina { --gl-fundo:#f8f6ed; --gl-papel:#fffef9; --gl-tinta:#203c32; --gl-linha:#a7afa3; margin:0; color:var(--gl-tinta); background:var(--gl-fundo); font:400 1rem/1.53 Arial,Helvetica,sans-serif; }
+html[data-theme=dark] .gl-pagina { --gl-fundo:#18201c; --gl-papel:#232c26; --gl-tinta:#f2efe3; --gl-linha:#7f9184; }
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) .gl-pagina { --gl-fundo:#18201c; --gl-papel:#232c26; --gl-tinta:#f2efe3; --gl-linha:#7f9184; }}
+.gl-pagina *, .gl-pagina *::before { box-sizing:border-box; }
+.gl-pagina [hidden] { display:none!important; }
+.gl-pagina a { color:inherit; text-underline-offset:.2em; }
+.gl-pagina :focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+.gl-salto { position:absolute; inset-inline-start:1rem; top:-8rem; z-index:20; background:var(--gl-papel); padding:.55rem; }
+.gl-salto:focus { top:0; }
+.gl-barra { display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding:.45rem max(1rem,calc((100vw - 72rem)/2)); border-block-end:1px solid var(--gl-linha); }
+.gl-marca { display:inline-grid; place-items:center; background:var(--gl-tinta); color:var(--gl-papel)!important; width:2.9rem; min-height:2.8rem; font-weight:800; text-decoration:none; }
+.gl-barra nav { display:flex; align-items:center; flex-wrap:wrap; gap:.3rem 1rem; }
+.gl-barra nav a { display:inline-flex; min-height:44px; align-items:center; font-weight:650; }
+.gl-pagina main { max-width:76rem; margin:auto; padding:0 clamp(1rem,3vw,2.4rem) 4rem; }
+.gl-capa { border-bottom:3px solid currentColor; padding:clamp(1.7rem,5vw,4rem) 0 1.4rem; }
+.gl-capa h1 { font:750 clamp(2.4rem,6vw,5.1rem)/.98 Arial,Helvetica,sans-serif; letter-spacing:-.06em; margin:0; text-wrap:balance; }
+.gl-capa p { max-width:61ch; margin:.85rem 0 0; font:400 clamp(1.08rem,1.8vw,1.38rem)/1.45 Georgia,serif; }
+.gl-grelha { display:grid; grid-template-columns:minmax(15rem,.75fr) minmax(0,1.7fr); gap:clamp(1.2rem,4vw,3.8rem); padding-top:1.55rem; align-items:start; }
+#gl-indice { min-width:0; }
+#gl-indice h2 { font-size:1.1rem; margin:0 0 .65rem; }
+.gl-pesquisa label { display:block; font-size:.9rem; font-weight:650; }
+.gl-pesquisa input { width:100%; min-height:44px; margin:.3rem 0 .65rem; border:1px solid currentColor; padding:.5rem .7rem; color:inherit; background:var(--gl-papel); font:inherit; }
+#gl-estado { margin:0 0 .5rem; min-height:0; font-size:.9rem; }
+.gl-grupo { border-top:1px solid var(--gl-linha); }
+.gl-grupo summary { cursor:pointer; padding:.65rem .15rem; min-height:44px; font-weight:650; }
+.gl-grupo ul { list-style:none; margin:0; padding:0 0 .6rem 1rem; }
+.gl-grupo li a { display:block; min-height:34px; padding:.2rem 0; }
+.gl-grupo a[aria-current] { font-weight:800; }
+#gl-leitura { min-width:0; }
+.gl-familia .pt-verbete { padding:clamp(1rem,3vw,2rem); margin:0 0 1rem; color:var(--gl-tinta); background:var(--gl-papel); border:1px solid var(--gl-linha); border-block-start:4px solid var(--gl-tinta); overflow-wrap:anywhere; scroll-margin-block-start:1rem; }
+.gl-pagina .pt-verbete::before { content:attr(data-familia); display:block; font:650 .83rem/1.4 Arial,sans-serif; margin-bottom:.45rem; }
+.gl-pagina .pt-verbete h2 { margin:0 0 .65rem; letter-spacing:-.045em; font:750 clamp(1.9rem,3.5vw,3.25rem)/1.07 Arial,sans-serif; }
+.gl-pagina .pt-verbete p { max-width:65ch; font:400 clamp(1.05rem,1.65vw,1.24rem)/1.57 Georgia,serif; margin:.25rem 0 .7rem; }
+.gl-pagina .pt-verbete h3 { font:700 1rem/1.4 Arial,sans-serif; margin:1.25rem 0 .35rem; }
+.gl-pagina .pt-verbete-esquema { display:grid; gap:.5rem; padding:0; list-style:none; counter-reset:passo; }
+.gl-pagina .pt-verbete-esquema li { counter-increment:passo; padding:.5rem .7rem; border-left:2px solid currentColor; background:var(--gl-fundo); }
+.gl-pagina .pt-verbete-esquema li::before { content:counter(passo) ". "; font-weight:750; }
+.gl-pagina .pt-verbete ul { padding-inline-start:1.3rem; margin:0; }
+.gl-pagina .pt-verbete li { margin:.18rem 0; }
+@media(max-width:720px){.gl-grelha{grid-template-columns:1fr;}.gl-capa {padding-top:1.4rem;}.gl-barra nav{gap:.65rem;}}
+@media print{.gl-barra,#gl-indice,.gl-pagina .gl-salto {display:none!important;}.gl-grelha { display:block; }.gl-pagina {color:#000;background:#fff;}.gl-pagina article {break-inside:avoid;}}

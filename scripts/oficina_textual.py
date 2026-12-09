@@ -27,10 +27,10 @@ def diagrama(d, uid):
             f'<p class="erro-logico"><strong>Armadilha de leitura</strong> {texto(d["erro"])}</p></details>')
 
 
-def imagem(d, raiz, uid):
+def imagem(d, raiz, uid, unidade):
     src = escape(raiz + d.get('miniatura', d['imagem']), quote=True)
     grande = escape(raiz + d.get('ampliada', d['imagem']), quote=True)
-    return (f'<figure class="oficina-imagem" id="{uid}"><a data-ampliar-leitura href="{grande}" '
+    return (f'<figure class="oficina-imagem" id="{uid}" data-anotar-unidade="{escape(unidade, quote=True)}"><a data-ampliar-leitura href="{grande}" '
             f'aria-label="Ampliar imagem: {escape(d["alt"], quote=True)}">'
             f'<img src="{src}" width="{d["largura"]}" height="{d["altura"]}" loading="lazy" decoding="async" alt="{escape(d["alt"], quote=True)}">'
             '<span aria-hidden="true">Ampliar</span></a>'
@@ -68,7 +68,7 @@ def compor(codigo, projetada=False):
         consolidar = (f'<h5>{texto(materia["conceito"])}</h5><p>{texto(materia["explicacao"])}</p>'
                       f'<p>{texto(materia["contraste"])}</p><p><strong>Experimenta.</strong> {texto(materia["aplicar"])}</p>')
         referencia = f'<p>{texto(materia["paginas"])}</p>'
-    figuras = ''.join(imagem(doc, raiz, f'{unidade}-imagem-{i}') for i, doc in enumerate(dados['imagens'], 1))
+    figuras = ''.join(imagem(doc, raiz, f'{unidade}-imagem-{i}', codigo) for i, doc in enumerate(dados['imagens'], 1))
     documentos = (f'<details class="oficina-documentos" id="{unidade}-documentos">'
                   f'<summary>Observar {"o documento" if len(dados["imagens"]) == 1 else "os documentos"}</summary>'
                   f'{figuras}</details>') if figuras else ''

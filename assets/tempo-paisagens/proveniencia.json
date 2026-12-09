@@ -1,0 +1,40 @@
+{
+  "licenca": "CC0 1.0 Universal",
+  "licencaUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "politicaDaColecao": "https://polyhaven.com/license",
+  "imagens": [
+    {
+      "ficheiro": "mare.webp",
+      "titulo": "Blouberg Sunrise 2",
+      "descricao": "Mar, areia e nuvens na praia de Blouberg ao nascer do sol.",
+      "credito": "Greg Zaal, Poly Haven",
+      "fonte": "https://polyhaven.com/a/blouberg_sunrise_2",
+      "original": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/blouberg_sunrise_2_1k.hdr",
+      "copiaUtilizada": "https://github.com/mrdoob/three.js/blob/4ac024e9b51e1b2f15612164178876ee84c79f74/examples/textures/equirectangular/blouberg_sunrise_2_1k.hdr",
+      "blobDaCopia": "a35949f9ebe07cffc4096e6bee2e74ab0f871142",
+      "edicao": "Enquadramento em perspetiva do panorama HDR fotográfico e conversão para WebP."
+    },
+    {
+      "ficheiro": "nevoa.webp",
+      "titulo": "Spruit Sunrise",
+      "descricao": "Uma camada baixa de neblina entre o prado e as árvores ao amanhecer.",
+      "credito": "Greg Zaal, Poly Haven",
+      "fonte": "https://polyhaven.com/a/spruit_sunrise",
+      "original": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/4k/spruit_sunrise_4k.hdr",
+      "copiaUtilizada": "https://github.com/mrdoob/three.js/blob/4ac024e9b51e1b2f15612164178876ee84c79f74/examples/textures/equirectangular/spruit_sunrise_4k.hdr.jpg",
+      "blobDaCopia": "c815c4c04dcfb5e07eed8fe0608d83569941ade9",
+      "edicao": "Enquadramento em perspetiva da versão JPEG do panorama fotográfico e conversão para WebP."
+    },
+    {
+      "ficheiro": "nuvens.webp",
+      "titulo": "Immenstädter Horn",
+      "descricao": "Nuvens claras sobre a linha de montanhas e o bosque vistos de uma colina.",
+      "credito": "Andreas Mischok, Poly Haven",
+      "fonte": "https://polyhaven.com/a/immenstadter_horn",
+      "original": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/immenstadter_horn_1k.hdr",
+      "copiaUtilizada": "https://github.com/pmndrs/drei-assets/blob/456060a26bbeb8fdf79326f224b6d99b8bcce736/hdri/immenstadter_horn_1k.hdr",
+      "blobDaCopia": "39b9ad66f54e2922feea4886659b809e7295417f",
+      "edicao": "Enquadramento em perspetiva do panorama HDR fotográfico e conversão para WebP."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+a.pt-referencia {color:inherit;text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.18em;}
+a.pt-referencia[data-consulta-tipo=lugar]{text-decoration-style:dotted}
+a.pt-referencia:focus-visible,dialog.pt-consulta-ficha :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+dialog.pt-consulta-ficha{box-sizing:border-box;position:fixed;inset:0;width:min(39rem,calc(100vw - 1.4rem));max-height:85dvh;margin:auto;overflow:auto;overscroll-behavior:contain;isolation:isolate;color:var(--pt-tinta,#252127);background:var(--pt-papel,#fff9ed);border:1px solid currentColor;border-block-start:5px solid var(--pv-acao,#642542);padding:clamp(1rem,3vw,2rem);box-shadow:4px 4px 0 var(--pt-papel,#fff9ed),5px 5px 0 currentColor}
+.pt-consulta-ficha::backdrop{background:rgb(24 22 29 / .58)}
+.pt-consulta-ficha>header,.pt-consulta-ficha>footer{position:static;display:flex;align-items:center;justify-content:space-between;gap:.8rem;background:transparent;color:inherit;padding:0;min-height:44px}
+.pt-consulta-ficha>header span{font:650 .78rem/1.4 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.pt-consulta-ficha>header button,.pt-consulta-ficha>footer a{color:inherit;min-height:44px;display:inline-flex;align-items:center;font:650 .9rem/1.4 system-ui,sans-serif}
+.pt-consulta-ficha>header button{background:transparent;border:1px solid currentColor;padding:.4rem .8rem;cursor:pointer}
+.pt-consulta-ficha .pt-verbete{margin:0;padding:0;border:0;color:inherit;background:transparent;box-shadow:none}
+.pt-consulta-ficha .pt-verbete h2{font:500 clamp(1.9rem,5vw,3rem)/1.08 Georgia,serif;letter-spacing:-.035em;color:inherit;margin:.5rem 0 .8rem}
+.pt-verbete p{font-size:1.04rem;line-height:1.58}.pt-consulta-ficha .pt-verbete p{text-align:start;color:inherit}
+.pt-verbete ol{padding-inline-start:1.45rem}.pt-verbete figure{margin:.8rem 0}.pt-verbete figcaption{font:.83rem/1.4 system-ui,sans-serif}
+.pt-consulta-ficha .pt-verbete a,.pt-consulta-ficha>footer a{color:inherit;text-underline-offset:.16em}
+.pt-consulta-ficha>footer{margin-top:1rem;border-block-start:1px solid currentColor}
+@media(max-width:35rem){dialog.pt-consulta-ficha{max-height:82dvh;width:calc(100% - 1.25rem);padding:1rem}}
+@media(prefers-color-scheme:dark){html:not([data-theme=light]) dialog.pt-consulta-ficha{background:var(--pt-papel,#28252a);color:var(--pt-tinta,#fff4df)}}
