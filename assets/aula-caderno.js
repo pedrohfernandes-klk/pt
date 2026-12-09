@@ -74,6 +74,13 @@
 
   function show(focus) {
     const current = panes.find(pane => '#' + pane.id === location.hash) || panes[0];
+    if (!current.querySelector('[data-romeiro-cena]')) {
+      const endereco = new URL(location.href);
+      if (endereco.searchParams.has('romeiro')) {
+        endereco.searchParams.delete('romeiro');
+        history.replaceState(history.state, '', endereco);
+      }
+    }
     const principal = current.dataset.base || current.id;
     index = percurso.findIndex(pane => pane.id === principal);
     const [uid, phase] = principal.split('-');

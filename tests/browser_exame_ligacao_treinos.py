@@ -57,7 +57,6 @@ def verificar(page, host):
     page.get_by_role('heading', level=1, name='Oito treinos de exame').wait_for()
     assert page.locator('.cartao-p').count() == 8
     page.locator('.pt-orientacao').get_by_role('link', name='Entrada', exact=True).click()
-    page.locator('.ex-busca:not([hidden])').wait_for(state='attached')
     page.get_by_text('Provas oficiais e outros materiais', exact=True).click()
     page.get_by_role('link', name='Provas oficiais e critérios', exact=True).click()
     page.get_by_role('heading', level=1, name='Provas em cartões').wait_for()

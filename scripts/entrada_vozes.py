@@ -69,7 +69,6 @@ def run(verificar):
         if estilo_anterior:
             s = s.replace('<!-- lugar-do-estilo-dos-anos -->', bloco("estilo", estilo), 1)
         else:
-            s = s.replace(' Abre o caderno do módulo que estás a estudar.</p>', '<!-- conselho-dos-cadernos --></p>', 1)
             s = s.replace('</head>', bloco("estilo", estilo) + '</head>', 1)
         if not ano:
             if s.count(LEAD) != 1:
@@ -84,6 +83,7 @@ def run(verificar):
             if indice in s:
                 s=s.replace(indice,bloco("glossario",'<a href="glossario/">Glossário</a>')+indice,1)
         else:
+            s = s.replace(' Abre o caderno do módulo que estás a estudar.</p>', '<!-- conselho-dos-cadernos --></p>', 1)
             alvo = re.search(r'<header class="p-cab">.*?</header>', s, re.S)
             if not alvo:
                 raise ValueError(f"O ano {ano + 9} não tem capa")

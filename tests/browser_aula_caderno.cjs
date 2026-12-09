@@ -103,6 +103,7 @@ const origin = 'http://portugues.test/pt/';
                 assert.equal(await page.locator('#seguinte-aula').innerText(),'Fase seguinte →');
                 await page.locator('#anterior-aula').click();
                 await panel.waitFor();
+                assert.equal(new URL(page.url()).searchParams.has('romeiro'),false);
                 assert.equal(await page.locator('#posicao-aula').innerText(),'1 de 6');
               }
             }
