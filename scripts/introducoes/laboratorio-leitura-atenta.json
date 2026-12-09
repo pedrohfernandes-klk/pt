@@ -1,4 +1,36 @@
 {
+  "m1-u1": [
+    {
+      "titulo": "O que muda no último adjetivo de «Ai dona fea»?",
+      "paragrafos": [
+        "Lê dois versos de João Garcia de Guilhade: «e vedes como vos quero loar: / dona fea, velha e sandia!». «Loar» significa louvar. Se a cantiga terminasse logo depois de «loar», quem ouve ficaria à espera de um elogio. O verso seguinte preenche essa expectativa com três palavras. Para perceber o que faz a enumeração, experimenta tapar a última e observa o que as outras duas têm em comum.",
+        "«Fea» apresenta um juízo sobre a aparência e «velha» aponta a idade, usada aqui com intenção ofensiva. Destapado o último adjetivo, o ataque alcança outro domínio: «sandia» significa insensata. A voz que prometeu louvar arroga-se agora o direito de julgar também o entendimento da mulher. A lista interessa tanto pelo que acrescenta como pelo lugar em que termina. Quando explicares o efeito, atribui esses juízos a quem canta. Os dois versos dão-nos a ver como uma voz procura humilhar a pessoa a quem se dirige; nada provam acerca das qualidades reais dessa pessoa."
+      ],
+      "tarefa": "Experimenta uma versão trocada: «dona sandia, velha e fea». A promessa de louvor continuaria a ser contrariada? Que mudança deixaria de ocorrer no final do verso? Responde às duas perguntas com palavras da cantiga.",
+      "resposta": "Sim. Depois de «loar», continuariam a surgir qualificações ofensivas. Na ordem original, «sandia» alarga no fim o ataque da aparência e da idade ao entendimento. Na ordem trocada, esse juízo já teria sido feito na primeira palavra da lista e o verso acabaria por regressar à aparência.",
+      "paginas": "Livro de apoio ao exame, p. 283. O comentário à enumeração em «Nevoeiro», de Fernando Pessoa, mostra como distinguir os diferentes domínios reunidos numa lista. O exercício aplica essa operação à cantiga de João Garcia de Guilhade, transcrita no catálogo do site a partir das Cantigas Medievais Galego-Portuguesas, cantiga 1520.",
+      "obra": {
+        "url": "medieval/guilhade-ai-dona-fea.html#texto",
+        "rotulo": "Ler as três estrofes de «Ai dona fea»"
+      }
+    }
+  ],
+  "m1-u2": [
+    {
+      "titulo": "Quem vai em socorro do Mestre quando se ouve «Acorramos»?",
+      "paragrafos": [
+        "Na Crónica de D. João I, o pajem atravessa Lisboa a cavalo e grita: «Acorrei ao Mestre, que o matam!» Pouco depois, Álvaro Pais também cavalga e dirige-se à gente com estas palavras: «Acorramos ao Mestre, amigos!» Nas duas falas está em causa acudir, isto é, ir em socorro de alguém. Se contares apenas que ambos pedem ajuda para o Mestre, conservas o objetivo, mas perdes uma diferença que a multidão pode ouvir.",
+        "Repara na terminação de cada verbo. «Acorrei» dirige o apelo a um «vós». Uma maneira de o contar em discurso indireto seria: o pajem pediu aos ouvintes que fossem socorrer o Mestre. «Acorramos» introduz um «nós»: quem fala inclui-se no grupo chamado a agir. A palavra «amigos» torna explícito o modo como Álvaro Pais trata os que o rodeiam. A primeira forma verbal, por si só, também não permite concluir que o pajem ficou quieto. O cronista acaba de o mostrar a cavalgar. Uma coisa é a quem o verbo dirige o pedido; outra é o movimento que a narração atribui à personagem."
+      ],
+      "tarefa": "Um locutor resume a segunda fala assim: «Álvaro Pais mandou os amigos irem sozinhos em socorro do Mestre.» Reescreve-a em discurso indireto e justifica a alteração com uma palavra exata do apelo.",
+      "resposta": "Álvaro Pais exortou os amigos a irem com ele em socorro do Mestre. «Acorramos» inclui o próprio Álvaro Pais na ação proposta. Dizer que os mandou ir sozinhos inverteria precisamente a informação que a primeira pessoa do plural acrescenta ao apelo.",
+      "paginas": "Livro de apoio ao exame, p. 194, quadro sobre a reprodução do discurso direto e indireto no estudo de Os Maias. As duas falas provêm da leitura direta de Fernão Lopes, Crónica de D. João I, primeira parte, capítulo 11 na numeração do caderno, parágrafos [1] e [2] da passagem.",
+      "obra": {
+        "url": "cronica/cap-11.html#texto",
+        "rotulo": "Conferir as falas do pajem e de Álvaro Pais"
+      }
+    }
+  ],
   "m2-u2": [
     {
       "titulo": "Inês borda e canta duas vezes. Quem a ouve?",
@@ -13,6 +45,23 @@
       "obra": {
         "url": "ines/peca.html#entrada-1",
         "rotulo": "Ler a entrada de Inês em casa na Farsa de Inês Pereira"
+      }
+    }
+  ],
+  "m2-u1": [
+    {
+      "titulo": "Que se pode saber de Pêro por um presente que ninguém recebe?",
+      "paragrafos": [
+        "Pêro Marques quer fazer boa figura na primeira visita a Inês. Trouxe peras para lhe oferecer e procura-as no capelo, uma peça do vestuário onde guardava objetos. A série de nomes faz-nos acompanhar a busca. Há chocalhos, um novelo, peias e um pente. Quando chega àquilo que realmente queria encontrar, a enumeração dá lugar a uma pergunta: «E as pêras? Onde estão?» Se fosses representar a cena, em que palavra deixarias de mostrar objetos para começares a procurar em vão?",
+        "Distingue o que a turma pode ver da explicação que ouve. Um ator pode tirar o novelo e continuar a remexer no capelo. O público percebe que as peras faltam. Pêro avança então uma explicação: «Algum rapaz m'as comeu». A fala informa-nos daquilo que Pêro julga ter acontecido. Na cena ninguém viu o rapaz comer as peras. Se pusesses um rapaz a roubá-las diante do público, terias acrescentado à peça uma certeza tua.",
+        "Usa a observação para caracterizar o pretendente. O novelo que ele encontra atrasa a oferta que queria fazer. A lembrança de que trazia as peras «de boa mente» deixa ouvir o embaraço de quem precisa de explicar um gesto bem-intencionado que falhou. Para defender essa leitura, já tens uma ação observável e palavras da personagem."
+      ],
+      "tarefa": "Um programa de sala anuncia: «Pêro quer oferecer peras a Inês, mas um rapaz roubou-lhas.» Reescreve a segunda metade para que distinga o que a cena mostra do que Pêro supõe. Acrescenta uma indicação de gesto para o ator no momento de dizer «Onde estão?».",
+      "resposta": "«Pêro quer oferecer peras a Inês, mas não as encontra e suspeita que um rapaz as comeu.» Ao perguntar «Onde estão?», o ator pode virar o capelo para baixo e ficar a olhar para o novelo na outra mão. É uma escolha de encenação que torna visível a ausência do presente.",
+      "paginas": "Método de caracterização de uma personagem por indícios das suas falas no livro de apoio ao exame, p. 131, a propósito de Maria em Frei Luís de Sousa. Aplicação à primeira visita de Pêro Marques na edição da Farsa de Inês Pereira do site.",
+      "obra": {
+        "url": "ines/peca.html#entrada-3",
+        "rotulo": "Ler a cena das peras na primeira visita de Pêro"
       }
     }
   ],
