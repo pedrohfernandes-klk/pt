@@ -17,6 +17,7 @@ on:
       - 'scripts/oficinas_textuais.json'
       - 'tests/test_oficinas_textuais.py'
       - 'tests/browser_sala_leitura.cjs'
+      - 'tests/browser_aula_caderno.cjs'
       - '.github/workflows/pt-aulas-leitura.yml'
   workflow_dispatch:
 permissions:

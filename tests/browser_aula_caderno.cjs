@@ -40,7 +40,8 @@ const origin = 'http://portugues.test/pt/';
           await confronto.locator('summary').click();
           assert(await confronto.locator('p').isVisible());
           await etapa.locator('.avancar-etapa a').first().click();
-          await page.locator('#'+uid+'-exemplo > .exemplo-lido:first-child').waitFor({state:'visible'});
+          const exemplo=page.locator('#'+uid+'-exemplo');
+          await exemplo.locator(':scope > .pt-transferencia + .exemplo-lido').waitFor({state:'visible'});
           await page.locator('#'+uid+'-exemplo .avancar-etapa a').first().click();
           const pratica=page.locator('#'+uid+'-praticar');
           await pratica.locator('.caderno-pratica-acoes + .treino-autonomo').waitFor({state:'visible'});
@@ -127,7 +128,15 @@ const origin = 'http://portugues.test/pt/';
               if (m === 1 && n === 1) {
                 assert.equal(await comment.locator('em').allTextContents().then(words => words.join(', ')), 'bailai, bailemos');
                 assert.equal(await link.textContent(), 'paralelismo');
-                assert.equal(await link.evaluate(el => el.href), origin + 'm1/licao-m1-f19/');
+                const aula=page.url();
+                await link.click();
+                const definicao=page.getByRole('dialog',{name:'paralelismo',exact:true});
+                await definicao.waitFor();
+                assert(await definicao.locator('article p').first().isVisible());
+                assert.equal(await definicao.getByRole('link',{name:'Abrir no glossário'}).getAttribute('href'),origin+'glossario/#paralelismo');
+                await definicao.getByRole('button',{name:'Fechar',exact:true}).click();
+                await definicao.waitFor({state:'detached'});
+                assert.equal(page.url(),aula);
               }
               const activity=panel.locator('.atividade-aula');
               assert.equal(await activity.getAttribute('open'),null);
@@ -139,6 +148,7 @@ const origin = 'http://portugues.test/pt/';
         }
         await page.locator('#anterior-aula').click();
         await page.waitForURL('**/#u'+units+'-quadro');
+        await page.locator('#u'+units+'-quadro').waitFor({state:'visible'});
         await page.keyboard.press('ArrowLeft');
         await page.waitForURL('**/#u'+units+'-esquema');
         await page.reload();
