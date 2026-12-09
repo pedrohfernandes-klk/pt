@@ -49,8 +49,10 @@
     if (fig?.querySelector('img')) return ['imagem',fig.querySelector('img').alt];
     if (livro) return [el.matches('.rubrica,[data-credito-editorial]')?'autoria':'mencao',livro.querySelector('h1')?.textContent];
     if (el.closest('.video-autor')) return ['audiovisual',el.closest('.video-autor').querySelector('.credito-video cite')?.textContent];
-    if (!el.matches('.pt-intro-fonte,.rc-fonte,.pass-fonte,[data-credito-editorial],figcaption,small,.pv-autor') && !fig)
-      return ['mencao',el.closest('section,article')?.querySelector('h2,h3,h4')?.textContent || document.querySelector('main h1')?.textContent || document.title];
+    if (!el.matches('.pt-intro-fonte,.rc-fonte,.pass-fonte,[data-credito-editorial],figcaption,small,.pv-autor') && !fig) {
+      const pergunta = el.closest('.pt-estudo-texto')?.querySelector(':scope > summary');
+      return ['mencao',pergunta?.textContent || el.closest('section,article')?.querySelector('h2,h3,h4')?.textContent || document.querySelector('main h1')?.textContent || document.title];
+    }
     const titulo = el.querySelector('cite,i')?.textContent;
     const credito = el.querySelector('input,textarea,[contenteditable],[data-nota-pessoal],[data-anotar-unidade]') ? '' : limpo(el.textContent);
     return ['fonte',titulo || (credito && credito !== nome && credito.length < 205 ? credito : document.title.split(' · Português')[0])];
