@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-PT" data-appearance-family="cards" data-appearance-site="pt" data-pt-paleta="10">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A escolha · Escrita em série · M2</title>
+<link rel="stylesheet" href="../../assets/appearance.css">
+<script defer src="../../assets/appearance.js"></script>
+<script defer src="../../assets/tempo-projecao.js"></script>
+<style>
+:root{color-scheme:light dark;--fundo:#f5f2ea;--papel:#fffdf7;--tinta:#201b17;--acento:#754029;--linha:#a4907e}
+@media(prefers-color-scheme:dark){:root{--fundo:#201b17;--papel:#2c2520;--tinta:#fff5e8;--acento:#ffc5a6;--linha:#9b8272}}
+html[data-palette-theme="dark"]{--fundo:#201b17;--papel:#2c2520;--tinta:#fff5e8;--acento:#ffc5a6;--linha:#9b8272}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--tinta);font:1.04rem/1.55 system-ui,sans-serif}
+main{width:min(50rem,calc(100% - 2rem));margin:auto;padding:1.5rem 0 5.5rem}nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1rem;margin-bottom:1.5rem}
+a{color:var(--acento);text-underline-offset:.2em}a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.marca{font-size:.77em;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--acento)}
+h1,h2{font-family:Georgia,serif;line-height:1.13}h1{font-size:clamp(2rem,7vw,4.25rem);margin:.1em 0 .25em}h2{font-size:clamp(1.55rem,4vw,2.4rem);margin:0}
+header p{margin:.5rem 0 1.3rem}article{padding:clamp(1.15rem,4vw,2.3rem);border:1px solid var(--linha);border-top:4px solid var(--acento);background:var(--papel)}
+.medida{font-size:.86em;font-weight:750;margin:.5rem 0 1rem}.frase{border-inline-start:2px solid var(--linha);padding-inline-start:1rem;font-style:italic}.fecho{margin-bottom:0}details{margin-top:1.3rem}summary{cursor:pointer}
+html.proj main{width:min(65rem,calc(100% - 2rem));font-size:clamp(1.2rem,2.4vw,1.85rem)}html.proj header p,html.proj details{display:none}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Navegação"><a href="../">← Caderno do Módulo 2</a><a id="modo" href="?projetar=1">Projetar</a></nav>
+<header><div class="marca">Módulo 2 · Escrita em série</div><h1>A escolha</h1><p>Uma história inspirada na <em>Farsa de Inês Pereira</em>, de Gil Vicente.</p></header>
+<article aria-labelledby="episodio">
+<h2 id="episodio">01 · A escolha</h2>
+<p class="medida">5 minutos · 50 a 80 palavras</p>
+<p><strong>Contexto.</strong> <span id="contexto">Portugal, 1523. Queres casar para sair de casa. Tens duas possibilidades: uma pessoa elegante e inteligente, mas pobre, e outra rica e trabalhadora, mas pouco interessante.</span></p>
+<p><strong>Tarefa.</strong> <span id="tarefa">Conta quem escolhes, porquê e como imaginas a tua vida depois do casamento.</span></p>
+<p id="frase" class="frase">«Finalmente, vou sair desta casa!»</p>
+<p class="fecho"><strong>Guarda o texto.</strong> A história continua.</p>
+</article>
+<details id="anteriores" hidden><summary>Episódios já abertos neste navegador</summary><ul id="lista"></ul></details>
+</main>
+<script>
+(() => {
+  const key = 'pt-m2-escrita-abertos-v1';
+  const byId = id => document.getElementById(id);
+  const modo = byId('modo');
+  const projection = new URLSearchParams(location.search).get('projetar') === '1';
+  if (projection) { document.documentElement.classList.add('proj'); modo.textContent = 'Sair da projeção'; }
+  function ler(frag) {
+    if (!frag.startsWith('#episodio=') || frag.length > 4200) return null;
+    try {
+      const ep = JSON.parse(decodeURIComponent(frag.slice(10)));
+      return Array.isArray(ep) && ep.length === 4 &&
+        Number.isInteger(ep[0]) && ep[0] >= 2 && ep[0] <= 12 &&
+        ep.slice(1).every(s => typeof s === 'string' && s.trim() && s.length <= 280) ? ep : null;
+    } catch { return null; }
+  }
+  function render() {
+    const ep = ler(location.hash);
+    const hash = ep ? location.hash : '';
+    modo.href = (projection ? location.pathname : '?projetar=1') + hash;
+    byId('episodio').textContent = ep ? String(ep[0]).padStart(2,'0') + ' · ' + ep[1] : '01 · A escolha';
+    byId('contexto').textContent = ep ? ep[2] : 'Portugal, 1523. Queres casar para sair de casa. Tens duas possibilidades: uma pessoa elegante e inteligente, mas pobre, e outra rica e trabalhadora, mas pouco interessante.';
+    byId('tarefa').textContent = ep ? ep[3] : 'Conta quem escolhes, porquê e como imaginas a tua vida depois do casamento.';
+    byId('frase').hidden = Boolean(ep);
+    if (projection) return;
+    let known = {};
+    try {
+      known = JSON.parse(localStorage.getItem(key)) || {};
+      if (ep) { known[ep[0]] = hash; localStorage.setItem(key,JSON.stringify(known)); }
+    } catch { }
+    const items = Object.values(known).filter(v => typeof v === 'string' && ler(v)).sort((a,b) => ler(a)[0]-ler(b)[0]);
+    const list = byId('lista');
+    list.replaceChildren();
+    byId('anteriores').hidden = !items.length;
+    if (items.length) for (const link of ['',...items]) {
+      const item = document.createElement('li');
+      const a = document.createElement('a');
+      const value = ler(link);
+      a.href = link || location.pathname;
+      a.textContent = value ? String(value[0]).padStart(2,'0')+' · '+value[1] : '01 · A escolha';
+      item.append(a); list.append(item);
+    }
+  }
+  render();
+  window.addEventListener('hashchange',render);
+})();
+</script>
+</body>
+</html>
