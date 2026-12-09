@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+import unicodedata
 from html import escape
 from pathlib import Path
 import mapas_leitura
@@ -61,16 +62,28 @@ def abertura(dados):
             "".join(paragrafo(p) for p in dados["paragrafos"][1:]) + leitura(dados) + "</div></details></section>")
 
 
-def oficina(estudos):
+def oficina(unidade_id, estudos):
     if not estudos:
         return ""
     html = '<div class="pt-intro-oficina"><h4>Estudar com exemplos</h4>'
     for estudo in estudos:
-        html += ("<details><summary>" + texto(estudo["titulo"]) + "</summary>" +
+        titulo = estudo["titulo"]
+        simples = unicodedata.normalize("NFKD", titulo).encode("ascii", "ignore").decode()
+        fragmento = unidade_id + "-" + re.sub(r"[^a-z0-9]+", "-", simples.lower()).strip("-")
+        obra = estudo.get("obra")
+        ligacao = ""
+        if obra:
+            ligacao = ('<a data-bifurcar-leitura href="../../obras/ler/' + escape(obra["url"], quote=True) +
+                       '">' + texto(obra["rotulo"]) + '</a>')
+        paginas = str(estudo["paginas"])
+        if re.fullmatch(r"\d+(?:\s*[-–—,e]\s*\d+)*", paginas):
+            paginas = "Livro de apoio ao exame, " + ("p. " if paginas.isdigit() else "pp. ") + paginas + "."
+        html += (f'<details class="pt-estudo-texto" id="{fragmento}"><summary>' + texto(titulo) + "</summary>" +
                  "".join(paragrafo(p) for p in estudo["paragrafos"]) +
                  "<h5>Aplica ao texto</h5>" + paragrafo(estudo["tarefa"]) +
                  "<details><summary>Comparar o raciocínio</summary>" + paragrafo(estudo["resposta"]) +
-                 "</details>" + fonte(estudo) + "</details>")
+                 "</details>" + fonte({"paginas": paginas}) + '<div class="pt-estudo-fontes">' + ligacao +
+                 f'<a class="pt-estudo-endereco" href="#{fragmento}">Ligação a este estudo</a></div></details>')
     return html + "</div>"
 
 
@@ -108,7 +121,7 @@ def unidade(modulo, numero, entradas, estudos):
             "".join(paragrafo(p) for p in dados["paragrafos"]) +
             f'</div><div class="pt-intro-leitura" id="{chave}-excerto">' + leitura(dados, item) + bairro_leitura.unidade(item) + "</div></div>" +
             (romeiro_cena.render() if item == 'm4-u2' else '') + estudo_breve.unidade(item, dados) + f'<div id="{chave}-mapa">' + mapas_leitura.unidade(item) + '</div>' +
-            pergunta_exame_unidade.unidade(item) + dialogo(item, entradas) + oficina(estudos) + leituras_complementares.unidade(item, "../../") +
+            pergunta_exame_unidade.unidade(item) + dialogo(item, entradas) + oficina(item, estudos) + leituras_complementares.unidade(item, "../../") +
             '<nav class="pt-intro-ligacoes" aria-label="Continuar o estudo">' +
             f'<a href="../../obras/ler/{endereco}">{texto(rotulo)}</a>' +
             f'<a href="#{chave}-praticar">Ir para a prática</a></nav></section>')

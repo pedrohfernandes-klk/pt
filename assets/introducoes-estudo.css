@@ -67,6 +67,11 @@
 }
 .pt-intro-questao, .pt-intro-oficina { border-top: 1px solid var(--intro-filete); padding-top: .9rem; margin-top: 1rem; }
 .pt-intro-questao h4, .pt-intro-oficina h4, .pt-intro-oficina h5 { font: 700 1rem/1.25 system-ui,sans-serif; }
+.pt-intro .pt-estudo-texto { border-top: 1px solid var(--intro-filete); }
+.pt-estudo-texto > summary { max-width: 74ch; }
+.pt-estudo-fontes { display:flex; flex-wrap:wrap; gap:0 1.4rem; align-items:baseline; margin:.3rem 0 .75rem; }
+.pt-estudo-fontes a { display:inline-flex; align-items:center; min-height:2.75rem; font:600 .85rem/1.4 system-ui,sans-serif; color:inherit; }
+@media print { .pt-estudo-endereco { display:none !important; } }
 .pt-intro-ligacoes { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 1.2rem 0 0; }
 .pt-intro-ligacoes a, .pt-intro-resumo a { display: inline-flex; align-items: center; min-height: 2.65rem; }
 .pt-intro-resumo { margin: 1rem 0 .25rem; }
