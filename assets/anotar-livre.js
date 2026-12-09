@@ -100,6 +100,9 @@
     if(ctx?.host===c.host && ctx.key===c.key && ctx.publico===c.publico && ctx.bloqueado===c.bloqueado)return;
     if(ctx){ctx.host.classList.remove('pt-desenho-ativo');}
     gesto=null;ativo=false;barra.hidden=true;abrir.setAttribute('aria-expanded','false');
+    if(ctx?.publico && !c.publico){
+      memoria.clear();for(const chave of historicos.keys())if(chave.startsWith('sala:'))historicos.delete(chave);
+    }
     ctx=c;linhas=[];alvosConhecidos.clear();tela.replaceChildren();c.host.append(tela);
     const ferramentas=c.d?.matches('.po-tela') && c.d.querySelector('.po-ferramentas');
     (ferramentas || c.host).append(paleta);paleta.inert=false;paleta.hidden=c.bloqueado;
@@ -210,9 +213,10 @@
     if(ferramenta==='borracha'){
       if(e.target.closest('[data-anotar-ui],button,nav,footer,input,textarea,select'))return;
       for(const path of [...tela.querySelectorAll('polyline')].reverse()){
-        const caixa=path.parentElement.getBoundingClientRect();
-        if(e.clientX<caixa.left || e.clientX>caixa.right || e.clientY<caixa.top || e.clientY>caixa.bottom)continue;
-        const p=[e.clientX-caixa.left,e.clientY-caixa.top];
+        const caixa=path.parentElement,orig=tela.getBoundingClientRect();
+        const x=e.clientX-orig.left-caixa.x.baseVal.value,y=e.clientY-orig.top-caixa.y.baseVal.value;
+        if(x<0 || y<0 || x>caixa.width.baseVal.value || y>caixa.height.baseVal.value)continue;
+        const p=[x,y];
         const pts=Array.from(path.points,n=>[n.x,n.y]);
         if(!pts.some((a,i)=>dist(p,a,pts[i+1]||a)<13))continue;
         const i=Number(path.getAttribute('data-ordem'));alterar(linhas.filter((_,k)=>k!==i));estado.textContent='Marca apagada.';

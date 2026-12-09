@@ -2,6 +2,9 @@
 (() => {
   'use strict';
   const source = document.currentScript.src;
+  // A capa apresenta excertos de entrada. As ferramentas abrem nas páginas de leitura.
+  const raizDoSite = new URL('../', source).pathname.replace(/\/$/, '');
+  if (location.pathname.replace(/\/(?:index\.html)?$/, '') === raizDoSite) return;
   const sala = () => window.self !== window.top || new URLSearchParams(location.search).get('projetar') === '1' ||
     /\/(?:projetar|diapositivos|painel-m\d+-f\d+)(?:\/|$)/.test(location.pathname) ||
     (/\/aula(?:\/|$)/.test(location.pathname) && new URLSearchParams(location.search).get('leitura') !== '1') ||
@@ -197,6 +200,7 @@
       const agora = sala();
       if (agora === salaAnterior) return;
       salaAnterior = agora;
+      if (!agora) marcasDaSala.clear();
       stop();
       for (const pen of pens.values()) { pen.notes = load(pen.key); refresh(pen); }
     }

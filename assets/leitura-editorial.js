@@ -10,13 +10,13 @@
     'ricardo reis':'m7/licao-m7-f05/', 'alberto caeiro':'m7/licao-m7-f04/',
     'álvaro de campos':'m7/licao-m7-f36/', 'gil vicente':'m2/estudo/#u1-ler',
     'antero de quental':'m6/estudo/#u1-ler', 'maria judite de carvalho':'m8/estudo/#u2-ler',
-    'ana luísa amaral':'m8/licao-m8-f14/', 'cantiga de amigo':'m1/licao-m1-f01/', 'paralelismo':'m1/licao-m1-f19/', 'refrão':'m1/licao-m1-f19/',
-    'leixa-pren':'m1/licao-m1-f02/', 'personagem coletiva':'m1/licao-m1-f20/',
-    'aparte':'m2/licao-m2-f10/', 'ironia dramática':'m4/licao-m4-f26/',
-    'conceito predicável':'m4/licao-m4-f02/', 'alegoria':'m4/licao-m4-f01/',
-    'didascália':'m4/licao-m4-f20/', 'analepse':'m5/licao-m5-f10/',
-    'apóstrofe':'m6/licao-m6-f01/', 'heterónimos':'m7/estudo/#u2-ler',
-    'fingimento poético':'m7/licao-m7-f02/', 'ritmo narrativo':'m9/licao-m9-f16/'
+    'ana luísa amaral':'m8/licao-m8-f14/', 'cantiga de amigo':'glossario/#cantiga-de-amigo', 'paralelismo':'glossario/#paralelismo', 'refrão':'glossario/#refrao',
+    'leixa-pren':'glossario/#leixa-pren', 'personagem coletiva':'glossario/#personagem-coletiva',
+    'aparte':'glossario/#aparte', 'ironia dramática':'glossario/#ironia-dramatica',
+    'conceito predicável':'glossario/#conceito-predicavel', 'alegoria':'glossario/#alegoria',
+    'didascália':'glossario/#didascalia', 'analepse':'glossario/#analepse',
+    'apóstrofe':'glossario/#apostrofe', 'heterónimos':'glossario/#heteronimo',
+    'fingimento poético':'glossario/#fingimento-poetico', 'ritmo narrativo':'glossario/#ritmo-narrativo'
   };
   const titles = ['Frei Luís de Sousa','Os Lusíadas','Os Maias','Amor de Perdição',
     'Memorial do Convento','Farsa de Inês Pereira','Sermão de Santo António aos Peixes',
