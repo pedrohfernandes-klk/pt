@@ -44,9 +44,9 @@
   const context=make('div','pt-orientacao-contexto');
   const actions=make('div','pt-orientacao-acoes');
   const place=make('span','pt-orientacao-local');
-  const home=link('PT',to('#cadernos-de-modulo'));
+  const home=link('PT',to(''));
   home.className='pt-orientacao-marca';
-  home.setAttribute('aria-label','Português · Página inicial e cadernos');
+  home.setAttribute('aria-label','Português · Página inicial');
   const menu=make('details','pt-orientacao-menu');
   const summary=make('summary','','Mais');
   const menuList=make('div','pt-orientacao-lista');

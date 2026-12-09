@@ -201,3 +201,13 @@
 @media print{
  .frente-saltos,.frente-estudar,.frente-aulas,.frente-acoes{display:none!important}
 }
+.pv-ano-cena > summary {
+  min-height:44px;
+  padding:.65rem 0;
+  color:inherit;
+  cursor:pointer;
+  font:650 .96rem/1.4 system-ui,sans-serif;
+}
+.pv-ano-cena[open] > summary { margin-bottom:.4rem; }
+.pv-ano-cena > summary:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+body[data-pt-frente="ano"] header.p-cab .p-sub { text-align:start!important; }

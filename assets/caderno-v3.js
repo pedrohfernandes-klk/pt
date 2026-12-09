@@ -7,6 +7,40 @@
   const key = 'pt-caderno-etapa-' + document.body.dataset.module;
   const labels = {ler: 'Ler', exemplo: 'Ver um exemplo', praticar: 'Praticar'};
 
+  function abrirPelasUnidades() {
+    const entrada = document.querySelector('.entrada-caderno');
+    const sumario = entrada?.querySelector('#sumario');
+    const capa = entrada?.querySelector('.cover');
+    const lista = sumario?.querySelector(':scope > ul');
+    if (!capa || !lista) return;
+
+    sumario.querySelector('h2').textContent = 'Unidades';
+    const opcoes = document.createElement('details');
+    opcoes.className = 'caderno-consulta';
+    const titulo = document.createElement('summary');
+    titulo.textContent = 'Outras formas de estudar';
+    opcoes.append(titulo);
+    const panorama = lista.querySelector('a[href="#panorama"]');
+    if (panorama) {
+      const linha = panorama.closest('li');
+      opcoes.append(panorama);
+      linha.remove();
+    }
+    const intencoes = capa.querySelector('.caderno-intencoes');
+    if (intencoes) {
+      const exame = intencoes.querySelector('a[href="#exame"]');
+      if (exame) opcoes.append(exame);
+      intencoes.remove();
+    }
+    for (const grupo of entrada.querySelectorAll('.pt-intro-remissao,.caderno-escolha-pratica,.retomar-foco')) {
+      opcoes.append(grupo);
+    }
+    sumario.append(opcoes);
+    const projetar = capa.querySelector('.porta-aula');
+    if (projetar) sumario.insertBefore(projetar, opcoes);
+    entrada.classList.add('caderno-por-unidade');
+  }
+
   // Cada linha acompanha os três exercícios já escritos para esta unidade.
   const percursos = {
     m1: [
@@ -227,6 +261,7 @@
     }
   });
   document.documentElement.classList.add('caderno-interativo');
+  abrirPelasUnidades();
   units.forEach(prepararPercurso);
   let notasImpressas=[];
   window.addEventListener('beforeprint',()=>{

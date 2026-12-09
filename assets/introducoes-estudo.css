@@ -116,3 +116,25 @@
   .pt-intro-excerto { break-inside: avoid; }
   .pt-intro-ligacoes, .pt-intro-remissao { display: none; }
 }
+@media screen {
+  .caderno-por-unidade .index-ajuda,
+  .caderno-por-unidade .porta-aula > span { display: none; }
+  body[data-module] .caderno-por-unidade .porta-aula {
+    margin: .5rem 1rem 0; padding: 0; border: 0;
+  }
+  body[data-module] .caderno-por-unidade .index .porta-aula .botao-aula {
+    display: inline-flex; min-height: 44px; padding: 0; border: 0;
+    color: var(--ano-tinta); background: transparent; text-decoration: underline;
+  }
+  .caderno-consulta { margin: .25rem 1rem .75rem; border-top: 1px solid currentColor; }
+  .caderno-consulta > summary { padding: .8rem 0; cursor: pointer; font-weight: 650; }
+  .caderno-consulta > a { display: block; padding-block: .4rem; }
+  .caderno-consulta > a > span { display: block; }
+  .pt-leitura-situada, .tf-autonomia[id], .treino-autonomo[id] { scroll-margin-block-start: 5rem; }
+  .pt-passo-seguinte { display: block; margin-top: 1rem; padding: .65rem 0; font-weight: 700; }
+  .pt-passo-seguinte > span { display: block; font-size: .79em; font-weight: 500; }
+  .tf-outro-texto { margin-top: 1em; }
+}
+@media print {
+  .pt-passo-seguinte, .caderno-consulta { display: none; }
+}

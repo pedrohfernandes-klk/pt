@@ -41,3 +41,9 @@ body.sala{margin:0;background:var(--fundo);color:var(--letra);font:1.04rem/1.53 
 .gravura-treino{display:block;width:100%;height:auto;max-height:54vh;object-fit:contain;object-position:center;background:#f1eee5;margin-bottom:1rem}
 
 .versos-fonte .estrofe{margin:0 0 1.15em}.versos-fonte .verso{display:block;text-align:start}.dramatico h2{scroll-margin-top:5rem}.dramatico h2:not(:first-child){margin-top:2rem}
+
+.texto-obra .escrita-da-cena{margin:1rem 0 1.4rem;padding:0 .9rem;border-inline-start:3px solid var(--acento);font:1rem/1.5 system-ui,sans-serif;white-space:normal;scroll-margin-top:5rem}
+.texto-obra .escrita-da-cena summary{width:fit-content;max-width:100%;min-height:44px;box-sizing:border-box}
+.texto-obra .escrita-da-cena p{text-align:start;max-width:60ch;margin:.2rem 0}
+.texto-obra .escrita-da-cena a{display:inline-flex;align-items:center;min-height:44px}
+@media print{.texto-obra .escrita-da-cena{display:none!important}}

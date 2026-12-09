@@ -56,6 +56,35 @@
 .romeiro-cena .rc-fonte { margin: .7rem 0 0; font: 400 .8rem/1.45 system-ui,sans-serif; }
 .romeiro-cena .rc-anuncio { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .rc-projecao .rc-passagem blockquote { font-size: clamp(1.45rem,3vw,2.5rem); }
+.vista-cena .rc-projecao.rc-ativa { margin-block: .3rem; padding-block: .35rem; border-top: 0; }
+.rc-projecao.rc-ativa > header h2 { font-size: clamp(1.65rem,3.2vw,2.55rem); }
+.rc-projecao.rc-ativa .rc-passagem { padding-block: .3rem; }
+.rc-projecao .rc-anterior-projetada {
+  margin-block: 1rem .25rem;
+  padding-inline-start: .9rem;
+  border-inline-start: 1px solid var(--rc-linha);
+}
+.rc-rotulo-projecao {
+  display: block;
+  font: 650 .85rem/1.35 system-ui,sans-serif;
+}
+.rc-projecao .rc-anterior-projetada blockquote {
+  margin: .25rem 0 0;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: 400 clamp(1.15rem,2.2vw,1.9rem)/1.35 Georgia,serif;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 48rem) {
+  .rc-projecao .rc-painel:has(.rc-anterior-projetada:not([hidden])) {
+    display: grid;
+    gap: .75rem clamp(1rem,3vw,3rem);
+    grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
+  }
+  .rc-projecao .rc-controles { grid-column: 1 / -1; }
+  .rc-projecao .rc-anterior-projetada, .rc-projecao .rc-passos { margin-block: 0; }
+}
 .rc-pagina { max-width: 62rem; margin: 0 auto; padding: clamp(1rem,4vw,3rem); color: var(--tinta,#20201e); background: var(--papel,#fcf9f1); }
 .rc-pagina main { margin: 0; padding: 0; }
 .rc-pagina .romeiro-cena { margin: .75rem 0; }

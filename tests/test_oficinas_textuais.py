@@ -34,6 +34,18 @@ class Pagina(HTMLParser):
 
 
 class OficinasTextuais(unittest.TestCase):
+    def test_passagens_da_farsa_e_regresso_da_projecao(self):
+        edicao = Pagina(ROOT / 'obras/ler/ines/peca.html')
+        aula = Pagina(ROOT / 'm2/estudo/aula/index.html')
+        for uid in ('u1', 'u2'):
+            with self.subTest(unidade=uid):
+                convite = 'escrita-m2-' + uid
+                painel = uid + '-escrita-cena'
+                self.assertEqual(edicao.ids.count(convite), 1)
+                self.assertIn('../../../m2/estudo/aula/#' + painel, edicao.ligacoes)
+                self.assertEqual(aula.ids.count(painel), 1)
+                self.assertIn('../../../obras/ler/ines/peca.html#' + convite, aula.ligacoes)
+
     def test_percursos_fontes_e_fichas(self):
         oficinas = json.loads((ROOT / 'scripts/oficinas_textuais.json').read_text(encoding='utf-8'))
         self.assertEqual(len(oficinas), 20)

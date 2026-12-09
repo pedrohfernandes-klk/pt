@@ -17,14 +17,14 @@
     botao.addEventListener('click', () => {
       if (emSala() || botao.getAttribute('aria-disabled') === 'true') return;
       const unidade = bloco.dataset.tfUnidade;
-      const curta = unidade.split('-')[1];
+      const proxima = bloco.querySelector('.tf-seguir');
       document.dispatchEvent(new CustomEvent('pt:atividade-concluida', {detail: {
         unidade,
         atividade: 'exemplos',
         passo: 'escrever',
         titulo: bloco.querySelector('h4').textContent,
         destino: '#' + bloco.id,
-        seguinte: {titulo: 'Praticar nesta unidade', destino: '#' + curta + '-praticar'}
+        seguinte: {titulo: proxima.textContent.replace(/^Passo seguinte\s*/, ''), destino: proxima.hash}
       }}));
       botao.setAttribute('aria-disabled', 'true');
       estado.textContent = ' Tarefa concluída.';

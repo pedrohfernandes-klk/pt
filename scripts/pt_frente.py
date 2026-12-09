@@ -12,10 +12,16 @@ CHOICES = r'<!-- pt-escolhas:inicio -->.*?<!-- pt-escolhas:fim -->'
 
 ANTIGO = '<h2 class="titulo-cadernos" id="cadernos-de-modulo">Cadernos de módulo</h2>'
 TITULO = ANTIGO.replace('Cadernos de módulo', 'Cadernos e lições')
+EXAME = '<a class="site-map-link" href="exame/">Preparação de exame</a>'
+PORTAS = '<nav class="portas-curso" aria-label="Navegação do curso">'
 
 
 def sem_frente(text):
     text = text.replace(TITULO, ANTIGO, 1)
+    text = text.replace('<!-- atalho-exame-na-capa -->', EXAME, 1)
+    text = text.replace('class="mobile-jump" hidden', 'class="mobile-jump"', 1)
+    text = re.sub(r'(<li data-m="M[1-9]"><a) class="caderno-principal" href="(m[1-9]/)estudo/"', r'\1 href="\2"', text)
+    text = re.sub(r'(<a class="mod-a" href="\.\./m[1-9]/)estudo/"', r'\1"', text)
     text = re.sub(CHOICES, '', text, flags=re.S)
     return re.sub(MARK, '', text, count=1, flags=re.S)
 
@@ -31,9 +37,10 @@ def escolhas_inicio(html):
     dados = json.loads(re.search(r'window\.EPI_ANOS=(\{.*?\});\(function', html).group(1))
     percurso = {m['m']: {l['url'] for l in m['licoes']} for m in dados['mods']}
     guia = ('<!-- pt-escolhas:inicio --><p class="guia-escolha">'
-            '<strong>Abre o caderno</strong> para ler a obra e seguir a matéria pela ordem das unidades. '
-            '<strong>Escolhe uma lição</strong> para ir diretamente à explicação e aos exercícios dessa aula.</p><nav class="leituras-inicio" aria-label="Leitura e projeção"><a href="obras/ler/">Ler as obras</a><a href="exame/aula/">Projetar uma aula de exame</a></nav><!-- pt-escolhas:fim -->')
-    html = html.replace('<nav class="mobile-jump"', guia + '<nav class="mobile-jump"', 1)
+            'Abre um caderno para estudar pela ordem das unidades.</p>'
+            '<nav class="leituras-inicio" aria-label="Leitura das obras"><a href="obras/ler/">Ler as obras</a></nav><!-- pt-escolhas:fim -->')
+    html = html.replace('<nav class="mobile-jump"', guia + '<nav class="mobile-jump" hidden', 1)
+    html = html.replace(PORTAS + EXAME, PORTAS + '<!-- atalho-exame-na-capa -->', 1)
 
     def inserir(match):
         codigo = match[1]
@@ -59,10 +66,11 @@ def escolhas_inicio(html):
             grupos.append(f'<p>{unidade}</p><ol>{"".join(links)}</ol>')
         if not grupos:
             raise ValueError(f'Sem lições em {codigo}')
-        return (match[0] + '<!-- pt-escolhas:inicio --><div class="escolhas-modulo">'
-                f'<a class="abrir-caderno" href="{pasta}/estudo/" aria-label="Abrir caderno do {codigo}">Abrir caderno</a>'
+        principal = match[0].replace(f'<a href="{pasta}/">', f'<a class="caderno-principal" href="{pasta}/estudo/">', 1)
+        return (principal + '<!-- pt-escolhas:inicio --><div class="escolhas-modulo">'
                 f'<details><summary>Escolher lição<span class="p-sr"> do {codigo}</span></summary>'
-                f'<div class="licoes-modulo">{"".join(grupos)}</div></details></div><!-- pt-escolhas:fim -->')
+                f'<div class="licoes-modulo">{"".join(grupos)}'
+                f'<a href="{pasta}/#sumario-do-caderno">Ver lições e tarefas do módulo</a></div></details></div><!-- pt-escolhas:fim -->')
 
     resultado, total = re.subn(r'<li data-m="(M[1-9])"><a [^>]+>.*?</a>(?=</li>)', inserir, html, flags=re.S)
     if total != 9:
@@ -70,21 +78,49 @@ def escolhas_inicio(html):
     return resultado
 
 
+def indice_licoes(html, numero):
+    """O índice de lições e o caderno têm endereços e nomes distintos."""
+    titulo = f'Caderno do módulo {numero}'
+    html = html.replace('<title>' + titulo + ': ', '<title>Lições e tarefas · ')
+    html = html.replace('<div class="marca">' + titulo + ' · ', f'<div class="marca">Lições e tarefas · Módulo {numero} · ')
+    html = html.replace('<h2>Sumário do caderno</h2>', '<h2>Lições e tarefas por unidade</h2>')
+    html = html.replace('href="#sumario-do-caderno">Ver o sumário</a>', 'href="#sumario-do-caderno">Escolher uma unidade</a>')
+    abertura = '<div class="module-entry"><a class="cz-button primary" data-module-next'
+    if abertura in html:
+        html = html.replace(abertura, '<div class="module-entry"><a class="cz-button primary" href="./estudo/">Abrir caderno</a><a class="caderno-sumario-link" data-module-next', 1)
+    return html
+
+
 def aplicar(path, html):
     prefix = '../' * len(path.parent.relative_to(ROOT).parts)
+    recursos = re.search(MARK, html, re.S)
+    if recursos:
+        html = html.replace(recursos[0], '<!-- lugar-dos-recursos-da-frente -->', 1)
+    retoma = re.search(r'<!-- inicio-retoma-inicio -->.*?<!-- fim-retoma -->', html, re.S)
+    if retoma:
+        html = html.replace(retoma[0], '', 1)
     html = sem_frente(html)
+    modulo = re.fullmatch(r'm([1-9])', path.parent.name)
+    if modulo:
+        html = indice_licoes(html, int(modulo[1]))
     if not prefix:
         html = escolhas_inicio(html)
+        if retoma:
+            html = html.replace('<p class="guia-escolha">', retoma[0] + '<p class="guia-escolha">', 1)
+    elif path.parent.name in {'1', '2', '3'}:
+        html = re.sub(r'(<a class="mod-a" href="\.\./m[1-9]/)"', r'\1estudo/"', html)
     estilo = 'pt-frente' if prefix else 'pt-inicio'
-    script_frente = f'<script defer src="{prefix}assets/pt-frente.js?v=1"></script>' if prefix else ''
+    script_frente = f'<script defer src="{prefix}assets/pt-frente.js?v=2"></script>' if prefix else ''
     block = ('<!-- pt-frente:inicio -->'
              f'<link rel="stylesheet" href="{prefix}assets/pt-orientacao.css?v=2">'
-             f'<link rel="stylesheet" href="{prefix}assets/{estilo}.css?v=1">'
-             f'<script defer src="{prefix}assets/pt-orientacao.js?v=3"></script>'
+             f'<link rel="stylesheet" href="{prefix}assets/{estilo}.css?v=2">'
+             f'<script defer src="{prefix}assets/pt-orientacao.js?v=4"></script>'
              f'{script_frente}'
              '<!-- pt-frente:fim -->')
     if '</head>' not in html:
         raise ValueError(f'Sem cabeçalho em {path}')
+    if recursos:
+        return html.replace('<!-- lugar-dos-recursos-da-frente -->', block, 1)
     return html.replace('</head>', block + '</head>', 1)
 
 

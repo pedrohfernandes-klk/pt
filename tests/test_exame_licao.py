@@ -42,23 +42,22 @@ class ExameLicao(unittest.TestCase):
                 with self.subTest(sessao=s['id'], campo=campo):
                     self.assertNotRegex(s['source'].get(campo, ''), r'(?i)leituras? de apoio|recort')
 
-    def test_as_16_frases_novas_do_contexto(self):
-        frase = ('Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. '
-                 'O texto completo está na lição; esta sessão organiza o treino a partir dele.')
-        com_frase = [s['id'] for s in DADOS['sessions'] if s['source'].get('context') == frase]
-        self.assertEqual(len(com_frase), 16, com_frase)
-        self.assertEqual((ROOT / 'assets/exame/sessoes.json').read_text('utf-8').count(frase), 16)
-        for s in DADOS['sessions']:
-            if s['id'] in com_frase:
-                with self.subTest(sessao=s['id']):
-                    # A frase manda abrir a lição: a ligação da sessão é uma lição do Português.
-                    self.assertRegex(s['source']['url'], r'^/pt/m\d/licao-m\d-f\d+/$')
+    def test_cada_leitura_literaria_situa_a_passagem_antes_do_exercicio(self):
+        literatura = DADOS['sessions'][:19]
+        contextos = [s['source']['context'] for s in literatura]
+        self.assertEqual(len(set(contextos)), len(literatura))
+        for s in literatura:
+            with self.subTest(sessao=s['id']):
+                self.assertTrue(s['source']['passages'])
+                self.assertGreater(len(s['source']['context'].split()), 10)
+                self.assertNotIn('Abre a lição, lê o excerto indicado', s['source']['context'])
+                self.assertRegex(s['source']['url'], r'^/pt/m\d/licao-m\d-f\d+/$')
         contexto = {s['id']: s['source'].get('context', '') for s in DADOS['sessions']}
         # 12/11/2026: decisão 152 no Exame (camada cuidado_exame_20261112, achado 73): «D. Dinis» não se parte (U+00A0); a frase é a
         # mesma, letra a letra, com esse espaço preso, e a forma com o espaço normal já não pode aparecer.
         self.assertIn('O excerto de D.\xa0Dinis serve a pergunta sobre «vos».', contexto['s01'])
         self.assertNotIn('O excerto de D. Dinis', contexto['s01'])
-        self.assertIn('nas duas lições de apoio.', contexto['s03'])
+        self.assertIn('Pêro', contexto['s03'])
         self.assertTrue(contexto['s11'].startswith('O excerto apresenta «Noite Fechada».'), contexto['s11'])
 
 

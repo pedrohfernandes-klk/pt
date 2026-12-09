@@ -12,9 +12,13 @@ def verificar(page, host):
     erros = []
     page.on('pageerror', lambda erro: erros.append(str(erro)))
     page.goto(f'{host}/exame/')
-    iniciar = page.get_by_role('link', name='Fazer um diagnóstico')
-    iniciar.wait_for()
-    assert page.locator('.ex-portas h2 a').count() == 4
+    page.get_by_role('link', name='Começar pelas cantigas').wait_for()
+    # A pesquisa é ativada após a montagem da entrada interativa.
+    page.locator('.ex-busca:not([hidden])').wait_for(state='attached')
+    alternativas = page.locator('.ex-opcao')
+    assert alternativas.count() == 3
+    assert alternativas.evaluate_all('grupos => grupos.every(grupo => !grupo.open)')
+    page.get_by_text('Escolher a obra ou o exercício', exact=True).click()
     campo = page.get_by_label('Procurar matéria', exact=True)
     campo.fill('camoes')
     assert page.locator('#ex-resultados a').count() >= 1
@@ -22,6 +26,13 @@ def verificar(page, host):
     assert not page.locator('#ex-resultados').is_visible()
     assert page.locator('.session-card').count() == 0
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.get_by_text('Escolher pela dificuldade', exact=True).click()
+    citacao = page.get_by_role('link', name='Escolher uma citação')
+    assert citacao.is_visible() and not campo.is_visible()
+    page.get_by_text('Provas oficiais e outros materiais', exact=True).click()
+    iniciar = page.get_by_role('link', name='Fazer um diagnóstico')
+    assert alternativas.evaluate_all('grupos => grupos.filter(grupo => grupo.open).length') == 1
+    assert iniciar.is_visible() and not citacao.is_visible()
     iniciar.focus()
     page.keyboard.press('Enter')
     page.locator('.pe-diagnostico').wait_for()
@@ -32,12 +43,13 @@ def verificar(page, host):
     perguntas.nth(1).get_by_role('link', name='Trabalhar conectores e relações de sentido').click()
     page.locator('.pe-apoio summary').click()
     assert page.locator('.pe-apoio a[href*="desafios-de-gramatica"]').is_visible()
-    page.get_by_role('link', name='Escolher outra sessão').first.click()
+    page.get_by_role('link', name='Mudar de exercício', exact=True).click()
     page.wait_for_selector('.session-card')
     assert page.locator('.session-card').count() == 27
     page.locator('#search').fill('Cesário')
     assert page.locator('.session-card').count() == 1
-    page.locator('.pt-orientacao').get_by_role('link', name='Entrada', exact=True).click()
+    page.get_by_role('link', name='Voltar ao percurso', exact=True).click()
+    page.get_by_text('Provas oficiais e outros materiais', exact=True).click()
     treino = page.get_by_role('link', name='Todos os treinos')
     treino.focus()
     assert treino.evaluate('a => a.matches(":focus")')
@@ -45,7 +57,9 @@ def verificar(page, host):
     page.get_by_role('heading', level=1, name='Oito treinos de exame').wait_for()
     assert page.locator('.cartao-p').count() == 8
     page.locator('.pt-orientacao').get_by_role('link', name='Entrada', exact=True).click()
-    page.get_by_role('link', name='Arquivo de provas').click()
+    page.locator('.ex-busca:not([hidden])').wait_for(state='attached')
+    page.get_by_text('Provas oficiais e outros materiais', exact=True).click()
+    page.get_by_role('link', name='Provas oficiais e critérios', exact=True).click()
     page.get_by_role('heading', level=1, name='Provas em cartões').wait_for()
     assert not erros, erros
 

@@ -6,7 +6,7 @@ from html import escape, unescape
 from pathlib import Path
 
 from caderno_cartoes import citar
-from oficina_textual import OFICINAS as OFICINAS_TEXTUAIS, compor
+from oficina_textual import CENAS_FARSA, OFICINAS as OFICINAS_TEXTUAIS, compor, escrita_da_cena
 from unidades_em_foco import FOCOS, atalhos_foco, escrever, lado_a_lado, oficina, rever
 from videos_caderno import recursos_video, ver_e_ouvir
 from mapas_leitura import documento as documento_mapa, projecao as mapa_projetado, recursos as recursos_mapa
@@ -222,6 +222,8 @@ def construir(numero, original, dados):
                                f'data-unidade="{uid}" data-regresso="{codigo}-pergunta-exame" '
                                'data-designacao="Pergunta de exame" data-leitura-projetada>' + pergunta_sala +
                                f'<p class="lp-volta"><a href="#{uid}-texto">Voltar ao texto da unidade</a></p></section>')
+            if chave == 'oficina' and codigo in CENAS_FARSA:
+                paineis.append(escrita_da_cena(codigo, projetada=True))
             if codigo == 'm4-u2' and chave == 'texto':
                 observacao = documento_mapa(codigo, '../../../', tarefa=(
                     'Compara os nomes da família com a designação «O Romeiro». '

@@ -13,6 +13,35 @@ def texto(frase):
     return citar(escape(frase))
 
 
+# A última fala fixa o convite à escrita no ponto preciso da leitura.
+CENAS_FARSA = {
+    'm2-u1': 'Eu cuido que não estou bem...',
+    'm2-u2': 'Mui bem vai isso assi...)',
+}
+
+
+def escrita_da_cena(codigo, projetada=False):
+    dados = OFICINAS[codigo]
+    unidade = codigo.split('-')[1]
+    proposta = dados['materia']['aplicar'] if codigo == 'm2-u1' else dados['enunciado']
+    if not projetada:
+        return (f'<details class="escrita-da-cena" id="escrita-{codigo}">'
+                '<summary>Escrever a partir desta cena</summary>'
+                f'<p>{texto(proposta)}</p>'
+                f'<a href="../../../m2/estudo/aula/#{unidade}-escrita-cena">Projetar esta proposta</a></details>')
+    falas = ''.join('<p>' + '<br>'.join(escape(linha) for linha in bloco) + '</p>'
+                    for bloco in dados['excertos'])
+    return (f'<section class="vista-aula lp-vista" id="{unidade}-escrita-cena" '
+            f'data-base="{unidade}-oficina" data-unidade="{unidade}" '
+            f'data-regresso="{unidade}-oficina-de-leitura" data-designacao="Escrever a partir desta cena">'
+            '<p class="origem-aula">Gil Vicente · <cite>Farsa de Inês Pereira</cite></p>'
+            f'<h2 tabindex="-1">{escape(dados["titulo"])}</h2>'
+            f'<section class="lp-cartao"><h3>Proposta de escrita</h3><p>{texto(proposta)}</p></section>'
+            f'<section class="lp-cartao"><h3>Na peça</h3><blockquote>{falas}</blockquote></section>'
+            f'<p class="lp-volta"><a href="../../../obras/ler/ines/peca.html#escrita-{codigo}">'
+            'Voltar à passagem da peça</a></p></section>')
+
+
 def diagrama(d, uid):
     ordem = 'ol' if d['tipo'] == 'sequencia' else 'ul'
     tipo = {'comparacao': 'Comparação', 'sequencia': 'Sequência',

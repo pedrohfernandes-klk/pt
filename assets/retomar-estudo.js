@@ -106,11 +106,8 @@
     return {id,feitaPorTipo,feita,visita};
   }
   function recomendar(p) {
-    const {feita,visita,id}=p;
-    if (!feita) {
-      if (visita && destinoSeguro(visita.destino,id)) return {titulo:'Continuar · '+visita.titulo,destino:visita.destino};
-      return etapa(id,'ler');
-    }
+    const {feita,id}=p;
+    if (!feita) return etapa(id,'ler');
     const proposta=feita.seguinte;
     if (proposta?.titulo && destinoSeguro(proposta.destino,id)) {
       const tipo=ordem.find(t=>etapa(id,t).destino===proposta.destino);
@@ -130,8 +127,10 @@
     const data=reg=>reg?.quando && Number.isFinite(new Date(reg.quando).valueOf())?
       ' · '+new Intl.DateTimeFormat('pt-PT',{day:'numeric',month:'short',year:'numeric'}).format(reg.quando):'';
     const limite=indisponivel?' O navegador só conserva esta retoma enquanto a página está aberta.':'';
-    if (p.feita) return 'Última tarefa concluída · '+p.feita.titulo+data(p.feita)+limite;
-    if (p.visita) return 'Última visita · '+p.visita.titulo+data(p.visita)+'. Ainda não registaste uma conclusão nesta unidade.'+limite;
+    const registos=[];
+    if (p.visita) registos.push('Última visita · '+p.visita.titulo+data(p.visita));
+    if (p.feita) registos.push('Última tarefa concluída · '+p.feita.titulo+data(p.feita));
+    if (registos.length) return registos.join('. ')+'.'+limite;
     return 'Ainda não registaste uma conclusão nesta unidade.'+limite;
   }
   function ajustarLink(a,href) {
@@ -156,21 +155,28 @@
     ajustarLink(link,prox.destino);link.textContent='Próximo passo · '+prox.titulo;
   }
   function recomendadoDaPagina(todos) {
-    let comFeita=null,comVisita=null,semData=0;
+    let unidade=null, instante=-1, semData=0;
     for(const p of todos){
-      if(p.feita && (!comFeita || p.feita.quando>comFeita.feita.quando))comFeita=p;
-      if(p.visita && (!comVisita || p.visita.quando>comVisita.visita.quando))comVisita=p;
-      if(p.visita && !p.visita.quando)semData++;
+      const ponto=maisRecente(p.visita,p.feita);
+      if(!ponto)continue;
+      if(!ponto.quando)semData++;
+      if(ponto.quando>instante){unidade=p;instante=ponto.quando;}
     }
-    // Os marcadores antigos por módulo não têm data. Evita inventar qual foi o último.
-    return comFeita || (comVisita?.visita.quando || semData===1?comVisita:null);
+    // Vários marcadores antigos sem data não identificam a última unidade visitada.
+    return instante===0 && semData>1?null:unidade;
   }
   function atualizarInicio(el,p) {
     if (!p) {el.hidden=true;el.replaceChildren();return;}
-    const h=document.createElement('h2'), linha=document.createElement('p'), prox=document.createElement('a');
+    const h=document.createElement('h2'), linha=document.createElement('p');
+    const retomar=document.createElement('a'), prox=document.createElement('a');
+    const percurso=document.createElement('details'), resumo=document.createElement('summary');
     const [m,u]=p.id.split('-');
-    h.textContent='Retomar · '+unidades[p.id].titulo;
-    linha.className='retoma-registo';linha.textContent='Módulo '+m.slice(1)+' · Unidade '+u.slice(1)+' · '+registo(p);
+    h.textContent='Módulo '+m.slice(1)+' · Unidade '+u.slice(1)+' · '+unidades[p.id].titulo;
+    const ponto=maisRecente(p.visita,p.feita);
+    retomar.className='retoma-leitura';
+    retomar.textContent=(ponto===p.visita?'Retomar a leitura · ':'Voltar à tarefa · ')+ponto.titulo;
+    ajustarLink(retomar,ponto.destino);
+    linha.className='retoma-registo';linha.textContent=registo(p);
     const caminho=document.createElement('ol');caminho.className='retoma-passos';caminho.setAttribute('aria-label','Percurso da unidade');
     for(const tipo of ordem){
       const li=document.createElement('li'),a=document.createElement('a'),tag=document.createElement('span');
@@ -178,7 +184,11 @@
     }
     marcarPercurso(p,caminho);
     const proxima=recomendar(p);prox.className='retoma-seguinte';ajustarLink(prox,proxima.destino);prox.textContent='Próximo passo · '+proxima.titulo;
-    el.replaceChildren(h,linha,caminho,prox);el.hidden=false;
+    resumo.textContent='Ver percurso da unidade';
+    percurso.className='retoma-percurso';
+    percurso.open=!!el.querySelector('.retoma-percurso[open]');
+    percurso.append(resumo,linha,caminho,prox);
+    el.replaceChildren(h,retomar,percurso);el.hidden=false;
   }
   function limparPessoal() {
     anteriores=null;
@@ -215,9 +225,9 @@
     try {id=decodeURIComponent(location.hash.slice(1));} catch {return null;}
     return id?document.getElementById(id):null;
   }
-  function registarVisita() {
+  function registarVisita(el=alvoAtual()) {
     if (!caderno || sala()) return;
-    const el=alvoAtual(),u=el?.closest('section.unit[id]')?.id;
+    const u=el?.closest('section.unit[id]')?.id;
     if(!u) return;
     const unidade=modulo+'-'+u;
     if (!unidades[unidade]) return;
@@ -227,7 +237,7 @@
     else if(el.closest('[id$="-estudo-breve"],[data-etapa="praticar"]'))atividade='pratica';
     const titulo=el.id===u+'-excerto'?rotulos.ler:
       texto(el.matches('h1,h2,h3,h4,summary')?el.textContent:el.querySelector('h2,h3,h4,summary')?.textContent)||rotulos[atividade];
-    escrever(prefixo+unidade+':visita',{unidade,atividade,titulo,destino:destinoSeguro(location.hash,unidade),quando:Date.now()});
+    escrever(prefixo+unidade+':visita',{unidade,atividade,titulo,destino:destinoSeguro('#'+encodeURIComponent(el.id),unidade),quando:Date.now()});
   }
   function concluir(d) {
     if (sala() || !d || typeof d.unidade!=='string' || !Object.hasOwn(unidades,d.unidade)) return;
@@ -272,6 +282,12 @@
       topo.setAttribute('aria-label','Retomar o estudo deste módulo');marcador.after(topo);
     }
     controlosManuais();
+    document.addEventListener('click',e=>{
+      const resumo=e.target.closest?.('details.pt-estudo-texto[id] > summary');
+      if(!resumo || resumo.parentElement.open || e.defaultPrevented)return;
+      registarVisita(resumo.parentElement);
+      render();
+    });
   }
   document.addEventListener('pt:atividade-concluida',e=>concluir(e.detail));
   window.addEventListener('hashchange',()=>{registarVisita();render();});

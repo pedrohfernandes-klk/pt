@@ -136,6 +136,8 @@ def sermao(file):
     return pages
 
 def ines(file):
+    from oficina_textual import CENAS_FARSA, escrita_da_cena
+
     full=file.read_text(encoding='utf-8')
     first='FARSA OU AUTO DE INÊS PEREIRA'
     notice, text=full.split(first,1)
@@ -150,6 +152,9 @@ def ines(file):
         for marker,i in positions.items():
             if line.startswith(marker): markup=f'<span id="entrada-{i}">'+markup+'</span>'
         blocks.append(markup)
+        for codigo, ultima_fala in CENAS_FARSA.items():
+            if line.strip().endswith(ultima_fala):
+                blocks.append(escrita_da_cena(codigo))
     if sum(f'id="entrada-{i}"' in ''.join(blocks) for i in positions.values())!=7: raise ValueError('Entradas da farsa em falta')
     return [('peca.html','Texto da peça',ix+'<div style="white-space:pre-wrap">'+''.join(blocks)+'</div><details><summary>Ficha da transcrição original</summary><div style="white-space:pre-wrap">'+h(notice)+'</div></details>')]
 

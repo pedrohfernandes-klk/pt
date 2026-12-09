@@ -76,8 +76,8 @@
           </div>
         </div>
       </div>`;
-    const toolbar=document.querySelector('.projection-toolbar');
-    if(toolbar) toolbar.insertBefore(mini,toolbar.querySelector('#fullscreen'));
+    const toolbar=document.querySelector('.projection-toolbar, .aula-projetada .barra-aula > nav');
+    if(toolbar) toolbar.insertBefore(mini,toolbar.querySelector('#fullscreen, #ampliar-aula'));
     else document.body.append(mini);
     document.body.append(dialog);
     const atmosfera=document.createElement('script');

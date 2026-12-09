@@ -124,3 +124,90 @@ body.oficina-exame .ex-enunciado p { margin: 0; max-width: 65ch; color: var(--of
 @media(max-width: 34rem) {
   .ex-dificuldades nav { grid-template-columns: 1fr; }
 }
+
+/* A mesma folha acompanha a prática individual e a explicação em projeção. */
+.ex-portal .ex-cabeca {
+  display:block;
+  padding-block:clamp(.65rem,2vw,1.35rem);
+}
+.ex-inicio-pratica {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.95rem 2rem;
+  padding:clamp(1rem,3vw,2rem);
+  margin:0 0 1.15rem;
+  border:1px solid var(--of-borda);
+  border-inline-start:.35rem solid var(--of-azul);
+  background:var(--of-azul-fundo);
+}
+.ex-inicio-pratica h2 {margin:0;font:600 clamp(1.65rem,3.8vw,3rem)/1.1 var(--of-serif);}
+.ex-inicio-pratica p {margin:.45rem 0 0;max-width:48ch;}
+.ex-entrar,.ex-sessao-barra nav {display:flex;align-items:center;gap:.45rem 1rem;flex-wrap:wrap;}
+.ex-entrar a,.ex-sessao-barra a {display:inline-flex;align-items:center;min-height:44px;}
+.ex-opcao,.ex-dificuldades.ex-opcao {margin:0;border:0;border-top:1px solid var(--of-borda);background:transparent;}
+.ex-opcao:last-of-type {border-bottom:1px solid var(--of-borda);}
+.ex-opcao > summary,.ex-indice-geral > summary,.ex-fontes-texto > summary,.ex-verificacao > summary {
+  cursor:pointer;align-content:center;min-height:46px;padding:.55rem .2rem;
+  font:650 1rem/1.35 var(--of-sans);
+}
+.ex-escolha-interior {padding:0 0 1rem;}
+.ex-escolha-interior .ex-busca {max-width:36rem;margin:.5rem 0 1rem;}
+.ex-escolha-interior .ex-portas {grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));}
+.ex-portal .ex-ferramentas {margin:0;padding:0 0 .45rem;border:0;}
+body.oficina-exame .ex-indice-geral nav {display:flex;gap:.15rem 1rem;flex-wrap:wrap;}
+.ex-indice-geral:not([open]) > nav {display:none!important;}
+.ex-sessao-barra {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 .8rem;}
+body.oficina-exame .ex-sessao-barra .eyebrow {margin:0;}
+.ex-sessao-barra a {font:600 .85rem/1.25 var(--of-sans);text-underline-offset:.2em;}
+body.oficina-exame[data-fase] .phase-nav {margin:.55rem 0 1rem;gap:.2rem;}
+body.oficina-exame[data-fase] .phase-nav a {display:flex;align-items:center;min-height:44px;padding:.4rem;font-size:clamp(.75rem,2.4vw,.95rem);}
+.ex-texto-correcao {margin:.6rem 0 1.3rem;min-width:0;}
+.ex-titulo-texto {display:flex;align-items:center;justify-content:space-between;gap:.4rem .8rem;flex-wrap:wrap;}
+.ex-titulo-texto h3 {margin:.3rem 0;font:600 1.3rem/1.15 var(--of-serif);}
+.ex-titulo-texto button {min-height:44px;}
+.ex-texto-correcao .passagens {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));align-items:start;gap:1.15rem;margin:1rem 0;}
+.ex-texto-correcao .passagem {margin:0;min-width:0;}
+.ex-texto-correcao .pass-credito {display:block;}
+.ex-texto-breve {max-width:70ch;margin:1rem 0;padding-inline-start:1rem;border-inline-start:2px solid var(--of-azul);}
+#ex-criterios {margin:.6rem 0 1rem;padding:clamp(.85rem,2vw,1.5rem);border-inline-start:3px solid var(--of-verde);background:var(--of-verde-fundo);}
+#ex-criterios[hidden] {display:none!important;}
+#ex-criterios h3 {margin:.2rem 0 .4rem;}
+#ex-criterios summary {cursor:pointer;min-height:44px;align-content:center;}
+.ex-fontes-texto .source-links {display:flex;flex-wrap:wrap;gap:.6rem 1rem;padding-bottom:1rem;}
+.ex-verificacao {padding:.25rem 0;}
+body.oficina-exame.projected[data-fase] .phase-content {font-size:clamp(1.12rem,1.8vw,1.65rem);}
+body.oficina-exame.projected .ex-texto-correcao .passagens {grid-template-columns:repeat(auto-fit,minmax(min(100%,27rem),1fr));}
+body.oficina-exame.projected :is(.phase-content .pass-verso,.phase-content .par,.phase-content .model,.ex-texto-breve) {font-size:clamp(1.2rem,2.1vw,2rem);line-height:1.6;}
+@media (max-width:40rem) {
+  body.oficina-exame[data-fase] .session-heading {padding-top:.2rem;}
+  body.oficina-exame[data-fase] .session-heading h1 {font-size:clamp(1.45rem,6.6vw,2.15rem);}
+  .ex-inicio-pratica .ex-entrar {gap:.15rem .8rem;}
+  .ex-sessao-barra nav {gap:0 .7rem;}
+}
+@media print {.ex-indice-geral,.ex-sessao-barra nav,.ex-titulo-texto button {display:none;}}
+.projected:has(.pt-sala-sair) [data-modo-sessao] {display:none!important;}
+.ex-modelo .model {white-space:pre-line;}
+body.oficina-exame[data-fase] .pt-orientacao-projetar {display:none;}
+@media (max-width:40rem) {
+  body.oficina-exame[data-fase] header.session-heading {padding:.35rem 0 .5rem;}
+  body.oficina-exame[data-fase] .pt-orientacao-local {
+    flex:1 1 5.2rem;min-width:0;line-height:1.2;overflow-wrap:normal;
+  }
+  body.oficina-exame[data-fase] .pt-orientacao-acoes {
+    flex-wrap:nowrap;overflow-x:auto;max-width:100%;
+  }
+  body.oficina-exame[data-fase] .ex-sessao-barra nav {gap:.6rem;}
+}
+@media (max-width:24rem) {
+  body.oficina-exame[data-fase] .ex-sessao-barra {display:block;}
+  body.oficina-exame[data-fase] .ex-sessao-barra nav {display:flex;flex-wrap:nowrap;gap:.45rem;}
+  body.oficina-exame[data-fase] .ex-sessao-barra a {font-size:.77rem;}
+  body.oficina-exame[data-fase="corrigir"] .ex-enunciado {padding:.6rem .7rem;}
+  body.oficina-exame[data-fase="corrigir"] .ex-enunciado p {font-size:1.04rem;line-height:1.4;}
+  body.oficina-exame[data-fase="corrigir"] .ex-texto-correcao .pass-cab {
+    display:block;margin-bottom:.3rem;
+  }
+  body.oficina-exame[data-fase="corrigir"] .ex-texto-correcao .pass-nome {margin:.2rem 0;}
+}

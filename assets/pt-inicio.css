@@ -119,3 +119,67 @@
 .raiz .leituras-inicio{display:flex;align-items:center;flex-wrap:wrap;gap:.15rem 1.4rem;margin:0 0 1.1rem}
 .raiz .leituras-inicio a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font:700 .88rem/1.35 Arial,Helvetica,sans-serif;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
 .raiz .leituras-inicio a:is(:hover,:focus-visible){text-decoration-thickness:2px}
+
+.raiz .mobile-jump[hidden] { display:none; }
+body[data-site="pt"] .raiz .p-cab[data-fundo="cf"] .p-etiqueta {
+  display:block;
+  max-width:none;
+  line-height:1.55;
+}
+.raiz .p-cab .p-etiqueta a {
+  display:inline;
+  min-height:0;
+  margin:0;
+  padding:0;
+}
+.raiz .capa-anos,
+.raiz .p-cab .capa-exame { position:relative; z-index:1; grid-column:1/-1; }
+.raiz .capa-anos { margin:.6rem 0 0; }
+.raiz .capa-anos h2 {
+  margin:0 0 .8rem;
+  color:inherit;
+  font:650 clamp(1.35rem,2.4vw,2.1rem)/1.12 Georgia,serif;
+  letter-spacing:-.025em;
+}
+.raiz .capa-anos-links {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:.5rem;
+  max-width:32rem;
+}
+.raiz .capa-anos-links a {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:.55rem .25rem;
+  border:1px solid currentColor;
+  border-block-start:4px solid var(--ano-acento);
+  color:#fff9ed;
+  background:var(--ano-tinta);
+  font:700 clamp(.98rem,2.1vw,1.3rem)/1.2 system-ui,sans-serif;
+  text-decoration:none;
+  white-space:nowrap;
+}
+.capa-anos [data-ano="10"] { --ano-tinta:#202e67; --ano-acento:#ffca66; }
+.capa-anos [data-ano="11"] { --ano-tinta:#511d3b; --ano-acento:#ffab8c; }
+.capa-anos [data-ano="12"] { --ano-tinta:#113d55; --ano-acento:#aadede; }
+.raiz .p-cab .capa-exame {
+  display:inline-flex; align-items:center; gap:.45rem; justify-self:start;
+  min-height:44px; margin:.1rem 0 0; color:inherit;
+  font:650 .94rem/1.35 system-ui,sans-serif; text-underline-offset:.22em;
+}
+.raiz .capa-anos a:is(:hover,:focus-visible), .raiz .capa-exame:hover {
+  text-decoration:underline; text-underline-offset:.22em;
+}
+.raiz .capa-comparar { border-block:1px solid var(--fio,currentColor); margin:1.2rem 0; }
+.raiz .capa-comparar > summary { cursor:pointer; padding:.75rem 0; min-height:44px; font:650 1rem/1.4 system-ui,sans-serif; }
+.raiz .consulta-pt .epi-projection-launcher {
+  width:auto; padding:.3rem .6rem; gap:.4rem;
+  color:inherit; border-color:currentColor;
+}
+.raiz .consulta-pt .epi-projection-label {
+  position:static; width:auto; height:auto; clip:auto;
+  clip-path:none; overflow:visible; margin:0;
+}
+@media print { .raiz .capa-anos-links a { color:inherit; background:none; } }

@@ -69,12 +69,18 @@ class ExamTexts(unittest.TestCase):
             for p in s['source'].get('passages', []):
                 yield s, p
 
-    def test_fifteen_literary_sessions_have_composed_texts_and_no_flat_excerpt(self):
-        with_texts = [s['id'] for s in self.sessions if s['source'].get('passages')]
-        self.assertEqual(with_texts, ['s01', 's02', 's04', 's05', 's06', 's07', 's08', 's09', 's10', 's11', 's12', 's13', 's14', 's15', 's16'])
+    def test_all_sessions_have_reading_material_and_legacy_lesson_texts(self):
+        lesson_texts = [s['id'] for s in self.sessions if any(p.get('refs') for p in s['source'].get('passages', []))]
+        self.assertEqual(lesson_texts, ['s01', 's02', 's04', 's05', 's06', 's07', 's08', 's09', 's10', 's11', 's12', 's13', 's14', 's15', 's16'])
         for s in self.sessions:
             if s['source'].get('passages'):
                 self.assertNotIn('excerpt', s['source'], s['id'])
+            else:
+                self.assertTrue(s['source'].get('excerpt', '').strip(), s['id'])
+            self.assertTrue(s['correction']['evidence'].strip(), s['id'])
+            labels = s['writing'].get('textLabels', [])
+            available = {p.get('label') for p in s['source'].get('passages', [])}
+            self.assertTrue(set(labels).issubset(available), s['id'])
 
     def test_shape_markup_and_labels(self):
         for s, p in self.passages():
@@ -97,6 +103,26 @@ class ExamTexts(unittest.TestCase):
     def test_every_line_matches_its_lesson(self):
         checked = 0
         for s, p in self.passages():
+            if not p.get('refs'):
+                with self.subTest(session=s['id'], head=p['head']):
+                    origin = p['provenance']
+                    if origin.get('original'):
+                        self.assertIn(s['id'], {'s21', 's22', 's23', 's26'})
+                        self.assertIn('original', p['credit'])
+                    else:
+                        from urllib.parse import urlsplit
+                        location = urlsplit(origin['url'])
+                        self.assertTrue(origin['label'])
+                        if location.scheme:
+                            self.assertEqual(location.scheme, 'https')
+                            self.assertIn(location.hostname, {'repositorio.ufc.br', 'estudoemcasa-2020-2021.s3.eu-west-3.amazonaws.com'})
+                        else:
+                            source = ROOT / location.path.removeprefix('/pt/')
+                            if source.is_dir(): source = source / 'index.html'
+                            self.assertTrue(source.is_file(), source)
+                            if location.fragment and source.suffix == '.html' and location.path != '/pt/exame/':
+                                self.assertIn('id="' + location.fragment + '"', source.read_text('utf-8'))
+                continue
             lines = [l for st in p['stanzas'] for l in st if l != '[…]'] if p['form'] == 'verso' else [q['text'] for q in p['paragraphs']]
             self.assertEqual(len(lines), len(p['refs']), (s['id'], p['head']))
             for text, ref in zip(lines, p['refs']):

@@ -248,7 +248,11 @@
             ]
           ],
           "manual": "Manual de apoio ao exame, pp. 16–17 · leitura da voz e do refrão em Martim Codax."
-        }
+        },
+        "textLabels": [
+          "A",
+          "C"
+        ]
       },
       "correction": {
         "model": "A mesma paisagem pode cumprir funções distintas. Em Ondas do mar de Vigo, a voz dirige às ondas uma pergunta sobre o amigo. Na cantiga de Mendinho, a água que sobe cerca a jovem e transforma a espera numa ameaça. A comparação não se limita a dizer que ambas falam de amor: mostra como a interpelação e a situação espacial constroem experiências diferentes da ausência.",
@@ -292,7 +296,8 @@
             "Experimenta retirar as ondas de ambas as cantigas. A quem se dirigiria a pergunta de Codax? Que elemento cercaria a voz de Mendinho?"
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "Codax pergunta «se vistes meu amigo?». Fala às ondas como a quem pode trazer notícias. Em Mendinho, «cercarom-mi as ondas» transforma a água num perigo. A espera muda de sentido porque a jovem fica sem saída."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -314,7 +319,7 @@
       "source": {
         "title": "Fernão Lopes: uma multidão em ação",
         "author": "Fernão Lopes",
-        "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
+        "context": "Uma notícia corre por Lisboa. Segue o percurso das vozes e repara em quem passa a agir quando o apelo é ouvido.",
         "url": "/pt/m1/licao-m1-f20/",
         "note": "Excerto já trabalhado numa lição do módulo. Abre a lição para veres o texto completo, a localização e as fontes.",
         "passages": [
@@ -492,7 +497,8 @@
             null
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "Em «Acorrei ao Mestre», um apelo ouvido na rua põe as pessoas em movimento. A expressão «se moveram todos» reúne vontades individuais numa ação coletiva."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -514,14 +520,66 @@
       "source": {
         "title": "Gil Vicente: desejo, escolha e sátira",
         "author": "Gil Vicente",
-        "excerpt": "",
-        "context": "Retoma o desejo inicial e a segunda escolha nas duas lições de apoio. A lição principal ajuda a construir a interpretação com citações; uma leitura diferente pode ser defendida se explicar as falas e as ações da peça.",
+        "context": "Compara o que Inês pede ao primeiro marido com o que espera de Pêro. A didascália mostra uma consequência da segunda escolha.",
         "url": "/pt/m2/licao-m2-f08/",
         "note": "Excertos já trabalhados numa lição do módulo; a lição identifica os excertos e as fontes.",
         "readingVoice": {
           "pergunta": "Na lição sobre o desejo inicial, ouve Inês quando fala sozinha e quando a Mãe lhe responde. O que muda quando o desejo passa a ter uma interlocutora?",
           "leitura": "No monólogo, Inês pode imaginar em voz alta a vida que deseja. Quando a Mãe intervém, aparece alguém capaz de a contrariar. Procura uma fala em que essa diferença obrigue Inês a defender a sua escolha."
-        }
+        },
+        "passages": [
+          {
+            "head": "Inês descreve o marido que procura",
+            "form": "verso",
+            "stanzas": [
+              [
+                "Porém, não hei-de casar",
+                "Senão com homem avisado",
+                "Ainda que pobre e pelado,",
+                "Seja discreto em falar"
+              ]
+            ],
+            "credit": "Gil Vicente, Farsa de Inês Pereira. Primeira escolha, fala de Inês.",
+            "label": "A",
+            "provenance": {
+              "url": "/pt/obras/ler/ines/peca.html#entrada-2",
+              "label": "Consultar a fonte"
+            }
+          },
+          {
+            "head": "Inês escolhe Pêro Marques",
+            "form": "verso",
+            "stanzas": [
+              [
+                "Andar! Pêro Marques seja.",
+                "Quero tomar por esposo",
+                "Quem se tenha por ditoso",
+                "De cada vez que me veja."
+              ]
+            ],
+            "credit": "Gil Vicente, Farsa de Inês Pereira. Segunda escolha, fala de Inês.",
+            "label": "B",
+            "provenance": {
+              "url": "/pt/obras/ler/ines/peca.html#entrada-5",
+              "label": "Consultar a fonte"
+            }
+          },
+          {
+            "head": "A ação que a turma vê em palco",
+            "form": "prosa",
+            "paragraphs": [
+              {
+                "text": "Põe-se Inês Pereira às costas do marido, e diz:"
+              }
+            ],
+            "credit": "Gil Vicente, Farsa de Inês Pereira. Didascália do desfecho.",
+            "label": "C",
+            "provenance": {
+              "url": "/pt/obras/ler/ines/peca.html#entrada-7",
+              "label": "Consultar a fonte"
+            }
+          }
+        ]
       },
       "resources": [
         {
@@ -646,7 +704,8 @@
             "Compara os dois momentos de clausura. A fala citada surge enquanto Inês está a lavrar ou quando o Escudeiro já impôs as suas regras?"
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "«Seja discreto em falar» fixa a exigência inicial de Inês. Mais tarde, «Quem se tenha por ditoso / De cada vez que me veja» desloca a atenção para o poder que ela espera ter. A didascália final torna essa inversão visível."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": [
@@ -674,7 +733,7 @@
       "source": {
         "title": "Camões lírico: o que a forma faz sentir",
         "author": "Luís de Camões",
-        "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
+        "context": "Lê o soneto e o início das redondilhas. Pergunta o que cada voz perdeu e como se dirige ao que recorda.",
         "url": "/pt/m3/licao-m3-f09/",
         "note": "Excerto já trabalhado numa lição do módulo. Abre a lição para veres o texto completo, a localização e as fontes.",
         "passages": [
@@ -777,7 +836,27 @@
                 "card": 8,
                 "l": "0-16"
               }
-            ]
+            ],
+            "label": "A"
+          },
+          {
+            "head": "Luís de Camões, «Sôbolos rios que vão»",
+            "form": "verso",
+            "stanzas": [
+              [
+                "Sôbolos rios que vão",
+                "Por Babylonia, me achei,",
+                "Onde sentado chorei",
+                "As lembranças de Sião,",
+                "E quanto nella passei."
+              ]
+            ],
+            "credit": "Luís de Camões, «Sôbolos rios que vão», início. Grafia da edição do caderno de leitura.",
+            "label": "B",
+            "provenance": {
+              "url": "/pt/obras/ler/camoes/redondilhas-01.html#texto-1",
+              "label": "Consultar a fonte"
+            }
           }
         ],
         "readingVoice": {
@@ -861,7 +940,8 @@
               "Junta no mesmo parágrafo uma aproximação temática e uma diferença de expressão. Dá a ouvir uma passagem breve de cada poema."
             ]
           ]
-        }
+        },
+        "reviewCaption": "Exemplo de apoio à tua escolha"
       },
       "correction": {
         "model": "A aproximação temática não elimina a diferença entre as vozes. Uma resposta pode partir da perda ou do desejo comum aos textos e depois analisar o que o ritmo, a imagem ou o contraste acrescentam em cada um. Identificar soneto e redondilha situa as formas, mas não explica, por si só, o seu efeito. A comparação deve regressar às palavras escolhidas, evitando atribuir ao autor todos os sentimentos do sujeito poético.",
@@ -900,7 +980,8 @@
             "Uma ideia de juventude ou de alegria explicaria o tom de lamento de quem fala? Experimenta ler o adjetivo junto de «alma»."
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "No soneto, «Repousa lá no céu eternamente» é um pedido dirigido à pessoa perdida. Nas redondilhas, «Onde sentado chorei» recorda o gesto de quem ficou. A perda aproxima os textos. O destinatário e a posição da voz distinguem-nos."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -922,7 +1003,7 @@
       "source": {
         "title": "_Os Lusíadas_: celebrar e interrogar",
         "author": "Luís de Camões",
-        "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
+        "context": "O relato da viagem dá lugar à reflexão do Poeta. Lê as duas estâncias e escolhe a que queres comentar.",
         "url": "/pt/m3/licao-m3-f13/",
         "note": "Excerto já trabalhado numa lição do módulo. Abre a lição para veres o texto completo, a localização e as fontes.",
         "passages": [
@@ -1172,7 +1253,8 @@
             "Que gesto ou atributo humano receberiam o mar ou a terra nestas expressões? Volta aos nomes colocados logo no início de cada verso."
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "A repetição de «tanto» e «tanta» acumula perigos no mar e em terra. A pergunta «Onde pode acolher-se um fraco humano» alarga as dificuldades dos navegadores à fragilidade de qualquer pessoa."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -1194,7 +1276,7 @@
       "source": {
         "title": "Vieira: os peixes são o argumento",
         "author": "Padre António Vieira",
-        "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
+        "context": "Nos dois excertos do sermão, localiza primeiro os ouvintes e o animal referido. Identifica depois a conduta a que o pregador associa esse peixe.",
         "url": "/pt/m4/licao-m4-f25/",
         "note": "Excerto já trabalhado numa lição do módulo. Abre a lição para veres o texto completo, a localização e as fontes.",
         "passages": [
@@ -1388,7 +1470,8 @@
             "Pergunta por que um pregador fala de sal quando quer discutir a conduta das pessoas que o escutam. A que dois grupos se pode aplicar a imagem?"
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "«Pois porque vos quereis ser aves?» interpela os voadores. A pergunta torna o desejo de ultrapassar a própria condição num comportamento que o ouvinte humano pode reconhecer e julgar."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -1410,7 +1493,7 @@
       "source": {
         "title": "_Frei Luís de Sousa_: o que a cena revela",
         "author": "Almeida Garrett",
-        "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
+        "context": "Observa as indicações cénicas juntamente com as falas. Escolhe uma cena em que o gesto de uma personagem acrescente informação às palavras.",
         "url": "/pt/m4/licao-m4-f26/",
         "note": "Excerto já trabalhado numa lição do módulo. Abre a lição para veres o texto completo, a localização e as fontes.",
         "passages": [
@@ -1601,7 +1684,8 @@
             "O público pode ver um incêndio acontecer. Que indício adicional precisarias de encontrar para provar que uma personagem o tinha previsto?"
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "Ao ver o retrato, Telmo «vira a cara de repente». A pausa em «Esse é… há de ser…» prolonga a hesitação visível. O público pode reconhecer a tentativa de disfarce antes de Maria a denunciar."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -1623,7 +1707,7 @@
       "source": {
         "title": "Prosa romântica: paixão e condicionamento",
         "author": "Camilo Castelo Branco",
-        "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
+        "context": "Uma consulta ao registo da prisão abre a narrativa de Simão. Repara no ponto em que a voz deixa de reproduzir o registo para comentar a idade do condenado.",
         "url": "/pt/m5/licao-m5-f02/",
         "note": "Excerto já trabalhado numa lição do módulo. Abre a lição para veres o texto completo, a localização e as fontes.",
         "passages": [
@@ -1810,7 +1894,8 @@
             "Lê o registo como duas linhas de uma ficha: naturalidade e residência no momento da prisão. Transcreve para cada linha o nome que o texto apresenta."
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "Os «livros de antigos assentamentos» apresentam o destino de Simão como registo de prisão. Ao exclamar «Dezoito annos!», o narrador convida a imaginar o que significa essa condenação para quem mal entrou na vida adulta."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": [
@@ -1843,7 +1928,7 @@
       "source": {
         "title": "Eça: ver a crítica nos pormenores",
         "author": "Eça de Queirós",
-        "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
+        "context": "A apresentação do Ramalhete começa pelo nome que a vizinhança dá à casa. Escolhe dois pormenores que permitam imaginar o estado em que se encontra.",
         "url": "/pt/m5/licao-m5-f10/",
         "note": "Excerto já trabalhado numa lição do módulo. Abre a lição para veres o texto completo, a localização e as fontes.",
         "passages": [
@@ -1991,7 +2076,8 @@
             "Separa os elementos do telhado do pormenor que representa flores. Qual deles poderia motivar precisamente a palavra «Ramalhete»?"
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "Um «tanque entulhado» deixou de cumprir a sua função; a estátua está «ennegrecendo a um canto». Juntos, os pormenores fazem ver a passagem do tempo num espaço que já teve outras pretensões."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": [
@@ -2019,7 +2105,7 @@
       "source": {
         "title": "Antero: procurar, negar, descansar",
         "author": "Antero de Quental",
-        "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
+        "context": "O cavaleiro atravessa o poema à procura de um palácio. Compara o que espera encontrar com aquilo que vê quando as portas finalmente se abrem.",
         "url": "/pt/m6/licao-m6-f01/",
         "note": "Excerto já trabalhado numa lição do módulo. Abre a lição para veres o texto completo, a localização e as fontes.",
         "passages": [
@@ -2243,7 +2329,8 @@
             "Identifica o sujeito da forma «sou». Há, no primeiro verso, duas pessoas distintas, uma a dormir e outra a despertá-la?"
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "«O palacio encantado da Ventura!» nomeia a meta da procura. Depois de as portas se abrirem, «Silencio e escuridão» substituem a promessa de plenitude. O cavaleiro encontra o lugar, mas perde a esperança que o movia."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -2560,7 +2647,8 @@
             "Verifica se as primeiras palavras descrevem luz ou se fazem ouvir um sinal. Que lugar da cidade é imediatamente nomeado?"
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "«Toca-se as grades» começa por uma impressão auditiva. A referência às «velhinhas e creanças» leva o leitor do ruído da prisão às pessoas que vivem lá dentro."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -2582,7 +2670,7 @@
       "source": {
         "title": "Pessoa: sentir e construir o poema",
         "author": "Fernando Pessoa",
-        "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
+        "context": "Em «Autopsicografia» e «Isto», distingue quem sente, quem escreve e quem lê. Escolhe o poema em que queres apoiar a resposta.",
         "url": "/pt/m7/licao-m7-f02/",
         "note": "Excerto já trabalhado numa lição do módulo. Abre a lição para veres o texto completo, a localização e as fontes.",
         "passages": [
@@ -2838,7 +2926,8 @@
             "A relação entre a razão e o coração surge noutra imagem do poema. Para este item, volta à primeira estrofe e procura o complemento de «fingir»."
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "Em «A dor que deveras sente», o sentir pertence ao poeta; em «Na dor lida sentem bem», o ato de ler dá origem a outro sentir. O poema distingue quem vive a dor, quem lhe dá forma e quem a lê."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -2860,7 +2949,7 @@
       "source": {
         "title": "Caeiro: o rio e a medida do olhar",
         "author": "Alberto Caeiro",
-        "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
+        "context": "O poema aproxima o Tejo do rio da aldeia. Lê as primeiras afirmações até à frase que lhes dá uma razão.",
         "url": "/pt/m7/licao-m7-f35/",
         "note": "Excerto já trabalhado numa lição do módulo. Abre a lição para veres o texto completo, a localização e as fontes.",
         "passages": [
@@ -3086,7 +3175,8 @@
             "Procura um verso em que se afirme que os rios têm o mesmo tamanho ou aspeto. O que justifica então a preferência pelo da aldeia?"
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "«O Tejo tem grandes navios» reconhece a importância pública do rio. A repetição de «o rio que corre pela minha aldeia» traz o argumento de volta à experiência de quem o conhece de perto."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -3108,7 +3198,7 @@
       "source": {
         "title": "Reis: a disciplina do instante",
         "author": "Ricardo Reis",
-        "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
+        "context": "Reis dirige-se a Lídia enquanto observa as rosas. Localiza a expressão que aproxima o nascimento da morte e vê o que a voz propõe a partir dela.",
         "url": "/pt/m7/licao-m7-f23/",
         "note": "Excerto já trabalhado numa lição do módulo. Abre a lição para veres o texto completo, a localização e as fontes.",
         "passages": [
@@ -3319,7 +3409,8 @@
             "Se as rosas viessem de um passado distante, esperarias um sinal dessa antiguidade. Que duração sugerem as referências ao dia?"
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "«Que em o dia em que nascem» e «Em esse dia morrem» aproximam nascimento e morte. Ao chamar Lídia, o sujeito transforma a observação da rosa numa proposta de atitude partilhada perante a brevidade."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -3341,7 +3432,7 @@
       "source": {
         "title": "Campos: desejo e desencontro",
         "author": "Álvaro de Campos",
-        "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
+        "context": "Lê o início de «Tabacaria» e a cena dos chocolates. Em cada passagem, procura a frase que interrompe ou contraria o pensamento anterior.",
         "url": "/pt/m7/licao-m7-f36/",
         "note": "Excerto já trabalhado numa lição do módulo. Abre a lição para veres o texto completo, a localização e as fontes.",
         "passages": [
@@ -3557,7 +3648,8 @@
             "Experimenta completar três linhas: aquilo que sou, aquilo que serei e aquilo que posso querer ser. Mesmo com uma palavra repetida, que alcance muda de linha para linha?"
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "«Não sou nada» apaga qualquer certeza de valor pessoal. A expressão «À parte isso» abre espaço a «todos os sonhos do mundo» sem desfazer a primeira afirmação."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -3579,7 +3671,7 @@
       "source": {
         "title": "Mensagem: mito, história e apelo",
         "author": "Fernando Pessoa",
-        "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
+        "context": "Lê os excertos de «O Infante» e de «Mar Português». Escolhe um deles e identifica as pessoas ou forças a quem as ações são atribuídas.",
         "url": "/pt/m7/licao-m7-f08/",
         "note": "Excerto já trabalhado numa lição do módulo. Abre a lição para veres o texto completo, a localização e as fontes.",
         "passages": [
@@ -3877,7 +3969,8 @@
             "Procura um sinal de hesitação em «nasce». O verbo apresenta uma incerteza sobre o futuro ou a chegada de algo que as ações anteriores prepararam?"
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "Em «Mar Português», «quantas mães choraram» dá uma história familiar ao sal do mar. A sequência de mães, filhos e noivas torna concreto o custo humano de uma conquista coletiva."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -3899,14 +3992,46 @@
       "source": {
         "title": "Poesia contemporânea: três modos de dizer",
         "author": "Leitura e atividades do módulo M8",
-        "excerpt": "",
-        "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
+        "context": "Estes versos oferecem um ponto de partida. Para comparar os poemas que escolheste, volta à tua edição e seleciona uma marca concreta de cada um.",
         "url": "/pt/m8/licao-m8-f01/",
-        "note": "Excertos já trabalhados numa lição do módulo; a lição identifica os excertos e as fontes.",
+        "note": "Citações breves dos poemas tratados nas lições de Jorge de Sena e Eugénio de Andrade.",
         "readingVoice": {
           "pergunta": "Se escolheres a carta em verso de Jorge de Sena, a quem se dirige quem fala? No segundo poema que escolheste, existe um destinatário igualmente reconhecível?",
           "leitura": "O título da carta identifica os filhos como destinatários. Essa relação ajuda a ler os versos como palavras que alguém quer transmitir a outra geração. No segundo poema, procura uma forma de tratamento; se faltar, explica que outra pista permite situar a voz."
-        }
+        },
+        "passages": [
+          {
+            "head": "Jorge de Sena, «Carta a meus filhos sobre os fuzilamentos de Goya»",
+            "form": "verso",
+            "stanzas": [
+              [
+                "Não sei, meus filhos, que mundo será o vosso."
+              ]
+            ],
+            "credit": "Jorge de Sena, Metamorfoses, 1963. Verso de abertura.",
+            "label": "A",
+            "provenance": {
+              "url": "/pt/m8/licao-m8-f03/",
+              "label": "Consultar a fonte"
+            }
+          },
+          {
+            "head": "Eugénio de Andrade, «As palavras»",
+            "form": "verso",
+            "stanzas": [
+              [
+                "São como um cristal,",
+                "as palavras."
+              ]
+            ],
+            "credit": "Eugénio de Andrade, «As palavras», início.",
+            "label": "B",
+            "provenance": {
+              "url": "/pt/m8/licao-m8-f04/",
+              "label": "Consultar a fonte"
+            }
+          }
+        ]
       },
       "resources": [
         {
@@ -3989,7 +4114,8 @@
             ]
           ],
           "manual": "Para quem escolher Eugénio de Andrade, a p. 308 do manual analisa a procura da palavra em «A sílaba»."
-        }
+        },
+        "reviewCaption": "Exemplo de apoio à tua escolha"
       },
       "correction": {
         "model": "A comparação deve partir de um eixo comum e reconhecer diferenças. Uma experiência pode ganhar forma por uma imagem concentrada, por uma voz de testemunho ou pela revisão de uma tradição. O importante é mostrar como isso acontece nos dois poemas escolhidos. As categorias não substituem a leitura: uma resposta fundamentada analisa as palavras e evita transformar cada autor numa fórmula que explicaria todos os seus textos.",
@@ -4028,7 +4154,8 @@
             "Escolhe uma expressão de cada poema. Conseguirias explicar por que motivo as duas vozes tratam um tema de maneira diferente se assumisses à partida que são iguais?"
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "Em Sena, «meus filhos» identifica quem recebe a inquietação do pai. Em Andrade, a comparação com o cristal convida a imaginar a matéria das palavras. Uma voz interpela; a outra dá forma sensível a algo abstrato."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": [
@@ -4056,14 +4183,29 @@
       "source": {
         "title": "Conto: o que o texto deixa por dizer",
         "author": "Leitura e atividades do módulo M8",
-        "excerpt": "",
-        "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
+        "context": "A passagem acompanha George no regresso à vila. Repara no tempo que ela prefere evitar e no objeto que a narrativa põe diante do leitor.",
         "url": "/pt/m8/licao-m8-f08/",
-        "note": "Excertos já trabalhados numa lição do módulo; a lição identifica os excertos e as fontes.",
+        "note": "Citação breve. A ficha de Português do Estudo em Casa inclui a passagem alargada na página 2.",
         "readingVoice": {
           "pergunta": "Na lição de George, escolhe um momento de memória. Quem o recorda, e o que o leitor pode saber quando acompanha esse olhar?",
           "leitura": "A recordação aproxima o leitor da vida de George a partir do seu regresso. Distingue aquilo que o conto dá a perceber a partir dela daquilo que outra personagem teria condições de confirmar. Apoia a distinção numa palavra ou mudança de perspetiva do trecho escolhido."
-        }
+        },
+        "passages": [
+          {
+            "head": "Maria Judite de Carvalho, «George»",
+            "form": "prosa",
+            "paragraphs": [
+              {
+                "text": "Mas prefere não pensar nos primeiros tempos. E as suas malas agora são caras, leves, malas de voar, e com rodinhas."
+              }
+            ],
+            "credit": "Maria Judite de Carvalho, «George», em Seta Despedida, 1995.",
+            "provenance": {
+              "url": "https://estudoemcasa-2020-2021.s3.eu-west-3.amazonaws.com/resources/fcef2d37334390d65998ddaf0652f84b/26_Portugu%C3%AAs_12.%C2%BA_ano_%20O%20conto%20%E2%80%9CGeorge%E2%80%9D%2C%20Maria%20Judite%20de%20Carvalho.pdf#page=2",
+              "label": "Consultar a fonte"
+            }
+          }
+        ]
       },
       "resources": [],
       "warmup": [
@@ -4179,7 +4321,8 @@
             "Que pormenor da narrativa tornaria a chave decisiva? Volta ao encontro e pergunta o que as figuras revelam acerca da identidade de George."
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "A preferência de George por afastar os primeiros tempos permite inferir desconforto. O modo como a descrição das malas muda com o tempo oferece uma segunda pista. O texto deixa em aberto que episódios concretos ela evita recordar."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": [
@@ -4212,14 +4355,29 @@
       "source": {
         "title": "Saramago: quem conta e quem faz",
         "author": "Leitura e atividades do módulo M9",
-        "excerpt": "",
-        "context": "Abre a lição, lê o excerto indicado e identifica duas marcas relevantes antes de responder. O texto completo está na lição; esta sessão organiza o treino a partir dele.",
+        "context": "Ao enumerar os trabalhadores, o narrador interrompe o relato para explicar por que motivo escreve os seus nomes. Observa o plural dos verbos e a expressão de dever.",
         "url": "/pt/m9/licao-m9-f01/",
-        "note": "Excertos já trabalhados numa lição do módulo; a lição identifica os excertos e as fontes.",
+        "note": "A seleção assinala a omissão entre as duas citações breves.",
         "readingVoice": {
           "pergunta": "Na lição sobre o convento, distingue a pessoa que dá a ordem de construir da voz que decide como essa ordem será contada.",
           "leitura": "A ordem pertence ao rei dentro da história. O narrador decide a quem dá atenção, que trabalho descreve e quando comenta o que acontece. Localiza uma dessas escolhas antes de explicares como muda a imagem da construção."
-        }
+        },
+        "passages": [
+          {
+            "head": "José Saramago, Memorial do Convento",
+            "form": "prosa",
+            "paragraphs": [
+              {
+                "text": "«ao menos deixemos os nomes escritos, é essa a nossa obrigação» […] «uma letra de cada um para ficarem todos representados»"
+              }
+            ],
+            "credit": "José Saramago, Memorial do Convento, 1982. Duas passagens do episódio da enumeração dos trabalhadores.",
+            "provenance": {
+              "url": "https://repositorio.ufc.br/bitstream/riufc/67997/3/2022_tese_jdbra%C3%BAna.pdf#page=123",
+              "label": "Consultar a fonte"
+            }
+          }
+        ]
       },
       "resources": [],
       "warmup": [
@@ -4339,7 +4497,8 @@
             "Volta ao nome do rei associado à construção. Esta data colocaria a ação antes ou depois do reinado referido no texto de apoio?"
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "O plural de «deixemos» mostra o narrador a intervir. Ao escolher nomes para representar quem trabalhou, a voz narrativa atribui valor a vidas que uma história centrada no rei poderia omitir."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": [
@@ -4478,7 +4637,8 @@
             "Imagina que tens de explicar a ideia principal numa só frase. Que exemplo poderias retirar mantendo a relação entre as informações essenciais?"
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "«Contudo» liga a vantagem da consulta rápida à dificuldade de selecionar resultados. A síntese precisa de conservar as duas ideias e a relação de oposição que as une."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -4500,10 +4660,24 @@
       "source": {
         "title": "Gramática: funções e relações entre orações",
         "author": "Texto e proposta produzidos para este treino",
-        "excerpt": "",
-        "context": "Usa uma resposta ou um excerto trabalhado no módulo de apoio. A tarefa desta sessão orienta a aplicação da competência.",
+        "context": "Parte desta leitura da Farsa ou de uma obra que conheças. No teu parágrafo, distingue a razão apresentada da informação que identifica ou caracteriza alguém.",
         "url": "/pt/m6/licao-m6-f04/",
-        "note": "Material de treino autoral."
+        "note": "Podes usar este exemplo para praticar ou trabalhar a tua própria resposta.",
+        "passages": [
+          {
+            "head": "Frase de partida",
+            "form": "prosa",
+            "paragraphs": [
+              {
+                "text": "Inês rejeita o primeiro pretendente porque procura outra vida. O homem que mais tarde escolhe limita-lhe os movimentos."
+              }
+            ],
+            "credit": "Exemplo original para este exercício.",
+            "provenance": {
+              "original": true
+            }
+          }
+        ]
       },
       "resources": [],
       "warmup": [
@@ -4572,7 +4746,8 @@
               "Lê o parágrafo omitindo uma subordinada de cada vez. Diz que explicação ou informação deixou de estar disponível em cada leitura."
             ]
           ]
-        }
+        },
+        "reviewCaption": "Exemplo de apoio à tua escolha"
       },
       "correction": {
         "model": "Uma relação causal permite apresentar uma razão para uma interpretação; uma relativa pode identificar ou caracterizar um referente. O teste não consiste em inserir conectores ao acaso. Depois de escrever, isola cada oração, verifica a sua dependência e explica a função que desempenha no teu texto. Uma classificação correta deve poder ser justificada pela estrutura e pelo sentido, não apenas pela presença de uma palavra inicial.",
@@ -4611,7 +4786,8 @@
             null
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "«porque procura outra vida» apresenta a razão da recusa. «que mais tarde escolhe» identifica o homem de quem se fala. Retirar a primeira oração faz desaparecer uma explicação; retirar a segunda deixa o referente menos preciso."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -4634,10 +4810,24 @@
       "source": {
         "title": "Gramática: ligar, retomar e situar",
         "author": "Texto e proposta produzidos para este treino",
-        "excerpt": "",
-        "context": "Usa uma resposta ou um excerto trabalhado no módulo de apoio. A tarefa desta sessão orienta a aplicação da competência.",
+        "context": "Lê o rascunho e conta quantas pessoas podem estar por trás da palavra «ela». Decide quem pratica cada ação antes de o reescreveres.",
         "url": "/pt/m8/licao-m8-f06/",
-        "note": "Material de treino autoral."
+        "note": "Podes usar este exemplo para praticar ou trabalhar a tua própria resposta.",
+        "passages": [
+          {
+            "head": "Rascunho para rever",
+            "form": "prosa",
+            "paragraphs": [
+              {
+                "text": "Inês ouviu a mãe quando ela recebeu a proposta. Ela desconfiou do pretendente. Por isso, ficou contrariada."
+              }
+            ],
+            "credit": "Exemplo original para este exercício.",
+            "provenance": {
+              "original": true
+            }
+          }
+        ]
       },
       "resources": [],
       "warmup": [
@@ -4706,7 +4896,8 @@
               "Experimenta «observou» e «observava» numa frase tua. Escolhe a forma adequada ao que queres apresentar como acontecimento ou como situação em curso."
             ]
           ]
-        }
+        },
+        "reviewCaption": "Exemplo de apoio à tua escolha"
       },
       "correction": {
         "model": "Rever a coesão não é multiplicar conectores. Uma retoma deve permitir recuperar o antecedente sem ambiguidade; um conector deve exprimir a relação que o argumento precisa. O valor de uma forma verbal depende do contexto em que é usada. A justificação das três escolhas mostra se a revisão melhorou a leitura ou se apenas substituiu palavras. Convém comparar as duas versões e explicar o efeito de cada alteração.",
@@ -4745,7 +4936,8 @@
             "O verbo «viu» indica a ação inicial. A incerteza surge no momento de saber quem praticou a outra ação. Qual é a palavra responsável pela retoma?"
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "Em «Ela desconfiou do pretendente», tanto a mãe como Inês poderiam ser o referente. Se pretendes atribuir a desconfiança à mãe, escreve «A mãe desconfiou do pretendente» e verifica quem fica contrariado na frase seguinte."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -4767,10 +4959,24 @@
       "source": {
         "title": "Exposição: explicar com uma linha clara",
         "author": "Texto e proposta produzidos para este treino",
-        "excerpt": "",
-        "context": "Usa uma resposta ou um excerto trabalhado no módulo de apoio. A tarefa desta sessão orienta a aplicação da competência.",
+        "context": "Se já escolheste duas obras, usa as tuas. Estas duas situações oferecem um possível eixo de comparação para o texto expositivo.",
         "url": "/pt/m4/licao-m4-f27/",
-        "note": "Material de treino autoral."
+        "note": "Podes usar este exemplo para praticar ou trabalhar a tua própria resposta.",
+        "passages": [
+          {
+            "head": "Duas escolhas para comparar",
+            "form": "prosa",
+            "paragraphs": [
+              {
+                "text": "Inês espera conquistar liberdade através do casamento. Em Amor de Perdição, a decisão de Teresa de escolher Simão esbarra na autoridade do pai."
+              }
+            ],
+            "credit": "Exemplo original para este exercício.",
+            "provenance": {
+              "original": true
+            }
+          }
+        ]
       },
       "resources": [],
       "warmup": [
@@ -4839,7 +5045,8 @@
               "Coloca as duas situações em relação. Termina explicitando aquilo que o confronto permite entender acerca da liberdade de escolher."
             ]
           ]
-        }
+        },
+        "reviewCaption": "Exemplo de apoio à tua escolha"
       },
       "correction": {
         "model": "Na _Farsa de Inês Pereira_ e em _Amor de Perdição_, as escolhas individuais confrontam-se com regras sociais e relações familiares. No entanto, os textos representam esse confronto de modos diferentes: a farsa expõe interesses através do cómico, enquanto a narrativa de Camilo desenvolve um conflito de consequências trágicas.\n\nInês procura uma vida que corresponda às suas expectativas e rejeita inicialmente Pêro Marques. A experiência do casamento com o Escudeiro confronta o desejo de distinção com uma limitação concreta da liberdade. A escolha seguinte resulta de uma aprendizagem que o desfecho permite discutir. O provérbio organiza essa comparação, mas a sátira impede que a personagem seja lida como um simples exemplo de virtude.\n\nEm _Amor de Perdição_, a relação de Simão e Teresa situa-se num contexto de rivalidade familiar e de autoridade sobre as decisões dos mais novos. As pressões sociais não eliminam a responsabilidade individual: as ações das personagens também fazem avançar o conflito e agravam as suas consequências. Explicar os condicionamentos é, por isso, diferente de desculpar automaticamente tudo o que fazem.\n\nAs duas obras tornam visível a distância entre desejar e poder agir. Contudo, a negociação irónica de interesses na farsa e o desenvolvimento trágico da narrativa produzem leituras diferentes dessa distância. Comparar não exige apagar tais diferenças; exige mostrar como cada obra transforma um conflito humano numa construção literária própria.",
@@ -4878,7 +5085,8 @@
             "As palavras «importantes» e «bonitas» exprimem uma apreciação. Qual seria o aspeto preciso que o leitor poderia esperar ver explicado em seguida?"
           ]
         },
-        "kind": "Resposta exemplificativa"
+        "kind": "Resposta exemplificativa",
+        "evidence": "«através do casamento» situa a estratégia de Inês; «na autoridade do pai» identifica um obstáculo para Teresa. O confronto permite explicar duas relações diferentes entre desejo pessoal e regras sociais."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -4900,10 +5108,25 @@
       "source": {
         "title": "Opinião: uma posição que resiste à revisão",
         "author": "Texto e proposta produzidos para este treino",
-        "excerpt": "",
-        "context": "Usa uma resposta ou um excerto trabalhado no módulo de apoio. A tarefa desta sessão orienta a aplicação da competência.",
+        "context": "Parte da pergunta do enunciado. Este excerto do exercício 20 pode servir de contraponto à tua posição.",
         "url": "/pt/m7/licao-m7-f10/",
-        "note": "Material de treino autoral."
+        "note": "Podes defender uma posição diferente, desde que a sustentes.",
+        "passages": [
+          {
+            "head": "Informação e autonomia",
+            "form": "prosa",
+            "paragraphs": [
+              {
+                "text": "A consulta digital permite encontrar documentos com rapidez e aproximar leitores de obras que antes estavam longe. Contudo, a abundância de resultados cria também dificuldades de seleção."
+              }
+            ],
+            "credit": "Excerto do texto original «Informação, acesso e conhecimento», exercício 20.",
+            "provenance": {
+              "url": "/pt/exame/#s20/ler",
+              "label": "Consultar a fonte"
+            }
+          }
+        ]
       },
       "resources": [],
       "warmup": [
@@ -4972,7 +5195,8 @@
               "Escreve a melhor pergunta que um leitor faria contra a tua posição. Responde-lhe, admitindo um limite da tese se for preciso."
             ]
           ]
-        }
+        },
+        "reviewCaption": "Exemplo de apoio à tua escolha"
       },
       "correction": {
         "model": "Ter mais informação não garante, por si só, maior autonomia. As possibilidades de consulta ampliam escolhas, mas a escolha só se torna informada quando compreendemos e avaliamos o que encontramos. Por exemplo, resultados numerosos sobre um tema podem repetir a mesma fonte e dar uma falsa impressão de consenso. Além disso, a autonomia depende da capacidade de justificar decisões. Receber recomendações poupa tempo, mas não substitui a pergunta sobre os critérios que as produziram. É verdade que ninguém consegue verificar pessoalmente tudo aquilo que lê. Por isso, confiar em instituições, especialistas e métodos transparentes pode ser uma decisão autónoma, desde que essa confiança seja refletida e revisável. Essa confiança exige, porém, disponibilidade para rever conclusões quando surgem provas melhores. Não precisamos de recusar toda a mediação para pensar com autonomia; precisamos de reconhecer as mediações e de saber quando as devemos questionar. A educação para a leitura crítica deve, assim, acompanhar o acesso à informação. Esse trabalho requer tempo de leitura, diálogo e confronto entre perspetivas distintas. Comparar fontes, identificar interesses e admitir a possibilidade de erro são práticas que transformam abundância em conhecimento. A autonomia cresce menos com a quantidade de resultados do que com a qualidade das perguntas que fazemos e com a responsabilidade com que usamos as respostas.",
@@ -5011,7 +5235,8 @@
             null
           ]
         },
-        "kind": "Resposta exemplificativa"
+        "kind": "Resposta exemplificativa",
+        "evidence": "«Contudo» muda a direção do argumento: encontrar informação é uma possibilidade. Selecionar o que merece confiança exige outro trabalho. A resposta precisa de um exemplo que ponha essa diferença à prova."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -5033,10 +5258,37 @@
       "source": {
         "title": "Apreciação crítica: julgar mostrando",
         "author": "Texto e proposta produzidos para este treino",
-        "excerpt": "",
-        "context": "Usa uma resposta ou um excerto trabalhado no módulo de apoio. A tarefa desta sessão orienta a aplicação da competência.",
+        "context": "Podes apreciar uma encenação da Farsa que tenhas visto. A indicação cénica permite discutir como os movimentos dos atores tornam visível a relação entre o casal. Se escolheste outro objeto cultural, parte dele.",
         "url": "/pt/m3/licao-m3-f03/",
-        "note": "Material de treino autoral."
+        "note": "A apreciação pede características concretas da obra ou da representação que escolheste.",
+        "passages": [
+          {
+            "head": "A última viagem de Inês e Pêro",
+            "form": "cena",
+            "paragraphs": [
+              {
+                "text": "(Põe-se Inês Pereira às costas do marido, e diz:)"
+              },
+              {
+                "text": "INÊS: Marido, assi me levade."
+              },
+              {
+                "text": "PÊRO: Ides à vossa vontade?"
+              },
+              {
+                "text": "INÊS: Como estar no Paraíso!"
+              },
+              {
+                "text": "PÊRO: Muito folgo eu com isso."
+              }
+            ],
+            "credit": "Gil Vicente, Farsa de Inês Pereira. Falas consecutivas do desfecho; a indicação cénica vem entre parênteses.",
+            "provenance": {
+              "url": "/pt/obras/ler/ines/peca.html#entrada-7",
+              "label": "Consultar a fonte"
+            }
+          }
+        ]
       },
       "resources": [],
       "warmup": [
@@ -5105,10 +5357,11 @@
               "Liga cada observação ao efeito produzido. Indica uma qualidade e uma reserva que possas defender com os pormenores escolhidos."
             ]
           ]
-        }
+        },
+        "reviewCaption": "Exemplo de apoio à tua escolha"
       },
       "correction": {
-        "model": "O cartaz de entrada deste percurso apresenta a preparação de exame como um trabalho que se desenvolve por etapas. O título, a indicação de tempo e o convite para abrir as sessões criam uma hierarquia legível, adequada a quem chega ao site à procura de um ponto de partida.\n\nA dimensão dominante de «45» é uma escolha eficaz: torna concreta uma atividade que poderia parecer extensa e pouco delimitada. A informação sobre escrever, corrigir e guardar o trabalho acrescenta um percurso de ação ao nome do conjunto. Assim, o cartaz não funciona apenas como decoração; ajuda a perceber o que é possível fazer depois do clique.\n\nA cor surge em apontamentos, sem competir com todos os elementos do texto. O contraste e a economia gráfica favorecem uma leitura rápida. Além disso, a ligação ocupa o cartaz, o que facilita o acesso tanto no computador como no telemóvel e evita um botão isolado de pequenas dimensões.\n\nHá, contudo, um limite a considerar. Um cartaz pode orientar a entrada, mas não demonstra, por si só, a qualidade dos materiais. Essa promessa precisa de ser confirmada na clareza dos enunciados, na utilidade das correções e na possibilidade de retomar o estudo.\n\nNo conjunto, a composição é convincente porque associa identidade visual e função. O seu mérito está menos em chamar a atenção a qualquer preço do que em transformar essa atenção numa escolha informada e num acesso simples ao trabalho.",
+        "model": "O desfecho da Farsa de Inês Pereira, de Gil Vicente, consegue tornar visível a relação entre duas pessoas com um gesto muito simples. Inês põe-se às costas de Pêro. Num palco quase vazio, bastaria a posição dos dois corpos para perceber quem transporta o peso e quem pode escolher o caminho. A indicação cénica dá ao movimento um sentido que as palavras, lidas sozinhas, dificilmente teriam.\n\nA pergunta de Pêro parece a de uma pessoa atenta ao conforto de outra. O que a torna cómica é a situação em que ele a faz. Enquanto se esforça por levar a mulher, preocupa-se em saber se ela vai à sua vontade. Inês responde com uma imagem de felicidade absoluta. Cada um pode estar a falar com sinceridade e, mesmo assim, o diálogo revela uma desigualdade evidente para quem está na plateia.\n\nA força desta cena está em confiar no espectador. Podemos rir antes de conseguir explicar porquê. Uma representação em que Pêro entrasse já a fazer caretas de tolo teria, para mim, menos interesse: a expressão decidiria de antemão o que devemos pensar dele. Preferiria vê-lo formular a pergunta com cuidado genuíno. Assim, o riso poderia vir acompanhado de algum desconforto perante a facilidade com que a boa vontade de alguém se transforma numa vantagem para outra pessoa.",
         "steps": [
           {
             "label": "Cumprir o pedido",
@@ -5144,7 +5397,8 @@
             "Se não se reconhecesse nenhum traço do objeto apreciado, como poderia o leitor avaliar as razões do teu juízo?"
           ]
         },
-        "kind": "Resposta exemplificativa"
+        "kind": "Resposta exemplificativa",
+        "evidence": "«Ides à vossa vontade?» pode ouvir-se como uma pergunta de cuidado. Vista em conjunto com a indicação cénica de que Pêro transporta Inês, a frase deixa ver quem decide o caminho e quem suporta o esforço."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -5166,10 +5420,26 @@
       "source": {
         "title": "Oficina final: transformar uma resposta",
         "author": "Texto e proposta produzidos para este treino",
-        "excerpt": "",
-        "context": "Usa uma resposta ou um excerto trabalhado no módulo de apoio. A tarefa desta sessão orienta a aplicação da competência.",
+        "context": "Retoma a tua primeira versão. Se precisares de uma para experimentar, usa este rascunho sobre as cantigas de Codax e de Mendinho e consulta os versos do exercício 1.",
         "url": "/pt/m4/licao-m4-f27/",
-        "note": "Material de treino autoral."
+        "note": "Podes usar este exemplo para praticar ou trabalhar a tua própria resposta.",
+        "passages": [
+          {
+            "head": "Uma primeira versão",
+            "form": "prosa",
+            "paragraphs": [
+              {
+                "text": "O mar é importante para as duas jovens porque tem a ver com o que sentem. Elas estão preocupadas e isso percebe-se nas cantigas. Numa delas há ondas e na outra também."
+              }
+            ],
+            "credit": "Exemplo original para este exercício.",
+            "provenance": {
+              "original": true,
+              "url": "/pt/exame/#s01/ler",
+              "label": "Reler as duas cantigas do exercício 1"
+            }
+          }
+        ]
       },
       "resources": [],
       "warmup": [
@@ -5238,7 +5508,8 @@
               "Em cada nota, identifica uma mudança concreta e explica o que o leitor passa a compreender melhor."
             ]
           ]
-        }
+        },
+        "reviewCaption": "Exemplo de apoio à tua escolha"
       },
       "correction": {
         "model": "A primeira versão é matéria de trabalho. Uma revisão eficaz começa por identificar se a resposta cumpre o pedido e se as referências utilizadas sustentam a interpretação. Depois, verifica a ordem das ideias e a clareza das relações entre elas. Só então trata de problemas locais, como repetições, referentes ambíguos ou construção frásica. As notas de revisão devem explicar o efeito das alterações: não basta afirmar que a segunda versão ficou melhor.",
@@ -5277,7 +5548,8 @@
             "Se duplicasses o número de palavras de uma resposta que se desvia do enunciado, que problema ficaria por resolver?"
           ]
         },
-        "kind": "Orientação de correção"
+        "kind": "Orientação de correção",
+        "evidence": "«tem a ver com o que sentem» anuncia uma relação sem a explicar. Uma revisão pode recuperar a pergunta de Codax às ondas e distingui-la do perigo que o mar representa em Mendinho."
       },
       "exit": "Reescreve uma frase da tua resposta para melhorar a relação entre uma ideia e a sua prova. Regista a alteração e o motivo.",
       "alternatives": []
@@ -5409,7 +5681,8 @@
             null,
             "Repetir no fim ajuda a recordar a frase. Como saberias, perante um exercício novo, se a pessoa consegue aplicar o que estudou?"
           ]
-        }
+        },
+        "evidence": "«Numa frase nova, hesita» indica exatamente o que falta testar no estudo de Inês. Para Rui, a tarefa é explicar a relação entre a citação e a conclusão que apresenta."
       },
       "exit": "Regista uma dificuldade concreta e a próxima ação de revisão. Podes juntar fotografias das respostas ao dossiê desta sessão.",
       "alternatives": []

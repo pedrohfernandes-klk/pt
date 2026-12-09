@@ -77,12 +77,17 @@
     var bar = bars[bars.length - 1];
     var deck = document.querySelector('.deck .topo .l1');
     var main = document.querySelector('main:not(.casca-corpo)');
+    var consultaCapa = !local && main && main.querySelector('.consulta-pt');
     var breadcrumb = document.querySelector('nav.migalhas');
     if (deck && breadcrumb) breadcrumb.classList.add('epi-projection-deck-nav');
-    var host = bar || (deck && breadcrumb) || deck || document.querySelector('nav.migalhas,.atelier-breadcrumb') || (main && main.querySelector(':scope > header,:scope > nav')) || document.querySelector('.topo > .l1') || main || document.body;
+    var host = consultaCapa || bar || (deck && breadcrumb) || deck || document.querySelector('nav.migalhas,.atelier-breadcrumb') || (main && main.querySelector(':scope > header,:scope > nav')) || document.querySelector('.topo > .l1') || main || document.body;
     link.classList.toggle('epi-projection-compact', !!bar);
     link.classList.toggle('epi-projection-deck', !!deck && !bar);
-    link.querySelector('.epi-projection-label').textContent = bar ? 'Projetar' : 'Projetar esta página · QR para a turma';
+    link.querySelector('.epi-projection-label').textContent = consultaCapa ? 'Projetar a capa' : bar ? 'Projetar' : 'Projetar esta página · QR para a turma';
+    if (consultaCapa) {
+      link.title = 'Projetar a capa';
+      link.setAttribute('aria-label', link.title);
+    }
     if (link.parentNode !== host) {
       var menuButton = bar && bar.querySelector('[data-c-menu]');
       if (menuButton) host.insertBefore(link, menuButton);

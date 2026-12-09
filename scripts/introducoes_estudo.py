@@ -48,11 +48,21 @@ def fonte(dados):
 
 def leitura(dados, chave=None):
     passagem = lentes_leitura.excerto(chave, dados)
+    if chave:
+        # Os endereços de «situar a passagem» começam nos versos usados nas perguntas.
+        situar = situacao_leitura.render(chave).replace(f' id="{chave}-situacao"', "", 1)
+        passagem = f'<div class="pt-leitura-situada" id="{chave}-situacao">{passagem}{situar}</div>'
+    continuar = ""
+    if chave:
+        tema = ("Comparar a voz de Codax com a de Airas Nunes" if chave == "m1-u1" else
+                "Trabalhar o exemplo «" + exemplo_transferencia.EXEMPLOS[chave]["titulo"] + "»")
+        destino = chave + ("-segundo-excerto" if chave == "m1-u1" else "-transferencia")
+        continuar = f'<a class="pt-passo-seguinte" href="#{destino}"><span>Passo seguinte</span> {texto(tema)}</a>'
     notas = "".join(paragrafo(x) for x in dados.get("aprofundar", []) if isinstance(x,str))
-    return (passagem + (situacao_leitura.render(chave) if chave else "") + paragrafo(dados["observacao"]) + notas +
+    return (passagem + paragrafo(dados["observacao"]) + notas +
             '<div class="pt-intro-questao"><h4>Experimenta responder</h4>' + paragrafo(dados["pergunta"]) +
             '<details><summary>Conferir uma resposta possível</summary>' + paragrafo(dados["resposta"]) +
-            "</details></div>" + fonte(dados))
+            continuar + "</details></div>" + fonte(dados))
 
 
 def abertura(dados):
@@ -82,7 +92,7 @@ def oficina(unidade_id, estudos):
                  "".join(paragrafo(p) for p in estudo["paragrafos"]) +
                  "<h5>Aplica ao texto</h5>" + paragrafo(estudo["tarefa"]) +
                  "<details><summary>Comparar o raciocínio</summary>" + paragrafo(estudo["resposta"]) +
-                 "</details>" + fonte({"paginas": paginas}) + '<div class="pt-estudo-fontes">' + ligacao +
+                 exemplo_transferencia.proxima_pratica(unidade_id) + "</details>" + fonte({"paginas": paginas}) + '<div class="pt-estudo-fontes">' + ligacao +
                  f'<a class="pt-estudo-endereco" href="#{fragmento}">Ligação a este estudo</a></div></details>')
     return html + "</div>"
 
@@ -138,9 +148,21 @@ def gerar(modulo, dados, estudos, caderno, antes):
     s = re.sub(r' data-pt-paleta="(?:10|11|12)"', "", s, count=1)
     s = re.sub(r'<html([^>]*)>', lambda m: f'<html{m[1]} data-pt-paleta="{10+(modulo-1)//3}">', s, count=1)
     if caderno:
-        s = s.replace('assets/caderno-v3.js?v=2', 'assets/caderno-v3.js?v=3')
+        s = re.sub(r'assets/caderno-v3\.js\?v=[23](?=")', 'assets/caderno-v3.js?v=4', s)
+        # A primeira leitura do módulo é visível antes dos controlos, também sem JavaScript.
+        introducao = re.search(r'<!-- fim-intencoes -->(<p>.*?</p>)', s, re.S)
+        if introducao:
+            par = introducao[1]
+            s = s[:introducao.start(1)] + s[introducao.end(1):]
+            s = s.replace('</h1>', '</h1>' + par, 1)
+        if modulo == 1:
+            s = s.replace('Primeiro ouve-se uma jovem a chamar as amigas. Depois, uma cidade inteira desata a correr. Lê as duas passagens em voz alta e procura, em cada uma, a palavra que põe o grupo em movimento.',
+                          'Uma jovem pede notícias às ondas. Outra convida as amigas a dançar. Na crónica de Fernão Lopes, uma voz põe uma cidade em movimento. Descobre em cada passagem quem fala e o que as suas palavras fazem acontecer.', 1)
+        s = re.sub(r'<a href="#(u\d+)"><span class="entrada-tipo">Unidade',
+                   r'<a href="#\1-excerto"><span class="entrada-tipo">Unidade', s)
     raiz = "../../" if caderno else "../"
-    estilo = '<link rel="stylesheet" href="' + raiz + 'assets/introducoes-estudo.css">' + (pergunta_exame_unidade.recursos(raiz) if caderno else "")
+    css = "introducoes-estudo.css?v=2" if caderno else "introducoes-estudo.css"
+    estilo = f'<link rel="stylesheet" href="{raiz}assets/{css}">' + (pergunta_exame_unidade.recursos(raiz) if caderno else "")
     alvo = '<!-- aula-caderno --><link' if caderno else "</head>"
     s = inserir(s, alvo, "estilo", estilo + situacao_leitura.recursos(raiz) + (exemplo_transferencia.recursos(raiz) + retomar_estudo.recursos(raiz) + desafios_competencia.recursos(raiz) + mapas_leitura.recursos(raiz) + estudo_breve.recursos(raiz) + lentes_leitura.recursos(raiz) + leitura_voz.recursos(raiz) + (romeiro_cena.recursos(raiz) if modulo == 4 else '') +
                 f'<script defer src="{raiz}assets/introducoes-estudo.js"></script>' if caderno else ""))
@@ -149,6 +171,7 @@ def gerar(modulo, dados, estudos, caderno, antes):
         # A introdução por extenso já está no índice do módulo. O caderno abre pela matéria.
         html = ('<nav class="pt-intro-remissao" aria-label="Introdução e edição em papel">' +
                 '<a href="../#por-onde-comecar">Introdução ao módulo</a>' +
+                ('<a href="../escrita-em-serie/">A escolha · escrita em série</a>' if modulo == 2 else '') +
                 f'<a href="PT-M{modulo}-estudo.pdf#page={GUIA_PDF[modulo]}">Abrir o guia de estudo em PDF</a></nav>')
         s = inserir(s, "<!-- inicio-intencoes -->", "remissao", html)
     else:

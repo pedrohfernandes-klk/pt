@@ -62,13 +62,22 @@
   }
   document.querySelectorAll('.mapa-leitura.ml-proj').forEach(prepararMapa);
 
+  function atualizarRegresso() {
+    const [uid, fase] = (vista.dataset.base || vista.id).split('-');
+    const passo = Number(vista.querySelector('[data-romeiro-cena]')?.dataset.passo);
+    const destino = vista.dataset.regresso || uid + (fase === 'esquema' ? '-quadro-aula' : '-ler');
+    back.href = '../' + (passo > 1 ? '?romeiro=' + passo : '') + '#' + destino;
+  }
+  document.addEventListener('romeiro:passo', event => {
+    if (vista?.contains(event.target)) atualizarRegresso();
+  });
+
   function show(focus) {
     const current = panes.find(pane => '#' + pane.id === location.hash) || panes[0];
     const principal = current.dataset.base || current.id;
     index = percurso.findIndex(pane => pane.id === principal);
     const [uid, phase] = principal.split('-');
     if (vista && vista !== current && vista.dataset.base) {
-      vista.querySelector('[data-romeiro-cena]')?.dispatchEvent(new Event('romeiro:reiniciar'));
       if (vista.hasAttribute('data-leitura-projetada')) {
         vista.dispatchEvent(new Event('leitura:recomecar'));
       }
@@ -86,11 +95,12 @@
       if (link.dataset.fase === phase) link.setAttribute('aria-current', 'step');
       else link.removeAttribute('aria-current');
     }
-    back.href = '../#' + (current.dataset.regresso || uid + (phase === 'esquema' ? '-quadro-aula' : '-ler'));
+    atualizarRegresso();
     previous.disabled = !current.dataset.base && index === 0;
     previous.textContent = current.dataset.base ? '← Voltar ao texto' : '← Anterior';
     next.textContent = index === percurso.length - 1 ? 'Concluir aula' :
       (percurso[index + 1].dataset.unidade !== uid ? 'Unidade seguinte →' : 'Seguinte →');
+    if (current.querySelector('[data-romeiro-cena]')) next.textContent = 'Fase seguinte →';
     document.querySelector('#posicao-aula').textContent =
       current.dataset.base ? (current.dataset.designacao || 'Cena da unidade') : (phases.findIndex(link => link.dataset.fase === phase) + 1) + ' de ' + phases.length;
     if (focus) current.querySelector('h2').focus({preventScroll:true});

@@ -82,6 +82,25 @@ const origin = 'http://portugues.test/pt/';
                 assert.equal(await page.locator('.vista-aula:visible').count(),1);
                 assert.equal(await page.locator('#sair-aula').getAttribute('href'),'../#romeiro-cena-estudo');
                 assert(!/ninguém/i.test(await cena.innerText()));
+                const avancarFala = cena.getByRole('button',{name:'Fala seguinte',exact:true});
+                for (let passo=1; passo<5; passo++) await avancarFala.click();
+                assert.equal(await cena.locator('.rc-total').innerText(),'5 de 66');
+                assert(await cena.locator('.rc-anterior-projetada blockquote').isVisible());
+                if (width >= 768) {
+                  for (const selector of ['.rc-anterior-projetada blockquote','.rc-passo:visible blockquote']) {
+                    const trecho = await cena.locator(selector).boundingBox();
+                    assert(trecho.y >= 0 && trecho.y + trecho.height <= height);
+                  }
+                }
+                await page.locator('#sair-aula').click();
+                const pessoal = page.locator('#romeiro-cena-estudo');
+                await pessoal.locator('.rc-total').waitFor();
+                assert.equal(await pessoal.locator('.rc-total').innerText(),'5 de 66');
+                await pessoal.getByRole('button',{name:'Fala seguinte',exact:true}).click();
+                await pessoal.getByRole('link',{name:'Projetar a cena'}).click();
+                await cena.locator('.rc-total').waitFor();
+                assert.equal(await cena.locator('.rc-total').innerText(),'6 de 66');
+                assert.equal(await page.locator('#seguinte-aula').innerText(),'Fase seguinte →');
                 await page.locator('#anterior-aula').click();
                 await panel.waitFor();
                 assert.equal(await page.locator('#posicao-aula').innerText(),'1 de 6');

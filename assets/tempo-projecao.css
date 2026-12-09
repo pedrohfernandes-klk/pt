@@ -15,7 +15,7 @@ button.pt-tempo-atalho {
   font-size: .85rem; font-weight: 720; line-height: 1; cursor: pointer;
   box-shadow: 0 2px 6px #0002;
 }
-.projection-toolbar > button.pt-tempo-atalho {position:relative;inset:auto;box-shadow:none}
+:is(.projection-toolbar, .aula-projetada .barra-aula > nav) > button.pt-tempo-atalho {position:relative;inset:auto;box-shadow:none;z-index:auto}
 .pt-tempo-atalho[hidden],.pt-tempo-palco [hidden] {display:none!important}
 .pt-tempo-atalho strong { font: 800 1rem/1 ui-monospace, monospace; font-variant-numeric: tabular-nums }
 .pt-tempo-icone { position:relative; display:block; width:15px; height:15px; border:2px solid currentColor; border-radius:50% }

@@ -13,6 +13,11 @@ from playwright.sync_api import expect, sync_playwright
 from browser_cadernos_percurso import Pages, ROOT
 
 
+class ServidorDeTeste(ThreadingHTTPServer):
+    # O Chromium pede em paralelo os recursos comuns a todos os módulos.
+    request_queue_size = 128
+
+
 ASSUNTOS = [
     "Literatura medieval", "Teatro vicentino", "Lírica e épica camonianas",
     "Literatura barroca e romântica", "Narrativa do século XIX", "Poesia Realista",
@@ -31,7 +36,10 @@ def verificar(page, origin, plano, sessoes, com_js):
     page.goto(url, wait_until="domcontentloaded")
     main = page.locator("main")
     topo = main.locator("header.topo")
-    expect(topo.locator(".marca")).to_contain_text(f"Caderno do módulo {numero}")
+    expect(topo.locator(".marca")).to_contain_text(f"Lições e tarefas · Módulo {numero}")
+    caderno = topo.get_by_role("link", name="Abrir caderno", exact=False)
+    expect(caderno).to_have_count(1)
+    assert urlsplit(caderno.evaluate("a => a.href")).path == caminho + "estudo/"
     assert texto(topo.locator("h1")).casefold() == ASSUNTOS[numero - 1].casefold(), url
 
     sumario = main.locator("nav.unit-index#sumario-do-caderno")
@@ -56,15 +64,6 @@ def verificar(page, origin, plano, sessoes, com_js):
         ancora = f"#unidade-pedagogica-{unidade['number']}"
         escolha = item.locator(f'a[href="{ancora}"]')
         expect(escolha).to_contain_text(unidade["title"])
-        aprofundar = item.locator("nav.leitura-complementar a")
-        assert aprofundar.count() >= 1, (url, ancora)
-        for link in aprofundar.all():
-            assert link.get_attribute("data-tipo") in {"apoio", "leitura"}, (url, texto(link))
-            endereco = urlsplit(link.evaluate("a => a.href"))
-            assert endereco.path.startswith("/pt/") and texto(link)
-            destino = ROOT / endereco.path.removeprefix("/pt/")
-            assert (destino / "index.html" if destino.is_dir() else destino).is_file(), endereco.path
-
         # A ativação por teclado deve abrir a unidade e permitir regressar ao índice.
         escolha.focus()
         page.keyboard.press("Enter")
@@ -80,7 +79,29 @@ def verificar(page, origin, plano, sessoes, com_js):
                         t.closest('summary').contains(document.activeElement); }""",
                 arg=ancora,
             )
-        regresso = titulo.locator("xpath=ancestor::section[1]").locator('a[href="#sumario-do-caderno"]')
+        secao = main.locator(f'section.unidade-pedagogica[aria-labelledby="{ancora[1:]}"]')
+        estudar = secao.get_by_role("link", name="Estudar esta unidade", exact=True)
+        expect(estudar).to_be_visible()
+        destino_unidade = estudar.evaluate("a => a.href")
+        assert destino_unidade == url + f"estudo/#u{unidade['number']}", destino_unidade
+
+        leituras = secao.locator("details.oficinas-unidade")
+        abrir = leituras.locator("summary")
+        expect(abrir).to_have_text("Leituras de aprofundamento")
+        abrir.focus()
+        page.keyboard.press("Enter")
+        expect(leituras).to_have_attribute("open", "")
+        aprofundar = leituras.get_by_role("link")
+        assert aprofundar.count() >= 1, (url, ancora)
+        for link in aprofundar.all():
+            expect(link).to_be_visible()
+            assert link.get_attribute("data-tipo") in {"apoio", "leitura"}, (url, texto(link))
+            endereco = urlsplit(link.evaluate("a => a.href"))
+            assert endereco.path.startswith("/pt/") and texto(link)
+            destino = ROOT / endereco.path.removeprefix("/pt/")
+            assert (destino / "index.html" if destino.is_dir() else destino).is_file(), endereco.path
+
+        regresso = secao.get_by_role("link", name="Voltar ao sumário", exact=True)
         regresso.click()
         expect(page).to_have_url(url + "#sumario-do-caderno")
 
@@ -113,7 +134,7 @@ def verificar(page, origin, plano, sessoes, com_js):
 def executar():
     planos = json.loads((ROOT / "docs/pedagogia/percursos-unidades-20261020.json").read_text())
     sessoes = json.loads((ROOT / "assets/exame/sessoes.json").read_text())["sessions"]
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(Pages, directory=ROOT)) as servidor:
+    with ServidorDeTeste(("127.0.0.1", 0), partial(Pages, directory=ROOT)) as servidor:
         Thread(target=servidor.serve_forever, daemon=True).start()
         try:
             origin = f"http://127.0.0.1:{servidor.server_port}"

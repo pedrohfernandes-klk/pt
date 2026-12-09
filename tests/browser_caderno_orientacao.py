@@ -11,8 +11,12 @@ from playwright.sync_api import expect, sync_playwright
 from browser_cadernos_percurso import Pages, ROOT
 
 
+class ServidorDeTeste(ThreadingHTTPServer):
+    request_queue_size = 128
+
+
 def main():
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(Pages, directory=ROOT)) as server:
+    with ServidorDeTeste(("127.0.0.1", 0), partial(Pages, directory=ROOT)) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         origin = f"http://127.0.0.1:{server.server_port}/pt/"
         try:
@@ -26,18 +30,22 @@ def main():
                     for number in range(1, 10):
                         url = f"{origin}m{number}/estudo/"
                         page.goto(url, wait_until="domcontentloaded")
+                        page.locator(".caderno-por-unidade").wait_for(state="attached")
                         links = page.locator('#sumario > ul a[href^="#u"]')
                         assert links.count() == (3 if number in (4, 7) else 2), url
                         for link in links.all():
-                            unit = link.get_attribute("href")
+                            excerto = link.get_attribute("href")
+                            assert re.fullmatch(r"#u[1-3]-excerto", excerto), excerto
+                            unit = excerto.removesuffix("-excerto")
                             expect(link.locator("strong")).to_be_visible()
                             expect(link.locator(".entrada-pergunta")).to_be_visible()
                             link.focus()
                             link.press("Enter")
-                            expect(page).to_have_url(url + unit)
+                            expect(page).to_have_url(url + excerto)
+                            expect(page.locator(f"{excerto} .pt-intro-excerto blockquote")).to_be_in_viewport()
                             step = page.locator(f'{unit} .etapas-nav a[href="{unit}-praticar"]')
                             step.click()
-                            expect(step).to_be_focused()
+                            expect(page.locator(f"{unit}-praticar")).to_be_focused()
                             expect(step).to_have_attribute("aria-current", "location")
                             expect(page.locator(f"{unit}-ler")).to_be_hidden()
                             expect(page.locator(f"{unit}-praticar .pratica-guia")).to_be_visible()
@@ -49,7 +57,7 @@ def main():
                             expect(page.locator(f"{unit}-dge")).to_have_attribute("open", "")
                             page.locator(f"{unit} .voltar-unidades").click()
                             expect(link).to_be_in_viewport()
-                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), url
+                        page.wait_for_function("document.documentElement.scrollWidth <= innerWidth + 1")
                         assert not errors, (url, errors)
                     exam = origin + "exame/#s07/ler"
                     page.goto(exam)

@@ -1,6 +1,19 @@
 {
   "m1-u1": {
     "titulo": "O que pode saber quem fala?",
+    "aplicacaoPrincipal": {
+      "segundo": "Bailemos nós já todas três, ai amigas,",
+      "autor": "Airas Nunes, «Bailemos nós já todas três, ai amigas», primeiro verso.",
+      "paginas": "Cantigas Medievais Galego-Portuguesas, cantiga 883. Texto também disponível na edição do caderno.",
+      "contexto": "Na cantiga de Codax, a jovem esperava saber alguma coisa pelas ondas. Lê agora, em voz alta, o primeiro verso de outra cantiga de amigo.",
+      "tarefa": "Quem fala? A quem? Escreve duas frases. Escolhe uma palavra que mostre se a pessoa que fala vai participar no que propõe.",
+      "pista": "Experimenta dizer «bailai» em vez de «bailemos». Quem poderia ficar de fora?",
+      "criterios": [
+        "Distingo a jovem que fala do trovador que compôs a cantiga e identifico as amigas a quem ela se dirige.",
+        "Uso uma palavra do verso para explicar por que motivo quem convida também vai dançar."
+      ],
+      "modelo": "Uma jovem chama duas companheiras suas, como se ouve em «ai amigas». Ao dizer «bailemos», inclui-se na dança que propõe às outras duas."
+    },
     "indicio": "se vistes meu amado?",
     "inferencia": "A jovem espera que as ondas possam contar-lhe o que viram. O verbo no passado admite a possibilidade de um encontro anterior entre o mar e o amado. Esse encontro continua por confirmar.",
     "justificacao": "Troca mentalmente a pergunta por «vistes o meu amado», lida como afirmação. Nessa versão, a jovem já saberia que as ondas o tinham visto. No verso original, o ponto de interrogação deixa em aberto precisamente aquilo de que ela precisa. A pergunta seguinte acrescenta outra incerteza, a do regresso.",
