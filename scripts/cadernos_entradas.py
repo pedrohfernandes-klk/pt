@@ -5,6 +5,9 @@ from functools import lru_cache
 from pathlib import Path
 from percurso_essencial import transformar
 from pt_frente import sem_frente
+from entrada_vozes import sem_vozes
+from indice_relacoes import MARCA as MARCA_DIALOGOS
+from retomar_estudo import sem_retoma_inicio
 
 
 @lru_cache(maxsize=1)
@@ -37,6 +40,9 @@ def aplicar_entrada(rel, texto):
 
 
 def reverter_entrada(rel, texto):
+    texto = MARCA_DIALOGOS.sub('', sem_vozes(texto))
+    if str(rel) == 'index.html':
+        texto = sem_retoma_inicio(texto)
     texto = sem_frente(texto)
     if str(rel) == 'index.html':
         # Os três fac-símiles foram sobrepostos aos cartazes depois do percurso.

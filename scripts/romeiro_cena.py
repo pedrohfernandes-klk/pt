@@ -110,7 +110,7 @@ def render(projetado=False, na_obra=False):
         nota = indicio(NOTAS[chave]) if chave in NOTAS else ""
         itens.append(f'<details class="rc-passo" data-cena="{CENAS[cena]}" data-rotulo="{rotulo}"{abre}>'
                      f'<summary>{etapa}</summary><div class="rc-passagem">'
-                     f'<blockquote class="rc-{tipo}">{trecho}</blockquote>{nota}</div></details>')
+                     f'<blockquote class="rc-{tipo} prosa">{trecho}</blockquote>{nota}</div></details>')
     return (
         f'<section class="romeiro-cena rc-{modo}" data-romeiro-cena id="romeiro-cena-{modo}" '
         f'aria-labelledby="romeiro-titulo-{modo}"><header>'

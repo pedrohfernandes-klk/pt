@@ -71,8 +71,17 @@
     }
     $('paises-mapa').innerHTML = dados.ORDEM.map(id=>'<a href="#pessoas-'+id+'">'+texto(dados.NOME[id])+'</a>').join(' ');
   }
-  function referencias(f) {
-    const grupos = (f.fontes || []).map(x => {
+  function referencias(p, suplemento) {
+    const originais = p.fontes || [];
+    const enderecos = new Set(originais.flatMap(f => typeof f === 'string' ? [f] :
+      f.urls ? f.urls.map(z => z.u) : [f.url || f.u]).filter(Boolean).map(destino));
+    const fontesNovas = (suplemento.fontes || []).filter(f => {
+      const url = destino(typeof f === 'string' ? f : f.url || f.u);
+      if (!url || enderecos.has(url)) return false;
+      enderecos.add(url);
+      return true;
+    });
+    const grupos = [...originais,...fontesNovas].map(x => {
       if (typeof x === 'string') return '<li>'+link(x,x)+'</li>';
       if (x.urls) return '<li>'+texto(x.facto)+' '+x.urls.map(z=>link(z.u,z.d)).join(' · ')+'</li>';
       return '<li>'+link(x.url || x.u,x.titulo || x.nome || x.rotulo || x.fonte || x.url || x.u)+'</li>';
@@ -97,7 +106,7 @@
       locais+'<button id="guardar-pessoa" type="button" aria-pressed="'+guardadas().has(p.id)+'">'+acao+'</button>'+obras+
       (extraObras.length ? '<p>'+extraObras.join(' · ')+'</p>' : '')+(p.xtra || '')+outras+
       (vozesDaPessoa?'<h3>Vozes literárias</h3><ul>'+vozesDaPessoa+'</ul>':'')+(creditos?'<h3>Participações no site</h3><ul>'+creditos+'</ul>':'')+
-      (p.paraTi ? '<details><summary>Uma pergunta sobre a obra</summary><p>'+texto(p.paraTi)+'</p></details>' : '')+referencias(p);
+      (p.paraTi ? '<details><summary>Uma pergunta sobre a obra</summary><p>'+texto(p.paraTi)+'</p></details>' : '')+referencias(p,e);
     ficha.hidden = false;
     for (const caixa of ficha.querySelectorAll('.at-v[data-yt]')) {
       const botao = caixa.querySelector('button');
@@ -128,18 +137,44 @@
     };
     if (focar) { ficha.focus({preventScroll:true}); ficha.scrollIntoView({block:'start'}); }
   }
+  function filtros() {
+    return {pesquisa:$('pesquisa').value, pais:$('pais').value, area:$('area').value, guardadas:$('guardadas').checked};
+  }
+  function aplicarFiltros(f) {
+    for (const id of ['pesquisa','pais','area']) $(id).value = f[id] || '';
+    $('guardadas').checked = Boolean(f.guardadas);
+  }
+  function recordarFiltros() {
+    history.replaceState({...history.state,ptAtlasFiltros:filtros()},'');
+  }
   function rota(focar=true) {
     const h = location.hash.slice(1);
+    const nomePais = h.startsWith('pessoas-') && dados.NOME[h.slice(8)];
+    if (history.state?.ptAtlasFiltros) aplicarFiltros(history.state.ptAtlasFiltros);
+    else if (nomePais) aplicarFiltros({pais:nomePais});
+    recordarFiltros();
+    colecao();
     if (h.startsWith('figura-') && pessoas.has(h.slice(7))) { perfil(pessoas.get(h.slice(7)),focar);return; }
     $('perfil').hidden = true;
-    if (h.startsWith('pessoas-') && dados.NOME[h.slice(8)]) {
-      $('pais').value = dados.NOME[h.slice(8)];colecao();$('pessoas-pais').scrollIntoView();
-    }
+    if (nomePais && focar) $('pessoas-pais').scrollIntoView();
     if (h === 'atlas-investigar') $('atlas-investigar').scrollIntoView();
   }
-  $('limpar').onclick = () => {$('pesquisa').value = $('pais').value = $('area').value = ''; $('guardadas').checked=false; colecao(); $('pesquisa').focus();};
-  ['pesquisa','pais','area','guardadas'].forEach(id=>$(id).addEventListener('input',colecao));
-  document.querySelectorAll('g[data-pais]').forEach(g=>g.addEventListener('click',()=>{location.hash='pessoas-'+g.dataset.pais;}));
+  function escolherPais(id) {
+    if (!dados.NOME[id]) return;
+    const hash = '#pessoas-'+id;
+    if (location.hash !== hash) {location.hash=hash;return;}
+    aplicarFiltros({pais:dados.NOME[id]});
+    recordarFiltros();
+    rota();
+  }
+  $('limpar').onclick = () => {aplicarFiltros({}); recordarFiltros(); colecao(); $('pesquisa').focus();};
+  ['pesquisa','pais','area','guardadas'].forEach(id=>$(id).addEventListener('input',()=>{recordarFiltros();colecao();}));
+  $('paises-mapa').addEventListener('click',evento=>{
+    const a=evento.target.closest('a');
+    if (!a || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
+    evento.preventDefault();escolherPais(a.hash.slice(8));
+  });
+  document.querySelectorAll('g[data-pais]').forEach(g=>g.addEventListener('click',()=>escolherPais(g.dataset.pais)));
   window.addEventListener('hashchange',()=>rota());
   window.addEventListener('storage',()=>{colecao();rota(false);});
   seletores();colecao();rota();

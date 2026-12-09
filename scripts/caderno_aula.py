@@ -161,15 +161,21 @@ def construir(numero, original, dados):
         estudo = (f'<section class="quadro-da-aula oficina-da-unidade" id="{uid}-oficina-de-leitura">'
                   f'<h3>{titulo_oficina}</h3>' + compor(codigo)
                   + oficina_unidade(codigo, '../../') + '</section>')
-        unidade = unidade.replace(escrita, escrita + inserir(estudo), 1)
         foco = focos.get(uid)
+        componentes = inserir(estudo)
         if foco:
             ler = f'data-etapa="ler" id="{uid}-ler">'
-            exemplo = f'data-etapa="exemplo" id="{uid}-exemplo">'
-            if ler not in unidade or exemplo not in unidade:
+            if ler not in unidade:
                 raise ValueError(f'Etapas em falta em {modulo}-{uid}')
             unidade = unidade.replace(ler, ler + inserir(rever(foco, modulo, uid)), 1)
-            unidade = unidade.replace(exemplo, exemplo + inserir(escrever(foco, modulo, uid)), 1)
+            componentes = inserir(escrever(foco, modulo, uid)) + componentes
+        # A atividade de transferência abre esta etapa nas edições que já a incluem.
+        etapa = re.search(re.escape(escrita) +
+                          rf'(?:<!-- inicio-introducao:transferencia-{i} -->.*?<!-- fim-introducao -->)?',
+                          unidade, re.S)
+        if not etapa:
+            raise ValueError(f'Etapa de exemplo em falta em {codigo}')
+        unidade = unidade[:etapa.end()] + componentes + unidade[etapa.end():]
         unidades[i] = unidade
         atalhos.append(f'<a href="#{uid}-texto">Unidade {i} · {tema}</a>')
         opcoes.append(f'<option value="{uid}">Unidade {i} · {tema}</option>')

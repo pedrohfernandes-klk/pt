@@ -39,16 +39,23 @@ def inicio():
             '<a href="m4/estudo/#m4-u1-situacao">Investigar no sermão de Vieira, no 11.º ano</a>.</p></details></section>')
 
 
+def sem_vozes(html):
+    html = MARCA.sub(lambda m: LEAD if m.group(1) == "entrada" else "", html)
+    return re.sub(r' data-pt-paleta="(?:inicio|10|11|12)"', "", html, count=1)
+
+
 def run(verificar):
     for ano, caminho in enumerate(["index.html","1/index.html","2/index.html","3/index.html"]):
         p = SITE / caminho
         anterior = p.read_bytes().decode("utf-8")
         # A entrada inicial substitui a frase genérica anterior. Repor só este encaixe na regeneração.
-        s = MARCA.sub(lambda m: LEAD if m.group(1) == "entrada" else "", anterior)
-        s = re.sub(r' data-pt-paleta="(?:inicio|10|11|12)"', "", s, count=1)
+        s = sem_vozes(anterior)
         s = re.sub(r"<html([^>]*)>", lambda m: f'<html{m[1]} data-pt-paleta="{ano + 9 if ano else "inicio"}">', s, count=1)
         raiz = "../" if ano else ""
-        s = s.replace('</head>', bloco("estilo", recursos(raiz)) + '</head>', 1)
+        estilo = recursos(raiz)
+        if not ano:
+            estilo += '<style>.pt-lapis,.pt-desenho{display:none!important}</style>'
+        s = s.replace('</head>', bloco("estilo", estilo) + '</head>', 1)
         if not ano:
             if s.count(LEAD) != 1:
                 raise ValueError("Não foi encontrada a entrada da página inicial")
