@@ -239,7 +239,9 @@ def undo_for_path(rel, text):
         return reverter_ramos(str(rel), text)
     match = re.fullmatch(r'm([1-9])/index\.html', str(rel))
     if match:
-        return undo(text, int(match[1]))
+        from entrada_vozes import sem_vozes
+        from introducoes_estudo import MARCA as INTRODUCOES
+        return undo(sem_vozes(INTRODUCOES.sub('', text)), int(match[1]))
     if str(rel) in ('index.html', '1/index.html', '2/index.html', '3/index.html'):
         from cadernos_entradas import reverter_entrada
         return reverter_entrada(str(rel), text)

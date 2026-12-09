@@ -91,7 +91,7 @@
         const a = document.createElement('a');
         a.href = url.href; a.className = 'pt-pessoa-atlas'; a.dataset.pessoaAtlas = p.id;
         a.textContent = nome;
-        a.setAttribute('aria-label',nome + ' · Abrir ficha no Atlas');
+        a.setAttribute('aria-description','Abrir ficha no Atlas');
         a.setAttribute('aria-haspopup','dialog');
         partes.append(str.slice(inicio,achado.index),a);
         usados.add(p.id); inicio=achado.index+nome.length;
