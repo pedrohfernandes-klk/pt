@@ -145,7 +145,9 @@
     $('guardadas').checked = Boolean(f.guardadas);
   }
   function recordarFiltros() {
-    history.replaceState({...history.state,ptAtlasFiltros:filtros()},'');
+    const atual = filtros(), anterior = history.state?.ptAtlasFiltros;
+    if (anterior && Object.keys(atual).every(k => atual[k] === anterior[k])) return;
+    try {history.replaceState({...history.state,ptAtlasFiltros:atual},'');} catch {}
   }
   function rota(focar=true) {
     const h = location.hash.slice(1);
@@ -172,7 +174,7 @@
   $('paises-mapa').addEventListener('click',evento=>{
     const a=evento.target.closest('a');
     if (!a || evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
-    evento.preventDefault();escolherPais(a.hash.slice(8));
+    evento.preventDefault();escolherPais(a.hash.slice('#pessoas-'.length));
   });
   document.querySelectorAll('g[data-pais]').forEach(g=>g.addEventListener('click',()=>escolherPais(g.dataset.pais)));
   window.addEventListener('hashchange',()=>rota());
