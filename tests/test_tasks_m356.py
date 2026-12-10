@@ -82,14 +82,14 @@ class TasksM356(unittest.TestCase):
         for m in (3, 5, 6):
             s = (ROOT / f'm{m}/index.html').read_text('utf-8')
             U, _ = json.JSONDecoder().raw_decode(s[s.find('U=[') + 2:])
-            aulas = [int(n) for n in re.findall(r'<small>(\d+) aulas de leitura/preparação', s)]
+            aulas = [int(n) for n in re.findall(r'<span data-prog="">0 de (\d+) (?:aulas feitas|passos)</span>', s)]
             self.assertEqual(aulas, [len(u['passos']) for u in U])
 
     # 01/11/2026: o número de aulas do índice é o número de li[data-passo] da unidade
     def test_neste_modulo_igual_aos_passos_do_percurso_m1_a_m7(self):
         for m in range(1, 8):
             s = (ROOT / f'm{m}/index.html').read_text('utf-8')
-            aulas = [int(n) for n in re.findall(r'<small>(\d+) aulas de leitura/preparação', s)]
+            aulas = [int(n) for n in re.findall(r'<span data-prog="">0 de (\d+) (?:aulas feitas|passos)</span>', s)]
             passos = []
             for u in range(1, len(aulas) + 1):
                 inicio = s.index(f'<section class="unidade" data-u="{u}">')

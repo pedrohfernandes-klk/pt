@@ -45,7 +45,7 @@ class TasksM89(unittest.TestCase):
         for m in (8, 9):
             s = (ROOT / f'm{m}/index.html').read_text('utf-8')
             U, _ = json.JSONDecoder().raw_decode(s[s.find('U=[') + 2:])
-            aulas = [int(n) for n in re.findall(r'<small>(\d+) (?:aulas de leitura/preparação|passos)', s)]
+            aulas = [int(n) for n in re.findall(r'<span data-prog="">0 de (\d+) (?:aulas feitas|passos)</span>', s)]
             self.assertEqual(aulas, [len(u['passos']) for u in U])
 
     def test_pesos_coerentes_e_entregas_das_duas_unidades(self):
