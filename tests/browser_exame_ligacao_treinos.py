@@ -2,10 +2,12 @@
 from functools import partial
 from http.server import ThreadingHTTPServer
 import argparse
+import json
 import threading
 
 from playwright.sync_api import sync_playwright
 from browser_m1_and_inventory import ROOT, QuietHandler
+from browser_provas_cartoes import responder
 
 
 def verificar(page, host):
@@ -83,6 +85,47 @@ def verificar(page, host):
     assert not erros, erros
 
 
+def verificar_aquecimentos(browser, host):
+    """Abre os 27 baralhos e completa um estudo individual e uma projeção."""
+    for projetado, largura in ((False, 390), (True, 1280)):
+        ctx = browser.new_context(viewport={"width": largura, "height": 844}, reduced_motion="reduce")
+        page = ctx.new_page()
+        erros = []
+        page.on("pageerror", lambda erro: erros.append(str(erro)))
+        sessoes = ["s12"] if projetado else [f"s{n:02}" for n in range(1, 28)]
+        for sid in sessoes:
+            consulta = "?projetar=1" if projetado else ""
+            page.goto(f"{host}/exame/aquecimentos/{sid}/{consulta}", wait_until="domcontentloaded")
+            page.locator("#baralho .cartao").first.wait_for()
+            banco = json.loads(page.locator("#exame-aquecimento-dados").text_content())
+            assert banco["sessao"] == sid
+            if sid != ("s12" if projetado else "s07"):
+                continue
+            for indice, cartao in enumerate(banco["cartoes"]):
+                if not projetado:
+                    responder(page, indice, cartao, sid)
+                elif cartao["t"] == "ler":
+                    page.locator("[data-c-acoes] [data-seguinte]").click()
+                else:
+                    page.get_by_role("button", name="Mostrar resposta", exact=True).click()
+                    page.locator("[data-c-folha] [data-seguinte]").click()
+            page.locator("#baralho .cartao.fim").wait_for()
+            chave = "aquecimento-exame-" + sid
+            estado = page.evaluate("k => JSON.parse(localStorage.getItem(k))", chave)
+            if projetado:
+                assert estado is None
+            else:
+                assert estado["lida"] and estado["total"] == estado["certas"] == 12
+            voltar = page.locator("[data-ao-percurso]")
+            assert voltar.get_attribute("href").endswith(consulta + "#" + sid + "/aquecer")
+            page.locator("[data-licao-seguinte]").click()
+            page.wait_for_url(f"{host}/exame/{consulta}#{sid}/ler")
+            page.locator(".phase-content").wait_for()
+        assert not erros, erros
+        ctx.close()
+    print("27 aquecimentos abertos; resposta, projeção e regresso à leitura verificados.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--url')
@@ -102,6 +145,7 @@ def main():
                     ctx = browser.new_context(viewport={'width': largura, 'height': 900}, color_scheme=tema)
                     verificar(ctx.new_page(), host)
                     ctx.close()
+            verificar_aquecimentos(browser, host)
             browser.close()
     finally:
         if server:

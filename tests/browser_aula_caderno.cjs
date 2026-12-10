@@ -52,8 +52,8 @@ const origin = 'http://portugues.test/pt/';
           await page.waitForURL(notebook+destino);
           if(n<units) {
             const textoSeguinte=page.locator(destino);
-            assert(await textoSeguinte.locator('.caderno-titulo-leitura').isVisible());
-            assert(await textoSeguinte.locator('.pt-intro-excerto blockquote').isVisible());
+            await textoSeguinte.locator('.caderno-titulo-leitura').waitFor({state:'visible'});
+            await textoSeguinte.locator('.pt-intro-excerto blockquote').waitFor({state:'visible'});
           }
           assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
         }

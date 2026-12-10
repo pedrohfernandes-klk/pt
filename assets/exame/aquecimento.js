@@ -46,14 +46,6 @@
     if (el.children.length === 0 && el.textContent.includes(antes)) el.textContent = el.textContent.replace(antes, depois);
   }));
   new MutationObserver(() => { marcar(); acertarFim(); }).observe(document.body, {childList: true, subtree: true});
-  const relogio = EPIRelogio.criar(document.getElementById('relogio-aquecer'), {
-    max: 10, passo: 1, rotulo: 'Tempo para aquecer',
-    chave: projetado ? null : 'pt-exame-relogio-v2-' + d.sessao + '-aquecer'
-  });
-  document.addEventListener('click', ev => {
-    const a = ev.target.closest('a');
-    if (a && a.hash === '#' + d.sessao + '/ler' && relogio.estado().corre) relogio.pausar();
-  });
   EPIJogo.montar({
     casca: EPICasca.pagina(), el: document.getElementById('baralho'), itens: d.cartoes,
     chave: 'aquecimento-exame-' + d.sessao, versao: d.versao,

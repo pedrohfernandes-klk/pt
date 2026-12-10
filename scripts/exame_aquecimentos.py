@@ -14,6 +14,7 @@ import unicodedata
 
 from aquecimentos import molde, V_JOGO, BOTAO_PROJETAR
 from audit_cards import validate_cards
+from pt_orientacao import aplicar as com_orientacao
 from medir_opcoes import limpa
 from opcoes_equilibradas import avaliar
 
@@ -249,7 +250,7 @@ def pagina(d, raiz=ROOT):
     # 02/11/2026 (pt #155): o menu só promete textos quando há texto de apoio; «dispositivo», como no resto do exame.
     extra = ('Podes consultar os textos. ' if texto else '') + 'O progresso fica neste dispositivo; a projeção não o guarda.'
     dados = json.dumps(preparar(d), ensure_ascii=False).replace('</', '<\\/')
-    return f'''<!doctype html>
+    html = f'''<!doctype html>
 <html lang="pt-PT" data-appearance-site="pt" data-appearance-family="cards">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Aquecer: {titulo} | Português</title>
@@ -257,8 +258,6 @@ def pagina(d, raiz=ROOT):
 <link rel="stylesheet" href="../../../assets/pt-lessons/lesson.css">
 <script defer src="../../../assets/pt-lessons/casca.js"></script>
 <script defer src="../../../assets/pt-lessons/jogo.js?v={V_JOGO}"></script>
-<link rel="stylesheet" href="../../../assets/relogio.css">
-<script defer src="../../../assets/relogio.js"></script>
 {molde(raiz)}
 <link rel="stylesheet" href="../../../assets/exame/aquecimento.css?v=20261107">
 <link rel="stylesheet" href="../../../assets/appearance.css?v=20261025-universal-1">
@@ -276,14 +275,14 @@ def pagina(d, raiz=ROOT):
 <section class="casca-folha" data-c-folha role="status" aria-live="polite" hidden></section>
 <div class="casca-menu" data-c-painel hidden><div class="c-menu-in" role="dialog" aria-label="Menu"><div class="c-menu-cab"><p>Aquecer: sessão {sid[1:]}<br>10 minutos</p><button type="button" class="c-ic" data-c-fecha-menu aria-label="Fechar o menu">✕</button></div>
 <nav aria-label="Navegação do aquecimento"><a data-exame-voltar href="../../#{sid}/aquecer">Voltar à sessão</a><a href="?projetar=1">{BOTAO_PROJETAR}</a></nav>
-<div id="relogio-aquecer"></div>
 <p class="c-menu-extra">{extra}</p></div></div></div>
 <noscript>Ativa o JavaScript para abrir os cartões. <a href="../../#{sid}/aquecer">Voltar à sessão</a>.</noscript>
 <script id="exame-aquecimento-dados" type="application/json">{dados}</script>
-<script defer src="../../../assets/exame/aquecimento.js?v=20261107"></script>
+<script defer src="../../../assets/exame/aquecimento.js?v=20261210"></script>
 <script defer src="../../../assets/projection-launcher.js?v=20261019.4" data-site="pt"></script>
 </body></html>
 '''
+    return com_orientacao(ROOT / 'exame/aquecimentos' / sid / 'index.html', html)
 
 
 def main():
