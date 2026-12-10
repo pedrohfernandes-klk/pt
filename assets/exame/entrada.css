@@ -33,7 +33,7 @@
 .ex-provas { --cor-capa: var(--of-verde-fundo); --tinta-capa: var(--of-verde); }
 .ex-portal .ex-porta h2 { margin: 0; font: 600 clamp(1.5rem,3vw,2.55rem)/1.08 var(--of-serif); letter-spacing: -.044em; }
 .ex-portal .ex-porta h2 a { display: flex; justify-content: space-between; gap: .25rem; align-items: baseline; color: inherit; text-decoration: none; }
-.ex-portal .ex-porta h2 a::after { content: "↗"; color: var(--tinta-capa); font: 500 .65em var(--of-sans); }
+.ex-portal .ex-porta h2 a::after { content: "→"; color: var(--tinta-capa); font: 500 .65em var(--of-sans); }
 .ex-portal .ex-porta p { max-width: 44ch; margin: .55rem 0 .7rem; font-size: 1rem; line-height: 1.4; }
 .ex-atalhos { display: flex; flex-wrap: wrap; column-gap: .95rem; align-items: center; margin-top: auto; border-top: 1px solid var(--of-borda); }
 .ex-portal .ex-atalhos a { display: inline-flex; min-height: 44px; align-items: center; color: inherit; font-size: .88rem; font-weight: 650; }
@@ -41,7 +41,6 @@
 .ex-portal a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .ex-portal :is(a,input,summary):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 .ex-ferramentas { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: .9rem; border-block: 1px solid var(--of-borda); font-size: .95rem; }
-.ex-retomar { margin: 1rem 0; }
 .ex-portal .pe-fonte { margin-bottom: 0; padding: .55rem .9rem; }
 @media (max-width: 44rem) {
   .ex-cabeca { grid-template-columns: 1fr; gap: .85rem; }
@@ -161,8 +160,41 @@ body.oficina-exame .ex-indice-geral nav {display:flex;gap:.15rem 1rem;flex-wrap:
 .ex-sessao-barra {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 .8rem;}
 body.oficina-exame .ex-sessao-barra .eyebrow {margin:0;}
 .ex-sessao-barra a {font:600 .85rem/1.25 var(--of-sans);text-underline-offset:.2em;}
-body.oficina-exame[data-fase] .phase-nav {margin:.55rem 0 1rem;gap:.2rem;}
-body.oficina-exame[data-fase] .phase-nav a {display:flex;align-items:center;min-height:44px;padding:.4rem;font-size:clamp(.75rem,2.4vw,.95rem);}
+body.oficina-exame[data-fase] .phase-nav {
+  margin:.55rem 0 1rem;
+  gap:.2rem;
+  grid-template-columns:none;
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(0,1fr);
+}
+body.oficina-exame[data-fase] .phase-nav a {
+  display:flex;
+  align-items:center;
+  min-height:44px;
+  padding:.4rem;
+  font-size:clamp(.75rem,2.4vw,.95rem);
+  justify-content:center;
+  text-align:center;
+  border:1px solid var(--of-borda);
+  color:var(--of-tinta);
+}
+body.oficina-exame[data-fase] .phase-nav a[aria-current="step"] {
+  background:var(--of-tinta);
+  color:var(--of-cartao);
+  border-color:var(--of-tinta);
+}
+body.oficina-exame[data-fase] .phase-nav a:focus-visible {
+  outline:3px solid var(--of-azul);
+  outline-offset:2px;
+}
+.phase-actions {align-items:center;flex-wrap:wrap;}
+.phase-actions .ex-passo-anterior {display:inline-flex;align-items:center;min-height:44px;}
+.oficina-exame .session-card h3 a {
+  display:inline-flex;align-items:center;min-height:44px;padding:.2rem 0;
+  color:inherit;font:inherit;text-decoration:underline;text-underline-offset:.18em;
+  text-decoration-thickness:1px;
+}
+.oficina-exame .session-card h3 a:is(:hover,:focus-visible) {text-decoration-thickness:2px;}
 .ex-texto-correcao {margin:.6rem 0 1.3rem;min-width:0;}
 .ex-titulo-texto {display:flex;align-items:center;justify-content:space-between;gap:.4rem .8rem;flex-wrap:wrap;}
 .ex-titulo-texto h3 {margin:.3rem 0;font:600 1.3rem/1.15 var(--of-serif);}

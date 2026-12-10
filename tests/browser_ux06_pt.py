@@ -64,7 +64,7 @@ def main():
       # Actual clicks: home -> module -> lesson -> next lesson -> curricular unit.
       action.click();page.wait_for_url(f'**/licao-{first}/');page.locator('#baralho .cartao').wait_for()
       page.locator('[data-c-menu]').first.click();page.locator(f'[data-c-painel] a[href$="/licao-{second}/"]').first.click();page.wait_for_url(f'**/licao-{second}/')
-      page.locator('.c-marca').first.click();page.wait_for_url(f'**/m{m}/#unidade-pedagogica-1');assert page.locator('#unidade-pedagogica-1').is_visible()
+      page.locator('.c-marca').first.click();page.wait_for_url(f'**/m{m}/estudo/#u1');assert page.locator('#u1').is_visible()
       # Map counts must describe this same route.
       page.goto(host+f'/pt/m{m}/mapa-do-modulo-m{m}/',wait_until='networkidle');counts=page.locator('.numeros b').all_text_contents()
       assert int(counts[0])==len(plan['units']) and int(counts[2])==len(plan['units'])

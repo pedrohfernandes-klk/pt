@@ -16,9 +16,10 @@ ETAPAS = (
 def recursos(prefixo):
     base = escape(prefixo, quote=True) + "assets/"
     catalogo = json.dumps(UNIDADES, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    versao = "?v=2" if prefixo == "../../" else ""
     return (f'<link rel="stylesheet" href="{base}retomar-estudo.css">'
             f'<script type="application/json" data-retoma-catalogo>{catalogo}</script>'
-            f'<script defer src="{base}retomar-estudo.js"></script>')
+            f'<script defer src="{base}retomar-estudo.js{versao}"></script>')
 
 
 def inicio():
@@ -57,7 +58,9 @@ def aplicar_inicio():
     if html.count("</head>") != 1 or html.count('<p class="guia-escolha') != 1:
         raise ValueError("Não foi possível identificar a entrada do site.")
     html = html.replace("</head>", "<!-- inicio-retoma-recursos -->"+recursos("")+"<!-- fim-retoma --></head>")
-    html = html.replace('<p class="guia-escolha', "<!-- inicio-retoma-inicio -->"+inicio()+"<!-- fim-retoma -->"+'<p class="guia-escolha')
+    # A retoma precede o índice facultativo, mesmo quando esse índice está fechado.
+    ancora = '<!-- indice-do-ano -->' if '<details class="indice-cadernos">' in html else '<p class="guia-escolha'
+    html = html.replace(ancora, "<!-- inicio-retoma-inicio -->"+inicio()+"<!-- fim-retoma -->"+ancora, 1)
     html = html.replace(INICIO_ANTIGO, INICIO_COLETIVO, 1)
     if html != original:
         pagina.write_bytes(html.encode("utf-8"))

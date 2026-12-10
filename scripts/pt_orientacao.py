@@ -15,16 +15,22 @@ def pages():
     yield from sorted(ROOT.glob('m[1-9]/estudo/index.html'))
     yield ROOT / 'apoios/apagao/index.html'
     for page in sorted((ROOT / 'exame').rglob('index.html')):
-        yield page
+        # A sala e a consulta de verbos têm navegação própria.
+        if page.relative_to(ROOT / 'exame').as_posix() not in ('aula/index.html', 'verbos-de-comando/index.html'):
+            yield page
 
 
 def aplicar(path, html):
     prefix = '../' * len(path.parent.relative_to(ROOT).parts)
-    html = sem_orientacao(html)
+    principal = path == ROOT / 'exame/index.html'
+    versao_js = 5 if principal or path.parent.name == 'estudo' else 2
+    versao_css = 3 if principal else 2
     block = ('<!-- pt-orientacao:inicio -->'
-             f'<link rel="stylesheet" href="{prefix}assets/pt-orientacao.css?v=2">'
-             f'<script defer src="{prefix}assets/pt-orientacao.js?v=2"></script>'
+             f'<link rel="stylesheet" href="{prefix}assets/pt-orientacao.css?v={versao_css}">'
+             f'<script defer src="{prefix}assets/pt-orientacao.js?v={versao_js}"></script>'
              '<!-- pt-orientacao:fim -->')
+    if re.search(MARK, html, flags=re.S):
+        return re.sub(MARK, lambda _: block, html, count=1, flags=re.S)
     if '</head>' not in html:
         raise ValueError(f'Sem cabeçalho em {path}')
     return html.replace('</head>', block + '</head>', 1)

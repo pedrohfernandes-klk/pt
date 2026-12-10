@@ -284,6 +284,7 @@ html[data-appearance-site="pt"] blockquote.prosa {
 .pt-indice-local {margin-block-start:.8rem;border-block:1px solid var(--pt-indice-filete)}
 .pt-indice-local > summary {cursor:pointer;min-height:44px;box-sizing:border-box;padding:.75rem .25rem;font:700 1rem/1.35 Arial,sans-serif}
 .pt-indice-local > ul {list-style:none;padding:0;margin:0 0 .4rem}
+.pt-indice-local > .pt-indice-atalhos {margin:.2rem 0 .75rem}
 .pt-indice-local li {list-style:none;padding:0;margin:0}
 .pt-indice-local button {display:block;width:100%;min-height:44px;padding:.55rem .35rem;border:0;border-top:1px solid var(--pt-indice-filete);background:transparent;color:inherit;text-align:start;cursor:pointer;font:600 1rem/1.4 Georgia,serif}
 .pt-indice-local .pt-indice-subseccao button {padding-inline-start:1.35rem;font-weight:400}

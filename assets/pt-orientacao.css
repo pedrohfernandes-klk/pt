@@ -35,6 +35,7 @@
  }
  .pt-orientacao-local{color:var(--pt-sec);overflow-wrap:anywhere}
  .pt-orientacao-acoes{display:flex;align-items:center;flex-wrap:wrap;gap:.08rem .12rem}
+ .pt-orientacao-acoes:empty{display:none}
  .pt-orientacao-acoes a{display:inline-flex;align-items:center;min-height:44px;padding:.42rem .6rem;border-bottom:2px solid transparent;white-space:nowrap}
  .pt-orientacao-acoes a[aria-current]{background:var(--pt-tinta-suave);color:var(--pt-verde);border-bottom-color:var(--pt-verde)}
  .pt-orientacao-acoes a:hover,.pt-orientacao summary:hover{background:var(--pt-tinta-suave)}

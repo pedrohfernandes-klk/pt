@@ -56,10 +56,30 @@ def verificar(page, host):
     page.keyboard.press('Enter')
     page.get_by_role('heading', level=1, name='Oito treinos de exame').wait_for()
     assert page.locator('.cartao-p').count() == 8
-    page.locator('.pt-orientacao').get_by_role('link', name='Entrada', exact=True).click()
+    page.locator('.pt-orientacao').get_by_role('link', name='Percurso de exame', exact=True).click()
     page.get_by_text('Provas oficiais e outros materiais', exact=True).click()
     page.get_by_role('link', name='Provas oficiais e critérios', exact=True).click()
     page.get_by_role('heading', level=1, name='Provas em cartões').wait_for()
+    # Um endereço partilhado e uma retoma devem situar o aluno na mesma tarefa.
+    page.goto(f'{host}/exame/#s11/escrever')
+    page.locator('.phase-nav [data-fase="escrever"][aria-current="step"]').wait_for()
+    assert page.locator('.phase-nav a').all_text_contents() == ['Ler', 'Escrever', 'Corrigir']
+    assert 'Passo 2 de 3' in page.locator('.session-heading').text_content()
+    page.get_by_role('link', name='Conferir a resposta').click()
+    page.get_by_role('button', name='Ver critérios', exact=True).wait_for()
+    page.goto(f'{host}/exame/')
+    bloco = page.locator('.ex-inicio-pratica')
+    retoma = bloco.get_by_role('link', name='Continuar a correção')
+    retoma.wait_for()
+    assert retoma.get_attribute('href') == '#s11/corrigir'
+    assert 'Cesário' in bloco.locator('h2').inner_text()
+    assert bloco.get_by_role('link', name='Projetar este exercício').get_attribute('href').endswith('?projetar=1#s11/corrigir')
+    retoma.click()
+    page.get_by_role('link', name='Concluir a revisão').click()
+    page.get_by_role('link', name='Próximo exercício').wait_for()
+    seguinte = page.locator('.phase-content a.button.primary')
+    assert seguinte.count() == 1
+    assert seguinte.get_attribute('href') == '#s12/ler'
     assert not erros, erros
 
 

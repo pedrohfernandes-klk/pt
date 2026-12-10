@@ -183,3 +183,10 @@ body[data-site="pt"] .raiz .p-cab[data-fundo="cf"] .p-etiqueta {
   clip-path:none; overflow:visible; margin:0;
 }
 @media print { .raiz .capa-anos-links a { color:inherit; background:none; } }
+
+.raiz .indice-cadernos { margin:.6rem 0 1rem; border-block:1px solid currentColor; }
+.raiz .indice-cadernos > summary {
+  min-height:48px; padding:.75rem 0; cursor:pointer;
+  font:650 clamp(1rem,2.3vw,1.2rem)/1.35 system-ui,sans-serif;
+}
+.raiz .indice-cadernos[open] > summary { margin-bottom:.65rem; }

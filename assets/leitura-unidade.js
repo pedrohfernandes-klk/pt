@@ -86,14 +86,29 @@
   function build(){
     dialog=el('dialog');dialog.className='leitor-unidade';dialog.setAttribute('aria-labelledby','titulo-leitor-unidade');
     const header=el('header'),title=el('h2','Leitura da unidade');title.id='titulo-leitor-unidade';
-    const close=el('button','Voltar à aula');close.type='button';close.onclick=()=>dialog.close();
+    const origem = location.pathname.slice(root.pathname.length);
+    let regresso = 'Fechar leitura';
+    if (/\/estudo\/aula\/|^projetar\//.test(origem) || new URLSearchParams(location.search).get('projetar') === '1') regresso = 'Voltar à projeção';
+    else if (/^(exame\/)?aula\//.test(origem)) regresso = 'Voltar à aula';
+    else if (/^m\d+\/estudo\//.test(origem)) regresso = 'Voltar ao caderno';
+    else if (origem.startsWith('exame/')) regresso = 'Voltar ao exercício';
+    else if (origem.includes('/licao-')) regresso = 'Voltar à lição';
+    const close=el('button',regresso);close.type='button';close.onclick=()=>dialog.close();
     header.append(title,close);
     const tools=el('nav');tools.setAttribute('aria-label','Escolher leitura');const label=el('label','Obra ou passagem');list=el('select');label.append(list);
-    openPage=el('a','Abrir em página própria');tools.append(label,openPage);
+    openPage=el('a');tools.append(label,openPage);
+    const escritorio = window.matchMedia('(min-width: 48rem) and (hover: hover)');
+    function atualizarDestino() {
+      openPage.textContent = escritorio.matches ? 'Abrir noutro separador' : 'Abrir a página da leitura';
+      openPage.target = escritorio.matches ? '_blank' : '_self';
+      openPage.rel = 'noopener';
+    }
+    atualizarDestino();
+    escritorio.addEventListener('change', atualizarDestino);
     const main=el('div');main.className='leitor-colunas';frame=el('iframe');const aside=el('aside');
     const tag=el('p','Para acompanhar a leitura');tag.className='leitor-rubrica';question=el('h3');guide=el('p');aside.append(tag,question,guide);main.append(frame,aside);
     dialog.append(header,tools,main);document.body.append(dialog);
-    dialog.addEventListener('close',()=>{frame.removeAttribute('src');previousFocus?.focus();});
+    dialog.addEventListener('close',()=>{frame.removeAttribute('src');previousFocus?.focus({preventScroll:true});});
     frame.addEventListener('load',()=>{
       if(!dialog.open)return;
       try{

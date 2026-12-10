@@ -46,14 +46,26 @@ const origin = 'http://portugues.test/pt/';
           const pratica=page.locator('#'+uid+'-praticar');
           await pratica.locator('.caderno-pratica-acoes + .treino-autonomo').waitFor({state:'visible'});
           const final=pratica.locator('.avancar-etapa a').first();
-          assert.equal(await final.getAttribute('href'),n<units?'#u'+(n+1):'#exame');
+          const destino=n<units?'#u'+(n+1)+'-excerto':'#exame';
+          assert.equal(await final.getAttribute('href'),destino);
+          await final.click();
+          await page.waitForURL(notebook+destino);
+          if(n<units) {
+            const textoSeguinte=page.locator(destino);
+            assert(await textoSeguinte.locator('.caderno-titulo-leitura').isVisible());
+            assert(await textoSeguinte.locator('.pt-intro-excerto blockquote').isVisible());
+          }
           assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
         }
         await page.goto(notebook);
         if (process.env.AULA_CAPTURE && [1,4,7].includes(m)) {
           await page.screenshot({path:path.join(process.env.AULA_CAPTURE,'caderno-'+m+'-'+width+'.png')});
         }
-        await page.getByRole('link',{name:'Projetar aula',exact:true}).click();
+        const projecoes=page.locator('.caderno-projecoes');
+        await projecoes.locator('summary').click();
+        assert.equal(await projecoes.getByRole('link').count(),units);
+        await projecoes.getByRole('link').last().click();
+        await page.waitForURL(notebook+'aula/#u'+units+'-texto');
         await page.waitForSelector('html.aula-ativa');
         for (let n=1; n<=units; n++) {
           const uid='u'+n;

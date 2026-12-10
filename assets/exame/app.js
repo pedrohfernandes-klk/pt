@@ -11,7 +11,12 @@ const list=a=>'<ul class="instruction-list">'+(Array.isArray(a)?a:[]).map(x=>'<l
 const link=x=>'<a href="'+e(url(x.url))+'" target="_blank" rel="noopener">'+e(x.label)+'</a>';
 function message(text,error){const n=document.getElementById('notice');n.textContent=text;n.hidden=false;n.classList.toggle('error',!!error);clearTimeout(message.timeout);message.timeout=setTimeout(()=>n.hidden=true,error?15000:6500);}
 function error(err){message(err&&err.message||'Não foi possível concluir esta ação.',true);}
-function phaseLabel(i){return session&&session.video&&i===1?'Ver e aplicar':phaseNames[i];}
+function phaseLabel(i,s=session){return s&&s.video&&i===1?'Ver e aplicar':phaseNames[i];}
+function lugarNoExercicio(i){
+ if(i===0)return 'Aquecimento facultativo';
+ if(i===4)return 'Fim do exercício';
+ return 'Passo '+i+' de 3';
+}
 function duration(s,p){return [10,8,s.writing.minutes,27-s.writing.minutes,5][p]*60;}
 function random(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
 function warmupURL(restart){const u=new URL('exame/aquecimentos/'+session.id+'/',root);if(projected)u.searchParams.set('projetar','1');if(restart)u.searchParams.set('recomecar','1');return u.href;}
@@ -131,7 +136,7 @@ function phaseContent(){if(phase===0)return '<h2 class="phase-title">Ativa o que
  if(phase===1)return '<h2 class="phase-title">Lê com uma pergunta em mente.</h2><p>'+f(session.focus)+'</p>'+leituraDaVoz(session)+source(session)+'<p class="callout">Sublinha no texto duas pistas que poderão sustentar a tua resposta. Na projeção, abre a lição quando precisares do texto completo.</p>'+alternatives();
  if(phase===2)return '<h2 class="phase-title">'+e(session.writing.title)+'</h2><p class="writing-target">'+session.writing.minutes+' minutos. Meta da sessão: '+e(session.writing.target)+'.</p><p class="writing-task">'+f(session.writing.prompt)+'</p>'+consultaDeLeitura(session)+planoDeResposta(session.writing)+list(session.writing.instructions)+'<h3>Antes de entregar</h3>'+list(session.writing.criteria)+'<p class="callout">Escreve em papel, nas notas do telemóvel ou noutro suporte à tua escolha. Identifica a sessão para poderes rever a resposta.</p>'+ajudasDeEscrita(session);
  if(phase===3)return paginaDeCorrecao(session);
- return '<h2 class="phase-title">Leva uma melhoria contigo.</h2><p class="writing-task">'+e(session.exit)+'</p>'+checklist()+(!projected?notes()+'<h3>Regista a tua resposta</h3><p class="small">Junta até quatro fotografias legíveis a esta sessão. JPEG, PNG ou WebP, até 8 MiB por imagem. São guardadas com o enunciado e a correção, neste dispositivo.</p><button type="button" data-action="photos">Adicionar fotografias</button><input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp" multiple hidden><div id="session-photos" class="photos"></div>':'<p class="callout">No teu dispositivo, abre o dossiê desta sessão para guardar as fotografias e a versão revista.</p>')+'<div class="dossier-actions"><a class="button primary" href="#inicio">Voltar às sessões</a>'+(!projected?'<a class="button" href="#dossie">Abrir o meu dossiê</a>':'')+'</div>';}
+ return '<h2 class="phase-title">Leva uma melhoria contigo.</h2><p class="writing-task">'+e(session.exit)+'</p>'+checklist()+(!projected?'<details class="ex-anotar"><summary>Guardar notas ou fotografias no meu dossiê</summary>'+notes()+'<h3>Fotografias da resposta</h3><p class="small">Podes juntar até quatro imagens deste exercício, em JPEG, PNG ou WebP, até 8 MiB cada.</p><button type="button" data-action="photos">Adicionar fotografias</button><input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp" multiple hidden><div id="session-photos" class="photos"></div><p><a href="#dossie">Abrir o meu dossiê</a></p></details>':'');}
 function alternatives(){if(!session.alternatives||!session.alternatives.length)return '';return '<details class="alternatives"><summary>Outra obra no teu percurso?</summary><p class="small">Escolhe a obra que estudaste. A tarefa mantém a competência, com as adaptações indicadas.</p><ul>'+session.alternatives.map(x=>'<li><b>'+e(x.label)+'</b><p>'+e(x.instruction)+'</p>'+link({label:'Referência e leitura ↗',url:x.url})+'</li>').join('')+'</ul></details>';}
 function modoDaSessao() {
  const destino=new URL(location.href);
@@ -143,15 +148,20 @@ function renderSession(){
  document.title=session.title+' · Preparação de exame';
  document.body.dataset.fase=phaseKeys[phase];
  if(!projected){try{localStorage.setItem('pt-exame-retomar',session.id+'/'+phaseKeys[phase]);}catch{}}
- const etapas=phaseKeys.map((chave,i)=>'<li><a data-fase="'+chave+'" href="#'+session.id+'/'+chave+'"'+(i===phase?' aria-current="step"':'')+'>'+e(phaseLabel(i))+'</a></li>').join('');
+ const etapas=phaseKeys.map((chave,i)=>{
+   if(i!==phase&&(i===0||i===4))return '';
+   return '<li><a data-fase="'+chave+'" href="#'+session.id+'/'+chave+'"'+(i===phase?' aria-current="step"':'')+'>'+e(phaseLabel(i))+'</a></li>';
+ }).join('');
  const ferramentas='<details class="ex-recursos"><summary>Imprimir e consultar</summary><div class="tool-links"><button type="button" data-action="print">Imprimir enunciado</button><button type="button" data-action="print-correction">Imprimir correção</button>'+(!projected?'<a href="#dossie">O meu dossiê</a>':'')+'<a href="#cobertura">Programa e fontes</a></div></details>';
- const anterior=phase?'<a class="button" href="#'+session.id+'/'+phaseKeys[phase-1]+'">← '+phaseLabel(phase-1)+'</a>':'<span></span>';
- const seguinte=phase<4?'<a class="button primary" href="#'+session.id+'/'+phaseKeys[phase+1]+'">'+phaseLabel(phase+1)+' →</a>':'';
- app.innerHTML='<header class="session-heading"><div class="ex-sessao-barra"><p class="eyebrow">'+e(session.group)+' · Exercício '+String(session.order).padStart(2,'0')+'</p>'+
+ const rotulosAnteriores=['','Experimentar o aquecimento',session.video?'Rever o vídeo':'Reler o texto','Voltar à escrita','Voltar à correção'];
+ const rotulosSeguintes=[session.video?'Ver o vídeo':'Começar a leitura','Escrever a resposta','Conferir a resposta','Concluir a revisão'];
+ const anterior=phase?'<a class="ex-passo-anterior" href="#'+session.id+'/'+phaseKeys[phase-1]+'">'+rotulosAnteriores[phase]+'</a>':'';
+ const seguinte=phase<4?'<a class="button primary" href="#'+session.id+'/'+phaseKeys[phase+1]+'">'+rotulosSeguintes[phase]+' <span aria-hidden="true">→</span></a>':'';
+ app.innerHTML='<header class="session-heading"><div class="ex-sessao-barra"><p class="eyebrow">'+e(session.group)+' · Exercício '+String(session.order).padStart(2,'0')+' · '+lugarNoExercicio(phase)+'</p>'+
    '<nav aria-label="Opções do exercício"><a href="#sessoes">Mudar de exercício</a><a href="'+e(modoDaSessao())+'" data-modo-sessao data-epi-projection-ready>'+ (projected?'Sair da projeção':'Projetar este passo')+'</a></nav></div><h1>'+e(session.title)+'</h1></header>'+
    '<ol class="phase-nav" aria-label="Passos do exercício">'+etapas+'</ol><div class="session-layout"><section class="phase-content">'+phaseContent()+
    (phase===1?apoioDGE(session.id):'')+(phase===4?continuarDepois(session):'')+
-   '<nav class="phase-actions" aria-label="Avançar na sessão">'+anterior+seguinte+'</nav></section><aside class="session-tools" aria-label="Materiais da sessão">'+ferramentas+'</aside></div>';
+   '<nav class="phase-actions" aria-label="Avançar na sessão">'+seguinte+anterior+'</nav></section><aside class="session-tools" aria-label="Materiais da sessão">'+ferramentas+'</aside></div>';
  bindSession();
  if(phase===4&&!projected)renderPhotos().catch(error);
 }
@@ -251,25 +261,26 @@ function abrirGuia(diagnostico){
  }
  if (!diagnostico) {
    ativarPesquisaDaEntrada();
-   const proiecao=app.querySelector('.ex-entrar [data-epi-projection-ready]');
-   const destino=new URL(location.href);
-   destino.searchParams.set('projetar','1');
-   destino.hash='s01/ler';
-   proiecao.href=destino.href;
-   if(projected)proiecao.hidden=true;
- }
- if(!diagnostico&&!projected){
+    const inicio=app.querySelector('.ex-inicio-pratica');
+    const principal=inicio.querySelector('.primary');
    let ultimo='';
-   try{ultimo=localStorage.getItem('pt-exame-retomar')||'';}catch{}
+    if(!projected){
+      try{ultimo=localStorage.getItem('pt-exame-retomar')||'';}catch{}
+    }
    const [id,etapa]=ultimo.split('/');
    const anterior=data.sessions.find(item=>item.id===id);
-   if(anterior&&phaseKeys.includes(etapa)){
-     const retomar=document.createElement('a');
-     retomar.className='button';retomar.href='#'+id+'/'+etapa;
-     retomar.textContent='Retomar · '+anterior.title;
-     const lugar=app.querySelector('.ex-retomar');
-     lugar.hidden=false; lugar.append(retomar);
+    const passo=phaseKeys.indexOf(etapa);
+    if(anterior&&passo>=0){
+      inicio.querySelector('h2').textContent=anterior.title;
+      inicio.querySelector('[data-ex-resumo]').textContent=lugarNoExercicio(passo)+' · '+phaseLabel(passo,anterior);
+      principal.href='#'+id+'/'+etapa;
+      principal.textContent=['Retomar o aquecimento',anterior.video?'Continuar a ver o vídeo':'Continuar a leitura','Continuar a escrever','Continuar a correção','Retomar a revisão final'][passo];
    }
+    const proiecao=inicio.querySelector('[data-epi-projection-ready]');
+    const destino=new URL(principal.href);
+    destino.searchParams.set('projetar','1');
+    proiecao.href=destino.href;
+    proiecao.hidden=projected;
  }
  window.scrollTo({top:0,behavior:'auto'});
  if (viewToken > 1 || location.hash) app.focus({preventScroll:true});
@@ -311,8 +322,20 @@ function catalogue(grupo){
  if (Object.hasOwn(gruposEntrada,grupo)) filters={text:'',group:gruposEntrada[grupo]};
 document.title='Sessões de estudo · Exame de Português';app.innerHTML='<header class="pe-indice-intro"><a href="#inicio">Voltar ao percurso</a><h1>Escolher uma sessão</h1><p>Procura uma obra ou uma dificuldade. Em cada sessão, passa da leitura à escrita e revê a tua resposta.</p></header><form class="filters" id="filters"><label>Procurar matéria ou competência<input id="search" type="search" placeholder="Camões, inferência, gramática…" value="'+e(filters.text)+'"></label><label>Escolher um conjunto<select id="group"><option value="">Todos os conjuntos</option>'+['Educação literária','10.º ano','11.º ano','12.º ano','Competências'].map(g=>'<option'+(filters.group===g?' selected':'')+'>'+g+'</option>').join('')+'</select></label></form><p class="small" id="count" role="status"></p><div id="catalogue"></div>';app.querySelector('#filters').addEventListener('submit',ev=>ev.preventDefault());app.querySelector('#search').addEventListener('input',ev=>{filters.text=ev.target.value;cards();});app.querySelector('#group').addEventListener('change',ev=>{filters.group=ev.target.value;cards();});cards();}
 function normalize(v){return v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
-function cards(){const sessions=sessoesComTermos(filters.text).filter(s=>!filters.group ||
-  (filters.group==='Educação literária' ? s.order<=19 : s.group===filters.group));document.getElementById('count').textContent=sessions.length+' de '+data.sessions.length+' sessões';document.getElementById('catalogue').innerHTML=sessions.length?['10.º ano','11.º ano','12.º ano','Competências'].map((g,i)=>{const rows=sessions.filter(s=>s.group===g);return rows.length?'<section class="catalogue-group" data-grupo="'+i+'"><h2>'+g+'</h2><div class="session-grid">'+rows.map(s=>'<article class="session-card"><span class="number">'+String(s.order).padStart(2,'0')+' · '+e(s.module)+'</span><h3>'+e(s.title)+'</h3><p>'+f(s.focus)+'</p><p class="card-meta">50 min · '+s.writing.minutes+' min de escrita</p><a href="#'+s.id+'/ler">Abrir exercício →</a></article>').join('')+'</div></section>':'';}).join(''):'<p class="empty">Não encontrei sessões com essa pesquisa. Experimenta o nome de um autor ou uma competência.</p>';}
+function cards(){
+ const sessions=sessoesComTermos(filters.text).filter(s=>!filters.group ||
+   (filters.group==='Educação literária' ? s.order<=19 : s.group===filters.group));
+ document.getElementById('count').textContent=sessions.length+' de '+data.sessions.length+' sessões';
+ const grupos=['10.º ano','11.º ano','12.º ano','Competências'];
+ document.getElementById('catalogue').innerHTML=grupos.map((grupo,i)=>{
+   const linhas=sessions.filter(s=>s.group===grupo);
+   if(!linhas.length)return '';
+   const fichas=linhas.map(s=>'<article class="session-card"><span class="number">Exercício '+String(s.order).padStart(2,'0')+'</span>'+
+     '<h3><a href="#'+s.id+'/ler">'+e(s.title)+'</a></h3><p>'+f(s.focus)+'</p>'+
+     '<p class="card-meta">'+s.writing.minutes+' min de escrita · '+e(s.module)+'</p></article>');
+   return '<section class="catalogue-group" data-grupo="'+i+'"><h2>'+grupo+'</h2><div class="session-grid">'+fichas.join('')+'</div></section>';
+ }).join('') || '<p class="empty">Não encontrei sessões com essa pesquisa. Experimenta o nome de um autor ou uma competência.</p>';
+}
 function coverage(){document.title='Programa e fontes · Preparação de exame';app.innerHTML='<article class="coverage"><p class="eyebrow">Mapa de estudo</p><h1>O programa.<br>As ligações.</h1><p>Este percurso trabalha leitura, educação literária, gramática e escrita, recorrendo aos materiais dos nove módulos. Escolhe as obras e os textos que estudaste: as alternativas curriculares não são tarefas obrigatórias adicionais.</p><p class="callout">Referencial de partida: Informação-Prova 639 de 2026 e Aprendizagens Essenciais indicadas pela DGE. A Informação-Prova de 2027 ainda não está disponível. Consulta as orientações da época em que vais realizar o exame. Estas sessões são treino autoral; não reproduzem uma prova nem constituem critérios oficiais de classificação.</p><section><h2>Fontes oficiais e materiais de apoio</h2>'+list(data.sources.map(s=>s.label))+'<div class="source-links">'+data.sources.map(link).join('')+'</div></section><section><h2>Mapa das sessões</h2><table><thead><tr><th>Sessão</th><th>Foco</th><th>Apoio</th></tr></thead><tbody>'+data.sessions.map(s=>'<tr><td><a href="#'+s.id+'/aquecer">'+String(s.order).padStart(2,'0')+' · '+e(s.title)+'</a></td><td>'+f(s.focus)+'</td><td>'+link({label:s.module,url:s.source.url})+'</td></tr>').join('')+'</tbody></table></section><section><h2>Como cabe em 50 minutos?</h2><table class="apoio-tabela" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Fase</th><th scope="col" role="columnheader">Tempo</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Aquecer</th><td role="cell" data-label="Tempo">10 min</td></tr><tr role="row"><th scope="row" role="rowheader">Ler e planear</th><td role="cell" data-label="Tempo">8 min</td></tr><tr role="row"><th scope="row" role="rowheader">Escrever</th><td role="cell" data-label="Tempo">10–⁠20 min</td></tr><tr role="row"><th scope="row" role="rowheader">Corrigir</th><td role="cell" data-label="Tempo">7–⁠17 min</td></tr><tr role="row"><th scope="row" role="rowheader">Fechar</th><td role="cell" data-label="Tempo">5 min</td></tr></tbody></table><p>A duração prevista é de 50 minutos. Avança para a fase seguinte quando terminares.</p><p>A escrita extensa pode ser retomada no estudo autónomo. O dossiê permite conservar a primeira versão, a revisão e as indicações do docente.</p></section></article>';}
 async function dossier(token){document.title='O meu dossiê · Português';if(projected){app.innerHTML='<h1>O dossiê fica no teu dispositivo.</h1><p>As fotografias e as notas pessoais não aparecem nesta projeção.</p><a href="#inicio">Voltar às sessões →</a>';return;}
  app.innerHTML='<div class="dossier-heading"><p class="eyebrow">O meu percurso</p><h1>Primeira versão.<br>Nova leitura.</h1><p>Guarda enunciados, respostas, correções e fotografias. Exporta uma cópia HTML para estudar fora do site, imprimir ou recuperar o dossiê noutro dispositivo.</p><p class="small">Máximo de 64 MiB de dados. O ficheiro exportado pode ser maior, por incluir as fotografias. Guardar no navegador não substitui a tua cópia exportada.</p><div class="dossier-actions"><button type="button" class="primary" id="export">Exportar dossiê</button><button type="button" id="import">Recuperar dossiê</button><input type="file" id="import-file" accept=".html,text/html" hidden><a class="button" href="#inicio">Escolher uma sessão</a></div></div><div id="entries"><p>A abrir os registos…</p></div>';

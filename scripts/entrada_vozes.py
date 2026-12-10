@@ -84,14 +84,16 @@ def run(verificar):
                 s=s.replace(indice,bloco("glossario",'<a href="glossario/">Glossário</a>')+indice,1)
         else:
             s = s.replace(' Abre o caderno do módulo que estás a estudar.</p>', '<!-- conselho-dos-cadernos --></p>', 1)
-            alvo = re.search(r'<header class="p-cab">.*?</header>', s, re.S)
-            if not alvo:
-                raise ValueError(f"O ano {ano + 9} não tem capa")
             exemplificacoes = {1:"Quem faz a pergunta nesta cantiga?",2:"Quem ouve um sermão dirigido aos peixes?",3:"Quem cabe na palavra «nossa»?"}
             imagem = (f'<details class="pv-ano-cena"><summary>Ler uma passagem de {ANOS[ano][3]}</summary>' +
                       f'<h2>{exemplificacoes[ano]}</h2>' + cartao(ano, "../", True) +
                       '<a class="pv-voltar" href="../#quem-fala">Comparar com outra voz</a></details>')
-            s = s[:alvo.end()-9] + bloco("cena", imagem) + s[alvo.end()-9:]
+            # A primeira decisão no ano é a obra a estudar. A amostra de leitura
+            # fica junto das outras consultas e continua acessível sem JavaScript.
+            consultas = '<div class="extras-l">'
+            if s.count(consultas) != 1:
+                raise ValueError(f"O ano {ano + 9} não tem área de consulta")
+            s = s.replace(consultas, consultas + bloco("cena", imagem), 1)
         if s != anterior:
             if verificar:
                 raise SystemExit(f"É preciso gerar {caminho}")

@@ -211,3 +211,74 @@
 .pv-ano-cena[open] > summary { margin-bottom:.4rem; }
 .pv-ano-cena > summary:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 body[data-pt-frente="ano"] header.p-cab .p-sub { text-align:start!important; }
+@media screen {
+  .pt-nav-ativa body[data-pt-frente="modulo"] main.cz-index[data-caderno-modulo] > .topo {
+    display:block;
+    margin-bottom:clamp(1rem,3vw,2rem);
+  }
+  .indice-licao-seguinte { margin:.85rem 0 0; max-width:32rem; }
+  body.pt-module-layout main.cz-index[data-caderno-modulo] .indice-licao-seguinte [data-module-next] {
+    display:inline-flex; justify-content:space-between; gap:.9rem; align-items:center;
+    min-height:44px; padding:.6rem .9rem; color:var(--pt-em-verde,var(--papel));
+    background:var(--pt-verde,var(--tinta)); text-decoration:none;
+  }
+  .indice-licao-seguinte a:hover { text-decoration:underline; }
+  .indice-materiais { display:flex; flex-wrap:wrap; gap:.25rem 1rem; }
+  .indice-materiais a,.indice-apoio-unidade > summary {
+    min-height:44px; padding:.55rem .1rem; color:inherit;
+    font:600 .94rem/1.45 var(--pt-texto,Arial,sans-serif);
+  }
+  .indice-materiais a {display:inline-flex; align-items:center; text-underline-offset:.18em;}
+  .indice-apoio-unidade > summary {cursor:pointer;}
+  .indice-apoio-unidade {margin:0 0 .45rem;}
+  body.pt-module-layout main.cz-index[data-caderno-modulo] .unit-index > ol > li > a small {
+    display:block; line-height:1.35; color:var(--pt-sec,var(--suave)); text-transform:none;
+  }
+  .pt-nav-ativa body[data-pt-frente="modulo"] :is(.unit-index,.unidade-pedagogica summary h2,li[data-passo]){
+    scroll-margin-top:4.5rem;
+  }
+  body[data-pt-frente="modulo"] li[data-passo]:target > a {
+    outline:2px solid currentColor;
+    outline-offset:-2px;
+  }
+}
+
+.ano-unidades h2 {
+ margin:0 0 .65rem; padding:0; border:0;
+ font:650 clamp(1.48rem,3.8vw,2.2rem)/1.15 var(--pt-titulo,Georgia,serif);
+ letter-spacing:-.03em; text-transform:none;
+}
+.ano-unidades ul { display:grid; margin:0; padding:0; border-top:2px solid currentColor; list-style:none; }
+.ano-unidades li { display:block; min-width:0; border-bottom:1px solid var(--pt-linha,currentColor); box-shadow:none; }
+.ano-unidades li > a {
+ display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:center; gap:.12rem .75rem;
+ min-height:64px; padding:.55rem .5rem; color:inherit; text-decoration:none;
+}
+.ano-unidades a strong { font:650 clamp(1.08rem,2.1vw,1.42rem)/1.18 var(--pt-titulo,Georgia,serif); }
+.ano-unidades a small { grid-column:1; margin:0; color:var(--pt-sec,inherit); font:400 .86rem/1.35 var(--pt-texto,system-ui,sans-serif); }
+.ano-unidades a span { grid-area:1/2/3/3; align-self:center; font:500 1.25rem/1 var(--pt-texto,system-ui,sans-serif); }
+.ano-unidades a:is(:hover,:focus-visible) strong { text-decoration:underline; text-underline-offset:.18em; }
+.indice-cadernos { margin-top:1.35rem; }
+.indice-cadernos > summary, .extras-l > .pv-ano-cena > summary {
+ padding:.6rem 0; min-height:44px; cursor:pointer; font:650 .97rem/1.45 var(--pt-texto,system-ui,sans-serif);
+}
+.indice-cadernos[open] > summary { margin-bottom:.55rem; }
+.indice-cadernos .titulo-cadernos { font-size:1.25rem; }
+@media screen {
+ html.pt-nav-ativa[data-pt-paleta] body[data-pt-frente="ano"] main.pg > header.p-cab {
+   background:var(--pv-fundo); color:var(--pv-papel); border:0; border-top:4px solid var(--pv-luz);
+   padding:clamp(.95rem,3vw,2rem); margin-block:.65rem 1.25rem;
+ }
+ html.pt-nav-ativa[data-pt-paleta] body[data-pt-frente="ano"] header.p-cab :is(h1,.p-sub,.p-lead) {color:inherit;}
+ html.pt-nav-ativa[data-pt-paleta] body[data-pt-frente="ano"] header.p-cab .p-etiqueta {color:var(--pv-luz);}
+ html.pt-nav-ativa[data-pt-paleta] body[data-pt-frente="ano"] main.pg > header.p-cab p.p-lead {
+   text-align:start!important;
+ }
+ .extras-l > details.pv-ano-cena { margin:0 0 .6rem; padding:0; border:0; }
+ .extras-l .pv-ano-cena .pv-passagem { background:var(--pv-fundo); color:var(--pv-papel); padding:1rem; }
+ .extras-l .pv-ano-cena > :is(h2,.pv-voltar) { color:inherit; }
+}
+@media (min-width:52rem) {
+ .ano-unidades ul { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 1.8rem; }
+ .ano-unidades li > a { min-height:70px; }
+}

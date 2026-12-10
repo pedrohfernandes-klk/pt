@@ -14,11 +14,11 @@
     const lista = sumario?.querySelector(':scope > ul');
     if (!capa || !lista) return;
 
-    sumario.querySelector('h2').textContent = 'Unidades';
+    sumario.querySelector('h2').textContent = 'Escolher uma unidade';
     const opcoes = document.createElement('details');
     opcoes.className = 'caderno-consulta';
     const titulo = document.createElement('summary');
-    titulo.textContent = 'Outras formas de estudar';
+    titulo.textContent = 'Exercícios, exame e materiais';
     opcoes.append(titulo);
     const panorama = lista.querySelector('a[href="#panorama"]');
     if (panorama) {
@@ -37,7 +37,26 @@
     }
     sumario.append(opcoes);
     const projetar = capa.querySelector('.porta-aula');
-    if (projetar) sumario.insertBefore(projetar, opcoes);
+    if (projetar) {
+      const projecoes = document.createElement('details');
+      const titulo = document.createElement('summary');
+      titulo.textContent = 'Projetar uma unidade';
+      projecoes.className = 'caderno-projecoes';
+      projecoes.append(titulo);
+      for (const unidade of units) {
+        const sala = unidade.querySelector(':scope > a[href^="aula/"]');
+        const nome = lista.querySelector('a[href="#'+unidade.id+'-excerto"] strong');
+        if (!sala || !nome) continue;
+        const ligacao = document.createElement('a');
+        ligacao.href = sala.href;
+        ligacao.textContent = 'Unidade '+unidade.id.slice(1)+' · '+nome.textContent;
+        projecoes.append(ligacao);
+      }
+      if (projecoes.childElementCount > 1) {
+        projetar.remove();
+        sumario.insertBefore(projecoes, opcoes);
+      }
+    }
     entrada.classList.add('caderno-por-unidade');
   }
 
@@ -117,6 +136,12 @@
         else if(a.href.includes('/obras/ler/')) a.textContent='Ler as obras';
         nav.append(a);
       }
+      const ferramentas=document.createElement('details');
+      const sumario=document.createElement('summary');
+      ferramentas.className='caderno-ferramentas-unidade';
+      sumario.textContent='Outras atividades';
+      ferramentas.append(sumario,...acessos.filter(a => a.hash && !a.pathname.includes('/obras/') && !a.getAttribute('href').startsWith('aula/')));
+      nav.append(ferramentas);
     }
     // Mostra a pergunta antes da explicação e a nova situação antes dos treinos opcionais.
     const confronto=document.createElement('details');
@@ -140,8 +165,11 @@
       if (i<2) link.textContent=etapas[i+1]+' →';
       else {
         const proxima=document.getElementById(link.hash.slice(1));
-        const pergunta=proxima?.matches('section.unit') && proxima.querySelector(':scope > h2');
-        if (pergunta) link.textContent='Unidade '+proxima.id.slice(1)+' · '+pergunta.textContent;
+        const entrada=proxima?.matches('section.unit') && document.querySelector('#sumario a[href="#'+proxima.id+'-excerto"]');
+        if (entrada) {
+          link.href=entrada.hash;
+          link.textContent='Começar a unidade '+proxima.id.slice(1)+' · '+entrada.querySelector('strong').textContent;
+        }
       }
       atividade[i].after(nav);
       const secundario=i===0 ? ler.querySelector('.materia [id]') :
@@ -222,7 +250,16 @@
   function route(scroll) {
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = ''; }
-    const target = id ? document.getElementById(id) : null;
+    let target = id ? document.getElementById(id) : null;
+    if (!target && id) {
+      const anterior=/^(u[1-3])-(texto-da-aula|resposta-escrita)$/.exec(id);
+      if (anterior) {
+        const sufixo=anterior[2]==='texto-da-aula'?'-excerto':'-escrita';
+        target=document.getElementById(anterior[1]+sufixo);
+        if (target) history.replaceState(history.state,'','#'+target.id);
+      }
+    }
+    document.body.classList.toggle('caderno-no-sumario',!id || target?.closest('#sumario') != null);
     const unit = target?.closest('.unit') || units[0];
     const currentPanel = target?.closest('.etapa-caderno') || unit.querySelector('.etapa-caderno');
     for (const item of units) {

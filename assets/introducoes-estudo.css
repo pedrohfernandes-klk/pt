@@ -126,8 +126,8 @@
     display: inline-flex; min-height: 44px; padding: 0; border: 0;
     color: var(--ano-tinta); background: transparent; text-decoration: underline;
   }
-  .caderno-consulta { margin: .25rem 1rem .75rem; border-top: 1px solid currentColor; }
-  .caderno-consulta > summary { padding: .8rem 0; cursor: pointer; font-weight: 650; }
+  .caderno-consulta,.caderno-projecoes { margin: .25rem 1rem .75rem; border-top: 1px solid currentColor; }
+  .caderno-consulta > summary,.caderno-projecoes > summary { padding: .8rem 0; cursor: pointer; font-weight: 650; }
   .caderno-consulta > a { display: block; padding-block: .4rem; }
   .caderno-consulta > a > span { display: block; }
   .pt-leitura-situada, .tf-autonomia[id], .treino-autonomo[id] { scroll-margin-block-start: 5rem; }
@@ -136,5 +136,50 @@
   .tf-outro-texto { margin-top: 1em; }
 }
 @media print {
-  .pt-passo-seguinte, .caderno-consulta { display: none; }
+  .pt-passo-seguinte,.caderno-consulta,.caderno-projecoes { display: none; }
+}
+.caderno-arranque { font-weight: 750; }
+@media screen {
+  .caderno-no-sumario main > :is(.unit, .panorama, .tail) { display:none; }
+  .caderno-por-unidade #sumario > ul > li:first-child > a {
+    border-inline-start-color:var(--pt-verde,currentColor);
+    background:var(--pt-tinta-suave,var(--paper));
+  }
+  .retoma-com-topo .caderno-por-unidade #sumario > ul > li:first-child > a {
+    border-inline-start-color:transparent;
+    background:transparent;
+  }
+  .retoma-com-topo .caderno-arranque { display:none; }
+  .caderno-projecoes { margin-block-end:0; }
+  .caderno-projecoes > a { display:flex;align-items:center;min-height:44px; }
+  .caderno-por-unidade #sumario > [data-retoma-caderno] {
+    margin:0;
+    padding:1rem;
+    border:0;
+    border-block-start:4px solid var(--pt-verde,currentColor);
+  }
+  .caderno-por-unidade #sumario > [data-retoma-caderno] h2 {
+    padding:0; background:transparent; color:inherit;
+    font:600 1.18rem/1.26 Georgia,serif; letter-spacing:normal; text-transform:none;
+  }
+  .caderno-por-unidade #sumario > [data-retoma-caderno] .retoma-leitura {
+    background:var(--pt-verde);color:var(--pt-em-verde);
+  }
+  .percurso-acessos .caderno-ferramentas-unidade { padding:0; border:0; margin:0; }
+  .caderno-ferramentas-unidade > summary {
+    display:list-item; min-height:44px; padding:.62rem .25rem;
+    font:650 .9rem/1.5 system-ui,sans-serif; cursor:pointer;
+  }
+  .percurso-acessos .caderno-ferramentas-unidade[open] { flex:1 1 100%; }
+  .pt-nav-ativa.caderno-interativo body[data-module] :is(.pt-intro-leitura[id],.tf-autonomia[id],.pt-transferencia[id],.treino-autonomo[id]) {
+    scroll-margin-block-start:.45rem;
+  }
+  .pt-intro .caderno-titulo-leitura {
+    margin:0 0 .65rem;
+    font:650 clamp(1.09rem,2.1vw,1.4rem)/1.2 Georgia,serif;
+    letter-spacing:-.02em;
+  }
+}
+@media print {
+  .caderno-arranque,.caderno-ferramentas-unidade,.caderno-titulo-leitura { display:none; }
 }

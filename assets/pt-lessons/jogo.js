@@ -104,23 +104,32 @@ function orientarNoCaderno(cfg) {
   var raiz = cfg.casca.raiz;
   var modulo = "M" + licao[2];
   var titulo = "Caderno " + modulo + " · Unidade " + unidade;
+  var urlModulo = new URL(retorno, document.baseURI);
+  urlModulo.hash = "";
+  var emProjecao = new URLSearchParams(location.search).get("projetar") === "1";
+  var caderno = new URL(emProjecao ? "estudo/aula/" : "estudo/", urlModulo);
+  caderno.hash = "u" + unidade + (emProjecao ? "-texto" : "");
   var marca = raiz.querySelector(".casca-topo a.c-marca");
   if (marca) {
-    marca.href = retorno;
+    marca.href = caderno.href;
     marca.setAttribute("aria-label", titulo);
     marca.title = titulo;
     var nome = document.createElement("span");
     nome.append("Caderno", document.createElement("br"), modulo + " · U" + unidade);
     marca.replaceChildren(nome);
   }
-  var urlModulo = new URL(retorno, document.baseURI);
-  urlModulo.hash = "";
   var menu = raiz.querySelector("[data-c-painel] .c-menu-in > nav");
   if (menu && !menu.querySelector("[data-sumario-caderno]")) {
+    var ano = Math.ceil(Number(licao[2]) / 3);
+    var ligacaoAno = menu.querySelector('.c-migalhas a[href$="/' + ano + '/"]');
+    if (ligacaoAno) {
+      ligacaoAno.href = new URL("../" + ano + "/", urlModulo).href;
+      ligacaoAno.textContent = (9 + ano) + ".º ano";
+    }
     var sumario = document.createElement("a");
-    sumario.href = urlModulo.href + "#sumario-do-caderno";
+    sumario.href = retorno;
     sumario.setAttribute("data-sumario-caderno", "");
-    sumario.textContent = "Sumário do caderno " + modulo;
+    sumario.textContent = "Lições e tarefas da unidade " + unidade;
     menu.insertBefore(sumario, menu.querySelector(":scope > a"));
   }
 

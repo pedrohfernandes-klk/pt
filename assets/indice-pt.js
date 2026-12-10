@@ -20,13 +20,14 @@
     .replace(/m([1-9])[ ._-]*f(\d+)/g,'m$1 f$2').replace(/[^a-z0-9]+/g, ' ').trim();
 
   const lessonPath = /^m[1-9]\/licao-m[1-9]-f\d+\/$/;
+  const unitPath = /^m[1-9]\/estudo\/#u\d+-ler$/;
   function prepareCatalog(rows) {
-    const unitWords = new Map(rows.filter(row => /^m\d\/estudo\/#u\d+-ler$/.test(row[1]))
+    const unitWords = new Map(rows.filter(row => unitPath.test(row[1]))
       .map(row => [row[2], clean(row[3])]));
     return rows.map(([title, path, group, words]) => {
-      const type = lessonPath.test(path) ? 'licoes' : path.startsWith('obras/') ? 'obras' :
+      const type = unitPath.test(path) ? 'unidades' : lessonPath.test(path) ? 'licoes' : path.startsWith('obras/') ? 'obras' :
         path.startsWith('exame/') ? 'exame' : '';
-      return {title, path, group, type, name:clean(title), label:clean(group),
+      return {title, path:type==='unidades' ? path.replace(/-ler$/,'-excerto') : path, group, type, name:clean(title), label:clean(group),
         terms:clean(words+' '+path), context:type==='licoes' ? unitWords.get(group) || '' : ''};
     });
   }
@@ -227,6 +228,16 @@
     return details;
   }
 
+  function previousPassage() {
+    try {
+      const [to,from,label]=JSON.parse(sessionStorage.getItem(returnKey)||'[]');
+      if (classView || to!==location.pathname || !from || !document.referrer) return;
+      const previous=new URL(from), ref=new URL(document.referrer);
+      if (previous.origin===base.origin && previous.pathname.startsWith(base.pathname) &&
+          previous.pathname===ref.pathname && previous.origin===ref.origin) return {href:previous.href,label};
+    } catch {}
+  }
+
   function shortcuts(host,jump,restore) {
     const code = /^(?:tarefas\/)?m([1-9])(?:\/|-u)/.exec(local);
     const inView=[...document.querySelectorAll('section.unit[id]')].find(section=>{
@@ -236,25 +247,18 @@
     const unit = document.body.dataset.unitNumber || /^u(\d+)$/.exec(inView?.id || '')?.[1] ||
       /(?:^#|-)u(\d+)(?:-|$)/.exec(location.hash)?.[1] || /^tarefas\/m\d-u(\d+)/.exec(local)?.[1];
     const nav = make('nav', 'pt-indice-atalhos');
-    nav.setAttribute('aria-label','Acessos diretos');
-    try {
-      const [to,from,label]=classView ? [] : JSON.parse(sessionStorage.getItem(returnKey)||'[]');
-      if (to===location.pathname && from && document.referrer) {
-        const previous=new URL(from), ref=new URL(document.referrer);
-        if (previous.origin===base.origin && previous.pathname.startsWith(base.pathname) &&
-            previous.pathname===ref.pathname && previous.origin===ref.origin) nav.append(link(label,previous.href,'pt-indice-regresso'));
-      }
-    } catch {}
+    const back=previousPassage();
+    if(back) nav.append(link(back.label,back.href,'pt-indice-regresso'));
     if (code) {
-      const prefix = 'm'+code[1]+'/';
-      nav.append(link('M'+code[1]+' · Aulas e tarefas',prefix+(unit?'#unidade-pedagogica-'+unit:'')),
-        link(unit?'Estudar a unidade '+unit:'Estudar a matéria',prefix+'estudo/'+(unit?'#u'+unit+'-ler':'#sumario')),
-        link('Praticar',prefix+'estudo/'+(unit?'#u'+unit+'-praticar':'#pratica')));
+      const prefix='m'+code[1]+'/', year=Math.ceil(Number(code[1])/3);
+      nav.setAttribute('aria-label','O teu percurso');
+      const study=prefix+'estudo/'+(unit?'#u'+unit:'#sumario');
+      nav.append(link((9+year)+'.º ano',year+'/'));
+      if (back?.href!==url(study)) nav.append(link(unit?'Caderno · Unidade '+unit:'Unidades do caderno',study));
     } else {
+      nav.setAttribute('aria-label','Escolher o ano');
       for (let year=1; year<=3; year++) nav.append(link((year+9)+'.º ano',year+'/'));
     }
-    nav.append(link('Obras','obras/ler/'),link('Esquemas e documentos','obras/percursos/'),
-      link('Exame','exame/'),link('Jogos de palavras','apoios/apagao/'));
     host.replaceChildren(nav);
     if(jump) {
       const outline=pageOutline(jump);
@@ -264,6 +268,13 @@
       }
       if(outline) host.append(outline);
     }
+    const extra=make('details','pt-indice-local');
+    const other=make('nav','pt-indice-atalhos');
+    other.setAttribute('aria-label','Consultar outros recursos');
+    other.append(link('Ler uma obra','obras/ler/'),link('Esquemas e documentos','obras/percursos/'),
+      link('Praticar para o exame','exame/'),link('Jogos de palavras','apoios/apagao/'));
+    extra.append(make('summary','','Outros recursos'),other);
+    host.append(extra);
   }
 
   function panel(container, modal, jump, restore) {
@@ -277,7 +288,7 @@
       close.addEventListener('click',()=>container.close());
       head.append(close);
     }
-    const label = make('label','pt-indice-label','Pesquisar por título, autor, conceito ou código de lição');
+    const label = make('label','pt-indice-label','Obra, autor, conceito ou código de lição');
     const input = make('input','pt-indice-input');
     input.type='search'; input.id='pt-indice-consulta'; input.autocomplete='off';
     input.placeholder='Ex.: Tabacaria, paralelismo, M4-F02';
@@ -286,7 +297,7 @@
     filters.setAttribute('role','group');
     filters.setAttribute('aria-label','Filtrar resultados');
     let activeType = 'todos';
-    for (const [type,title] of [['todos','Tudo'],['licoes','Lições'],['obras','Obras'],['exame','Exame']]) {
+    for (const [type,title] of [['todos','Tudo'],['unidades','Unidades'],['licoes','Lições'],['obras','Obras'],['exame','Exame']]) {
       const button = make('button','',title);
       button.type='button';
       button.dataset.tipo=type;
@@ -309,7 +320,8 @@
       const start = shown;
       for (const row of matches.slice(start,start+16)) {
         const a = link('',row.path);
-        a.append(make('strong','',row.title),make('span','',row.group));
+        const group=row.type==='unidades' ? row.group.replace(/· U(\d+)$/, '· Unidade $1') : row.group;
+        a.append(make('strong','',row.title),make('span','',group));
         const li = make('li'); li.append(a); list.append(li);
         shown++;
       }
@@ -333,6 +345,7 @@
           if (!tokens.every(t=>content.includes(t))) continue;
           let score=(r.name===query?100:0)+(r.name.includes(query)?25:0)+
             (r.terms.startsWith(query+' ')?20:0);
+          if (query && r.type==='unidades' && tokens.every(t=>(r.name+' '+r.terms).includes(t))) score+=40;
           for (const t of tokens) score+=r.name.includes(t)?5:r.label.includes(t)?2:r.terms.includes(t)?1:0;
           ranked.push([score,r]);
         }
@@ -363,6 +376,15 @@
 
   function init() {
     readingBranches();
+    const back=previousPassage();
+    if (lessonPath.test(local) && back && /^m[1-9]\/estudo\/$/.test(new URL(back.href).pathname.slice(base.pathname.length))) {
+      const brand=document.querySelector('.casca-topo a.c-marca');
+      if (brand) {
+        brand.href=back.href;
+        brand.setAttribute('aria-label',back.label);
+        brand.title=back.label;
+      }
+    }
     const inline=document.querySelector('[data-pesquisa-indice]');
     if (inline) { panel(inline,false); return; }
     const trigger=link('Índice','mapa/','pt-indice-abrir');
@@ -380,7 +402,7 @@
     document.addEventListener('pt:controlo-aparencia',mount);
     const courseNav = local==='' && document.querySelector('.portas-curso');
     let lessonTrigger;
-    if (courseNav) {
+    if (courseNav && typeof HTMLDialogElement!=='undefined' && HTMLDialogElement.prototype.showModal) {
       lessonTrigger=link('Procurar uma lição','mapa/','site-map-link pt-indice-licoes');
       lessonTrigger.prepend(icon.cloneNode(true));
       courseNav.prepend(lessonTrigger);

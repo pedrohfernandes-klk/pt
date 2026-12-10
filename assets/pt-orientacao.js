@@ -97,7 +97,6 @@
     for(const [text,href] of entries) menuList.append(link(text,href));
   }
   const examinationExtras = [
-    ['Início da preparação',examURL('exame/#inicio')],
     ['Laboratório de respostas',examURL('exame/laboratorio/')],
     ['Treinar resposta restrita',examURL('exame/resposta-restrita/')],
     ...(!projected?[['O meu dossiê',examURL('exame/#dossie')]]:[]),
@@ -118,11 +117,12 @@
     const moduleIndex=document.querySelector('.top a[href="../"]');
     if(moduleIndex) extras([['Abrir o módulo e as lições',moduleIndex.href]]);
     if(sessionOrigin) extras([['Voltar à sessão de exame',to('exame/'+(projected?'?projetar=1':'')+'#'+sessionOrigin)]]);
-    extras([['Preparação geral de exame',to('exame/#inicio')]]);
+    extras([['Treinos de exame deste módulo','#exame'],['Preparação geral de exame',to('exame/#inicio')]]);
   } else if(exam) {
     extras(examinationExtras);
   } else if(front) {
     if (!homePage) extras([['Mapa de Português',to('mapa/')],['Obras',to('obras/')]]);
+    if (yearPage || modulePage) extras([['Preparação para o exame',to('exame/')]]);
     if(window.self===window.top) {
       const room = new URL('projetar/',base);
       room.searchParams.set('pagina',location.pathname+location.hash);
@@ -166,27 +166,33 @@
       let target;
       try{ target=document.getElementById(decodeURIComponent(hash.slice(1))); }catch{}
       const unit=target?.closest('.unit');
-      const step=target?.closest('.etapa-caderno')?.dataset.etapa || 'ler';
       const number=notebook[1];
-      const isGame=Boolean(target?.closest('.quiz'));
-      const label=unit ? 'M'+number+' · Unidade '+unit.id.slice(1)+' · '+(isGame?'Apagão':{ler:'Estudar',exemplo:'Exemplo',praticar:'Praticar'}[step])
+      const leitura=target?.closest('.pt-intro-leitura,[data-etapa="ler"]');
+      const exemplo=target?.closest('[data-etapa="exemplo"]');
+      const escrita=target?.closest('.treino-autonomo');
+      const label=unit ? 'M'+number+' · Unidade '+unit.id.slice(1)
         : 'M'+number+' · '+(hash==='#exame'?'Preparar o exame':hash==='#pratica'?'Escolher prática':'Caderno de estudo');
       place.textContent=label;
-      const examLink=sessionOrigin ? ['Sessão',to('exame/'+(projected?'?projetar=1':'')+'#'+sessionOrigin),false]
-        : ['Exame','#exame',false];
-      const all=unit?[
-        ['Sumário','#sumario',false],
-        ['Ler','#'+unit.id+'-ler',step==='ler'],
-        ['Exemplo','#'+unit.id+'-exemplo',step==='exemplo'],
-        ['Praticar','#'+unit.id+'-praticar',step==='praticar'],
-        examLink
-      ]:[
-        ['Estudar','#sumario',hash!=='#pratica'&&hash!=='#exame'],
-        ['Praticar','#pratica',hash==='#pratica'],
-        ['Preparar exame','#exame',hash==='#exame']
-      ];
-      const navLinks=all.map(x=>link(...x));
-      if(unit&&sessionOrigin) navLinks.at(-1).setAttribute('aria-label','Retomar sessão de exame');
+      const ano=Math.ceil(Number(number)/3);
+      let projetarUnidade=menuList.querySelector('[data-projetar-unidade]');
+      if(unit && !projected) {
+        if(!projetarUnidade) {
+          projetarUnidade=link('Projetar esta unidade','#');
+          projetarUnidade.dataset.projetarUnidade='';
+          menuList.prepend(projetarUnidade);
+        }
+        projetarUnidade.href=to('m'+number+'/estudo/aula/#'+unit.id+'-texto');
+      } else {
+        projetarUnidade?.remove();
+      }
+      const navLinks=unit ? [
+        link('Unidades','#sumario'),
+        link('Ler','#'+unit.id+'-excerto',!!leitura),
+        link('Exemplo','#m'+number+'-'+unit.id+'-transferencia',!!exemplo),
+        link('Escrever','#'+unit.id+'-escrita',!!escrita)
+      ] : [link('Voltar ao '+(9+ano)+'.º ano',to(ano+'/'))];
+      if(!unit && hash && hash!=='#sumario') navLinks.unshift(link('Unidades','#sumario'));
+      if(sessionOrigin) navLinks.push(link('Voltar ao exame',to('exame/'+(projected?'?projetar=1':'')+'#'+sessionOrigin)));
       actions.replaceChildren(...navLinks);
     } else if(exam) {
       const session=/^#(s[0-9]{2,3})(?:\/([^/]+))?$/.exec(hash);
@@ -214,42 +220,22 @@
         exitProjection.href=destination.href;
         salaTitle.textContent=session?'Em projeção · '+title:'Em projeção';
       }
-      const notebookHref=(from?to(from+'/estudo/#exame'):to('#cadernos-de-modulo'));
-      const items=[
-        [from?'Caderno':'Cadernos',notebookHref,false],
-        ['Entrada',primaryExam+'#inicio',local==='exame/'&&(!hash||hash==='#inicio'||hash==='#diagnostico')],
-        ['Sessões',primaryExam+'#sessoes',Boolean(session||warmup||hash==='#sessoes')],
-        ['Treinos',examURL('exame/treinos/'),lesson],
-        ['Provas',examURL('exame/provas/'),paper]
-      ];
-      const navLinks=items.map(x=>link(...x));
-      if(from) navLinks[0].setAttribute('aria-label','Caderno '+from.toUpperCase());
-      if(session && local==='exame/') {
-        const phases=link('Etapas',session[0]);
-        phases.addEventListener('click',event=>{
-          const step=document.querySelector('.phase-nav [aria-current]');
-          if(!step) return;
-          event.preventDefault();
-          step.focus({preventScroll:true});
-          step.scrollIntoView({block:'start'});
-        });
-        navLinks[1]=phases;
-      }
-      if(warmup) navLinks[1]=link('Sessão',primaryExam+'#'+warmup[1]+'/aquecer');
+      const navLinks=[];
+      if(warmup) navLinks.push(link('Voltar ao exercício',primaryExam+'#'+warmup[1]+'/aquecer'));
+      else if(!examMain || (hash && hash!=='#inicio')) navLinks.push(link('Percurso de exame',primaryExam+'#inicio'));
+      if(from) navLinks.push(link('Caderno '+from.toUpperCase(),to(from+'/estudo/#exame')));
       actions.replaceChildren(...navLinks);
     } else if(front) {
       if(modulePage) {
-        const c=to('m'+modulePage[1]+'/estudo/');
-        place.textContent='M'+modulePage[1]+' · Aulas e tarefas';
-        actions.replaceChildren(link('Estudar',c),link('Aulas','#sumario-do-caderno',true),
-          link('Praticar',c+'#pratica'),link('Exame',c+'#exame'));
+        const year=Math.ceil(Number(modulePage[1])/3);
+        place.textContent='M'+modulePage[1]+' · Lições e tarefas';
+        actions.replaceChildren(link('Ver o '+(9+year)+'.º ano',to(year+'/')));
       } else if (homePage) {
         place.textContent='Português · EPI';
         actions.remove();
       } else {
         place.textContent=(9+Number(yearPage[1]))+'.º ano · Português';
-        actions.replaceChildren(link('Cadernos','#cadernos-de-modulo',true),link('Obras',to('obras/')),
-          link('Preparar exame',to('exame/#inicio')));
+        actions.remove();
       }
     } else {
       place.textContent='Apagão · Conceitos-chave';

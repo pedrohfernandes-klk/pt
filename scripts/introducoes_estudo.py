@@ -148,7 +148,17 @@ def gerar(modulo, dados, estudos, caderno, antes):
     s = re.sub(r' data-pt-paleta="(?:10|11|12)"', "", s, count=1)
     s = re.sub(r'<html([^>]*)>', lambda m: f'<html{m[1]} data-pt-paleta="{10+(modulo-1)//3}">', s, count=1)
     if caderno:
-        s = re.sub(r'assets/caderno-v3\.js\?v=[23](?=")', 'assets/caderno-v3.js?v=4', s)
+        s = re.sub(r'assets/caderno-v3\.js\?v=[234](?=")', 'assets/caderno-v3.js?v=5', s)
+        s = re.sub(r'assets/pt-orientacao\.js\?v=[234](?=")', 'assets/pt-orientacao.js?v=5', s)
+        s = s.replace('id="sumario"><h2>Sumário</h2>', 'id="sumario"><h2>Escolher uma unidade</h2>')
+        inicio_panorama = '<ul><li><a href="#panorama">'
+        if inicio_panorama in s:
+            inicio = s.index(inicio_panorama) + len('<ul>')
+            fim = s.index('</li>', inicio) + len('</li>')
+            fim_unidades = s.index('</ul>', fim)
+            s = s[:inicio] + s[fim:fim_unidades] + s[inicio:fim] + s[fim_unidades:]
+        s = s.replace('<span class="entrada-tipo">Unidade 1</span>',
+                      '<span class="entrada-tipo"><span class="caderno-arranque">Começar · </span>Unidade 1</span>', 1)
         # A primeira leitura do módulo é visível antes dos controlos, também sem JavaScript.
         introducao = re.search(r'<!-- fim-intencoes -->(<p>.*?</p>)', s, re.S)
         if introducao:
@@ -161,7 +171,7 @@ def gerar(modulo, dados, estudos, caderno, antes):
         s = re.sub(r'<a href="#(u\d+)"><span class="entrada-tipo">Unidade',
                    r'<a href="#\1-excerto"><span class="entrada-tipo">Unidade', s)
     raiz = "../../" if caderno else "../"
-    css = "introducoes-estudo.css?v=2" if caderno else "introducoes-estudo.css"
+    css = "introducoes-estudo.css?v=3" if caderno else "introducoes-estudo.css"
     estilo = f'<link rel="stylesheet" href="{raiz}assets/{css}">' + (pergunta_exame_unidade.recursos(raiz) if caderno else "")
     alvo = '<!-- aula-caderno --><link' if caderno else "</head>"
     s = inserir(s, alvo, "estilo", estilo + situacao_leitura.recursos(raiz) + (exemplo_transferencia.recursos(raiz) + retomar_estudo.recursos(raiz) + desafios_competencia.recursos(raiz) + mapas_leitura.recursos(raiz) + estudo_breve.recursos(raiz) + lentes_leitura.recursos(raiz) + leitura_voz.recursos(raiz) + (romeiro_cena.recursos(raiz) if modulo == 4 else '') +
@@ -182,7 +192,13 @@ def gerar(modulo, dados, estudos, caderno, antes):
             continue
         if caderno:
             indicador = f'<nav aria-label="Etapas da unidade {n}"'
-            s = inserir(s, indicador, f"unidade-{n}", unidade(modulo, n, dados, estudos.get(item, [])))
+            leitura_unidade = unidade(modulo, n, dados, estudos.get(item, []))
+            nome = re.search(fr'<a href="#u{n}-excerto"><span class="entrada-tipo">[^<]*(?:<span[^>]*>[^<]*</span>[^<]*)?</span><span class="entrada-texto"><strong>([^<]+)</strong>', s)
+            if not nome:
+                raise ValueError(f"{item}: título da unidade em falta no sumário")
+            cabecalho = f'<h4 class="caderno-titulo-leitura">{nome[1]}</h4>'
+            entrada = f'<div class="pt-intro-leitura" id="u{n}-excerto">'
+            s = inserir(s, indicador, f"unidade-{n}", leitura_unidade.replace(entrada, entrada + cabecalho, 1))
             pratica = f'<div class="etapa-caderno" data-etapa="praticar" id="u{n}-praticar">'
             if s.count(pratica) != 1:
                 raise ValueError(f"{item}: etapa de prática em falta")

@@ -32,7 +32,9 @@
         const text = [...anchor.childNodes].map(node => node.textContent).join(' ');
         return {entry, index: normalize([...context, text, entry.dataset.materia].join(' '))};
       });
-      return {unit, entries};
+      const details = unit.querySelector('.catalogo-leituras');
+      const title = normalize(details?.querySelector('summary strong')?.textContent || '');
+      return {unit, entries, details, title};
     });
     return {section, year, units};
   });
@@ -49,19 +51,25 @@
 
   function render() {
     const terms = normalize(input.value).split(/\s+/).filter(Boolean);
+    const expanded = new Set(history.state?.unidadesAbertas || []);
     let entriesFound = 0;
     let unitsFound = 0;
     for (const group of groups) {
       const matchesYear = !yearSelect.value || group.year === yearSelect.value;
       let groupCount = 0;
-      for (const {unit, entries} of group.units) {
+      for (const {unit, entries, details, title} of group.units) {
         let unitCount = 0;
+        const wholeUnit = terms.length > 0 && terms.join(' ') === title;
         for (const {entry, index} of entries) {
-          const matches = matchesYear && terms.every(term => index.includes(term));
+          const matches = matchesYear && (wholeUnit || terms.every(term => index.includes(term)));
           entry.hidden = !matches;
           if (matches) unitCount++;
         }
         unit.hidden = !unitCount;
+        if (details) {
+          details.open = Boolean(unitCount && (terms.length || expanded.has(unit.id) ||
+            location.hash === '#' + unit.id));
+        }
         if (unitCount) unitsFound++;
         groupCount += unitCount;
       }
@@ -75,9 +83,26 @@
   }
 
   function applyFilters() {
-    render();
     updateUrl();
+    render();
   }
+
+  // Ao voltar de um texto, o navegador pode reconstruir o catálogo de raiz.
+  // Guarda a escolha nesta entrada do histórico, inclusive sem cache de página.
+  form.closest('article').addEventListener('click', event => {
+    const summary = event.target.closest('.catalogo-leituras > summary');
+    if (!summary) return;
+    const opened = new Set(history.state?.unidadesAbertas || []);
+    const unit = summary.closest('section[id]');
+    const url = new URL(location.href);
+    if (summary.parentElement.open) {
+      opened.delete(unit.id);
+      if (url.hash === '#' + unit.id) url.hash = '';
+    } else {
+      opened.add(unit.id);
+    }
+    history.replaceState({...history.state, unidadesAbertas: [...opened]}, '', url);
+  });
 
   function restoreFilters() {
     const params = new URLSearchParams(location.search);
@@ -102,6 +127,15 @@
   });
   window.addEventListener('pageshow', restoreFilters);
   window.addEventListener('popstate', restoreFilters);
+  window.addEventListener('hashchange', restoreFilters);
+  let antesDeImprimir = [];
+  window.addEventListener('beforeprint', () => {
+    antesDeImprimir = [...document.querySelectorAll('.catalogo-leituras:not([open])')];
+    antesDeImprimir.forEach(details => { details.open = true; });
+  });
+  window.addEventListener('afterprint', () => {
+    antesDeImprimir.forEach(details => { details.open = false; });
+  });
   restoreFilters();
   form.hidden = false;
   count.hidden = false;

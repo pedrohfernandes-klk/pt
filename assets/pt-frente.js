@@ -43,7 +43,7 @@
       if(!/^m[1-9]$/.test(code)) continue;
       const moduleLink=card.querySelector(':scope > a:not(.cont)');
       if(!moduleLink) continue;
-      if (home) continue;
+      if (home || card.querySelector('.frente-estudar')) continue;
       const labelText=card.querySelector('.nome,.mod-nome')?.firstChild?.textContent?.trim() || code.toUpperCase();
       const lessons=link('Lições e tarefas',to(code+'/#sumario-do-caderno'),'frente-estudar');
       lessons.setAttribute('aria-label','Lições e tarefas de '+labelText);
@@ -51,23 +51,6 @@
     }
     document.body.dataset.ptFrente=home?'inicio':'ano';
   } else if(module) {
-    const top=document.querySelector('main.cz-index .topo');
-    const original=top?.querySelector('.module-opening');
-    if(!original) return;
-    const c=to('m'+module[1]+'/estudo/');
-    const actions=nav('Começar neste módulo','frente-acoes');
-    const caderno=original.querySelector('a[href="./estudo/"]')
-      || link('Abrir caderno',c,'frente-primaria');
-    caderno.className='frente-primaria';
-    caderno.replaceChildren(make('strong','','Abrir caderno'),make('span','','Unidades, explicações e exemplos'));
-    const lessons=original.querySelector('a[href="#sumario-do-caderno"]')
-      || link('Aulas e tarefas','#sumario-do-caderno','');
-    lessons.replaceChildren(make('strong','','Aulas e tarefas'),make('span','','O percurso em sala de aula'));
-    actions.append(
-      caderno,lessons,
-      link('Praticar',c+'#pratica','','Língua, escrita e Apagão')
-    );
-    original.before(actions);
     document.body.dataset.ptFrente='modulo';
   }
 })();

@@ -128,7 +128,7 @@
       ' · '+new Intl.DateTimeFormat('pt-PT',{day:'numeric',month:'short',year:'numeric'}).format(reg.quando):'';
     const limite=indisponivel?' O navegador só conserva esta retoma enquanto a página está aberta.':'';
     const registos=[];
-    if (p.visita) registos.push('Última visita · '+p.visita.titulo+data(p.visita));
+    if (p.visita) registos.push('Última visita · '+tituloDaVisita(p.visita,p.id)+data(p.visita));
     if (p.feita) registos.push('Última tarefa concluída · '+p.feita.titulo+data(p.feita));
     if (registos.length) return registos.join('. ')+'.'+limite;
     return 'Ainda não registaste uma conclusão nesta unidade.'+limite;
@@ -136,6 +136,13 @@
   function ajustarLink(a,href) {
     const url=new URL(href,location.href);
     a.href=url.pathname===location.pathname && url.search===location.search && url.hash?url.hash:url.href;
+  }
+  function tituloDaVisita(ponto,id) {
+    if(!ponto?.destino?.endsWith('#'+id+'-segundo-excerto')) return ponto?.titulo;
+    const passagem=document.getElementById(id+'-segundo-excerto');
+    const autoria=texto(passagem?.querySelector('figcaption')?.textContent?.split(',')[0]);
+    if(autoria) return 'Segundo excerto · '+autoria;
+    return ponto.titulo.startsWith('Segundo excerto')?ponto.titulo:'Segundo excerto';
   }
   function marcarPercurso(p,lista) {
     for(const li of lista.querySelectorAll('[data-retoma-passo]')) {
@@ -174,7 +181,7 @@
     h.textContent='Módulo '+m.slice(1)+' · Unidade '+u.slice(1)+' · '+unidades[p.id].titulo;
     const ponto=maisRecente(p.visita,p.feita);
     retomar.className='retoma-leitura';
-    retomar.textContent=(ponto===p.visita?'Retomar a leitura · ':'Voltar à tarefa · ')+ponto.titulo;
+    retomar.textContent=(ponto===p.visita?'Retomar a leitura · ':'Voltar à tarefa · ')+tituloDaVisita(ponto,p.id);
     ajustarLink(retomar,ponto.destino);
     linha.className='retoma-registo';linha.textContent=registo(p);
     const caminho=document.createElement('ol');caminho.className='retoma-passos';caminho.setAttribute('aria-label','Percurso da unidade');
@@ -236,8 +243,10 @@
     else if(el.closest('[id$="-transferencia"],[data-etapa="exemplo"]'))atividade='exemplos';
     else if(el.closest('[id$="-estudo-breve"],[data-etapa="praticar"]'))atividade='pratica';
     const titulo=el.id===u+'-excerto'?rotulos.ler:
-      texto(el.matches('h1,h2,h3,h4,summary')?el.textContent:el.querySelector('h2,h3,h4,summary')?.textContent)||rotulos[atividade];
-    escrever(prefixo+unidade+':visita',{unidade,atividade,titulo,destino:destinoSeguro('#'+encodeURIComponent(el.id),unidade),quando:Date.now()});
+      texto(el.matches('h1,h2,h3,h4,h5,summary')?el.textContent:el.querySelector('h2,h3,h4,h5,summary')?.textContent)||rotulos[atividade];
+    const visita={unidade,atividade,titulo,destino:destinoSeguro('#'+encodeURIComponent(el.id),unidade),quando:Date.now()};
+    visita.titulo=tituloDaVisita(visita,unidade);
+    escrever(prefixo+unidade+':visita',visita);
   }
   function concluir(d) {
     if (sala() || !d || typeof d.unidade!=='string' || !Object.hasOwn(unidades,d.unidade)) return;
@@ -279,7 +288,9 @@
     const marcador=document.querySelector('[data-retomar-estudo]');
     if(marcador && !document.querySelector('[data-retoma-caderno]')){
       const topo=document.createElement('section');topo.className='retoma-estudo retoma-inicio';topo.dataset.retomaCaderno='';topo.hidden=true;
-      topo.setAttribute('aria-label','Retomar o estudo deste módulo');marcador.after(topo);
+      topo.setAttribute('aria-label','Retomar o estudo deste módulo');
+      const indice=marcador.closest('#sumario');
+      if(indice) indice.prepend(topo); else marcador.after(topo);
     }
     controlosManuais();
     document.addEventListener('click',e=>{

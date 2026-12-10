@@ -31,6 +31,9 @@ def main():
                         url = f"{origin}m{number}/estudo/"
                         page.goto(url, wait_until="domcontentloaded")
                         page.locator(".caderno-por-unidade").wait_for(state="attached")
+                        ano = 10 + (number - 1) // 3
+                        expect(page.get_by_role("link", name=f"Voltar ao {ano}.º ano")).to_be_visible()
+                        expect(page.locator("main > .unit").first).to_be_hidden()
                         links = page.locator('#sumario > ul a[href^="#u"]')
                         assert links.count() == (3 if number in (4, 7) else 2), url
                         for link in links.all():
@@ -43,6 +46,13 @@ def main():
                             link.press("Enter")
                             expect(page).to_have_url(url + excerto)
                             expect(page.locator(f"{excerto} .pt-intro-excerto blockquote")).to_be_in_viewport()
+                            expect(page.locator(f"{excerto} .caderno-titulo-leitura")).to_have_text(link.locator("strong").inner_text())
+                            barra = page.locator(".pt-orientacao-acoes")
+                            expect(barra.get_by_role("link", name="Ler", exact=True)).to_have_attribute("href", excerto)
+                            barra.get_by_role("link", name="Exemplo", exact=True).click()
+                            expect(page).to_have_url(f"{url}#m{number}-{unit[1:]}-transferencia")
+                            barra.get_by_role("link", name="Escrever", exact=True).click()
+                            expect(page).to_have_url(f"{url}{unit}-escrita")
                             step = page.locator(f'{unit} .etapas-nav a[href="{unit}-praticar"]')
                             step.click()
                             expect(page.locator(f"{unit}-praticar")).to_be_focused()
